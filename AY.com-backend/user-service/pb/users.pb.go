@@ -226,6 +226,150 @@ func (x *GetUserResponse) GetUser() *User {
 	return nil
 }
 
+type CreateUserRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Name           string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Username       string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	Email          string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	Password       string                 `protobuf:"bytes,4,opt,name=password,proto3" json:"password,omitempty"`
+	Gender         string                 `protobuf:"bytes,5,opt,name=gender,proto3" json:"gender,omitempty"`
+	ProfilePicture *string                `protobuf:"bytes,6,opt,name=profilePicture,proto3,oneof" json:"profilePicture,omitempty"`
+	Banner         *string                `protobuf:"bytes,7,opt,name=banner,proto3,oneof" json:"banner,omitempty"`
+	Dob            *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=dob,proto3" json:"dob,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CreateUserRequest) Reset() {
+	*x = CreateUserRequest{}
+	mi := &file_users_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateUserRequest) ProtoMessage() {}
+
+func (x *CreateUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateUserRequest.ProtoReflect.Descriptor instead.
+func (*CreateUserRequest) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CreateUserRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CreateUserRequest) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *CreateUserRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *CreateUserRequest) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
+func (x *CreateUserRequest) GetGender() string {
+	if x != nil {
+		return x.Gender
+	}
+	return ""
+}
+
+func (x *CreateUserRequest) GetProfilePicture() string {
+	if x != nil && x.ProfilePicture != nil {
+		return *x.ProfilePicture
+	}
+	return ""
+}
+
+func (x *CreateUserRequest) GetBanner() string {
+	if x != nil && x.Banner != nil {
+		return *x.Banner
+	}
+	return ""
+}
+
+func (x *CreateUserRequest) GetDob() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Dob
+	}
+	return nil
+}
+
+type CreateUserResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateUserResponse) Reset() {
+	*x = CreateUserResponse{}
+	mi := &file_users_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateUserResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateUserResponse) ProtoMessage() {}
+
+func (x *CreateUserResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateUserResponse.ProtoReflect.Descriptor instead.
+func (*CreateUserResponse) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CreateUserResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
 var File_users_proto protoreflect.FileDescriptor
 
 const file_users_proto_rawDesc = "" +
@@ -245,9 +389,24 @@ const file_users_proto_rawDesc = "" +
 	"\x06userID\x18\x01 \x01(\tR\x06userID\"D\n" +
 	"\x0fGetUserResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x19\n" +
-	"\x04user\x18\x02 \x01(\v2\x05.UserR\x04user2=\n" +
+	"\x04user\x18\x02 \x01(\v2\x05.UserR\x04user\"\xa3\x02\n" +
+	"\x11CreateUserRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1a\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12\x14\n" +
+	"\x05email\x18\x03 \x01(\tR\x05email\x12\x1a\n" +
+	"\bpassword\x18\x04 \x01(\tR\bpassword\x12\x16\n" +
+	"\x06gender\x18\x05 \x01(\tR\x06gender\x12+\n" +
+	"\x0eprofilePicture\x18\x06 \x01(\tH\x00R\x0eprofilePicture\x88\x01\x01\x12\x1b\n" +
+	"\x06banner\x18\a \x01(\tH\x01R\x06banner\x88\x01\x01\x12,\n" +
+	"\x03dob\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\x03dobB\x11\n" +
+	"\x0f_profilePictureB\t\n" +
+	"\a_banner\",\n" +
+	"\x12CreateUserResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status2v\n" +
 	"\vUserService\x12.\n" +
-	"\aGetUser\x12\x0f.GetUserRequest\x1a\x10.GetUserResponse\"\x00B1Z/github.com/RyeT7/AY.com-backend/user-service/pbb\x06proto3"
+	"\aGetUser\x12\x0f.GetUserRequest\x1a\x10.GetUserResponse\"\x00\x127\n" +
+	"\n" +
+	"CreateUser\x12\x12.CreateUserRequest\x1a\x13.CreateUserResponse\"\x00B1Z/github.com/RyeT7/AY.com-backend/user-service/pbb\x06proto3"
 
 var (
 	file_users_proto_rawDescOnce sync.Once
@@ -261,23 +420,28 @@ func file_users_proto_rawDescGZIP() []byte {
 	return file_users_proto_rawDescData
 }
 
-var file_users_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_users_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_users_proto_goTypes = []any{
 	(*User)(nil),                  // 0: User
 	(*GetUserRequest)(nil),        // 1: GetUserRequest
 	(*GetUserResponse)(nil),       // 2: GetUserResponse
-	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
+	(*CreateUserRequest)(nil),     // 3: CreateUserRequest
+	(*CreateUserResponse)(nil),    // 4: CreateUserResponse
+	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
 }
 var file_users_proto_depIdxs = []int32{
-	3, // 0: User.dob:type_name -> google.protobuf.Timestamp
+	5, // 0: User.dob:type_name -> google.protobuf.Timestamp
 	0, // 1: GetUserResponse.user:type_name -> User
-	1, // 2: UserService.GetUser:input_type -> GetUserRequest
-	2, // 3: UserService.GetUser:output_type -> GetUserResponse
-	3, // [3:4] is the sub-list for method output_type
-	2, // [2:3] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	5, // 2: CreateUserRequest.dob:type_name -> google.protobuf.Timestamp
+	1, // 3: UserService.GetUser:input_type -> GetUserRequest
+	3, // 4: UserService.CreateUser:input_type -> CreateUserRequest
+	2, // 5: UserService.GetUser:output_type -> GetUserResponse
+	4, // 6: UserService.CreateUser:output_type -> CreateUserResponse
+	5, // [5:7] is the sub-list for method output_type
+	3, // [3:5] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_users_proto_init() }
@@ -285,13 +449,14 @@ func file_users_proto_init() {
 	if File_users_proto != nil {
 		return
 	}
+	file_users_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_users_proto_rawDesc), len(file_users_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

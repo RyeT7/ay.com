@@ -16,7 +16,7 @@ type User struct {
 	Gender         string
 	ProfilePicture string
 	Banner         string
-	Dob            string
+	Dob            time.Time
 	LastLoginAt    time.Time `gorm:"default:current_timestamp"`
 	CreatedAt      time.Time
 	UpdatedAt      time.Time

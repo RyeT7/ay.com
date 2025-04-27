@@ -5,3 +5,30 @@ user-proto:
 		--go_opt=paths=source_relative \
 		--go-grpc_out=./user-service/pb \
 		--go-grpc_opt=paths=source_relative
+
+auth-proto:
+	@protoc \
+		--proto_path=protobuf "protobuf/users.proto" \
+		--go_out=./auth-service/pb \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./auth-service/pb \
+		--go-grpc_opt=paths=source_relative
+
+SERVICE_NAME = auth-service
+
+create-service:
+	@mkdir $(SERVICE_NAME)\internal\app
+	@copy nul $(SERVICE_NAME)\internal\app\main.go
+	@mkdir $(SERVICE_NAME)\internal\application\controller
+	@mkdir $(SERVICE_NAME)\internal\application\routes
+	@mkdir $(SERVICE_NAME)\internal\database
+	@copy nul $(SERVICE_NAME)\internal\database\db.go
+	@copy nul $(SERVICE_NAME)\internal\database\migration.go
+	@mkdir $(SERVICE_NAME)\internal\domain\entities
+	@mkdir $(SERVICE_NAME)\internal\domain\services
+	@mkdir $(SERVICE_NAME)\internal\errorhandler
+	@mkdir $(SERVICE_NAME)\internal\infrastructure\config
+	@mkdir $(SERVICE_NAME)\internal\infrastructure\middleware
+	@mkdir $(SERVICE_NAME)\internal\infrastructure\repository
+	@mkdir $(SERVICE_NAME)\pb
+	@copy nul $(SERVICE_NAME)\Dockerfile

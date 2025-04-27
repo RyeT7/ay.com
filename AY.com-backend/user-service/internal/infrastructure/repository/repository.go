@@ -16,12 +16,18 @@ func NewUserRepository(db *gorm.DB) *UserRepository {
 	}
 }
 
-func (r *UserRepository) GetUserById(userId uuid.UUID) *entities.User {
+func (r *UserRepository) GetUserById(userId uuid.UUID) (*entities.User, error) {
 	user := entities.User{
 		UserID: userId,
 	}
 
-	r.database.First(&user)
+	result := r.database.First(&user)
 
-	return &user
+	return &user, result.Error
+}
+
+func (r *UserRepository) CreateUser(user entities.User) error {
+	result := r.database.Create(&user)
+
+	return result.Error
 }
