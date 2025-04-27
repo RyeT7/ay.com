@@ -1,0 +1,46 @@
+services:
+  user-service:
+    build:
+      context: ./user-service
+      dockerfile: ./Dockerfile
+    ports:
+      - 7988:7988
+      - 50051:50051
+    depends_on:
+      - user-db
+    environment:
+      - DB_HOST=user-db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=userdb
+      - DB_NAME=userdb
+      - GRPC_PORT=50051
+      - HTTP_PORT=7988
+    restart: unless-stopped
+    networks:
+      - aycom
+
+  user-db:
+    image: postgres
+    container_name: user-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=userdb
+      - POSTGRES_DB=userdb
+    ports:
+      - 5432:5432
+    volumes:
+      - user-data:/var/lib/postgresql/data
+    networks:
+      - aycom
+
+  rabbitmq:
+    image: rabbitmq:3-management
+
+volumes:
+  user-data:
+
+networks:
+  aycom:
+    driver: bridge

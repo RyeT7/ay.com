@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option go_package = "github.com/RyeT7/AY.com-backend/user-service/pb";
+
+import "google/protobuf/timestamp.proto";
+
+service UserService {
+    rpc GetUser(GetUserRequest) returns (GetUserResponse) {}
+}
+
+message User {
+    string userID = 1;
+    string name = 2;
+    string username = 3;
+    string email = 4;
+    string password = 5;
+    string gender = 6;
+    string profilePicture = 7;
+    string banner = 8;
+    google.protobuf.Timestamp dob = 9;
+}
+
+message GetUserRequest {
+    string userID = 1;
+}
+
+message GetUserResponse {
+    bool status = 1;
+    User user = 2;
+}

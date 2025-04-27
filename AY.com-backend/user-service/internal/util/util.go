@@ -3,7 +3,7 @@ package util
 import (
 	"os"
 
-	"com.AY.com/internal/errorhandler"
+	"github.com/RyeT7/WEB-RU-242/internal/errorhandler"
 	"github.com/joho/godotenv"
 )
 

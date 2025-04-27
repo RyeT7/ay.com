@@ -1,8 +1,0 @@
-services:
-  ay:
-    image: ay
-    build:
-      context: .
-      dockerfile: ./Dockerfile
-    ports:
-      - 7988:7988
