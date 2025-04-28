@@ -15,13 +15,19 @@ import (
 )
 
 func main() {
+	// Redis
+	red, err := controller.NewUserRedisController()
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	// Database
 	db, err := database.InitDB()
 	if err != nil {
 		log.Fatal(err)
 	}
 	log.Print("DB successfully connected")
-	userRepository := repository.NewUserRepository(db)
+	userRepository := repository.NewUserRepository(db, red.Client)
 
 	// GRPC
 	grpcPort, err := util.Getenv("GRPC_PORT")

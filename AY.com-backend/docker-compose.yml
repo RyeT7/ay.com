@@ -25,6 +25,7 @@ services:
       - 50051:50051
     depends_on:
       - user-db
+      - user-redis
     environment:
       - DB_HOST=user-db
       - DB_PORT=5432
@@ -33,6 +34,8 @@ services:
       - DB_NAME=userdb
       - GRPC_PORT=50051
       - HTTP_PORT=7988
+      - REDIS_HOST=user-redis
+      - REDIS_PORT=6379
     restart: unless-stopped
     networks:
       - aycom
@@ -52,11 +55,22 @@ services:
     networks:
       - aycom
 
+  user-redis:
+    image: redis
+    container_name: user-redis
+    ports:
+      - 6379:6379
+    volumes:
+      - user-redis-data:/data
+    networks:
+      - aycom
+
   rabbitmq:
     image: rabbitmq:3-management
 
 volumes:
   user-data:
+  user-redis-data:
 
 networks:
   aycom:

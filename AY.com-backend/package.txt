@@ -4,6 +4,8 @@ go get -u gorm.io/driver/postgres
 go get -u github.com/google/uuid
 go get -u github.com/joho/godotenv
 
+go get -u github.com/redis/go-redis/v9
+
 go get -u google.golang.org/grpc
 
 go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
