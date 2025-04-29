@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option go_package = "github.com/RyeT7/AY.com-backend/user-service/pb/user";
+option go_package = "/user";
 
 import "google/protobuf/timestamp.proto";
 

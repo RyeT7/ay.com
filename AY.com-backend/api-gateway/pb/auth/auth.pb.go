@@ -221,7 +221,8 @@ func (x *LoginUserRequest) GetPassword() string {
 type LoginUserResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
-	User          *AuthUser              `protobuf:"bytes,2,opt,name=user,proto3" json:"user,omitempty"`
+	AccessToken   string                 `protobuf:"bytes,2,opt,name=AccessToken,proto3" json:"AccessToken,omitempty"`
+	RefreshToken  string                 `protobuf:"bytes,3,opt,name=RefreshToken,proto3" json:"RefreshToken,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -263,11 +264,18 @@ func (x *LoginUserResponse) GetStatus() bool {
 	return false
 }
 
-func (x *LoginUserResponse) GetUser() *AuthUser {
+func (x *LoginUserResponse) GetAccessToken() string {
 	if x != nil {
-		return x.User
+		return x.AccessToken
 	}
-	return nil
+	return ""
+}
+
+func (x *LoginUserResponse) GetRefreshToken() string {
+	if x != nil {
+		return x.RefreshToken
+	}
+	return ""
 }
 
 type AuthUser struct {
@@ -399,10 +407,11 @@ const file_auth_proto_rawDesc = "" +
 	"\x06status\x18\x01 \x01(\bR\x06status\"D\n" +
 	"\x10LoginUserRequest\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\x12\x1a\n" +
-	"\bpassword\x18\x02 \x01(\tR\bpassword\"J\n" +
+	"\bpassword\x18\x02 \x01(\tR\bpassword\"q\n" +
 	"\x11LoginUserResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1d\n" +
-	"\x04user\x18\x02 \x01(\v2\t.AuthUserR\x04user\"\x8a\x02\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12 \n" +
+	"\vAccessToken\x18\x02 \x01(\tR\vAccessToken\x12\"\n" +
+	"\fRefreshToken\x18\x03 \x01(\tR\fRefreshToken\"\x8a\x02\n" +
 	"\bAuthUser\x12\x16\n" +
 	"\x06userID\x18\x01 \x01(\tR\x06userID\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
@@ -415,7 +424,7 @@ const file_auth_proto_rawDesc = "" +
 	"\x03dob\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x03dob2\x82\x01\n" +
 	"\vAuthService\x12=\n" +
 	"\fRegisterUser\x12\x14.RegisterUserRequest\x1a\x15.RegisterUserResponse\"\x00\x124\n" +
-	"\tLoginUser\x12\x11.LoginUserRequest\x1a\x12.LoginUserResponse\"\x00B6Z4github.com/RyeT7/AY.com-backend/auth-service/pb/authb\x06proto3"
+	"\tLoginUser\x12\x11.LoginUserRequest\x1a\x12.LoginUserResponse\"\x00B\aZ\x05/authb\x06proto3"
 
 var (
 	file_auth_proto_rawDescOnce sync.Once
@@ -440,17 +449,16 @@ var file_auth_proto_goTypes = []any{
 }
 var file_auth_proto_depIdxs = []int32{
 	5, // 0: RegisterUserRequest.dob:type_name -> google.protobuf.Timestamp
-	4, // 1: LoginUserResponse.user:type_name -> AuthUser
-	5, // 2: AuthUser.dob:type_name -> google.protobuf.Timestamp
-	0, // 3: AuthService.RegisterUser:input_type -> RegisterUserRequest
-	2, // 4: AuthService.LoginUser:input_type -> LoginUserRequest
-	1, // 5: AuthService.RegisterUser:output_type -> RegisterUserResponse
-	3, // 6: AuthService.LoginUser:output_type -> LoginUserResponse
-	5, // [5:7] is the sub-list for method output_type
-	3, // [3:5] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	5, // 1: AuthUser.dob:type_name -> google.protobuf.Timestamp
+	0, // 2: AuthService.RegisterUser:input_type -> RegisterUserRequest
+	2, // 3: AuthService.LoginUser:input_type -> LoginUserRequest
+	1, // 4: AuthService.RegisterUser:output_type -> RegisterUserResponse
+	3, // 5: AuthService.LoginUser:output_type -> LoginUserResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_auth_proto_init() }

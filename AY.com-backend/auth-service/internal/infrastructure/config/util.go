@@ -1,6 +1,7 @@
 package config
 
 import (
+	"log"
 	"os"
 
 	"github.com/RyeT7/WEB-RU-242/internal/errorhandler"
@@ -14,6 +15,17 @@ func Getenv(value string) (string, error) {
 		return val, errorhandler.ErrValueNotFoundInEnv
 	} else {
 		return val, nil
+	}
+}
+
+func Getenverr(value string) string {
+	val, ok := os.LookupEnv(value)
+
+	if !ok {
+		return val
+	} else {
+		log.Fatal(errorhandler.ErrValueNotFoundInEnv)
+		return val
 	}
 }
 

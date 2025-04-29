@@ -508,7 +508,7 @@ const file_users_proto_rawDesc = "" +
 	"\aGetUser\x12\x0f.GetUserRequest\x1a\x10.GetUserResponse\"\x00\x127\n" +
 	"\n" +
 	"CreateUser\x12\x12.CreateUserRequest\x1a\x13.CreateUserResponse\"\x00\x12C\n" +
-	"\x0eGetUserByEmail\x12\x16.GetUserByEmailRequest\x1a\x17.GetUserByEmailResponse\"\x00B6Z4github.com/RyeT7/AY.com-backend/user-service/pb/userb\x06proto3"
+	"\x0eGetUserByEmail\x12\x16.GetUserByEmailRequest\x1a\x17.GetUserByEmailResponse\"\x00B\aZ\x05/userb\x06proto3"
 
 var (
 	file_users_proto_rawDescOnce sync.Once

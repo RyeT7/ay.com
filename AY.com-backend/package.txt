@@ -10,5 +10,7 @@ go get -u github.com/redis/go-redis/v9
 
 go get -u google.golang.org/grpc
 
+go get -u github.com/golang-jwt/jwt/v5
+
 go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest

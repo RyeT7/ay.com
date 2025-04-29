@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option go_package = "/email";
+
+import "google/protobuf/timestamp.proto";
+
+service EmailService {
+    rpc SendMessage(SendEmailRequest) returns (SendEmailResponse) {}
+}
+
+message SendEmailRequest {
+    string title = 1;
+    string subject = 2;
+    string content = 3;
+    string recipient = 4;
+}
+
+message SendEmailResponse {
+    bool status = 1;
+    google.protobuf.Timestamp time = 2;
+}

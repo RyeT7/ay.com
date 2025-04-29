@@ -18,7 +18,21 @@ auth-proto:
 		--go_out=./auth-service/pb/user \
 		--go_opt=paths=source_relative \
 		--go-grpc_out=./auth-service/pb/user \
+		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/email.proto" \
+		--go_out=./auth-service/pb/email \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./auth-service/pb/email \
 		--go-grpc_opt=paths=source_relative \
+
+email-proto:
+	@protoc \
+		--proto_path=protobuf "protobuf/email.proto" \
+		--go_out=./email-service/pb \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./email-service/pb \
+		--go-grpc_opt=paths=source_relative
 
 gateway:
 	@protoc \
@@ -32,11 +46,17 @@ gateway:
 		--go_out=./api-gateway/pb/user \
 		--go_opt=paths=source_relative \
 		--go-grpc_out=./api-gateway/pb/user \
-		--go-grpc_opt=paths=source_relative \
+		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/email.proto" \
+		--go_out=./api-gateway/pb/email \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./api-gateway/pb/email \
+		--go-grpc_opt=paths=source_relative
 
-all-proto: user-proto auth-proto gateway
+all-proto: user-proto auth-proto gateway email-proto
 
-SERVICE_NAME = auth-service
+SERVICE_NAME = email-service
 
 create-service:
 	@mkdir $(SERVICE_NAME)\internal\app

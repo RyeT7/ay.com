@@ -1,18 +1,23 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import App from "../App.svelte";
-
+    import { onMount } from "svelte";
+    import App from "../App.svelte";
+    
     let captchaContainer: any;
     let captchaToken = '';
-
+    
+    let GOOGLE_CLIENT_ID="GOOGLE_CLIENT_ID_REMOVED";
+    let GOOGLE_CLIENT_SECRET_ID="GOOGLE_CLIENT_SECRET_REMOVED";
+    let RECAPTCHA_ID="RECAPTCHA_ID_REMOVED";
+    
     onMount(() => {
-        const script = document.createElement("script");
-        script.src = "https://www.google.com/recaptcha/enterprise.js";
-        script.async = true;
-        script.defer = true;
+        window.google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+        })
 
-        
-        document.head.appendChild(script);
+        window.google.accounts.id.renderButton(
+            document.getElementById('google-login-button'),
+            { theme: 'outline', size: 'large' }
+        );
     });
    
     let name: string = "";
@@ -54,8 +59,7 @@
         }
     }
 
-    let GOOGLE_CLIENT_ID="GOOGLE_CLIENT_ID_REMOVED";
-    let GOOGLE_CLIENT_SECRET_ID="GOOGLE_CLIENT_SECRET_REMOVED";
+
     
     let days = Array.from({length:31}, (_, i) => i + 1);
     const currentYear = new Date().getFullYear();
@@ -141,7 +145,10 @@
                 </select>
             </div>
         </div>
+        <div id="google-login-button"></div>
+        <div class="g-recaptcha" data-sitekey={RECAPTCHA_ID} data-action="LOGIN"></div>
         <button class="sign-up-btn" type="submit">Sign up</button>
         <a href="/login">Already have an account?</a>
     </form>
+    <script src="https://www.google.com/recaptcha/enterprise.js" async defer></script>
 </div>

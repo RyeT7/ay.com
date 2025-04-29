@@ -3,6 +3,7 @@ package controller
 import (
 	"context"
 
+	"github.com/RyeT7/WEB-RU-242/internal/errorhandler"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/config"
 	"github.com/RyeT7/WEB-RU-242/pb/auth"
 	"github.com/RyeT7/WEB-RU-242/pb/user"
@@ -56,20 +57,23 @@ func (c *AuthGRPCHandler) LoginUser(ctx context.Context, req *auth.LoginUserRequ
 		return nil, err
 	}
 
-	resp := &auth.LoginUserResponse{
-		Status: uresp.Status,
-		User: &auth.AuthUser{
-			UserID:         uresp.User.UserID,
-			Name:           uresp.User.Name,
-			Username:       uresp.User.UserID,
-			Email:          uresp.User.Email,
-			Password:       uresp.User.Password,
-			Gender:         uresp.User.Gender,
-			ProfilePicture: uresp.User.ProfilePicture,
-			Banner:         uresp.User.Banner,
-			Dob:            uresp.User.Dob,
-		},
+	if uresp.User.Password != req.Password {
+		return nil, errorhandler.ErrInvalidCredentials
 	}
 
-	return resp, nil
+	accessToken, err := CreateAccessToken(uresp.User.UserID)
+	if err != nil {
+		return nil, err
+	}
+
+	refreshToken, err := CreateRefreshToken(uresp.User.UserID)
+	if err != nil {
+		return nil, err
+	}
+
+	return &auth.LoginUserResponse{
+		Status:       uresp.Status,
+		AccessToken:  accessToken,
+		RefreshToken: refreshToken,
+	}, nil
 }

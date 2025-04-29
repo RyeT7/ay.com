@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option go_package = "github.com/RyeT7/AY.com-backend/auth-service/pb/auth";
+option go_package = "/auth";
 
 import "google/protobuf/timestamp.proto";
 
@@ -31,7 +31,8 @@ message LoginUserRequest {
 
 message LoginUserResponse {
     bool status = 1;
-    AuthUser user = 2;
+    string AccessToken = 2;
+    string RefreshToken = 3;
 }
 
 message AuthUser {
