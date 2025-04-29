@@ -6,11 +6,9 @@ import (
 	"net"
 
 	"github.com/RyeT7/WEB-RU-242/internal/application/controller"
-	"github.com/RyeT7/WEB-RU-242/internal/application/routes"
 	"github.com/RyeT7/WEB-RU-242/internal/database"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/repository"
 	"github.com/RyeT7/WEB-RU-242/internal/util"
-	"github.com/gin-gonic/gin"
 	"google.golang.org/grpc"
 )
 
@@ -44,23 +42,7 @@ func main() {
 
 	controller.NewUserGRPCHandler(grpcServer, *userRepository)
 
-	go func() {
-		err = grpcServer.Serve(listener)
-		if err != nil {
-			log.Fatal(err)
-		}
-	}()
-
-	// HTTP
-	httpPort, err := util.Getenv("HTTP_PORT")
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	r := gin.Default()
-	routes.InitHTTPRoute(r, *userRepository)
-
-	err = r.Run(fmt.Sprintf(":%s", httpPort))
+	err = grpcServer.Serve(listener)
 	if err != nil {
 		log.Fatal(err)
 	}

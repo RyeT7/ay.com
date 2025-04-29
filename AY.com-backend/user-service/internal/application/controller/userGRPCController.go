@@ -5,7 +5,7 @@ import (
 
 	"github.com/RyeT7/WEB-RU-242/internal/domain/entities"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/repository"
-	"github.com/RyeT7/WEB-RU-242/pb"
+	user "github.com/RyeT7/WEB-RU-242/pb"
 	"github.com/google/uuid"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -14,7 +14,7 @@ import (
 
 type UserGRPCHandler struct {
 	userRepository repository.UserRepository
-	pb.UnimplementedUserServiceServer
+	user.UnimplementedUserServiceServer
 }
 
 func NewUserGRPCHandler(grpc *grpc.Server, userRepository repository.UserRepository) {
@@ -22,42 +22,42 @@ func NewUserGRPCHandler(grpc *grpc.Server, userRepository repository.UserReposit
 		userRepository: userRepository,
 	}
 
-	pb.RegisterUserServiceServer(grpc, gRPCHandler)
+	user.RegisterUserServiceServer(grpc, gRPCHandler)
 }
 
-func (c *UserGRPCHandler) GetUserById(ctx context.Context, req *pb.GetUserRequest) (*pb.GetUserResponse, error) {
+func (c *UserGRPCHandler) GetUser(ctx context.Context, req *user.GetUserRequest) (*user.GetUserResponse, error) {
 	userId, err := uuid.Parse(req.UserID)
 	if err != nil {
 		return nil, err
 	}
 
-	user, err := c.userRepository.GetUserById(userId)
+	u, err := c.userRepository.GetUserById(userId)
 
 	if err == gorm.ErrRecordNotFound {
-		return &pb.GetUserResponse{
+		return &user.GetUserResponse{
 			Status: false,
-			User:   &pb.User{},
+			User:   &user.User{},
 		}, nil
 	}
 
-	return &pb.GetUserResponse{
+	return &user.GetUserResponse{
 		Status: true,
-		User: &pb.User{
-			UserID:         user.UserID.String(),
-			Name:           user.Name,
-			Username:       user.Username,
-			Email:          user.Email,
-			Password:       user.Password,
-			Gender:         user.Gender,
-			ProfilePicture: user.ProfilePicture,
-			Banner:         user.Banner,
-			Dob:            timestamppb.New(user.Dob),
+		User: &user.User{
+			UserID:         u.UserID.String(),
+			Name:           u.Name,
+			Username:       u.Username,
+			Email:          u.Email,
+			Password:       u.Password,
+			Gender:         u.Gender,
+			ProfilePicture: u.ProfilePicture,
+			Banner:         u.Banner,
+			Dob:            timestamppb.New(u.Dob),
 		},
 	}, nil
 }
 
-func (c *UserGRPCHandler) CreateUser(ctx context.Context, req *pb.CreateUserRequest) (*pb.CreateUserResponse, error) {
-	user := entities.User{
+func (c *UserGRPCHandler) CreateUser(ctx context.Context, req *user.CreateUserRequest) (*user.CreateUserResponse, error) {
+	u := entities.User{
 		UserID:         uuid.New(),
 		Name:           req.Name,
 		Username:       req.Username,
@@ -69,10 +69,35 @@ func (c *UserGRPCHandler) CreateUser(ctx context.Context, req *pb.CreateUserRequ
 		Dob:            req.Dob.AsTime(),
 	}
 
-	err := c.userRepository.CreateUser(user)
+	err := c.userRepository.CreateUser(u)
 	if err != nil {
-		return &pb.CreateUserResponse{Status: false}, err
+		return &user.CreateUserResponse{Status: false}, err
 	}
 
-	return &pb.CreateUserResponse{Status: true}, nil
+	return &user.CreateUserResponse{Status: true}, nil
+}
+
+func (c *UserGRPCHandler) GetUserByEmail(ctx context.Context, req *user.GetUserByEmailRequest) (*user.GetUserByEmailResponse, error) {
+	u, err := c.userRepository.GetUserByEmail(req.Email)
+	if err != nil {
+		return &user.GetUserByEmailResponse{
+			Status: false,
+			User:   &user.User{},
+		}, err
+	}
+
+	return &user.GetUserByEmailResponse{
+		Status: true,
+		User: &user.User{
+			UserID:         u.UserID.String(),
+			Name:           u.Name,
+			Username:       u.Username,
+			Email:          u.Email,
+			Password:       u.Password,
+			Gender:         u.Gender,
+			ProfilePicture: u.ProfilePicture,
+			Banner:         u.Banner,
+			Dob:            timestamppb.New(u.Dob),
+		},
+	}, nil
 }

@@ -8,9 +8,12 @@ import (
 )
 
 func Migrate(db *gorm.DB) {
-	err := db.AutoMigrate(&entities.User{})
+	err := db.Migrator().DropTable(entities.User{})
 	if err != nil {
 		log.Fatal(err)
 	}
-	log.Print("User table successfully migrated")
+	err = db.AutoMigrate(&entities.User{})
+	if err != nil {
+		log.Fatal(err)
+	}
 }

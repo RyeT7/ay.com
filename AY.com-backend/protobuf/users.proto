@@ -1,12 +1,13 @@
 syntax = "proto3";
 
-option go_package = "github.com/RyeT7/AY.com-backend/user-service/pb";
+option go_package = "github.com/RyeT7/AY.com-backend/user-service/pb/user";
 
 import "google/protobuf/timestamp.proto";
 
 service UserService {
     rpc GetUser(GetUserRequest) returns (GetUserResponse) {}
     rpc CreateUser(CreateUserRequest) returns (CreateUserResponse) {}
+    rpc GetUserByEmail(GetUserByEmailRequest) returns (GetUserByEmailResponse) {}
 }
 
 message User {
@@ -43,4 +44,13 @@ message CreateUserRequest {
 
 message CreateUserResponse {
     bool status = 1;
+}
+
+message GetUserByEmailRequest {
+    string email = 1;
+}
+
+message GetUserByEmailResponse {
+    bool status = 1;
+    User user = 2;
 }

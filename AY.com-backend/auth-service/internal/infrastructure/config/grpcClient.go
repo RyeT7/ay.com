@@ -4,11 +4,10 @@ import (
 	"context"
 	"time"
 
-	"github.com/RyeT7/WEB-RU-242/internal/domain/entities"
-	userpb "github.com/RyeT7/WEB-RU-242/pb"
+	userpb "github.com/RyeT7/WEB-RU-242/pb/user"
+
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
-	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 type UserServiceClient struct {
@@ -46,21 +45,10 @@ func NewUserServiceClient() (*UserServiceClient, error) {
 	}, nil
 }
 
-func (c *UserServiceClient) CreateUser(ctx context.Context, req entities.RegisterRequest) (*userpb.CreateUserResponse, error) {
-	createUserReq := &userpb.CreateUserRequest{
-		Name:           req.Name,
-		Username:       req.Username,
-		Email:          req.Email,
-		Password:       req.Password,
-		Gender:         req.Gender,
-		ProfilePicture: req.ProfilePicture,
-		Banner:         req.Banner,
-		Dob:            timestamppb.New(req.Dob),
-	}
+func (c *UserServiceClient) CreateUser(ctx context.Context, req *userpb.CreateUserRequest) (*userpb.CreateUserResponse, error) {
+	return c.client.CreateUser(ctx, req)
+}
 
-	resp, err := c.client.CreateUser(ctx, createUserReq)
-	if err != nil {
-		return nil, err
-	}
-	return resp, nil
+func (c *UserServiceClient) GetUserByEmail(ctx context.Context, req *userpb.GetUserByEmailRequest) (*userpb.GetUserByEmailResponse, error) {
+	return c.client.GetUserByEmail(ctx, req)
 }

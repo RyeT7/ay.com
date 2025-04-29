@@ -8,11 +8,33 @@ user-proto:
 
 auth-proto:
 	@protoc \
-		--proto_path=protobuf "protobuf/users.proto" \
-		--go_out=./auth-service/pb \
+		--proto_path=protobuf "protobuf/auth.proto" \
+		--go_out=./auth-service/pb/auth \
 		--go_opt=paths=source_relative \
-		--go-grpc_out=./auth-service/pb \
+		--go-grpc_out=./auth-service/pb/auth \
 		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/users.proto" \
+		--go_out=./auth-service/pb/user \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./auth-service/pb/user \
+		--go-grpc_opt=paths=source_relative \
+
+gateway:
+	@protoc \
+		--proto_path=protobuf "protobuf/auth.proto" \
+		--go_out=./api-gateway/pb/auth \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./api-gateway/pb/auth \
+		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/users.proto" \
+		--go_out=./api-gateway/pb/user \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./api-gateway/pb/user \
+		--go-grpc_opt=paths=source_relative \
+
+all-proto: user-proto auth-proto gateway
 
 SERVICE_NAME = auth-service
 

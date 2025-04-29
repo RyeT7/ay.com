@@ -4,7 +4,7 @@
 // 	protoc        v4.25.7
 // source: users.proto
 
-package pb
+package user
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -370,6 +370,102 @@ func (x *CreateUserResponse) GetStatus() bool {
 	return false
 }
 
+type GetUserByEmailRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserByEmailRequest) Reset() {
+	*x = GetUserByEmailRequest{}
+	mi := &file_users_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserByEmailRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserByEmailRequest) ProtoMessage() {}
+
+func (x *GetUserByEmailRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserByEmailRequest.ProtoReflect.Descriptor instead.
+func (*GetUserByEmailRequest) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GetUserByEmailRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+type GetUserByEmailResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	User          *User                  `protobuf:"bytes,2,opt,name=user,proto3" json:"user,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserByEmailResponse) Reset() {
+	*x = GetUserByEmailResponse{}
+	mi := &file_users_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserByEmailResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserByEmailResponse) ProtoMessage() {}
+
+func (x *GetUserByEmailResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserByEmailResponse.ProtoReflect.Descriptor instead.
+func (*GetUserByEmailResponse) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GetUserByEmailResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *GetUserByEmailResponse) GetUser() *User {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
 var File_users_proto protoreflect.FileDescriptor
 
 const file_users_proto_rawDesc = "" +
@@ -402,11 +498,17 @@ const file_users_proto_rawDesc = "" +
 	"\x0f_profilePictureB\t\n" +
 	"\a_banner\",\n" +
 	"\x12CreateUserResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status2v\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"-\n" +
+	"\x15GetUserByEmailRequest\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\"K\n" +
+	"\x16GetUserByEmailResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x19\n" +
+	"\x04user\x18\x02 \x01(\v2\x05.UserR\x04user2\xbb\x01\n" +
 	"\vUserService\x12.\n" +
 	"\aGetUser\x12\x0f.GetUserRequest\x1a\x10.GetUserResponse\"\x00\x127\n" +
 	"\n" +
-	"CreateUser\x12\x12.CreateUserRequest\x1a\x13.CreateUserResponse\"\x00B1Z/github.com/RyeT7/AY.com-backend/user-service/pbb\x06proto3"
+	"CreateUser\x12\x12.CreateUserRequest\x1a\x13.CreateUserResponse\"\x00\x12C\n" +
+	"\x0eGetUserByEmail\x12\x16.GetUserByEmailRequest\x1a\x17.GetUserByEmailResponse\"\x00B6Z4github.com/RyeT7/AY.com-backend/user-service/pb/userb\x06proto3"
 
 var (
 	file_users_proto_rawDescOnce sync.Once
@@ -420,28 +522,33 @@ func file_users_proto_rawDescGZIP() []byte {
 	return file_users_proto_rawDescData
 }
 
-var file_users_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_users_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_users_proto_goTypes = []any{
-	(*User)(nil),                  // 0: User
-	(*GetUserRequest)(nil),        // 1: GetUserRequest
-	(*GetUserResponse)(nil),       // 2: GetUserResponse
-	(*CreateUserRequest)(nil),     // 3: CreateUserRequest
-	(*CreateUserResponse)(nil),    // 4: CreateUserResponse
-	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
+	(*User)(nil),                   // 0: User
+	(*GetUserRequest)(nil),         // 1: GetUserRequest
+	(*GetUserResponse)(nil),        // 2: GetUserResponse
+	(*CreateUserRequest)(nil),      // 3: CreateUserRequest
+	(*CreateUserResponse)(nil),     // 4: CreateUserResponse
+	(*GetUserByEmailRequest)(nil),  // 5: GetUserByEmailRequest
+	(*GetUserByEmailResponse)(nil), // 6: GetUserByEmailResponse
+	(*timestamppb.Timestamp)(nil),  // 7: google.protobuf.Timestamp
 }
 var file_users_proto_depIdxs = []int32{
-	5, // 0: User.dob:type_name -> google.protobuf.Timestamp
+	7, // 0: User.dob:type_name -> google.protobuf.Timestamp
 	0, // 1: GetUserResponse.user:type_name -> User
-	5, // 2: CreateUserRequest.dob:type_name -> google.protobuf.Timestamp
-	1, // 3: UserService.GetUser:input_type -> GetUserRequest
-	3, // 4: UserService.CreateUser:input_type -> CreateUserRequest
-	2, // 5: UserService.GetUser:output_type -> GetUserResponse
-	4, // 6: UserService.CreateUser:output_type -> CreateUserResponse
-	5, // [5:7] is the sub-list for method output_type
-	3, // [3:5] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	7, // 2: CreateUserRequest.dob:type_name -> google.protobuf.Timestamp
+	0, // 3: GetUserByEmailResponse.user:type_name -> User
+	1, // 4: UserService.GetUser:input_type -> GetUserRequest
+	3, // 5: UserService.CreateUser:input_type -> CreateUserRequest
+	5, // 6: UserService.GetUserByEmail:input_type -> GetUserByEmailRequest
+	2, // 7: UserService.GetUser:output_type -> GetUserResponse
+	4, // 8: UserService.CreateUser:output_type -> CreateUserResponse
+	6, // 9: UserService.GetUserByEmail:output_type -> GetUserByEmailResponse
+	7, // [7:10] is the sub-list for method output_type
+	4, // [4:7] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_users_proto_init() }
@@ -456,7 +563,7 @@ func file_users_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_users_proto_rawDesc), len(file_users_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

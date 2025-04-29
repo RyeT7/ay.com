@@ -9,9 +9,9 @@ import (
 
 type User struct {
 	UserID         uuid.UUID `gorm:"primaryKey"`
-	Name           string    `gorm:"not null"`
+	Name           string    `gorm:"not null;unique"`
 	Username       string    `gorm:"not null"`
-	Email          string    `gorm:"not null"`
+	Email          string    `gorm:"not null;unique"`
 	Password       string    `gorm:"not null"`
 	Gender         string
 	ProfilePicture string
@@ -21,4 +21,17 @@ type User struct {
 	CreatedAt      time.Time
 	UpdatedAt      time.Time
 	DeletedAt      gorm.DeletedAt
+}
+
+type UserHandle struct {
+	UserID     uuid.UUID
+	QuestionID int
+	Answer     string
+	CreatedAt  time.Time
+	UpdatedAt  time.Time
+}
+
+type SecurityQuestions struct {
+	QuestionID      int    `gorm:"autoIncrement"`
+	QuestionContent string `gorm:"not null"`
 }

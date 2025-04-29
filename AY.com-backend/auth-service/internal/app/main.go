@@ -3,11 +3,11 @@ package main
 import (
 	"fmt"
 	"log"
+	"net"
 
 	"github.com/RyeT7/WEB-RU-242/internal/application/controller"
-	"github.com/RyeT7/WEB-RU-242/internal/application/routes"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/config"
-	"github.com/gin-gonic/gin"
+	"google.golang.org/grpc"
 )
 
 func main() {
@@ -15,16 +15,22 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	authGRPCHandler := controller.NewAuthGRPCHandler(client)
 
-	httpPort, err := config.Getenv("HTTP_PORT")
+	grpcPort, err := config.Getenv("GRPC_PORT")
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	r := gin.Default()
-	routes.InitHTTPRoute(r, *authGRPCHandler)
-	err = r.Run(fmt.Sprintf(":%s", httpPort))
+	grpcServer := grpc.NewServer()
+
+	listener, err := net.Listen("tcp", fmt.Sprintf(":%s", grpcPort))
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	controller.NewAuthGRPCHandler(grpcServer, client)
+
+	err = grpcServer.Serve(listener)
 	if err != nil {
 		log.Fatal(err)
 	}

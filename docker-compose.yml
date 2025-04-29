@@ -1,7 +1,24 @@
 services:
+  api-gateway:
+    build:
+      context: ./AY.com-backend/api-gateway
+      dockerfile: ./Dockerfile
+    ports:
+      - 7900:7900
+    depends_on:
+      - auth-service
+      - user-service
+    environment:
+      - HTTP_PORT=7900
+      - USER_SERVICE_ADDR=user-service:50051
+      - AUTH_SERVICE_ADDR=auth-service:50050
+    restart: unless-stopped
+    networks:
+      - aycom
+
   auth-service:
     build:
-      context: ./auth-service
+      context: ./AY.com-backend/auth-service
       dockerfile: ./Dockerfile
     ports:
       - 7987:7987
@@ -18,7 +35,7 @@ services:
 
   user-service:
     build:
-      context: ./user-service
+      context: ./AY.com-backend/user-service
       dockerfile: ./Dockerfile
     ports:
       - 7988:7988
@@ -67,6 +84,11 @@ services:
 
   rabbitmq:
     image: rabbitmq:3-management
+  
+  # front-end:
+  #   environment:
+  #     - GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID_REMOVED
+  #     - GOOGLE_CLIENT_SECRET_ID=GOOGLE_CLIENT_SECRET_REMOVED
 
 volumes:
   user-data:

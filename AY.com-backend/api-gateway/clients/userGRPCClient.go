@@ -1,0 +1,46 @@
+package clients
+
+import (
+	"context"
+	"time"
+
+	"github.com/RyeT7/WEB-RU-242/pb/user"
+	"github.com/RyeT7/WEB-RU-242/util"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+)
+
+type UserServiceClient struct {
+	client user.UserServiceClient
+	conn   *grpc.ClientConn
+}
+
+func NewUserServiceClient() (*UserServiceClient, error) {
+	userServiceAddr, err := util.Getenv("USER_SERVICE_ADDR")
+	if err != nil {
+		return nil, err
+	}
+
+	_, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	conn, err := grpc.NewClient(userServiceAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		return nil, err
+	}
+
+	client := user.NewUserServiceClient(conn)
+
+	return &UserServiceClient{
+		client: client,
+		conn:   conn,
+	}, nil
+}
+
+func (c *UserServiceClient) CreateUser(ctx context.Context, req *user.CreateUserRequest) (*user.CreateUserResponse, error) {
+	return c.client.CreateUser(ctx, req)
+}
+
+func (c *UserServiceClient) GetUser(ctx context.Context, req *user.GetUserRequest) (*user.GetUserResponse, error) {
+	return c.client.GetUser(ctx, req)
+}

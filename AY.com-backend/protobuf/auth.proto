@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+option go_package = "github.com/RyeT7/AY.com-backend/auth-service/pb/auth";
+
+import "google/protobuf/timestamp.proto";
+
+service AuthService {
+    rpc RegisterUser(RegisterUserRequest) returns (RegisterUserResponse) {}
+    rpc LoginUser(LoginUserRequest) returns (LoginUserResponse) {}
+}
+
+message RegisterUserRequest {
+    string name = 1;
+    string username = 2;
+    string email = 3;
+    string password = 4;
+    string gender = 5;
+    optional string profilePicture = 6;
+    optional string banner = 7;
+    google.protobuf.Timestamp dob = 8;
+}
+
+message RegisterUserResponse {
+    bool status = 1;
+}
+
+message LoginUserRequest {
+    string email = 1;
+    string password = 2;
+}
+
+message LoginUserResponse {
+    bool status = 1;
+    AuthUser user = 2;
+}
+
+message AuthUser {
+    string userID = 1;
+    string name = 2;
+    string username = 3;
+    string email = 4;
+    string password = 5;
+    string gender = 6;
+    string profilePicture = 7;
+    string banner = 8;
+    google.protobuf.Timestamp dob = 9;
+}
