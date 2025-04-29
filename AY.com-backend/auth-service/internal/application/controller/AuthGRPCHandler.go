@@ -3,19 +3,19 @@ package controller
 import (
 	"context"
 
+	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/internal/errorhandler"
-	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/config"
 	"github.com/RyeT7/WEB-RU-242/pb/auth"
 	"github.com/RyeT7/WEB-RU-242/pb/user"
 	"google.golang.org/grpc"
 )
 
 type AuthGRPCHandler struct {
-	userClient *config.UserServiceClient
+	userClient *services.UserServiceClient
 	auth.UnimplementedAuthServiceServer
 }
 
-func NewAuthGRPCHandler(grpc *grpc.Server, userClient *config.UserServiceClient) {
+func NewAuthGRPCHandler(grpc *grpc.Server, userClient *services.UserServiceClient) {
 	gRPCHandler := &AuthGRPCHandler{
 		userClient: userClient,
 	}

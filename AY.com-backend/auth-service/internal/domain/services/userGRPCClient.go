@@ -1,9 +1,10 @@
-package config
+package services
 
 import (
 	"context"
 	"time"
 
+	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/config"
 	userpb "github.com/RyeT7/WEB-RU-242/pb/user"
 
 	"google.golang.org/grpc"
@@ -15,16 +16,8 @@ type UserServiceClient struct {
 	conn   *grpc.ClientConn
 }
 
-func NewGRPCClient(addr string) (*grpc.ClientConn, error) {
-	conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
-	if err != nil {
-		return nil, err
-	}
-	return conn, nil
-}
-
 func NewUserServiceClient() (*UserServiceClient, error) {
-	userServiceAddr, err := Getenv("USER_SERVICE_ADDR")
+	userServiceAddr, err := config.Getenv("USER_SERVICE_ADDR")
 	if err != nil {
 		return nil, err
 	}

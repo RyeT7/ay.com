@@ -9,10 +9,9 @@ service EmailService {
 }
 
 message SendEmailRequest {
-    string title = 1;
-    string subject = 2;
-    string content = 3;
-    string recipient = 4;
+    string subject = 1;
+    string content = 2;
+    string recipient = 3;
 }
 
 message SendEmailResponse {

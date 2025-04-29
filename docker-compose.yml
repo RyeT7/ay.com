@@ -16,6 +16,23 @@ services:
     networks:
       - aycom
 
+  email-service:
+    build:
+      context: ./AY.com-backend/email-service
+      dockerfile: ./Dockerfile
+    ports:
+      - 587:587
+    environment:
+      - SMTP_HOST=smtp.gmail.com
+      - SMTP_PORT=587
+      - SMTP_PASSWORD=SMTP_PASSWORD_REMOVED
+      - SENDER_NAME=aydotcom
+      - SENDER_EMAIL=ay.com@gmail.com
+      - GRPC_PORT=50052
+    restart: unless-stopped
+    networks:
+      - aycom
+
   auth-service:
     build:
       context: ./AY.com-backend/auth-service
@@ -84,6 +101,16 @@ services:
     networks:
       - aycom
 
+  auth-redis:
+    image: redis
+    container_name: auth-redis
+    ports:
+      - 6378:6379
+    # volumes:
+    #   - auth-redis-data:/data
+    networks:
+      - aycom
+
   rabbitmq:
     image: rabbitmq:3-management
   
@@ -97,6 +124,7 @@ services:
 # volumes:
 #   user-data:
 #   user-redis-data:
+#   auth-redis-data:
 
 networks:
   aycom:

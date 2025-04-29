@@ -6,12 +6,13 @@ import (
 	"net"
 
 	"github.com/RyeT7/WEB-RU-242/internal/application/controller"
+	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/config"
 	"google.golang.org/grpc"
 )
 
 func main() {
-	client, err := config.NewUserServiceClient()
+	client, err := services.NewUserServiceClient()
 	if err != nil {
 		log.Fatal(err)
 	}
