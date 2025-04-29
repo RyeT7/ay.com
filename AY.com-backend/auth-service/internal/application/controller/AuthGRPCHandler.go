@@ -2,28 +2,89 @@ package controller
 
 import (
 	"context"
+	"crypto/rand"
+	"fmt"
+	"math/big"
 
 	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/internal/errorhandler"
+	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/repository"
 	"github.com/RyeT7/WEB-RU-242/pb/auth"
+	"github.com/RyeT7/WEB-RU-242/pb/email"
 	"github.com/RyeT7/WEB-RU-242/pb/user"
 	"google.golang.org/grpc"
 )
 
 type AuthGRPCHandler struct {
-	userClient *services.UserServiceClient
+	userClient  *services.UserServiceClient
+	emailClient *services.EmailServiceClient
+	repository  *repository.AuthRepository
 	auth.UnimplementedAuthServiceServer
 }
 
-func NewAuthGRPCHandler(grpc *grpc.Server, userClient *services.UserServiceClient) {
+func NewAuthGRPCHandler(
+	grpc *grpc.Server,
+	userClient *services.UserServiceClient,
+	emailClient *services.EmailServiceClient,
+	repository *repository.AuthRepository,
+) {
 	gRPCHandler := &AuthGRPCHandler{
-		userClient: userClient,
+		userClient:  userClient,
+		emailClient: emailClient,
+		repository:  repository,
 	}
 
 	auth.RegisterAuthServiceServer(grpc, gRPCHandler)
 }
+func GenerateOTP() (string, error) {
+	otp, err := rand.Int(rand.Reader, big.NewInt(1000000))
+	if err != nil {
+		return "", err
+	}
 
-func (c *AuthGRPCHandler) RegisterUser(ctx context.Context, req *auth.RegisterUserRequest) (*auth.RegisterUserResponse, error) {
+	return fmt.Sprintf("%06d", otp), nil
+}
+
+func (h *AuthGRPCHandler) SendOTP(ctx context.Context, req *auth.SendOTPRequest) (*auth.SendOTPResponse, error) {
+	otp, err := GenerateOTP()
+	if err != nil {
+		return &auth.SendOTPResponse{}, nil
+	}
+
+	sendMessageReq := &email.SendEmailRequest{
+		Subject:   "AY.com OTP",
+		Content:   fmt.Sprintf("Your OTP code is %s", otp),
+		Recipient: req.Email,
+	}
+
+	err = h.repository.CreateOTP(ctx, otp, req.Email)
+	if err != nil {
+		return &auth.SendOTPResponse{}, err
+	}
+
+	mresp, err := h.emailClient.SendMessage(ctx, sendMessageReq)
+	if err != nil {
+		return &auth.SendOTPResponse{}, err
+	}
+
+	return &auth.SendOTPResponse{
+		Status: true,
+		Time:   mresp.Time,
+	}, nil
+}
+
+func (h *AuthGRPCHandler) RegisterUser(ctx context.Context, req *auth.RegisterUserRequest) (*auth.RegisterUserResponse, error) {
+	getOtp, err := h.repository.GetOTP(ctx, req.Email)
+	if err != nil {
+		return &auth.RegisterUserResponse{}, err
+	}
+
+	if getOtp.OTP != req.Otp {
+		return &auth.RegisterUserResponse{
+			Status: false,
+		}, nil
+	}
+
 	createUserReq := &user.CreateUserRequest{
 		Name:           req.Name,
 		Username:       req.Username,
@@ -35,7 +96,7 @@ func (c *AuthGRPCHandler) RegisterUser(ctx context.Context, req *auth.RegisterUs
 		Dob:            req.Dob,
 	}
 
-	uresp, err := c.userClient.CreateUser(ctx, createUserReq)
+	uresp, err := h.userClient.CreateUser(ctx, createUserReq)
 	if err != nil {
 		return nil, err
 	}

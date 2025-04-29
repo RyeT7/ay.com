@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"google.golang.org/protobuf/types/known/timestamppb"
 	"gorm.io/gorm"
 )
 
@@ -16,6 +17,7 @@ type RegisterUserRequest struct {
 	ProfilePicture *string    `json:"profile_picture"`
 	Banner         *string    `json:"banner"`
 	Dob            *time.Time `json:"dob" binding:"required"`
+	Otp            string     `json:"otp" binding:"required"`
 }
 
 type RegisterUserResponse struct {
@@ -46,4 +48,13 @@ type AuthUser struct {
 	CreatedAt      time.Time      `json:"created_at" binding:"required"`
 	UpdatedAt      time.Time      `json:"updated_at" binding:"required"`
 	DeletedAt      gorm.DeletedAt `json:"deleted_at" binding:"required"`
+}
+
+type SendOTPRequest struct {
+	Email string `json:"email" binding:"required"`
+}
+
+type SendOTPResponse struct {
+	Status bool                  `json:"status" binding:"required"`
+	Time   timestamppb.Timestamp `json:"time" binding:"required"`
 }

@@ -12,6 +12,7 @@ services:
       - HTTP_PORT=7900
       - USER_SERVICE_ADDR=user-service:50051
       - AUTH_SERVICE_ADDR=auth-service:50050
+      - EMAIL_SERVICE_ADDR=email-service:50052
     restart: unless-stopped
     networks:
       - aycom
@@ -22,12 +23,14 @@ services:
       dockerfile: ./Dockerfile
     ports:
       - 587:587
+      - 7989:7989
+      - 50052:50052
     environment:
       - SMTP_HOST=smtp.gmail.com
       - SMTP_PORT=587
       - SMTP_PASSWORD=SMTP_PASSWORD_REMOVED
       - SENDER_NAME=aydotcom
-      - SENDER_EMAIL=ay.com@gmail.com
+      - SENDER_EMAIL=two24iwas24@gmail.com
       - GRPC_PORT=50052
     restart: unless-stopped
     networks:
@@ -42,10 +45,15 @@ services:
       - 50050:50050
     depends_on:
       - user-service
+      - email-service
+      - auth-redis
     environment:
       - GRPC_PORT=50050
       - USER_SERVICE_ADDR=user-service:50051
+      - EMAIL_SERVICE_ADDR=email-service:50052
       - HTTP_PORT=7987
+      - REDIS_HOST=auth-redis
+      - REDIS_PORT=6379
     restart: unless-stopped
     networks:
       - aycom

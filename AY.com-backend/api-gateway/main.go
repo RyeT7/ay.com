@@ -43,6 +43,7 @@ func main() {
 		{
 			auth.POST("/register", authHandler.RegisterUser)
 			auth.POST("/login", authHandler.LoginUser)
+			auth.POST("/send-otp", authHandler.SendOTP)
 		}
 	}
 

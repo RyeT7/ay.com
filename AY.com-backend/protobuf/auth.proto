@@ -7,6 +7,16 @@ import "google/protobuf/timestamp.proto";
 service AuthService {
     rpc RegisterUser(RegisterUserRequest) returns (RegisterUserResponse) {}
     rpc LoginUser(LoginUserRequest) returns (LoginUserResponse) {}
+    rpc SendOTP(SendOTPRequest) returns (SendOTPResponse) {}
+}
+
+message SendOTPRequest {
+    string email = 1;
+}
+
+message SendOTPResponse {
+    bool status = 1;
+    google.protobuf.Timestamp time = 2;
 }
 
 message RegisterUserRequest {
@@ -18,6 +28,7 @@ message RegisterUserRequest {
     optional string profilePicture = 6;
     optional string banner = 7;
     google.protobuf.Timestamp dob = 8;
+    string otp = 9;
 }
 
 message RegisterUserResponse {

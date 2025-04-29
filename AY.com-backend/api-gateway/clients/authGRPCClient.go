@@ -44,3 +44,7 @@ func (c *AuthServiceClient) RegisterUser(ctx context.Context, req *auth.Register
 func (c *AuthServiceClient) LoginUser(ctx context.Context, req *auth.LoginUserRequest) (*auth.LoginUserResponse, error) {
 	return c.client.LoginUser(ctx, req)
 }
+
+func (c *AuthServiceClient) SendOTP(ctx context.Context, req *auth.SendOTPRequest) (*auth.SendOTPResponse, error) {
+	return c.client.SendOTP(ctx, req)
+}

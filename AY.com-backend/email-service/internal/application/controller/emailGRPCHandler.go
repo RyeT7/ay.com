@@ -22,7 +22,7 @@ func NewEmailGRPCHandler(grpc *grpc.Server, emailService services.EmailService) 
 	email.RegisterEmailServiceServer(grpc, gRPCHandler)
 }
 
-func (h *EmailGRPCHandler) SendEmail(ctx context.Context, req *email.SendEmailRequest) (*email.SendEmailResponse, error) {
+func (h *EmailGRPCHandler) SendMessage(ctx context.Context, req *email.SendEmailRequest) (*email.SendEmailResponse, error) {
 	err := h.emailService.SendEmail(
 		req.Recipient,
 		req.Subject,

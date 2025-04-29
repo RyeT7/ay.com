@@ -2,6 +2,7 @@ package handler
 
 import (
 	"context"
+	"log"
 	"net/http"
 
 	"github.com/RyeT7/WEB-RU-242/clients"
@@ -39,10 +40,12 @@ func (h *AuthHandler) RegisterUser(c *gin.Context) {
 		ProfilePicture: req.ProfilePicture,
 		Banner:         req.Banner,
 		Dob:            timestamppb.New(*req.Dob),
+		Otp:            req.Otp,
 	}
 
 	resp, err := h.client.RegisterUser(context.Background(), reqP)
 	if err != nil {
+		log.Print(err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "auth service error"})
 		return
 	}
@@ -66,6 +69,30 @@ func (h *AuthHandler) LoginUser(c *gin.Context) {
 
 	resp, err := h.client.LoginUser(context.Background(), reqP)
 	if err != nil {
+		log.Print(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "auth service error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *AuthHandler) SendOTP(c *gin.Context) {
+	var req entities.SendOTPRequest
+
+	err := c.ShouldBindBodyWithJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
+		return
+	}
+
+	reqP := &auth.SendOTPRequest{
+		Email: req.Email,
+	}
+
+	resp, err := h.client.SendOTP(context.Background(), reqP)
+	if err != nil {
+		log.Print(err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "auth service error"})
 		return
 	}
