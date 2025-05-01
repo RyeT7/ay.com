@@ -8,17 +8,6 @@
     let GOOGLE_CLIENT_ID="GOOGLE_CLIENT_ID_REMOVED";
     let GOOGLE_CLIENT_SECRET_ID="GOOGLE_CLIENT_SECRET_REMOVED";
     let RECAPTCHA_ID="RECAPTCHA_ID_REMOVED";
-    
-    onMount(() => {
-        window.google.accounts.id.initialize({
-            client_id: GOOGLE_CLIENT_ID,
-        })
-
-        window.google.accounts.id.renderButton(
-            document.getElementById('google-login-button'),
-            { theme: 'outline', size: 'large' }
-        );
-    });
    
     let name: string = "";
     let username: string = "";
@@ -58,8 +47,6 @@
             return;
         }
     }
-
-
     
     let days = Array.from({length:31}, (_, i) => i + 1);
     const currentYear = new Date().getFullYear();
@@ -145,7 +132,6 @@
                 </select>
             </div>
         </div>
-        <div id="google-login-button"></div>
         <div class="g-recaptcha" data-sitekey={RECAPTCHA_ID} data-action="LOGIN"></div>
         <button class="sign-up-btn" type="submit">Sign up</button>
         <a href="/login">Already have an account?</a>

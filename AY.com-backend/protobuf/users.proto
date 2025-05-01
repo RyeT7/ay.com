@@ -8,6 +8,7 @@ service UserService {
     rpc GetUser(GetUserRequest) returns (GetUserResponse) {}
     rpc CreateUser(CreateUserRequest) returns (CreateUserResponse) {}
     rpc GetUserByEmail(GetUserByEmailRequest) returns (GetUserByEmailResponse) {}
+    rpc CreateGoogleUser(CreateGoogleUserRequest) returns (CreateGoogleUserResponse) {}
 }
 
 message User {
@@ -53,4 +54,16 @@ message GetUserByEmailRequest {
 message GetUserByEmailResponse {
     bool status = 1;
     User user = 2;
+}
+
+message CreateGoogleUserRequest {
+    string googleid = 1;
+    string name = 2;
+    string email = 3;
+    string gender = 4;
+    string profilePicture = 5;
+}
+
+message CreateGoogleUserResponse {
+    bool status = 1;
 }

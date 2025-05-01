@@ -8,10 +8,15 @@ import (
 
 	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/internal/errorhandler"
+	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/config"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/repository"
 	"github.com/RyeT7/WEB-RU-242/pb/auth"
 	"github.com/RyeT7/WEB-RU-242/pb/email"
 	"github.com/RyeT7/WEB-RU-242/pb/user"
+	"golang.org/x/oauth2"
+	"golang.org/x/oauth2/google"
+	googleoauth "google.golang.org/api/oauth2/v2"
+	"google.golang.org/api/option"
 	"google.golang.org/grpc"
 )
 
@@ -136,5 +141,68 @@ func (c *AuthGRPCHandler) LoginUser(ctx context.Context, req *auth.LoginUserRequ
 		Status:       uresp.Status,
 		AccessToken:  accessToken,
 		RefreshToken: refreshToken,
+	}, nil
+}
+
+func (c *AuthGRPCHandler) GoogleSignIn(ctx context.Context, req *auth.GoogleSignInRequest) (*auth.GoogleSignInResponse, error) {
+	clientID, err := config.Getenv("GOOGLE_CLIENT_ID")
+	if err != nil {
+		return &auth.GoogleSignInResponse{}, err
+	}
+
+	clientSecret, err := config.Getenv("GOOGLE_CLIENT_SECRET_ID")
+	if err != nil {
+		return &auth.GoogleSignInResponse{}, err
+	}
+
+	googleRedirectURI, err := config.Getenv("GOOGLE_REDIRECT_URI")
+	if err != nil {
+		return &auth.GoogleSignInResponse{}, err
+	}
+
+	oauthConfig := &oauth2.Config{
+		ClientID:     clientID,
+		ClientSecret: clientSecret,
+		RedirectURL:  googleRedirectURI,
+		Scopes: []string{
+			"openid",
+			"https://www.googleapis.com/auth/userinfo.email",
+			"https://www.googleapis.com/auth/userinfo.profile",
+		},
+		Endpoint: google.Endpoint,
+	}
+
+	token, err := oauthConfig.Exchange(ctx, req.Code)
+	if err != nil {
+		return &auth.GoogleSignInResponse{}, err
+	}
+
+	client := oauthConfig.Client(ctx, token)
+
+	service, err := googleoauth.NewService(ctx, option.WithHTTPClient(client))
+	if err != nil {
+		return &auth.GoogleSignInResponse{}, err
+	}
+
+	userInfo, err := service.Userinfo.Get().Do()
+	if err != nil {
+		return &auth.GoogleSignInResponse{}, err
+	}
+
+	createUserReq := &user.CreateGoogleUserRequest{
+		Googleid:       userInfo.Id,
+		Name:           userInfo.Name,
+		Email:          userInfo.Email,
+		Gender:         userInfo.Gender,
+		ProfilePicture: userInfo.Picture,
+	}
+
+	_, err = c.userClient.CreateGoogleUser(ctx, createUserReq)
+	if err != nil {
+		return &auth.GoogleSignInResponse{}, err
+	}
+
+	return &auth.GoogleSignInResponse{
+		Status: true,
 	}, nil
 }

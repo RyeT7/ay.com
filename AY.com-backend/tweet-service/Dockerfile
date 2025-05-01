@@ -7,5 +7,5 @@ RUN go build -o tweet-service ./internal/app/main.go
 FROM alpine:latest
 WORKDIR /app
 COPY --from=builder /app/tweet-service .
-EXPOSE 7988
+EXPOSE 7990
 CMD ["./tweet-service"]

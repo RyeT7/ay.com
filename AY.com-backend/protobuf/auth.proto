@@ -8,6 +8,15 @@ service AuthService {
     rpc RegisterUser(RegisterUserRequest) returns (RegisterUserResponse) {}
     rpc LoginUser(LoginUserRequest) returns (LoginUserResponse) {}
     rpc SendOTP(SendOTPRequest) returns (SendOTPResponse) {}
+    rpc GoogleSignIn(GoogleSignInRequest) returns (GoogleSignInResponse) {}
+}
+
+message GoogleSignInRequest {
+    string code = 1;
+}
+
+message GoogleSignInResponse {
+    bool status = 1;
 }
 
 message SendOTPRequest {

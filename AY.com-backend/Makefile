@@ -56,7 +56,7 @@ gateway:
 
 all-proto: user-proto auth-proto gateway email-proto
 
-SERVICE_NAME = email-service
+SERVICE_NAME = tweet-service
 
 create-service:
 	@mkdir $(SERVICE_NAME)\internal\app

@@ -58,3 +58,11 @@ type SendOTPResponse struct {
 	Status bool                  `json:"status" binding:"required"`
 	Time   timestamppb.Timestamp `json:"time" binding:"required"`
 }
+
+type GoogleSignInRequest struct {
+	Code string `json:"code" binding:"required"`
+}
+
+type GoogleSignInResponse struct {
+	Status bool `json:"status" binding:"required"`
+}

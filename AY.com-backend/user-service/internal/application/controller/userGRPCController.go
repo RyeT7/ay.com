@@ -25,6 +25,26 @@ func NewUserGRPCHandler(grpc *grpc.Server, userRepository repository.UserReposit
 	user.RegisterUserServiceServer(grpc, gRPCHandler)
 }
 
+func (c *UserGRPCHandler) CreateGoogleUser(ctx context.Context, req *user.CreateGoogleUserRequest) (*user.CreateGoogleUserResponse, error) {
+	u := entities.User{
+		UserID:         uuid.New(),
+		GoogleID:       req.Googleid,
+		Name:           req.Name,
+		Email:          req.Email,
+		Gender:         req.Gender,
+		ProfilePicture: req.ProfilePicture,
+	}
+
+	err := c.userRepository.CreateUser(u)
+	if err != nil {
+		return &user.CreateGoogleUserResponse{}, err
+	}
+
+	return &user.CreateGoogleUserResponse{
+		Status: true,
+	}, nil
+}
+
 func (c *UserGRPCHandler) GetUser(ctx context.Context, req *user.GetUserRequest) (*user.GetUserResponse, error) {
 	userId, err := uuid.Parse(req.UserID)
 	if err != nil {

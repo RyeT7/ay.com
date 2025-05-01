@@ -6,6 +6,7 @@ import (
 
 	"github.com/RyeT7/WEB-RU-242/clients"
 	"github.com/RyeT7/WEB-RU-242/handler"
+	"github.com/RyeT7/WEB-RU-242/router"
 	"github.com/RyeT7/WEB-RU-242/util"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -31,21 +32,13 @@ func main() {
 
 	r := gin.Default()
 
-	r.Use(cors.Default())
+	r.Use(cors.New(cors.Config{
+		AllowOrigins: []string{"http://localhost:5173"},
+		AllowMethods: []string{"GET", "POST", "PUT", "DELETE"},
+		AllowHeaders: []string{"Origin", "Content-Type", "Accept", "Authorization"},
+	}))
 
-	api := r.Group("api")
-	{
-		user := api.Group("/user")
-		{
-			user.GET("/user", userHandler.GetUser)
-		}
-		auth := api.Group("/auth")
-		{
-			auth.POST("/register", authHandler.RegisterUser)
-			auth.POST("/login", authHandler.LoginUser)
-			auth.POST("/send-otp", authHandler.SendOTP)
-		}
-	}
+	router.InitRouter(r, &userHandler, &authHandler)
 
 	err = r.Run(fmt.Sprintf(":%s", port))
 

@@ -9,10 +9,11 @@ import (
 
 type User struct {
 	UserID         uuid.UUID `gorm:"primaryKey"`
-	Name           string    `gorm:"not null;unique"`
-	Username       string    `gorm:"not null"`
-	Email          string    `gorm:"not null;unique"`
-	Password       string    `gorm:"not null"`
+	GoogleID       string
+	Name           string `gorm:"not null;unique"`
+	Username       string `gorm:"not null"`
+	Email          string `gorm:"not null;unique"`
+	Password       string
 	Gender         string
 	ProfilePicture string
 	Banner         string
@@ -23,10 +24,10 @@ type User struct {
 	DeletedAt      gorm.DeletedAt
 }
 
-type UserHandle struct {
-	UserID     uuid.UUID
-	QuestionID int
-	Answer     string
+type UserSecurity struct {
+	UserID     uuid.UUID `gorm:"primaryKey"`
+	QuestionID int       `gorm:"primaryKey"`
+	Answer     string    `gorm:"not null"`
 	CreatedAt  time.Time
 	UpdatedAt  time.Time
 }
@@ -34,4 +35,23 @@ type UserHandle struct {
 type SecurityQuestions struct {
 	QuestionID      int    `gorm:"autoIncrement"`
 	QuestionContent string `gorm:"not null"`
+}
+
+type VerifiedUser struct {
+	UserID    uuid.UUID `gorm:"primaryKey"`
+	CreatedAt time.Time `gorm:"primaryKey"`
+	DeletedAt gorm.DeletedAt
+}
+
+type BannedUser struct {
+	UserID    uuid.UUID `gorm:"primaryKey"`
+	CreatedAt time.Time `gorm:"primaryKey"`
+	DeletedAt gorm.DeletedAt
+}
+
+type UserSettings struct {
+	UserID     uuid.UUID `gorm:"primaryKey"`
+	Theme      string    `gorm:"default:light"`
+	Newsletter bool      `gorm:"default:false"`
+	Private    bool      `gorm:"default:false"`
 }

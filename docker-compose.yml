@@ -54,6 +54,9 @@ services:
       - HTTP_PORT=7987
       - REDIS_HOST=auth-redis
       - REDIS_PORT=6379
+      - GOOGLE_CLIENT_SECRET_ID=GOOGLE_CLIENT_SECRET_REMOVED
+      - GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID_REMOVED
+      - GOOGLE_REDIRECT_URI=http://localhost:5173/auth/callback
     restart: unless-stopped
     networks:
       - aycom

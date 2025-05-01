@@ -99,3 +99,27 @@ func (h *AuthHandler) SendOTP(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"data": resp})
 }
+
+func (h *AuthHandler) GoogleSignIn(c *gin.Context) {
+	var code entities.GoogleSignInRequest
+	err := c.ShouldBindBodyWithJSON(&code)
+	if err != nil {
+		log.Panic(err)
+		log.Print(c.Request.Body)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "code unavailable, invalid request"})
+		return
+	}
+
+	reqP := &auth.GoogleSignInRequest{
+		Code: code.Code,
+	}
+
+	resp, err := h.client.GoogleSignIn(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "auth service error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}

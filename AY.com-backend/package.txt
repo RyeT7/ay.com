@@ -14,5 +14,9 @@ go get -u github.com/golang-jwt/jwt/v5
 
 go get -u gopkg.in/mail.v2
 
+go get -u golang.org/x/oauth2
+go get -u golang.org/x/oauth2/google
+go get -u google.golang.org/api/oauth2/v2
+
 go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
