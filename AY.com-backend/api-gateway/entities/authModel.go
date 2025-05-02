@@ -9,15 +9,19 @@ import (
 )
 
 type RegisterUserRequest struct {
-	Name           string     `json:"name" binding:"required"`
-	Username       string     `json:"username" binding:"required"`
-	Email          string     `json:"email" binding:"required"`
-	Password       string     `json:"password" binding:"required"`
-	Gender         string     `json:"gender" binding:"required"`
-	ProfilePicture *string    `json:"profile_picture"`
-	Banner         *string    `json:"banner"`
-	Dob            *time.Time `json:"dob" binding:"required"`
-	Otp            string     `json:"otp" binding:"required"`
+	Name                      string  `json:"name" binding:"required"`
+	Username                  string  `json:"username" binding:"required"`
+	Email                     string  `json:"email" binding:"required"`
+	Password                  string  `json:"password" binding:"required"`
+	Gender                    string  `json:"gender" binding:"required"`
+	ProfilePicture            []byte  `json:"profile_picture"`
+	ProfilePictureContentType *string `json:"profile_picture_content_type"`
+	Banner                    []byte  `json:"banner"`
+	BannerContentType         *string `json:"banner_content_type"`
+	Dob                       string  `json:"dob" binding:"required"`
+	SecurityQuestion          string  `json:"security_question" binding:"required"`
+	SecurityAnswer            string  `json:"security_answer" binding:"required"`
+	Otp                       string  `json:"otp" binding:"required"`
 }
 
 type RegisterUserResponse struct {
@@ -30,8 +34,9 @@ type LoginUserRequest struct {
 }
 
 type LoginUserResponse struct {
-	Status bool     `json:"status" binding:"required"`
-	User   AuthUser `json:"user" binding:"required"`
+	Status       bool   `json:"status" binding:"required"`
+	AccessToken  string `json:"access_token" binding:"required"`
+	RefreshToken string `json:"refresh_token" binding:"required"`
 }
 
 type AuthUser struct {

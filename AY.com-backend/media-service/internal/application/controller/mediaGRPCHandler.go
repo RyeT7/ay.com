@@ -1,0 +1,57 @@
+package controller
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/RyeT7/WEB-RU-242/media-service/internal/infrastructure/repository"
+	"github.com/RyeT7/WEB-RU-242/media-service/pb/media"
+	"google.golang.org/grpc"
+)
+
+type MediaGRPCHandler struct {
+	repository *repository.MediaRepository
+	media.UnimplementedMediaServiceServer
+}
+
+func NewMediaGRPCHandler(grpc *grpc.Server, repository *repository.MediaRepository) {
+	gRPCHandler := &MediaGRPCHandler{
+		repository: repository,
+	}
+
+	media.RegisterMediaServiceServer(grpc, gRPCHandler)
+}
+
+func GetFileExtension(contentType string) string {
+	switch contentType {
+	case "image/jpeg":
+		return "jpg"
+	case "image/png":
+		return "png"
+	default:
+		return "bin"
+	}
+}
+
+func (h *MediaGRPCHandler) UploadProfilePicture(ctx context.Context, req *media.UploadProfilePictureRequest) (*media.UploadProfilePictureResponse, error) {
+	if len(req.Image) == 0 {
+		return &media.UploadProfilePictureResponse{
+			Status:   true,
+			ImageURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultprofilepicture.jpg",
+		}, nil
+	}
+
+	extension := GetFileExtension(req.ContentType)
+	file := fmt.Sprintf("%s/profile_pic_%s.%s", req.UserID, req.UserID, extension)
+
+	url, err := h.repository.UploadFile(file, req.Image, req.ContentType)
+
+	if err != nil {
+		return &media.UploadProfilePictureResponse{}, nil
+	}
+
+	return &media.UploadProfilePictureResponse{
+		Status:   true,
+		ImageURL: url,
+	}, nil
+}

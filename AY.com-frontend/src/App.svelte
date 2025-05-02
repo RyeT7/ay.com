@@ -1,14 +1,20 @@
 <script>
-  import {Router, Route} from "svelte-routing"
-    import Landing from "./pages/Landing.svelte";
-  import Register from "./pages/Register.svelte";
-  import GoogleLogin from "./pages/GoogleCallback/GoogleLogin.svelte";
-  import Login from "./pages/Login.svelte";
+  import {Router, Route} from "svelte-routing";
+  import Landing from "./pages/Landing.svelte";
+  import GoogleLogin from "./pages/Login/GoogleLogin.svelte";
+  import Login from "./pages/Login/Login.svelte";
+  import RegisterPartOne from "./pages/Register/RegisterPartOne.svelte";
+  import RegisterPartTwo from "./pages/Register/RegisterPartTwo.svelte";
+  import RegisterPartThree from "./pages/Register/RegisterPartThree.svelte";
+  import RegisterPartFour from "./pages/Register/RegisterPartFour.svelte";
 </script>
 
 <Router>
   <Route path="/"><Landing /></Route>
-  <Route path="/register"><Register /></Route>
+  <Route path="/register"><RegisterPartOne /></Route>
+  <Route path="/register/section-2"><RegisterPartTwo /></Route>
+  <Route path="/register/section-3"><RegisterPartThree /></Route>
+  <Route path="/register/section-4"><RegisterPartFour /></Route>
   <Route path="/login"><Login /></Route>
   <Route path="/auth/callback"><GoogleLogin /></Route>
 </Router>

@@ -91,14 +91,18 @@ func (h *AuthGRPCHandler) RegisterUser(ctx context.Context, req *auth.RegisterUs
 	}
 
 	createUserReq := &user.CreateUserRequest{
-		Name:           req.Name,
-		Username:       req.Username,
-		Email:          req.Email,
-		Password:       req.Password,
-		Gender:         req.Gender,
-		ProfilePicture: req.ProfilePicture,
-		Banner:         req.Banner,
-		Dob:            req.Dob,
+		Name:                      req.Name,
+		Username:                  req.Username,
+		Email:                     req.Email,
+		Password:                  req.Password,
+		Gender:                    req.Gender,
+		ProfilePicture:            req.ProfilePicture,
+		ProfilePictureContentType: req.ProfilePictureContentType,
+		Banner:                    req.Banner,
+		BannerContentType:         req.BannerContentType,
+		Dob:                       req.Dob,
+		SecurityQuestion:          req.SecurityQuestion,
+		SecurityAnswer:            req.SecurityAnswer,
 	}
 
 	uresp, err := h.userClient.CreateUser(ctx, createUserReq)

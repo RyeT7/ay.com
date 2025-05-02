@@ -10,7 +10,9 @@ func InitRouter(r *gin.Engine, userHandler *handler.UserHandler, authHandler *ha
 	{
 		user := api.Group("/user")
 		{
-			user.GET("/user", userHandler.GetUser)
+			user.POST("/check-email", userHandler.CheckEmail)
+			user.POST("/check-username", userHandler.CheckUsername)
+			user.GET("/security-questions", userHandler.GetSecurityQuestions)
 		}
 		auth := api.Group("/auth")
 		{

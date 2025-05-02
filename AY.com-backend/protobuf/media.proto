@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+option go_package = "/media";
+
+service MediaService {
+    rpc UploadProfilePicture(UploadProfilePictureRequest) returns (UploadProfilePictureResponse) {}
+    rpc UploadBanner(UploadBannerRequest) returns (UploadBannerResponse) {}
+    rpc UploadTweetMedia(UploadTweetMediaRequest) returns (UploadTweetMediaResponse) {}
+}
+
+enum MediaType {
+    MEDIA_TYPE_OTHERS = 0;
+    MEDIA_TYPE_IMAGE = 1;
+    MEDIA_TYPE_VIDEO = 2;
+    MEDIA_TYPE_AUDIO = 3;
+}
+
+message UploadProfilePictureRequest {
+    string userID = 1;
+    bytes image = 2;
+    string contentType = 3;
+}
+
+message UploadProfilePictureResponse {
+    bool status = 1;
+    string imageURL = 2;
+}
+
+message UploadBannerRequest {
+    string userID = 1;
+    bytes image = 2;
+    string contentType = 3;
+}
+
+message UploadBannerResponse {
+    bool status = 1;
+    string imageURL = 2;
+}
+
+message UploadTweetMediaRequest {
+    string userID = 1;
+    bytes media = 2;
+    string contentType = 3;
+    MediaType mediaType = 4;
+}
+
+message UploadTweetMediaResponse {
+    bool status = 1;
+    string mediaURL = 2;
+}
+

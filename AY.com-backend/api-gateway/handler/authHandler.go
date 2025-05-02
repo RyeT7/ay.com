@@ -4,6 +4,7 @@ import (
 	"context"
 	"log"
 	"net/http"
+	"time"
 
 	"github.com/RyeT7/WEB-RU-242/clients"
 	"github.com/RyeT7/WEB-RU-242/entities"
@@ -27,25 +28,35 @@ func (h *AuthHandler) RegisterUser(c *gin.Context) {
 
 	err := c.ShouldBindJSON(&req)
 	if err != nil {
+		log.Panic(err)
 		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
 		return
 	}
 
+	dob, err := time.Parse("2006-1-2", req.Dob)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid date format"})
+		return
+	}
+
 	reqP := &auth.RegisterUserRequest{
-		Name:           req.Name,
-		Username:       req.Username,
-		Email:          req.Email,
-		Password:       req.Password,
-		Gender:         req.Gender,
-		ProfilePicture: req.ProfilePicture,
-		Banner:         req.Banner,
-		Dob:            timestamppb.New(*req.Dob),
-		Otp:            req.Otp,
+		Name:                      req.Name,
+		Username:                  req.Username,
+		Email:                     req.Email,
+		Password:                  req.Password,
+		Gender:                    req.Gender,
+		ProfilePicture:            req.ProfilePicture,
+		ProfilePictureContentType: req.ProfilePictureContentType,
+		Banner:                    req.Banner,
+		BannerContentType:         req.BannerContentType,
+		Dob:                       timestamppb.New(dob),
+		SecurityQuestion:          req.SecurityQuestion,
+		SecurityAnswer:            req.SecurityAnswer,
+		Otp:                       req.Otp,
 	}
 
 	resp, err := h.client.RegisterUser(context.Background(), reqP)
 	if err != nil {
-		log.Print(err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "auth service error"})
 		return
 	}

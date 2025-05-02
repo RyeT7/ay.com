@@ -44,3 +44,15 @@ func (c *UserServiceClient) CreateUser(ctx context.Context, req *user.CreateUser
 func (c *UserServiceClient) GetUser(ctx context.Context, req *user.GetUserRequest) (*user.GetUserResponse, error) {
 	return c.client.GetUser(ctx, req)
 }
+
+func (c *UserServiceClient) CheckEmail(ctx context.Context, req *user.CheckEmailRequest) (*user.CheckEmailResponse, error) {
+	return c.client.CheckEmail(ctx, req)
+}
+
+func (c *UserServiceClient) CheckUsername(ctx context.Context, req *user.CheckUsernameRequest) (*user.CheckUsernameResponse, error) {
+	return c.client.CheckUsername(ctx, req)
+}
+
+func (c *UserServiceClient) GetSecurityQuestions(ctx context.Context, req *user.Empty) (*user.GetSecurityQuestionsResponse, error) {
+	return c.client.GetSecurityQuestions(ctx, req)
+}

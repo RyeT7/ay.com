@@ -19,10 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UserService_GetUser_FullMethodName          = "/UserService/GetUser"
-	UserService_CreateUser_FullMethodName       = "/UserService/CreateUser"
-	UserService_GetUserByEmail_FullMethodName   = "/UserService/GetUserByEmail"
-	UserService_CreateGoogleUser_FullMethodName = "/UserService/CreateGoogleUser"
+	UserService_GetUser_FullMethodName              = "/UserService/GetUser"
+	UserService_CreateUser_FullMethodName           = "/UserService/CreateUser"
+	UserService_GetUserByEmail_FullMethodName       = "/UserService/GetUserByEmail"
+	UserService_CreateGoogleUser_FullMethodName     = "/UserService/CreateGoogleUser"
+	UserService_GetUserByGoogleID_FullMethodName    = "/UserService/GetUserByGoogleID"
+	UserService_CheckEmail_FullMethodName           = "/UserService/CheckEmail"
+	UserService_CheckUsername_FullMethodName        = "/UserService/CheckUsername"
+	UserService_GetSecurityQuestions_FullMethodName = "/UserService/GetSecurityQuestions"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -33,6 +37,10 @@ type UserServiceClient interface {
 	CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*CreateUserResponse, error)
 	GetUserByEmail(ctx context.Context, in *GetUserByEmailRequest, opts ...grpc.CallOption) (*GetUserByEmailResponse, error)
 	CreateGoogleUser(ctx context.Context, in *CreateGoogleUserRequest, opts ...grpc.CallOption) (*CreateGoogleUserResponse, error)
+	GetUserByGoogleID(ctx context.Context, in *GetUserByGoogleIDRequest, opts ...grpc.CallOption) (*GetUserByGoogleIDResponse, error)
+	CheckEmail(ctx context.Context, in *CheckEmailRequest, opts ...grpc.CallOption) (*CheckEmailResponse, error)
+	CheckUsername(ctx context.Context, in *CheckUsernameRequest, opts ...grpc.CallOption) (*CheckUsernameResponse, error)
+	GetSecurityQuestions(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*GetSecurityQuestionsResponse, error)
 }
 
 type userServiceClient struct {
@@ -83,6 +91,46 @@ func (c *userServiceClient) CreateGoogleUser(ctx context.Context, in *CreateGoog
 	return out, nil
 }
 
+func (c *userServiceClient) GetUserByGoogleID(ctx context.Context, in *GetUserByGoogleIDRequest, opts ...grpc.CallOption) (*GetUserByGoogleIDResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserByGoogleIDResponse)
+	err := c.cc.Invoke(ctx, UserService_GetUserByGoogleID_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) CheckEmail(ctx context.Context, in *CheckEmailRequest, opts ...grpc.CallOption) (*CheckEmailResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckEmailResponse)
+	err := c.cc.Invoke(ctx, UserService_CheckEmail_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) CheckUsername(ctx context.Context, in *CheckUsernameRequest, opts ...grpc.CallOption) (*CheckUsernameResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckUsernameResponse)
+	err := c.cc.Invoke(ctx, UserService_CheckUsername_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) GetSecurityQuestions(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*GetSecurityQuestionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetSecurityQuestionsResponse)
+	err := c.cc.Invoke(ctx, UserService_GetSecurityQuestions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServiceServer is the server API for UserService service.
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
@@ -91,6 +139,10 @@ type UserServiceServer interface {
 	CreateUser(context.Context, *CreateUserRequest) (*CreateUserResponse, error)
 	GetUserByEmail(context.Context, *GetUserByEmailRequest) (*GetUserByEmailResponse, error)
 	CreateGoogleUser(context.Context, *CreateGoogleUserRequest) (*CreateGoogleUserResponse, error)
+	GetUserByGoogleID(context.Context, *GetUserByGoogleIDRequest) (*GetUserByGoogleIDResponse, error)
+	CheckEmail(context.Context, *CheckEmailRequest) (*CheckEmailResponse, error)
+	CheckUsername(context.Context, *CheckUsernameRequest) (*CheckUsernameResponse, error)
+	GetSecurityQuestions(context.Context, *Empty) (*GetSecurityQuestionsResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -112,6 +164,18 @@ func (UnimplementedUserServiceServer) GetUserByEmail(context.Context, *GetUserBy
 }
 func (UnimplementedUserServiceServer) CreateGoogleUser(context.Context, *CreateGoogleUserRequest) (*CreateGoogleUserResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateGoogleUser not implemented")
+}
+func (UnimplementedUserServiceServer) GetUserByGoogleID(context.Context, *GetUserByGoogleIDRequest) (*GetUserByGoogleIDResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserByGoogleID not implemented")
+}
+func (UnimplementedUserServiceServer) CheckEmail(context.Context, *CheckEmailRequest) (*CheckEmailResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CheckEmail not implemented")
+}
+func (UnimplementedUserServiceServer) CheckUsername(context.Context, *CheckUsernameRequest) (*CheckUsernameResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CheckUsername not implemented")
+}
+func (UnimplementedUserServiceServer) GetSecurityQuestions(context.Context, *Empty) (*GetSecurityQuestionsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetSecurityQuestions not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -206,6 +270,78 @@ func _UserService_CreateGoogleUser_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_GetUserByGoogleID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserByGoogleIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetUserByGoogleID(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetUserByGoogleID_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetUserByGoogleID(ctx, req.(*GetUserByGoogleIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_CheckEmail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckEmailRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).CheckEmail(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_CheckEmail_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).CheckEmail(ctx, req.(*CheckEmailRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_CheckUsername_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckUsernameRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).CheckUsername(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_CheckUsername_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).CheckUsername(ctx, req.(*CheckUsernameRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_GetSecurityQuestions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetSecurityQuestions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetSecurityQuestions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetSecurityQuestions(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UserService_ServiceDesc is the grpc.ServiceDesc for UserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -228,6 +364,22 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateGoogleUser",
 			Handler:    _UserService_CreateGoogleUser_Handler,
+		},
+		{
+			MethodName: "GetUserByGoogleID",
+			Handler:    _UserService_GetUserByGoogleID_Handler,
+		},
+		{
+			MethodName: "CheckEmail",
+			Handler:    _UserService_CheckEmail_Handler,
+		},
+		{
+			MethodName: "CheckUsername",
+			Handler:    _UserService_CheckUsername_Handler,
+		},
+		{
+			MethodName: "GetSecurityQuestions",
+			Handler:    _UserService_GetSecurityQuestions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

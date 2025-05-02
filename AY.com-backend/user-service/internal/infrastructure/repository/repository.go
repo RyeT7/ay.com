@@ -14,13 +14,13 @@ import (
 )
 
 type UserRepository struct {
-	database *gorm.DB
+	Database *gorm.DB
 	redis    *redis.Client
 }
 
 func NewUserRepository(db *gorm.DB, redis *redis.Client) *UserRepository {
 	return &UserRepository{
-		database: db,
+		Database: db,
 		redis:    redis,
 	}
 }
@@ -44,7 +44,7 @@ func (r *UserRepository) GetUserById(userId uuid.UUID) (*entities.User, error) {
 		UserID: userId,
 	}
 
-	result := r.database.First(&user)
+	result := r.Database.First(&user)
 	if result.Error != nil {
 		return nil, result.Error
 	}
@@ -63,7 +63,7 @@ func (r *UserRepository) GetUserById(userId uuid.UUID) (*entities.User, error) {
 }
 
 func (r *UserRepository) CreateUser(user entities.User) error {
-	result := r.database.Create(&user)
+	result := r.Database.Create(&user)
 
 	if result.Error != nil {
 		return result.Error
@@ -81,36 +81,75 @@ func (r *UserRepository) CreateUser(user entities.User) error {
 }
 
 func (r *UserRepository) GetUserByEmail(email string) (*entities.User, error) {
-	ctx := context.Background()
-	key := fmt.Sprintf("user:%s", email)
-
-	redUser, err := r.redis.Get(ctx, key).Result()
-
-	if err == nil {
-		var user entities.User
-		err = json.Unmarshal([]byte(redUser), &user)
-		if err == nil {
-			log.Print("User retrieved from redis cache")
-			return &user, nil
-		}
-	}
-
 	var user entities.User
 
-	result := r.database.First(&user).Where("email = ?", email)
+	result := r.Database.First(&user).Where("email = ?", email)
 	if result.Error != nil {
 		return nil, result.Error
 	}
 
-	data, err := json.Marshal(user)
-	if err != nil {
-		return nil, err
-	}
+	return &user, nil
+}
 
-	redisErr := r.redis.Set(ctx, key, data, time.Hour)
-	if redisErr.Err() != nil {
-		log.Output(3, redisErr.Err().Error())
+func (r *UserRepository) GetUserByUsername(username string) (*entities.User, error) {
+	var user entities.User
+
+	result := r.Database.First(&user).Where("username = ?", username)
+	if result.Error != nil {
+		return nil, result.Error
 	}
 
 	return &user, nil
+}
+
+func (r *UserRepository) GetUserByGoogleID(googleId string) (*entities.User, error) {
+	var user entities.User
+
+	result := r.Database.First(&user).Where("google_id = ?", googleId)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+
+	return &user, nil
+}
+
+func (r *UserRepository) GetSecurityQuestions() (*[]entities.SecurityQuestions, error) {
+	var questions []entities.SecurityQuestions
+
+	result := r.Database.Find(&questions)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+
+	return &questions, nil
+}
+
+func (r *UserRepository) GetSecurityByQuestion(question string) (*int, error) {
+	var questions []entities.SecurityQuestions
+
+	result := r.Database.Where("question_content = ?", question).Find(&questions)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+
+	if len(questions) == 0 {
+		return nil, gorm.ErrRecordNotFound
+	}
+
+	return &questions[0].QuestionID, nil
+}
+
+func (r *UserRepository) AddUserSecurity(userId uuid.UUID, questionID int, answer string) error {
+	userSecurity := entities.UserSecurity{
+		UserID:     userId,
+		QuestionID: questionID,
+		Answer:     answer,
+	}
+
+	result := r.Database.Create(&userSecurity)
+	if result.Error != nil {
+		return result.Error
+	}
+
+	return nil
 }

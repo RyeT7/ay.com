@@ -1,0 +1,68 @@
+<script lang="ts">
+  import { accessToken } from "../../lib/Memory";
+
+    const googleLogin = (e: MouseEvent) => {
+        e.preventDefault();
+        const GOOGLE_CLIENT_ID="GOOGLE_CLIENT_ID_REMOVED";
+
+        const REDIRECT_URI="http://localhost:5173/auth/callback";
+        const SCOPE="openid https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile";
+        const GOOGLEAUTHURI="https://accounts.google.com/o/oauth2/v2/auth?client_id="+encodeURIComponent(GOOGLE_CLIENT_ID)+"&redirect_uri="+encodeURIComponent(REDIRECT_URI)+"&response_type=code&scope="+encodeURIComponent(SCOPE)+"&prompt=consent&access_type=offline&include_granted_scopes=true";
+
+        window.location.href = GOOGLEAUTHURI;
+    };
+
+    let email: string = "";
+    let password: string = "";
+
+    let error: boolean | null = null;
+
+    const login = async () => {
+        const response = await fetch("http://localhost:7900/api/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                "email": email,
+                "password": password,
+            }),
+        });
+
+        const data = await response.json();
+        if (data && data.data.status) {
+            error = true;
+            accessToken.set(data.data.accessToken);
+        } else {
+            error = false;
+        }
+
+        window.location.href = "/home";
+    };
+</script>
+
+<div class="login-container">
+    <h1>Login</h1>
+    <button type="button" class="google-btn" on:click={googleLogin}>
+        <h1>G</h1>
+        Sign in using Google
+    </button>
+    <div class="divider">
+        <span></span><h5>or</h5><span></span>
+    </div>
+    <div class="login-container">
+        <form action="" method="POST" class="login-form" on:submit|preventDefault={login}>
+            <input type="text" name="email" placeholder="Email" required bind:value={email} />
+            <input type="password" name="password" placeholder="Password" required bind:value={password} />
+            <div class="login-btn-container">
+                <button type="submit" class="login-btn">Login</button>
+                {#if error === false}
+                    <p class="error">That user does not exist</p>
+                {/if}
+            </div>
+        </form>
+        <div class="register-link">
+            <p>Don't have an account? <a href="/register">Register</a></p>
+        </div>
+    </div>
+</div>

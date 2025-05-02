@@ -34,10 +34,14 @@ message RegisterUserRequest {
     string email = 3;
     string password = 4;
     string gender = 5;
-    optional string profilePicture = 6;
-    optional string banner = 7;
-    google.protobuf.Timestamp dob = 8;
-    string otp = 9;
+    optional bytes profilePicture = 6;
+    optional string profilePictureContentType = 7;
+    optional bytes banner = 8;
+    optional string bannerContentType = 9;
+    google.protobuf.Timestamp dob = 10;
+    string securityQuestion = 11;
+    string securityAnswer = 12;
+    string otp = 13;
 }
 
 message RegisterUserResponse {

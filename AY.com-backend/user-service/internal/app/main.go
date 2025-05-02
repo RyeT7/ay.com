@@ -7,6 +7,7 @@ import (
 
 	"github.com/RyeT7/WEB-RU-242/internal/application/controller"
 	"github.com/RyeT7/WEB-RU-242/internal/database"
+	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/repository"
 	"github.com/RyeT7/WEB-RU-242/internal/util"
 	"google.golang.org/grpc"
@@ -24,6 +25,11 @@ func main() {
 	}
 	userRepository := repository.NewUserRepository(db, red.Client)
 
+	mediaClient, err := services.NewMediaServiceClient()
+	if err != nil {
+		log.Panic(err)
+	}
+
 	grpcPort, err := util.Getenv("GRPC_PORT")
 	if err != nil {
 		log.Fatal(err)
@@ -36,7 +42,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	controller.NewUserGRPCHandler(grpcServer, *userRepository)
+	controller.NewUserGRPCHandler(grpcServer, *userRepository, *mediaClient)
 
 	err = grpcServer.Serve(listener)
 	if err != nil {

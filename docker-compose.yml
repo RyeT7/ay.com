@@ -71,6 +71,7 @@ services:
     depends_on:
       - user-db
       - user-redis
+      - media-service
     environment:
       - DB_HOST=user-db
       - DB_PORT=5432
@@ -83,7 +84,21 @@ services:
       - REDIS_PORT=6379
       - JWT_ACCESS_KEY=JWT_ACCESS_KEY_REMOVED
       - JWT_REFRESH_KEY=JWT_REFRESH_KEY_REMOVED
+      - MEDIA_SERVICE_ADDR=media-service:50053
     restart: unless-stopped
+    networks:
+      - aycom
+
+  media-service:
+    build: ./AY.com-backend/media-service
+    ports:
+      - 7986:7986
+      - 50053:50053
+    environment:
+      - SUPABASE_KEY=SUPABASE_SERVICE_ROLE_KEY_REMOVED
+      - SUPABASE_URL=https://mheomhxohnjvdnehxwat.supabase.co/storage/v1
+      - BUCKET=aycom
+      - GRPC_PORT=50053
     networks:
       - aycom
 
@@ -122,8 +137,8 @@ services:
     networks:
       - aycom
 
-  rabbitmq:
-    image: rabbitmq:3-management
+  # rabbitmq:
+  #   image: rabbitmq:3-management
   
   # front-end:
   #   environment:

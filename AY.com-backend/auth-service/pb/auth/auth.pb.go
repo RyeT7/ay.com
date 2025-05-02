@@ -207,18 +207,22 @@ func (x *SendOTPResponse) GetTime() *timestamppb.Timestamp {
 }
 
 type RegisterUserRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Name           string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Username       string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
-	Email          string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
-	Password       string                 `protobuf:"bytes,4,opt,name=password,proto3" json:"password,omitempty"`
-	Gender         string                 `protobuf:"bytes,5,opt,name=gender,proto3" json:"gender,omitempty"`
-	ProfilePicture *string                `protobuf:"bytes,6,opt,name=profilePicture,proto3,oneof" json:"profilePicture,omitempty"`
-	Banner         *string                `protobuf:"bytes,7,opt,name=banner,proto3,oneof" json:"banner,omitempty"`
-	Dob            *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=dob,proto3" json:"dob,omitempty"`
-	Otp            string                 `protobuf:"bytes,9,opt,name=otp,proto3" json:"otp,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state                     protoimpl.MessageState `protogen:"open.v1"`
+	Name                      string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Username                  string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	Email                     string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	Password                  string                 `protobuf:"bytes,4,opt,name=password,proto3" json:"password,omitempty"`
+	Gender                    string                 `protobuf:"bytes,5,opt,name=gender,proto3" json:"gender,omitempty"`
+	ProfilePicture            []byte                 `protobuf:"bytes,6,opt,name=profilePicture,proto3,oneof" json:"profilePicture,omitempty"`
+	ProfilePictureContentType *string                `protobuf:"bytes,7,opt,name=profilePictureContentType,proto3,oneof" json:"profilePictureContentType,omitempty"`
+	Banner                    []byte                 `protobuf:"bytes,8,opt,name=banner,proto3,oneof" json:"banner,omitempty"`
+	BannerContentType         *string                `protobuf:"bytes,9,opt,name=bannerContentType,proto3,oneof" json:"bannerContentType,omitempty"`
+	Dob                       *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=dob,proto3" json:"dob,omitempty"`
+	SecurityQuestion          string                 `protobuf:"bytes,11,opt,name=securityQuestion,proto3" json:"securityQuestion,omitempty"`
+	SecurityAnswer            string                 `protobuf:"bytes,12,opt,name=securityAnswer,proto3" json:"securityAnswer,omitempty"`
+	Otp                       string                 `protobuf:"bytes,13,opt,name=otp,proto3" json:"otp,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *RegisterUserRequest) Reset() {
@@ -286,16 +290,30 @@ func (x *RegisterUserRequest) GetGender() string {
 	return ""
 }
 
-func (x *RegisterUserRequest) GetProfilePicture() string {
-	if x != nil && x.ProfilePicture != nil {
-		return *x.ProfilePicture
+func (x *RegisterUserRequest) GetProfilePicture() []byte {
+	if x != nil {
+		return x.ProfilePicture
+	}
+	return nil
+}
+
+func (x *RegisterUserRequest) GetProfilePictureContentType() string {
+	if x != nil && x.ProfilePictureContentType != nil {
+		return *x.ProfilePictureContentType
 	}
 	return ""
 }
 
-func (x *RegisterUserRequest) GetBanner() string {
-	if x != nil && x.Banner != nil {
-		return *x.Banner
+func (x *RegisterUserRequest) GetBanner() []byte {
+	if x != nil {
+		return x.Banner
+	}
+	return nil
+}
+
+func (x *RegisterUserRequest) GetBannerContentType() string {
+	if x != nil && x.BannerContentType != nil {
+		return *x.BannerContentType
 	}
 	return ""
 }
@@ -305,6 +323,20 @@ func (x *RegisterUserRequest) GetDob() *timestamppb.Timestamp {
 		return x.Dob
 	}
 	return nil
+}
+
+func (x *RegisterUserRequest) GetSecurityQuestion() string {
+	if x != nil {
+		return x.SecurityQuestion
+	}
+	return ""
+}
+
+func (x *RegisterUserRequest) GetSecurityAnswer() string {
+	if x != nil {
+		return x.SecurityAnswer
+	}
+	return ""
 }
 
 func (x *RegisterUserRequest) GetOtp() string {
@@ -592,19 +624,26 @@ const file_auth_proto_rawDesc = "" +
 	"\x05email\x18\x01 \x01(\tR\x05email\"Y\n" +
 	"\x0fSendOTPResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12.\n" +
-	"\x04time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x04time\"\xb7\x02\n" +
+	"\x04time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x04time\"\xb5\x04\n" +
 	"\x13RegisterUserRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x14\n" +
 	"\x05email\x18\x03 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x04 \x01(\tR\bpassword\x12\x16\n" +
 	"\x06gender\x18\x05 \x01(\tR\x06gender\x12+\n" +
-	"\x0eprofilePicture\x18\x06 \x01(\tH\x00R\x0eprofilePicture\x88\x01\x01\x12\x1b\n" +
-	"\x06banner\x18\a \x01(\tH\x01R\x06banner\x88\x01\x01\x12,\n" +
-	"\x03dob\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\x03dob\x12\x10\n" +
-	"\x03otp\x18\t \x01(\tR\x03otpB\x11\n" +
-	"\x0f_profilePictureB\t\n" +
-	"\a_banner\".\n" +
+	"\x0eprofilePicture\x18\x06 \x01(\fH\x00R\x0eprofilePicture\x88\x01\x01\x12A\n" +
+	"\x19profilePictureContentType\x18\a \x01(\tH\x01R\x19profilePictureContentType\x88\x01\x01\x12\x1b\n" +
+	"\x06banner\x18\b \x01(\fH\x02R\x06banner\x88\x01\x01\x121\n" +
+	"\x11bannerContentType\x18\t \x01(\tH\x03R\x11bannerContentType\x88\x01\x01\x12,\n" +
+	"\x03dob\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\x03dob\x12*\n" +
+	"\x10securityQuestion\x18\v \x01(\tR\x10securityQuestion\x12&\n" +
+	"\x0esecurityAnswer\x18\f \x01(\tR\x0esecurityAnswer\x12\x10\n" +
+	"\x03otp\x18\r \x01(\tR\x03otpB\x11\n" +
+	"\x0f_profilePictureB\x1c\n" +
+	"\x1a_profilePictureContentTypeB\t\n" +
+	"\a_bannerB\x14\n" +
+	"\x12_bannerContentType\".\n" +
 	"\x14RegisterUserResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\"D\n" +
 	"\x10LoginUserRequest\x12\x14\n" +

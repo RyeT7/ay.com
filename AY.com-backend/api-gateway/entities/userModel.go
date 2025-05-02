@@ -33,16 +33,36 @@ type GetUserResponse struct {
 }
 
 type CreateUserRequest struct {
-	Name           string     `json:"name" binding:"required"`
-	Username       string     `json:"username" binding:"required"`
-	Email          string     `json:"email" binding:"required"`
-	Password       string     `json:"password" binding:"required"`
-	Gender         string     `json:"gender" binding:"required"`
-	ProfilePicture *string    `json:"profile_picture" binding:"required"`
-	Banner         *string    `json:"banner" binding:"required"`
-	Dob            *time.Time `json:"dob" binding:"required"`
+	Name                      string     `json:"name" binding:"required"`
+	Username                  string     `json:"username" binding:"required"`
+	Email                     string     `json:"email" binding:"required"`
+	Password                  string     `json:"password" binding:"required"`
+	Gender                    string     `json:"gender" binding:"required"`
+	ProfilePicture            []byte     `json:"profile_picture" binding:"required"`
+	ProfilePictureContentType *string    `json:"profile_picture_content_type"`
+	Banner                    []byte     `json:"banner" binding:"required"`
+	BannerContentType         *string    `json:"banner_content_type"`
+	Dob                       *time.Time `json:"dob" binding:"required"`
 }
 
 type CreateUserResponse struct {
 	Status bool `json:"status" binding:"required"`
+}
+
+type CheckEmailRequest struct {
+	Email string `json:"email" binding:"required"`
+}
+
+type CheckEmailResponse struct {
+	Status    bool `json:"status" binding:"required"`
+	Available bool `json:"available" binding:"required"`
+}
+
+type CheckUsernameRequest struct {
+	Username string `json:"username" binding:"required"`
+}
+
+type CheckUsernameResponse struct {
+	Status    bool `json:"status" binding:"required"`
+	Available bool `json:"available" binding:"required"`
 }

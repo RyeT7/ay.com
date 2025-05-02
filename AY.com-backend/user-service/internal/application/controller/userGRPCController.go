@@ -2,10 +2,14 @@ package controller
 
 import (
 	"context"
+	"errors"
+	"log"
 
 	"github.com/RyeT7/WEB-RU-242/internal/domain/entities"
+	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/repository"
-	user "github.com/RyeT7/WEB-RU-242/pb"
+	"github.com/RyeT7/WEB-RU-242/pb/media"
+	"github.com/RyeT7/WEB-RU-242/pb/user"
 	"github.com/google/uuid"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -14,12 +18,14 @@ import (
 
 type UserGRPCHandler struct {
 	userRepository repository.UserRepository
+	mediaClient    services.MediaServiceClient
 	user.UnimplementedUserServiceServer
 }
 
-func NewUserGRPCHandler(grpc *grpc.Server, userRepository repository.UserRepository) {
+func NewUserGRPCHandler(grpc *grpc.Server, userRepository repository.UserRepository, media services.MediaServiceClient) {
 	gRPCHandler := &UserGRPCHandler{
 		userRepository: userRepository,
+		mediaClient:    media,
 	}
 
 	user.RegisterUserServiceServer(grpc, gRPCHandler)
@@ -77,22 +83,53 @@ func (c *UserGRPCHandler) GetUser(ctx context.Context, req *user.GetUserRequest)
 }
 
 func (c *UserGRPCHandler) CreateUser(ctx context.Context, req *user.CreateUserRequest) (*user.CreateUserResponse, error) {
+	userId := uuid.New()
+
+	profilePicture, err := c.mediaClient.UploadProfilePicture(
+		ctx,
+		&media.UploadProfilePictureRequest{
+			UserID:      userId.String(),
+			Image:       req.ProfilePicture,
+			ContentType: *req.ProfilePictureContentType,
+		},
+	)
+	if err != nil {
+		log.Panic(err)
+	}
+
+	tx := c.userRepository.Database.Begin()
+
+	questionId, err := c.userRepository.GetSecurityByQuestion(req.SecurityQuestion)
+	if err != nil {
+		tx.Rollback()
+		return &user.CreateUserResponse{}, err
+	}
+
+	err = c.userRepository.AddUserSecurity(userId, *questionId, req.SecurityAnswer)
+	if err != nil {
+		tx.Rollback()
+		return &user.CreateUserResponse{}, err
+	}
+
 	u := entities.User{
-		UserID:         uuid.New(),
+		UserID:         userId,
 		Name:           req.Name,
 		Username:       req.Username,
 		Email:          req.Email,
 		Password:       req.Password,
 		Gender:         req.Gender,
-		ProfilePicture: "",
+		ProfilePicture: profilePicture.ImageURL,
 		Banner:         "",
 		Dob:            req.Dob.AsTime(),
 	}
 
-	err := c.userRepository.CreateUser(u)
+	err = c.userRepository.CreateUser(u)
 	if err != nil {
-		return &user.CreateUserResponse{Status: false}, err
+		tx.Rollback()
+		return &user.CreateUserResponse{}, err
 	}
+
+	tx.Commit()
 
 	return &user.CreateUserResponse{Status: true}, nil
 }
@@ -119,5 +156,85 @@ func (c *UserGRPCHandler) GetUserByEmail(ctx context.Context, req *user.GetUserB
 			Banner:         u.Banner,
 			Dob:            timestamppb.New(u.Dob),
 		},
+	}, nil
+}
+
+func (c *UserGRPCHandler) GetUserByGoogleID(ctx context.Context, req *user.GetUserByGoogleIDRequest) (*user.GetUserByGoogleIDResponse, error) {
+	u, err := c.userRepository.GetUserByGoogleID(req.Googleid)
+	if err != nil {
+		return &user.GetUserByGoogleIDResponse{
+			Status: false,
+			User:   &user.User{},
+		}, err
+	}
+
+	return &user.GetUserByGoogleIDResponse{
+		Status: true,
+		User: &user.User{
+			UserID:         u.UserID.String(),
+			Name:           u.Name,
+			Username:       u.Username,
+			Email:          u.Email,
+			Password:       u.Password,
+			Gender:         u.Gender,
+			ProfilePicture: u.ProfilePicture,
+			Banner:         u.Banner,
+			Dob:            &timestamppb.Timestamp{},
+		},
+	}, nil
+}
+
+func (c *UserGRPCHandler) CheckEmail(ctx context.Context, req *user.CheckEmailRequest) (*user.CheckEmailResponse, error) {
+	_, err := c.userRepository.GetUserByEmail(req.Email)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return &user.CheckEmailResponse{
+				Status:    true,
+				Available: false,
+			}, nil
+		} else {
+			return &user.CheckEmailResponse{}, nil
+		}
+	}
+
+	return &user.CheckEmailResponse{
+		Status:    true,
+		Available: true,
+	}, nil
+}
+
+func (c *UserGRPCHandler) CheckUsername(ctx context.Context, req *user.CheckUsernameRequest) (*user.CheckUsernameResponse, error) {
+	_, err := c.userRepository.GetUserByUsername(req.Username)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return &user.CheckUsernameResponse{
+				Status:    true,
+				Available: false,
+			}, nil
+		} else {
+			return &user.CheckUsernameResponse{}, nil
+		}
+	}
+
+	return &user.CheckUsernameResponse{
+		Status:    true,
+		Available: true,
+	}, nil
+}
+
+func (c *UserGRPCHandler) GetSecurityQuestions(ctx context.Context, req *user.Empty) (*user.GetSecurityQuestionsResponse, error) {
+	questions, err := c.userRepository.GetSecurityQuestions()
+	if err != nil {
+		return &user.GetSecurityQuestionsResponse{}, err
+	}
+
+	var questionStr []string
+	for _, question := range *questions {
+		questionStr = append(questionStr, question.QuestionContent)
+	}
+
+	return &user.GetSecurityQuestionsResponse{
+		Status:    true,
+		Questions: questionStr,
 	}, nil
 }

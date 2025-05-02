@@ -1,9 +1,15 @@
 user-proto:
 	@protoc \
 		--proto_path=protobuf "protobuf/users.proto" \
-		--go_out=./user-service/pb \
+		--go_out=./user-service/pb/user \
 		--go_opt=paths=source_relative \
-		--go-grpc_out=./user-service/pb \
+		--go-grpc_out=./user-service/pb/user \
+		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/media.proto" \
+		--go_out=./user-service/pb/media \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./user-service/pb/media \
 		--go-grpc_opt=paths=source_relative
 
 auth-proto:
@@ -34,6 +40,14 @@ email-proto:
 		--go-grpc_out=./email-service/pb \
 		--go-grpc_opt=paths=source_relative
 
+media-proto:
+	@protoc \
+		--proto_path=protobuf "protobuf/media.proto" \
+		--go_out=./media-service/pb/media \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./media-service/pb/media \
+		--go-grpc_opt=paths=source_relative
+
 gateway:
 	@protoc \
 		--proto_path=protobuf "protobuf/auth.proto" \
@@ -54,9 +68,9 @@ gateway:
 		--go-grpc_out=./api-gateway/pb/email \
 		--go-grpc_opt=paths=source_relative
 
-all-proto: user-proto auth-proto gateway email-proto
+all-proto: user-proto auth-proto gateway email-proto media-proto
 
-SERVICE_NAME = tweet-service
+SERVICE_NAME = media-service
 
 create-service:
 	@mkdir $(SERVICE_NAME)\internal\app
