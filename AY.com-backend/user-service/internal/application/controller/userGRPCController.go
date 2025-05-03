@@ -97,6 +97,18 @@ func (c *UserGRPCHandler) CreateUser(ctx context.Context, req *user.CreateUserRe
 		log.Panic(err)
 	}
 
+	banner, err := c.mediaClient.UploadBanner(
+		ctx,
+		&media.UploadBannerRequest{
+			UserID:      userId.String(),
+			Image:       req.Banner,
+			ContentType: *req.BannerContentType,
+		},
+	)
+	if err != nil {
+		log.Panic(err)
+	}
+
 	tx := c.userRepository.Database.Begin()
 
 	questionId, err := c.userRepository.GetSecurityByQuestion(req.SecurityQuestion)
@@ -119,7 +131,7 @@ func (c *UserGRPCHandler) CreateUser(ctx context.Context, req *user.CreateUserRe
 		Password:       req.Password,
 		Gender:         req.Gender,
 		ProfilePicture: profilePicture.ImageURL,
-		Banner:         "",
+		Banner:         banner.ImageURL,
 		Dob:            req.Dob.AsTime(),
 	}
 
@@ -236,5 +248,57 @@ func (c *UserGRPCHandler) GetSecurityQuestions(ctx context.Context, req *user.Em
 	return &user.GetSecurityQuestionsResponse{
 		Status:    true,
 		Questions: questionStr,
+	}, nil
+}
+
+func (c *UserGRPCHandler) UpdateUserGoogle(ctx context.Context, req *user.UpdateUserGoogleRequest) (*user.UpdateUserGoogleResponse, error) {
+	banner, err := c.mediaClient.UploadBanner(
+		ctx,
+		&media.UploadBannerRequest{
+			UserID:      req.UserID,
+			Image:       req.Banner,
+			ContentType: *req.BannerContentType,
+		},
+	)
+	if err != nil {
+		log.Panic(err)
+	}
+
+	userm := entities.User{
+		Username: req.Username,
+		Gender:   req.Gender,
+		Banner:   banner.ImageURL,
+		Dob:      req.Dob.AsTime(),
+	}
+
+	userId, err := uuid.Parse(req.UserID)
+	if err != nil {
+		return &user.UpdateUserGoogleResponse{}, err
+	}
+
+	tx := c.userRepository.Database.Begin()
+
+	err = c.userRepository.UpdateUser(userId, userm)
+	if err != nil {
+		tx.Rollback()
+		return &user.UpdateUserGoogleResponse{}, err
+	}
+
+	questionId, err := c.userRepository.GetSecurityByQuestion(req.SecurityQuestion)
+	if err != nil {
+		tx.Rollback()
+		return &user.UpdateUserGoogleResponse{}, err
+	}
+
+	err = c.userRepository.AddUserSecurity(userId, *questionId, req.SecurityAnswer)
+	if err != nil {
+		tx.Rollback()
+		return &user.UpdateUserGoogleResponse{}, err
+	}
+
+	tx.Commit()
+
+	return &user.UpdateUserGoogleResponse{
+		Status: true,
 	}, nil
 }

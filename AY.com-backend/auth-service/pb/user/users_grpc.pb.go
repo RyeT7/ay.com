@@ -27,6 +27,7 @@ const (
 	UserService_CheckEmail_FullMethodName           = "/UserService/CheckEmail"
 	UserService_CheckUsername_FullMethodName        = "/UserService/CheckUsername"
 	UserService_GetSecurityQuestions_FullMethodName = "/UserService/GetSecurityQuestions"
+	UserService_UpdateUserGoogle_FullMethodName     = "/UserService/UpdateUserGoogle"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -41,6 +42,7 @@ type UserServiceClient interface {
 	CheckEmail(ctx context.Context, in *CheckEmailRequest, opts ...grpc.CallOption) (*CheckEmailResponse, error)
 	CheckUsername(ctx context.Context, in *CheckUsernameRequest, opts ...grpc.CallOption) (*CheckUsernameResponse, error)
 	GetSecurityQuestions(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*GetSecurityQuestionsResponse, error)
+	UpdateUserGoogle(ctx context.Context, in *UpdateUserGoogleRequest, opts ...grpc.CallOption) (*UpdateUserGoogleResponse, error)
 }
 
 type userServiceClient struct {
@@ -131,6 +133,16 @@ func (c *userServiceClient) GetSecurityQuestions(ctx context.Context, in *Empty,
 	return out, nil
 }
 
+func (c *userServiceClient) UpdateUserGoogle(ctx context.Context, in *UpdateUserGoogleRequest, opts ...grpc.CallOption) (*UpdateUserGoogleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateUserGoogleResponse)
+	err := c.cc.Invoke(ctx, UserService_UpdateUserGoogle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServiceServer is the server API for UserService service.
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
@@ -143,6 +155,7 @@ type UserServiceServer interface {
 	CheckEmail(context.Context, *CheckEmailRequest) (*CheckEmailResponse, error)
 	CheckUsername(context.Context, *CheckUsernameRequest) (*CheckUsernameResponse, error)
 	GetSecurityQuestions(context.Context, *Empty) (*GetSecurityQuestionsResponse, error)
+	UpdateUserGoogle(context.Context, *UpdateUserGoogleRequest) (*UpdateUserGoogleResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -176,6 +189,9 @@ func (UnimplementedUserServiceServer) CheckUsername(context.Context, *CheckUsern
 }
 func (UnimplementedUserServiceServer) GetSecurityQuestions(context.Context, *Empty) (*GetSecurityQuestionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetSecurityQuestions not implemented")
+}
+func (UnimplementedUserServiceServer) UpdateUserGoogle(context.Context, *UpdateUserGoogleRequest) (*UpdateUserGoogleResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateUserGoogle not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -342,6 +358,24 @@ func _UserService_GetSecurityQuestions_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_UpdateUserGoogle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateUserGoogleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).UpdateUserGoogle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_UpdateUserGoogle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).UpdateUserGoogle(ctx, req.(*UpdateUserGoogleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UserService_ServiceDesc is the grpc.ServiceDesc for UserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -380,6 +414,10 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetSecurityQuestions",
 			Handler:    _UserService_GetSecurityQuestions_Handler,
+		},
+		{
+			MethodName: "UpdateUserGoogle",
+			Handler:    _UserService_UpdateUserGoogle_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

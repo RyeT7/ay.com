@@ -3,21 +3,26 @@ package controller
 import (
 	"context"
 	"crypto/rand"
+	"errors"
 	"fmt"
 	"math/big"
 
 	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/internal/errorhandler"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/config"
+	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/jwtutil"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/repository"
 	"github.com/RyeT7/WEB-RU-242/pb/auth"
 	"github.com/RyeT7/WEB-RU-242/pb/email"
 	"github.com/RyeT7/WEB-RU-242/pb/user"
+	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 	googleoauth "google.golang.org/api/oauth2/v2"
 	"google.golang.org/api/option"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 type AuthGRPCHandler struct {
@@ -141,6 +146,11 @@ func (c *AuthGRPCHandler) LoginUser(ctx context.Context, req *auth.LoginUserRequ
 		return nil, err
 	}
 
+	err = c.repository.SaveRefreshToken(ctx, uresp.User.UserID, refreshToken)
+	if err != nil {
+		return nil, err
+	}
+
 	return &auth.LoginUserResponse{
 		Status:       uresp.Status,
 		AccessToken:  accessToken,
@@ -193,20 +203,142 @@ func (c *AuthGRPCHandler) GoogleSignIn(ctx context.Context, req *auth.GoogleSign
 		return &auth.GoogleSignInResponse{}, err
 	}
 
-	createUserReq := &user.CreateGoogleUserRequest{
-		Googleid:       userInfo.Id,
-		Name:           userInfo.Name,
-		Email:          userInfo.Email,
-		Gender:         userInfo.Gender,
-		ProfilePicture: userInfo.Picture,
+	getUserbyGoogleIdReq := &user.GetUserByGoogleIDRequest{
+		Googleid: userInfo.Id,
 	}
 
-	_, err = c.userClient.CreateGoogleUser(ctx, createUserReq)
+	gidresp, err := c.userClient.GetUserByGoogleID(ctx, getUserbyGoogleIdReq)
+	if err == nil && (gidresp.User.Username != "") {
+		accessToken, err := CreateAccessToken(gidresp.User.UserID)
+		if err != nil {
+			return nil, err
+		}
+
+		refreshToken, err := CreateRefreshToken(gidresp.User.UserID)
+		if err != nil {
+			return nil, err
+		}
+
+		err = c.repository.SaveRefreshToken(ctx, gidresp.User.UserID, refreshToken)
+		if err != nil {
+			return nil, err
+		}
+
+		return &auth.GoogleSignInResponse{
+			Status:       true,
+			Login:        true,
+			AccessToken:  &accessToken,
+			RefreshToken: &refreshToken,
+			UserID:       nil,
+		}, nil
+	}
+
+	if status.Code(err) == codes.NotFound {
+		createUserReq := &user.CreateGoogleUserRequest{
+			Googleid:       userInfo.Id,
+			Name:           userInfo.Name,
+			Email:          userInfo.Email,
+			Gender:         userInfo.Gender,
+			ProfilePicture: userInfo.Picture,
+		}
+
+		_, err = c.userClient.CreateGoogleUser(ctx, createUserReq)
+		if err != nil {
+			return &auth.GoogleSignInResponse{}, err
+		}
+	} else if err != nil {
+		return &auth.GoogleSignInResponse{}, err
+	}
+
+	gid, err := c.userClient.GetUserByGoogleID(ctx, &user.GetUserByGoogleIDRequest{Googleid: userInfo.Id})
 	if err != nil {
 		return &auth.GoogleSignInResponse{}, err
 	}
 
 	return &auth.GoogleSignInResponse{
+		Status:       true,
+		Login:        false,
+		AccessToken:  nil,
+		RefreshToken: nil,
+		UserID:       &gid.User.UserID,
+	}, nil
+}
+
+func (c *AuthGRPCHandler) Refresh(ctx context.Context, req *auth.RefreshRequest) (*auth.RefreshResponse, error) {
+	token, err := jwt.ParseWithClaims(req.RefreshToken, &jwtutil.JWTClaims{}, func(token *jwt.Token) (interface{}, error) {
+		_, ok := token.Method.(*jwt.SigningMethodHMAC)
+		if !ok {
+			return nil, errors.New("wrong signing method")
+		}
+		return jwtutil.AccessTokenSecret, nil
+	})
+	if err != nil {
+		return &auth.RefreshResponse{}, err
+	}
+
+	claims, ok := token.Claims.(*jwtutil.JWTClaims)
+	if !ok || !token.Valid {
+		return &auth.RefreshResponse{}, err
+	}
+
+	storedRefreshToken, err := c.repository.GetRefreshToken(ctx, claims.UserID)
+	if err != nil {
+		return &auth.RefreshResponse{}, nil
+	}
+
+	if storedRefreshToken != &req.RefreshToken {
+		return &auth.RefreshResponse{
+			Status:       false,
+			AccessToken:  "",
+			RefreshToken: "",
+		}, nil
+	}
+
+	newAccessToken, err := CreateAccessToken(claims.UserID)
+	if err != nil {
+		return &auth.RefreshResponse{}, err
+	}
+
+	newRefreshToken, err := CreateRefreshToken(claims.UserID)
+	if err != nil {
+		return &auth.RefreshResponse{}, err
+	}
+
+	err = c.repository.SaveRefreshToken(ctx, claims.UserID, newRefreshToken)
+	if err != nil {
+		return &auth.RefreshResponse{}, err
+	}
+
+	return &auth.RefreshResponse{
+		Status:       true,
+		AccessToken:  newAccessToken,
+		RefreshToken: newRefreshToken,
+	}, nil
+}
+
+func (c *AuthGRPCHandler) Logout(ctx context.Context, req *auth.LogoutRequest) (*auth.LogoutResponse, error) {
+	token, err := jwt.ParseWithClaims(req.RefreshToken, &jwtutil.JWTClaims{}, func(token *jwt.Token) (interface{}, error) {
+		_, ok := token.Method.(*jwt.SigningMethodHMAC)
+		if !ok {
+			return nil, errors.New("wrong signing method")
+		}
+		return jwtutil.AccessTokenSecret, nil
+	})
+	if err != nil {
+		return &auth.LogoutResponse{}, err
+	}
+
+	claims, ok := token.Claims.(*jwtutil.JWTClaims)
+	if !ok || !token.Valid {
+		return &auth.LogoutResponse{}, err
+	}
+
+	err = c.repository.DeleteRefreshToken(ctx, claims.UserID)
+	if err != nil {
+		return &auth.LogoutResponse{}, err
+	}
+
+	return &auth.LogoutResponse{
 		Status: true,
 	}, nil
 }

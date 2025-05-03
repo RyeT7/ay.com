@@ -42,13 +42,12 @@
         });
 
         const data = await res.json();
-        if (data && data.data.status === true) {
+        if (data && data.data && data.data.status === true) {
             invalidInput.wrongOTP = true;
         } else {
             invalidInput.wrongOTP = false;
         }
 
-        console.log(data);
     };
 
     const fetchOTP = async () => {
@@ -80,6 +79,7 @@
             return;
         }
 
+        localStorage.clear();
         window.location.href = "/login";
     };
   </script>

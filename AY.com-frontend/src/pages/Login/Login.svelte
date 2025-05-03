@@ -27,12 +27,13 @@
                 "email": email,
                 "password": password,
             }),
+            credentials: "include",
         });
 
         const data = await response.json();
-        if (data && data.data.status) {
+        if (data && data.access_token) {
             error = true;
-            accessToken.set(data.data.accessToken);
+            accessToken.set(data.access_token);
         } else {
             error = false;
         }

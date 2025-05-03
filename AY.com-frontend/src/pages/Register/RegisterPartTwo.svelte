@@ -24,8 +24,14 @@
         if (registrationData.profilePicture !== undefined) {
             profilePicture = registrationData.profilePicture;
         }
+        if (registrationData.profilePictureContentType !== undefined) {
+            profilePictureContentType = registrationData.profilePictureContentType;
+        }
         if (registrationData.banner !== undefined) {
             banner = registrationData.banner;
+        }
+        if (registrationData.bannerContentType !== undefined) {
+            bannerContentType = registrationData.bannerContentType;
         }
     }
 
@@ -51,26 +57,28 @@
         banner: null
     };
 
-    const checkEmail = async () => {
-        const res = await fetch("http://localhost:7900/api/user/check-email", {
+    const checkUsername = async () => {
+        const res = await fetch("http://localhost:7900/api/user/check-username", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ "email": registrationData.email })
+            body: JSON.stringify({ "username": username })
         });
 
         const data = await res.json();
-        invalidInputs.username = data.available;
+        if(res.ok && data && data.data && data.data.available === false) {
+            invalidInputs.username = false;
+        }
     };
 
     const onSubmit = async () => {
         invalidInputs.password = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[.,@!_])[A-Za-z\d.,@!_]{8,20}$/.test(password);
         invalidInputs.confpassword = password === confpassword;
-        await checkEmail();
+        await checkUsername();
         invalidInputs.gender = gender === "male" ||  gender === "female";
 
-        if(!invalidInputs.password || !invalidInputs.confpassword || !invalidInputs.gender) {
+        if(!invalidInputs.password || !invalidInputs.confpassword || !invalidInputs.gender || !invalidInputs.username) {
             return;
         }
 
@@ -96,6 +104,9 @@
         <div class="register-input">
             <label class="register-label" for="username">
                 Username
+                {#if invalidInputs.username === false}
+                    <p class="error">That username is taken!</p>
+                {/if}
             </label>
             <input type="text" name="username" id="username" bind:value={username} required>
         </div>

@@ -66,3 +66,18 @@ type CheckUsernameResponse struct {
 	Status    bool `json:"status" binding:"required"`
 	Available bool `json:"available" binding:"required"`
 }
+
+type UpdateGoogleUserRequest struct {
+	UserID            uuid.UUID `json:"userid" binding:"required"`
+	Username          string    `json:"username" binding:"required"`
+	Gender            string    `json:"gender" binding:"required"`
+	Banner            []byte    `json:"banner"`
+	BannerContentType *string   `json:"banner_content_type"`
+	Dob               string    `json:"dob" binding:"required"`
+	SecurityQuestion  string    `json:"security_question" binding:"required"`
+	SecurityAnswer    string    `json:"security_answer" binding:"required"`
+}
+
+type UpdateGoogleUserResponse struct {
+	Status bool `json:"status" binding:"required"`
+}

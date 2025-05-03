@@ -9,6 +9,8 @@ service AuthService {
     rpc LoginUser(LoginUserRequest) returns (LoginUserResponse) {}
     rpc SendOTP(SendOTPRequest) returns (SendOTPResponse) {}
     rpc GoogleSignIn(GoogleSignInRequest) returns (GoogleSignInResponse) {}
+    rpc Refresh(RefreshRequest) returns (RefreshResponse) {}
+    rpc Logout(LogoutRequest) returns (LogoutResponse) {}
 }
 
 message GoogleSignInRequest {
@@ -17,6 +19,10 @@ message GoogleSignInRequest {
 
 message GoogleSignInResponse {
     bool status = 1;
+    bool login = 2;
+    optional string accessToken = 3;
+    optional string refreshToken = 4;
+    optional string userID = 5;
 }
 
 message SendOTPRequest {
@@ -69,4 +75,22 @@ message AuthUser {
     string profilePicture = 7;
     string banner = 8;
     google.protobuf.Timestamp dob = 9;
+}
+
+message RefreshRequest {
+    string refreshToken = 1;
+}
+
+message RefreshResponse {
+    bool status = 1;
+    string accessToken = 2;
+    string refreshToken = 3;
+}
+
+message LogoutRequest {
+    string refreshToken = 1;
+}
+
+message LogoutResponse {
+    bool status = 1;
 }

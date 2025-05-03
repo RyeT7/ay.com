@@ -13,6 +13,7 @@ func InitRouter(r *gin.Engine, userHandler *handler.UserHandler, authHandler *ha
 			user.POST("/check-email", userHandler.CheckEmail)
 			user.POST("/check-username", userHandler.CheckUsername)
 			user.GET("/security-questions", userHandler.GetSecurityQuestions)
+			user.POST("/google-login", userHandler.UpdateGoogleUser)
 		}
 		auth := api.Group("/auth")
 		{
@@ -20,6 +21,8 @@ func InitRouter(r *gin.Engine, userHandler *handler.UserHandler, authHandler *ha
 			auth.POST("/login", authHandler.LoginUser)
 			auth.POST("/send-otp", authHandler.SendOTP)
 			auth.POST("/google/login", authHandler.GoogleSignIn)
+			auth.POST("/refresh", authHandler.Refresh)
+			auth.POST("/logout", authHandler.Logout)
 		}
 	}
 }

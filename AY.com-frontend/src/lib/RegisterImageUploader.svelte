@@ -7,9 +7,11 @@
     let imageBytes: number[] | null = $state(null);
     let imageType: string | null = $state(null);
 
-    if(originalFile != null) {
-        const blob = new Blob([new Uint8Array(originalFile)], {"type": originalFileType ?? "image/png"});
+    if(originalFile != null && originalFileType != null) {
+        const blob = new Blob([new Uint8Array(originalFile)], {"type": originalFileType});
         imageURL = URL.createObjectURL(blob);
+        imageType = originalFileType;
+        imageBytes = originalFile;
     }
 
     const handleImage = async (e: Event) => {

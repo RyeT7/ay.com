@@ -7,6 +7,8 @@
   import RegisterPartTwo from "./pages/Register/RegisterPartTwo.svelte";
   import RegisterPartThree from "./pages/Register/RegisterPartThree.svelte";
   import RegisterPartFour from "./pages/Register/RegisterPartFour.svelte";
+  import HomePage from "./pages/Home/HomePage.svelte";
+  import Logout from "./pages/Logout.svelte";
 </script>
 
 <Router>
@@ -15,6 +17,11 @@
   <Route path="/register/section-2"><RegisterPartTwo /></Route>
   <Route path="/register/section-3"><RegisterPartThree /></Route>
   <Route path="/register/section-4"><RegisterPartFour /></Route>
+
   <Route path="/login"><Login /></Route>
   <Route path="/auth/callback"><GoogleLogin /></Route>
+
+  <Route path="/home"><HomePage /></Route>
+
+  <Route path="/logout"><Logout /></Route>
 </Router>

@@ -55,3 +55,26 @@ func (h *MediaGRPCHandler) UploadProfilePicture(ctx context.Context, req *media.
 		ImageURL: url,
 	}, nil
 }
+
+func (h *MediaGRPCHandler) UploadBanner(ctx context.Context, req *media.UploadBannerRequest) (*media.UploadBannerResponse, error) {
+	if len(req.Image) == 0 {
+		return &media.UploadBannerResponse{
+			Status:   true,
+			ImageURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg",
+		}, nil
+	}
+
+	extension := GetFileExtension(req.ContentType)
+	file := fmt.Sprintf("%s/banner_%s.%s", req.UserID, req.UserID, extension)
+
+	url, err := h.repository.UploadFile(file, req.Image, req.ContentType)
+
+	if err != nil {
+		return &media.UploadBannerResponse{}, nil
+	}
+
+	return &media.UploadBannerResponse{
+		Status:   true,
+		ImageURL: url,
+	}, nil
+}

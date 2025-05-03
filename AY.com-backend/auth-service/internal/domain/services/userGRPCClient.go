@@ -49,3 +49,7 @@ func (c *UserServiceClient) GetUserByEmail(ctx context.Context, req *userpb.GetU
 func (c *UserServiceClient) CreateGoogleUser(ctx context.Context, req *userpb.CreateGoogleUserRequest) (*userpb.CreateGoogleUserResponse, error) {
 	return c.client.CreateGoogleUser(ctx, req)
 }
+
+func (c *UserServiceClient) GetUserByGoogleID(ctx context.Context, req *userpb.GetUserByGoogleIDRequest) (*userpb.GetUserByGoogleIDResponse, error) {
+	return c.client.GetUserByGoogleID(ctx, req)
+}

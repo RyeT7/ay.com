@@ -69,6 +69,10 @@ func (x *GoogleSignInRequest) GetCode() string {
 type GoogleSignInResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Login         bool                   `protobuf:"varint,2,opt,name=login,proto3" json:"login,omitempty"`
+	AccessToken   *string                `protobuf:"bytes,3,opt,name=accessToken,proto3,oneof" json:"accessToken,omitempty"`
+	RefreshToken  *string                `protobuf:"bytes,4,opt,name=refreshToken,proto3,oneof" json:"refreshToken,omitempty"`
+	UserID        *string                `protobuf:"bytes,5,opt,name=userID,proto3,oneof" json:"userID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -108,6 +112,34 @@ func (x *GoogleSignInResponse) GetStatus() bool {
 		return x.Status
 	}
 	return false
+}
+
+func (x *GoogleSignInResponse) GetLogin() bool {
+	if x != nil {
+		return x.Login
+	}
+	return false
+}
+
+func (x *GoogleSignInResponse) GetAccessToken() string {
+	if x != nil && x.AccessToken != nil {
+		return *x.AccessToken
+	}
+	return ""
+}
+
+func (x *GoogleSignInResponse) GetRefreshToken() string {
+	if x != nil && x.RefreshToken != nil {
+		return *x.RefreshToken
+	}
+	return ""
+}
+
+func (x *GoogleSignInResponse) GetUserID() string {
+	if x != nil && x.UserID != nil {
+		return *x.UserID
+	}
+	return ""
 }
 
 type SendOTPRequest struct {
@@ -610,6 +642,198 @@ func (x *AuthUser) GetDob() *timestamppb.Timestamp {
 	return nil
 }
 
+type RefreshRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RefreshToken  string                 `protobuf:"bytes,1,opt,name=refreshToken,proto3" json:"refreshToken,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RefreshRequest) Reset() {
+	*x = RefreshRequest{}
+	mi := &file_auth_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RefreshRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RefreshRequest) ProtoMessage() {}
+
+func (x *RefreshRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RefreshRequest.ProtoReflect.Descriptor instead.
+func (*RefreshRequest) Descriptor() ([]byte, []int) {
+	return file_auth_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *RefreshRequest) GetRefreshToken() string {
+	if x != nil {
+		return x.RefreshToken
+	}
+	return ""
+}
+
+type RefreshResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	AccessToken   string                 `protobuf:"bytes,2,opt,name=accessToken,proto3" json:"accessToken,omitempty"`
+	RefreshToken  string                 `protobuf:"bytes,3,opt,name=refreshToken,proto3" json:"refreshToken,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RefreshResponse) Reset() {
+	*x = RefreshResponse{}
+	mi := &file_auth_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RefreshResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RefreshResponse) ProtoMessage() {}
+
+func (x *RefreshResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RefreshResponse.ProtoReflect.Descriptor instead.
+func (*RefreshResponse) Descriptor() ([]byte, []int) {
+	return file_auth_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *RefreshResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *RefreshResponse) GetAccessToken() string {
+	if x != nil {
+		return x.AccessToken
+	}
+	return ""
+}
+
+func (x *RefreshResponse) GetRefreshToken() string {
+	if x != nil {
+		return x.RefreshToken
+	}
+	return ""
+}
+
+type LogoutRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RefreshToken  string                 `protobuf:"bytes,1,opt,name=refreshToken,proto3" json:"refreshToken,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LogoutRequest) Reset() {
+	*x = LogoutRequest{}
+	mi := &file_auth_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LogoutRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LogoutRequest) ProtoMessage() {}
+
+func (x *LogoutRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LogoutRequest.ProtoReflect.Descriptor instead.
+func (*LogoutRequest) Descriptor() ([]byte, []int) {
+	return file_auth_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *LogoutRequest) GetRefreshToken() string {
+	if x != nil {
+		return x.RefreshToken
+	}
+	return ""
+}
+
+type LogoutResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LogoutResponse) Reset() {
+	*x = LogoutResponse{}
+	mi := &file_auth_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LogoutResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LogoutResponse) ProtoMessage() {}
+
+func (x *LogoutResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LogoutResponse.ProtoReflect.Descriptor instead.
+func (*LogoutResponse) Descriptor() ([]byte, []int) {
+	return file_auth_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *LogoutResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
 var File_auth_proto protoreflect.FileDescriptor
 
 const file_auth_proto_rawDesc = "" +
@@ -617,9 +841,16 @@ const file_auth_proto_rawDesc = "" +
 	"\n" +
 	"auth.proto\x1a\x1fgoogle/protobuf/timestamp.proto\")\n" +
 	"\x13GoogleSignInRequest\x12\x12\n" +
-	"\x04code\x18\x01 \x01(\tR\x04code\".\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\"\xdd\x01\n" +
 	"\x14GoogleSignInResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\"&\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x14\n" +
+	"\x05login\x18\x02 \x01(\bR\x05login\x12%\n" +
+	"\vaccessToken\x18\x03 \x01(\tH\x00R\vaccessToken\x88\x01\x01\x12'\n" +
+	"\frefreshToken\x18\x04 \x01(\tH\x01R\frefreshToken\x88\x01\x01\x12\x1b\n" +
+	"\x06userID\x18\x05 \x01(\tH\x02R\x06userID\x88\x01\x01B\x0e\n" +
+	"\f_accessTokenB\x0f\n" +
+	"\r_refreshTokenB\t\n" +
+	"\a_userID\"&\n" +
 	"\x0eSendOTPRequest\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\"Y\n" +
 	"\x0fSendOTPResponse\x12\x16\n" +
@@ -662,12 +893,24 @@ const file_auth_proto_rawDesc = "" +
 	"\x06gender\x18\x06 \x01(\tR\x06gender\x12&\n" +
 	"\x0eprofilePicture\x18\a \x01(\tR\x0eprofilePicture\x12\x16\n" +
 	"\x06banner\x18\b \x01(\tR\x06banner\x12,\n" +
-	"\x03dob\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x03dob2\xf1\x01\n" +
+	"\x03dob\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x03dob\"4\n" +
+	"\x0eRefreshRequest\x12\"\n" +
+	"\frefreshToken\x18\x01 \x01(\tR\frefreshToken\"o\n" +
+	"\x0fRefreshResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12 \n" +
+	"\vaccessToken\x18\x02 \x01(\tR\vaccessToken\x12\"\n" +
+	"\frefreshToken\x18\x03 \x01(\tR\frefreshToken\"3\n" +
+	"\rLogoutRequest\x12\"\n" +
+	"\frefreshToken\x18\x01 \x01(\tR\frefreshToken\"(\n" +
+	"\x0eLogoutResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status2\xce\x02\n" +
 	"\vAuthService\x12=\n" +
 	"\fRegisterUser\x12\x14.RegisterUserRequest\x1a\x15.RegisterUserResponse\"\x00\x124\n" +
 	"\tLoginUser\x12\x11.LoginUserRequest\x1a\x12.LoginUserResponse\"\x00\x12.\n" +
 	"\aSendOTP\x12\x0f.SendOTPRequest\x1a\x10.SendOTPResponse\"\x00\x12=\n" +
-	"\fGoogleSignIn\x12\x14.GoogleSignInRequest\x1a\x15.GoogleSignInResponse\"\x00B\aZ\x05/authb\x06proto3"
+	"\fGoogleSignIn\x12\x14.GoogleSignInRequest\x1a\x15.GoogleSignInResponse\"\x00\x12.\n" +
+	"\aRefresh\x12\x0f.RefreshRequest\x1a\x10.RefreshResponse\"\x00\x12+\n" +
+	"\x06Logout\x12\x0e.LogoutRequest\x1a\x0f.LogoutResponse\"\x00B\aZ\x05/authb\x06proto3"
 
 var (
 	file_auth_proto_rawDescOnce sync.Once
@@ -681,7 +924,7 @@ func file_auth_proto_rawDescGZIP() []byte {
 	return file_auth_proto_rawDescData
 }
 
-var file_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_auth_proto_goTypes = []any{
 	(*GoogleSignInRequest)(nil),   // 0: GoogleSignInRequest
 	(*GoogleSignInResponse)(nil),  // 1: GoogleSignInResponse
@@ -692,25 +935,33 @@ var file_auth_proto_goTypes = []any{
 	(*LoginUserRequest)(nil),      // 6: LoginUserRequest
 	(*LoginUserResponse)(nil),     // 7: LoginUserResponse
 	(*AuthUser)(nil),              // 8: AuthUser
-	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
+	(*RefreshRequest)(nil),        // 9: RefreshRequest
+	(*RefreshResponse)(nil),       // 10: RefreshResponse
+	(*LogoutRequest)(nil),         // 11: LogoutRequest
+	(*LogoutResponse)(nil),        // 12: LogoutResponse
+	(*timestamppb.Timestamp)(nil), // 13: google.protobuf.Timestamp
 }
 var file_auth_proto_depIdxs = []int32{
-	9, // 0: SendOTPResponse.time:type_name -> google.protobuf.Timestamp
-	9, // 1: RegisterUserRequest.dob:type_name -> google.protobuf.Timestamp
-	9, // 2: AuthUser.dob:type_name -> google.protobuf.Timestamp
-	4, // 3: AuthService.RegisterUser:input_type -> RegisterUserRequest
-	6, // 4: AuthService.LoginUser:input_type -> LoginUserRequest
-	2, // 5: AuthService.SendOTP:input_type -> SendOTPRequest
-	0, // 6: AuthService.GoogleSignIn:input_type -> GoogleSignInRequest
-	5, // 7: AuthService.RegisterUser:output_type -> RegisterUserResponse
-	7, // 8: AuthService.LoginUser:output_type -> LoginUserResponse
-	3, // 9: AuthService.SendOTP:output_type -> SendOTPResponse
-	1, // 10: AuthService.GoogleSignIn:output_type -> GoogleSignInResponse
-	7, // [7:11] is the sub-list for method output_type
-	3, // [3:7] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	13, // 0: SendOTPResponse.time:type_name -> google.protobuf.Timestamp
+	13, // 1: RegisterUserRequest.dob:type_name -> google.protobuf.Timestamp
+	13, // 2: AuthUser.dob:type_name -> google.protobuf.Timestamp
+	4,  // 3: AuthService.RegisterUser:input_type -> RegisterUserRequest
+	6,  // 4: AuthService.LoginUser:input_type -> LoginUserRequest
+	2,  // 5: AuthService.SendOTP:input_type -> SendOTPRequest
+	0,  // 6: AuthService.GoogleSignIn:input_type -> GoogleSignInRequest
+	9,  // 7: AuthService.Refresh:input_type -> RefreshRequest
+	11, // 8: AuthService.Logout:input_type -> LogoutRequest
+	5,  // 9: AuthService.RegisterUser:output_type -> RegisterUserResponse
+	7,  // 10: AuthService.LoginUser:output_type -> LoginUserResponse
+	3,  // 11: AuthService.SendOTP:output_type -> SendOTPResponse
+	1,  // 12: AuthService.GoogleSignIn:output_type -> GoogleSignInResponse
+	10, // 13: AuthService.Refresh:output_type -> RefreshResponse
+	12, // 14: AuthService.Logout:output_type -> LogoutResponse
+	9,  // [9:15] is the sub-list for method output_type
+	3,  // [3:9] is the sub-list for method input_type
+	3,  // [3:3] is the sub-list for extension type_name
+	3,  // [3:3] is the sub-list for extension extendee
+	0,  // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_auth_proto_init() }
@@ -718,6 +969,7 @@ func file_auth_proto_init() {
 	if File_auth_proto != nil {
 		return
 	}
+	file_auth_proto_msgTypes[1].OneofWrappers = []any{}
 	file_auth_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -725,7 +977,7 @@ func file_auth_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_auth_proto_rawDesc), len(file_auth_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

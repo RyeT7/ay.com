@@ -1,5 +1,10 @@
 <script lang="ts">
     import { onMount } from "svelte";
+    import { accessToken } from "../../lib/Memory";
+  import FinishGoogleLogin from "./FinishGoogleLogin.svelte";
+
+    let login: boolean = true;
+    let userId: string | null = null;
 
     onMount(async () => {
         const urlParams = new URLSearchParams(window.location.search);
@@ -14,9 +19,18 @@
         });
 
         const data = await res.json();
-        if (data.status === "success") {
-            localStorage.setItem("token", data.token);
-            window.location.href = "/";
+        if (data && data.data) {
+            login = true;
+            userId = data.data.userID;
+        } else if(data && data.access_token) {
+            login = false;
+            userId = null;
+            accessToken.set(data.access_token);
+            window.location.href = "/home";
         }
     });
 </script>
+
+{#if login === true && userId !== null}
+    <FinishGoogleLogin userId={userId as string} />
+{/if}

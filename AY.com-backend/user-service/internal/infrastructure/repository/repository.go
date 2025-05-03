@@ -3,6 +3,7 @@ package repository
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"time"
@@ -10,6 +11,8 @@ import (
 	"github.com/RyeT7/WEB-RU-242/internal/domain/entities"
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"gorm.io/gorm"
 )
 
@@ -106,7 +109,9 @@ func (r *UserRepository) GetUserByGoogleID(googleId string) (*entities.User, err
 	var user entities.User
 
 	result := r.Database.First(&user).Where("google_id = ?", googleId)
-	if result.Error != nil {
+	if errors.Is(result.Error, gorm.ErrRecordNotFound) {
+		return nil, status.Error(codes.NotFound, "user not found")
+	} else if result.Error != nil {
 		return nil, result.Error
 	}
 
@@ -147,6 +152,15 @@ func (r *UserRepository) AddUserSecurity(userId uuid.UUID, questionID int, answe
 	}
 
 	result := r.Database.Create(&userSecurity)
+	if result.Error != nil {
+		return result.Error
+	}
+
+	return nil
+}
+
+func (r *UserRepository) UpdateUser(userId uuid.UUID, updated entities.User) error {
+	result := r.Database.Model(&entities.User{}).Where("user_id = ?", userId).Updates(updated)
 	if result.Error != nil {
 		return result.Error
 	}

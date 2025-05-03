@@ -2,7 +2,9 @@ package handler
 
 import (
 	"context"
+	"log"
 	"net/http"
+	"time"
 
 	"github.com/RyeT7/WEB-RU-242/clients"
 	"github.com/RyeT7/WEB-RU-242/entities"
@@ -126,6 +128,44 @@ func (h *UserHandler) GetSecurityQuestions(c *gin.Context) {
 	resp, err := h.client.GetSecurityQuestions(context.Background(), req)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *UserHandler) UpdateGoogleUser(c *gin.Context) {
+	var req entities.UpdateGoogleUserRequest
+
+	err := c.ShouldBindBodyWithJSON(&req)
+	if err != nil {
+		log.Print(err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
+		return
+	}
+
+	dob, err := time.Parse("2006-1-2", req.Dob)
+	if err != nil {
+		log.Print(err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid date format"})
+		return
+	}
+
+	reqp := &user.UpdateUserGoogleRequest{
+		UserID:            req.UserID.String(),
+		Username:          req.Username,
+		Gender:            req.Gender,
+		Banner:            req.Banner,
+		BannerContentType: req.BannerContentType,
+		Dob:               timestamppb.New(dob),
+		SecurityQuestion:  req.SecurityQuestion,
+		SecurityAnswer:    req.SecurityAnswer,
+	}
+
+	resp, err := h.client.UpdateGoogleUser(context.Background(), reqp)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service failure"})
 		return
 	}
 

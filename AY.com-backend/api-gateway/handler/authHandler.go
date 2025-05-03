@@ -57,6 +57,7 @@ func (h *AuthHandler) RegisterUser(c *gin.Context) {
 
 	resp, err := h.client.RegisterUser(context.Background(), reqP)
 	if err != nil {
+		log.Panic(err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "auth service error"})
 		return
 	}
@@ -85,7 +86,8 @@ func (h *AuthHandler) LoginUser(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{"data": resp})
+	c.SetCookie("refresh_token", resp.RefreshToken, 14*24*3600, "/", "localhost", true, true)
+	c.JSON(http.StatusOK, gin.H{"access_token": resp.AccessToken})
 }
 
 func (h *AuthHandler) SendOTP(c *gin.Context) {
@@ -93,6 +95,7 @@ func (h *AuthHandler) SendOTP(c *gin.Context) {
 
 	err := c.ShouldBindBodyWithJSON(&req)
 	if err != nil {
+		log.Panic(err)
 		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
 		return
 	}
@@ -103,7 +106,7 @@ func (h *AuthHandler) SendOTP(c *gin.Context) {
 
 	resp, err := h.client.SendOTP(context.Background(), reqP)
 	if err != nil {
-		log.Print(err)
+		log.Panic(err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "auth service error"})
 		return
 	}
@@ -116,7 +119,6 @@ func (h *AuthHandler) GoogleSignIn(c *gin.Context) {
 	err := c.ShouldBindBodyWithJSON(&code)
 	if err != nil {
 		log.Panic(err)
-		log.Print(c.Request.Body)
 		c.JSON(http.StatusBadRequest, gin.H{"error": "code unavailable, invalid request"})
 		return
 	}
@@ -132,5 +134,57 @@ func (h *AuthHandler) GoogleSignIn(c *gin.Context) {
 		return
 	}
 
+	if resp.AccessToken != nil && resp.RefreshToken != nil {
+		c.JSON(http.StatusOK, gin.H{"access_token": &resp.AccessToken})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *AuthHandler) Refresh(c *gin.Context) {
+	cookie, err := c.Cookie("refresh_token")
+
+	if err != nil || cookie == "" {
+		log.Print("token does not exist")
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "requires a refresh token"})
+		c.Abort()
+		return
+	}
+
+	reqP := &auth.RefreshRequest{
+		RefreshToken: cookie,
+	}
+
+	resp, err := h.client.Refresh(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "auth service error, can not refresh token"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"access_token": resp.AccessToken})
+}
+
+func (h *AuthHandler) Logout(c *gin.Context) {
+	cookie, err := c.Cookie("refresh_token")
+	if err != nil || cookie == "" {
+		log.Print("token does not exist")
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "refresh token is required for this process"})
+		c.Abort()
+		return
+	}
+
+	reqP := &auth.LogoutRequest{
+		RefreshToken: cookie,
+	}
+
+	resp, err := h.client.Logout(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		return
+	}
+
+	c.SetCookie("refresh_token", "", -1, "/", "localhost", true, true)
 	c.JSON(http.StatusOK, gin.H{"data": resp})
 }

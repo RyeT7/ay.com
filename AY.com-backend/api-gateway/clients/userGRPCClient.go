@@ -56,3 +56,7 @@ func (c *UserServiceClient) CheckUsername(ctx context.Context, req *user.CheckUs
 func (c *UserServiceClient) GetSecurityQuestions(ctx context.Context, req *user.Empty) (*user.GetSecurityQuestionsResponse, error) {
 	return c.client.GetSecurityQuestions(ctx, req)
 }
+
+func (c *UserServiceClient) UpdateGoogleUser(ctx context.Context, req *user.UpdateUserGoogleRequest) (*user.UpdateUserGoogleResponse, error) {
+	return c.client.UpdateUserGoogle(ctx, req)
+}

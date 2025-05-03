@@ -13,6 +13,7 @@ service UserService {
     rpc CheckEmail(CheckEmailRequest) returns (CheckEmailResponse) {}
     rpc CheckUsername(CheckUsernameRequest) returns (CheckUsernameResponse) {}
     rpc GetSecurityQuestions(Empty) returns (GetSecurityQuestionsResponse) {}
+    rpc UpdateUserGoogle(UpdateUserGoogleRequest) returns (UpdateUserGoogleResponse) {}
 }
 
 message User {
@@ -108,4 +109,19 @@ message Empty {}
 message GetSecurityQuestionsResponse {
     bool status = 1;
     repeated string questions = 2;
+}
+
+message UpdateUserGoogleRequest {
+    string userID = 1;
+    string username = 2;
+    string gender = 3;
+    optional bytes banner = 4;
+    optional string bannerContentType = 5;
+    google.protobuf.Timestamp dob = 6;
+    string securityQuestion = 7;
+    string securityAnswer = 8;
+}
+
+message UpdateUserGoogleResponse {
+    bool status = 1;
 }

@@ -69,5 +69,18 @@ type GoogleSignInRequest struct {
 }
 
 type GoogleSignInResponse struct {
-	Status bool `json:"status" binding:"required"`
+	Status       bool    `json:"status" binding:"required"`
+	Login        bool    `json:"login" binding:"required"`
+	AccessToken  *string `json:"access_token" binding:"required"`
+	RefreshToken *string `json:"refresh_token" binding:"required"`
+}
+
+type RefreshRequest struct {
+	RefreshToken string `json:"refresh_token" binding:"required"`
+}
+
+type RefreshResponse struct {
+	Status       bool   `json:"status" binding:"required"`
+	AccessToken  string `json:"access_token" binding:"required"`
+	RefreshToken string `json:"refresh_token" binding:"required"`
 }

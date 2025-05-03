@@ -52,3 +52,11 @@ func (c *AuthServiceClient) SendOTP(ctx context.Context, req *auth.SendOTPReques
 func (c *AuthServiceClient) GoogleSignIn(ctx context.Context, req *auth.GoogleSignInRequest) (*auth.GoogleSignInResponse, error) {
 	return c.client.GoogleSignIn(ctx, req)
 }
+
+func (c *AuthServiceClient) Refresh(ctx context.Context, req *auth.RefreshRequest) (*auth.RefreshResponse, error) {
+	return c.client.Refresh(ctx, req)
+}
+
+func (c *AuthServiceClient) Logout(ctx context.Context, req *auth.LogoutRequest) (*auth.LogoutResponse, error) {
+	return c.client.Logout(ctx, req)
+}

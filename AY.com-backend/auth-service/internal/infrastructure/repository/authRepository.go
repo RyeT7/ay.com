@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/RyeT7/WEB-RU-242/internal/domain/entities"
+	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/jwtutil"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -74,4 +75,55 @@ func (r *AuthRepository) GetOTP(ctx context.Context, email string) (*entities.OT
 	}
 
 	return nil, err
+}
+
+func (r *AuthRepository) SaveRefreshToken(ctx context.Context, userId string, token string) error {
+	key := fmt.Sprintf("refreshToken$%s", userId)
+
+	rt, err := r.redis.Get(ctx, key).Result()
+	if err == nil {
+		var temp string
+		err = json.Unmarshal([]byte(rt), &temp)
+		if err != nil {
+			return err
+		} else {
+			_, err = r.redis.Del(ctx, key).Result()
+			if err != nil {
+				return err
+			}
+		}
+	}
+
+	_, err = r.redis.Set(ctx, key, token, jwtutil.RefreshTokenExpireDuration).Result()
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (r *AuthRepository) GetRefreshToken(ctx context.Context, userId string) (*string, error) {
+	key := fmt.Sprintf("refreshToken$%s", userId)
+
+	rt, err := r.redis.Get(ctx, key).Result()
+	if err == nil {
+		var temp string
+		err = json.Unmarshal([]byte(rt), &temp)
+		if err == nil {
+			return &temp, nil
+		}
+	}
+
+	return nil, err
+}
+
+func (r *AuthRepository) DeleteRefreshToken(ctx context.Context, userId string) error {
+	key := fmt.Sprintf("refreshToken$%s", userId)
+
+	_, err := r.redis.Del(ctx, key).Result()
+	if err != nil {
+		return err
+	}
+
+	return nil
 }
