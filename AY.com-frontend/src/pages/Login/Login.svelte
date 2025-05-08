@@ -31,14 +31,13 @@
         });
 
         const data = await response.json();
-        if (data && data.access_token) {
+        if (response.ok && data && data.access_token) {
             error = true;
             accessToken.set(data.access_token);
+            window.location.href = "/home";
         } else {
             error = false;
         }
-
-        window.location.href = "/home";
     };
 </script>
 

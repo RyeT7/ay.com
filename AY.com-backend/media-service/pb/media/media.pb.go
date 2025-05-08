@@ -21,58 +21,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type MediaType int32
-
-const (
-	MediaType_MEDIA_TYPE_OTHERS MediaType = 0
-	MediaType_MEDIA_TYPE_IMAGE  MediaType = 1
-	MediaType_MEDIA_TYPE_VIDEO  MediaType = 2
-	MediaType_MEDIA_TYPE_AUDIO  MediaType = 3
-)
-
-// Enum value maps for MediaType.
-var (
-	MediaType_name = map[int32]string{
-		0: "MEDIA_TYPE_OTHERS",
-		1: "MEDIA_TYPE_IMAGE",
-		2: "MEDIA_TYPE_VIDEO",
-		3: "MEDIA_TYPE_AUDIO",
-	}
-	MediaType_value = map[string]int32{
-		"MEDIA_TYPE_OTHERS": 0,
-		"MEDIA_TYPE_IMAGE":  1,
-		"MEDIA_TYPE_VIDEO":  2,
-		"MEDIA_TYPE_AUDIO":  3,
-	}
-)
-
-func (x MediaType) Enum() *MediaType {
-	p := new(MediaType)
-	*p = x
-	return p
-}
-
-func (x MediaType) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (MediaType) Descriptor() protoreflect.EnumDescriptor {
-	return file_media_proto_enumTypes[0].Descriptor()
-}
-
-func (MediaType) Type() protoreflect.EnumType {
-	return &file_media_proto_enumTypes[0]
-}
-
-func (x MediaType) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use MediaType.Descriptor instead.
-func (MediaType) EnumDescriptor() ([]byte, []int) {
-	return file_media_proto_rawDescGZIP(), []int{0}
-}
-
 type UploadProfilePictureRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserID        string                 `protobuf:"bytes,1,opt,name=userID,proto3" json:"userID,omitempty"`
@@ -300,9 +248,10 @@ func (x *UploadBannerResponse) GetImageURL() string {
 type UploadTweetMediaRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserID        string                 `protobuf:"bytes,1,opt,name=userID,proto3" json:"userID,omitempty"`
-	Media         []byte                 `protobuf:"bytes,2,opt,name=media,proto3" json:"media,omitempty"`
-	ContentType   string                 `protobuf:"bytes,3,opt,name=contentType,proto3" json:"contentType,omitempty"`
-	MediaType     MediaType              `protobuf:"varint,4,opt,name=mediaType,proto3,enum=MediaType" json:"mediaType,omitempty"`
+	TweetID       string                 `protobuf:"bytes,2,opt,name=tweetID,proto3" json:"tweetID,omitempty"`
+	Index         int64                  `protobuf:"varint,3,opt,name=index,proto3" json:"index,omitempty"`
+	Media         []byte                 `protobuf:"bytes,4,opt,name=media,proto3" json:"media,omitempty"`
+	ContentType   string                 `protobuf:"bytes,5,opt,name=contentType,proto3" json:"contentType,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -344,6 +293,20 @@ func (x *UploadTweetMediaRequest) GetUserID() string {
 	return ""
 }
 
+func (x *UploadTweetMediaRequest) GetTweetID() string {
+	if x != nil {
+		return x.TweetID
+	}
+	return ""
+}
+
+func (x *UploadTweetMediaRequest) GetIndex() int64 {
+	if x != nil {
+		return x.Index
+	}
+	return 0
+}
+
 func (x *UploadTweetMediaRequest) GetMedia() []byte {
 	if x != nil {
 		return x.Media
@@ -356,13 +319,6 @@ func (x *UploadTweetMediaRequest) GetContentType() string {
 		return x.ContentType
 	}
 	return ""
-}
-
-func (x *UploadTweetMediaRequest) GetMediaType() MediaType {
-	if x != nil {
-		return x.MediaType
-	}
-	return MediaType_MEDIA_TYPE_OTHERS
 }
 
 type UploadTweetMediaResponse struct {
@@ -435,21 +391,16 @@ const file_media_proto_rawDesc = "" +
 	"\vcontentType\x18\x03 \x01(\tR\vcontentType\"J\n" +
 	"\x14UploadBannerResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1a\n" +
-	"\bimageURL\x18\x02 \x01(\tR\bimageURL\"\x93\x01\n" +
+	"\bimageURL\x18\x02 \x01(\tR\bimageURL\"\x99\x01\n" +
 	"\x17UploadTweetMediaRequest\x12\x16\n" +
-	"\x06userID\x18\x01 \x01(\tR\x06userID\x12\x14\n" +
-	"\x05media\x18\x02 \x01(\fR\x05media\x12 \n" +
-	"\vcontentType\x18\x03 \x01(\tR\vcontentType\x12(\n" +
-	"\tmediaType\x18\x04 \x01(\x0e2\n" +
-	".MediaTypeR\tmediaType\"N\n" +
+	"\x06userID\x18\x01 \x01(\tR\x06userID\x12\x18\n" +
+	"\atweetID\x18\x02 \x01(\tR\atweetID\x12\x14\n" +
+	"\x05index\x18\x03 \x01(\x03R\x05index\x12\x14\n" +
+	"\x05media\x18\x04 \x01(\fR\x05media\x12 \n" +
+	"\vcontentType\x18\x05 \x01(\tR\vcontentType\"N\n" +
 	"\x18UploadTweetMediaResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1a\n" +
-	"\bmediaURL\x18\x02 \x01(\tR\bmediaURL*d\n" +
-	"\tMediaType\x12\x15\n" +
-	"\x11MEDIA_TYPE_OTHERS\x10\x00\x12\x14\n" +
-	"\x10MEDIA_TYPE_IMAGE\x10\x01\x12\x14\n" +
-	"\x10MEDIA_TYPE_VIDEO\x10\x02\x12\x14\n" +
-	"\x10MEDIA_TYPE_AUDIO\x10\x032\xef\x01\n" +
+	"\bmediaURL\x18\x02 \x01(\tR\bmediaURL2\xef\x01\n" +
 	"\fMediaService\x12U\n" +
 	"\x14UploadProfilePicture\x12\x1c.UploadProfilePictureRequest\x1a\x1d.UploadProfilePictureResponse\"\x00\x12=\n" +
 	"\fUploadBanner\x12\x14.UploadBannerRequest\x1a\x15.UploadBannerResponse\"\x00\x12I\n" +
@@ -467,30 +418,27 @@ func file_media_proto_rawDescGZIP() []byte {
 	return file_media_proto_rawDescData
 }
 
-var file_media_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_media_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_media_proto_goTypes = []any{
-	(MediaType)(0),                       // 0: MediaType
-	(*UploadProfilePictureRequest)(nil),  // 1: UploadProfilePictureRequest
-	(*UploadProfilePictureResponse)(nil), // 2: UploadProfilePictureResponse
-	(*UploadBannerRequest)(nil),          // 3: UploadBannerRequest
-	(*UploadBannerResponse)(nil),         // 4: UploadBannerResponse
-	(*UploadTweetMediaRequest)(nil),      // 5: UploadTweetMediaRequest
-	(*UploadTweetMediaResponse)(nil),     // 6: UploadTweetMediaResponse
+	(*UploadProfilePictureRequest)(nil),  // 0: UploadProfilePictureRequest
+	(*UploadProfilePictureResponse)(nil), // 1: UploadProfilePictureResponse
+	(*UploadBannerRequest)(nil),          // 2: UploadBannerRequest
+	(*UploadBannerResponse)(nil),         // 3: UploadBannerResponse
+	(*UploadTweetMediaRequest)(nil),      // 4: UploadTweetMediaRequest
+	(*UploadTweetMediaResponse)(nil),     // 5: UploadTweetMediaResponse
 }
 var file_media_proto_depIdxs = []int32{
-	0, // 0: UploadTweetMediaRequest.mediaType:type_name -> MediaType
-	1, // 1: MediaService.UploadProfilePicture:input_type -> UploadProfilePictureRequest
-	3, // 2: MediaService.UploadBanner:input_type -> UploadBannerRequest
-	5, // 3: MediaService.UploadTweetMedia:input_type -> UploadTweetMediaRequest
-	2, // 4: MediaService.UploadProfilePicture:output_type -> UploadProfilePictureResponse
-	4, // 5: MediaService.UploadBanner:output_type -> UploadBannerResponse
-	6, // 6: MediaService.UploadTweetMedia:output_type -> UploadTweetMediaResponse
-	4, // [4:7] is the sub-list for method output_type
-	1, // [1:4] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	0, // 0: MediaService.UploadProfilePicture:input_type -> UploadProfilePictureRequest
+	2, // 1: MediaService.UploadBanner:input_type -> UploadBannerRequest
+	4, // 2: MediaService.UploadTweetMedia:input_type -> UploadTweetMediaRequest
+	1, // 3: MediaService.UploadProfilePicture:output_type -> UploadProfilePictureResponse
+	3, // 4: MediaService.UploadBanner:output_type -> UploadBannerResponse
+	5, // 5: MediaService.UploadTweetMedia:output_type -> UploadTweetMediaResponse
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_media_proto_init() }
@@ -503,14 +451,13 @@ func file_media_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_media_proto_rawDesc), len(file_media_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      0,
 			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_media_proto_goTypes,
 		DependencyIndexes: file_media_proto_depIdxs,
-		EnumInfos:         file_media_proto_enumTypes,
 		MessageInfos:      file_media_proto_msgTypes,
 	}.Build()
 	File_media_proto = out.File

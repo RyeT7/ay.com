@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import RegisterImageUploader from "../../lib/RegisterImageUploader.svelte";
+    import RegisterImageUploader from "../Register/RegisterImageUploader.svelte";
 
     export let userId: string;
 
@@ -19,6 +19,8 @@
     let selectedQuestion: string | null = null;
     let answer: string | null = null;
 
+    let profilePicture: number[] | null = null;
+    let profilePictureContentType: string | null = null;
     let banner: number[] | null = null;
     let bannerContentType: string | null = null;
 
@@ -65,6 +67,8 @@
         const data = await res.json();
         if(res.ok && data && data.data && data.data.available === false) {
             invalidInputs.username = false;
+        } else {
+            invalidInputs.username = true;
         }
     };
 
@@ -105,12 +109,15 @@
                 "userid": userId,
                 "username": username,
                 "gender": gender,
+                "profile_picture": profilePicture,
+                "profile_picture_content_type": profilePictureContentType,
                 "banner": banner,
                 "banner_content_type": bannerContentType,
                 "dob": `${dobyear}-${dobmonth}-${dobday}`,
                 "security_question": selectedQuestion,
                 "security_answer": answer,
             }),
+            credentials: "include",
         });
 
         if(res.ok) {
@@ -150,6 +157,18 @@
                     <input type="radio" name="gender" id="gender-male" value="male" required bind:group={gender}><p class="gender-label">Male</p>
                     <input type="radio" name="gender" id="gender-female" value="female" required bind:group={gender}><p class="gender-label">Female</p>
                 </div>
+            </div>
+            <div class="register-input">
+                <label class="register-label" for="profile-picture">Profile Picture</label>
+                <RegisterImageUploader
+                    uploadType="profile"
+                    originalFile={profilePicture}
+                    originalFileType={profilePictureContentType}
+                    onFileSelected={(imageBytes: number[], imageType: string) => {
+                            profilePicture = imageBytes;
+                            profilePictureContentType = imageType;
+                        }}
+                />
             </div>
             <div class="register-input">
                 <label class="register-label" for="banner">Banner</label>

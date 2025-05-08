@@ -11,6 +11,16 @@ service AuthService {
     rpc GoogleSignIn(GoogleSignInRequest) returns (GoogleSignInResponse) {}
     rpc Refresh(RefreshRequest) returns (RefreshResponse) {}
     rpc Logout(LogoutRequest) returns (LogoutResponse) {}
+    rpc AccessTokenToUserId(AccessTokenToUserIdRequest) returns (AccessTokenToUserIdResponse) {}
+}
+
+message AccessTokenToUserIdRequest {
+    string accessToken = 1;
+}
+
+message AccessTokenToUserIdResponse {
+    bool status = 1;
+    string userId = 2;
 }
 
 message GoogleSignInRequest {
@@ -20,8 +30,8 @@ message GoogleSignInRequest {
 message GoogleSignInResponse {
     bool status = 1;
     bool login = 2;
-    optional string accessToken = 3;
-    optional string refreshToken = 4;
+    string accessToken = 3;
+    string refreshToken = 4;
     optional string userID = 5;
 }
 

@@ -21,14 +21,19 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	tweetClient, err := clients.NewTweetServiceClient()
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	port, err := util.Getenv("HTTP_PORT")
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	userHandler := handler.NewUserHandler(userClient)
+	userHandler := handler.NewUserHandler(userClient, authClient)
 	authHandler := handler.NewAuthHandler(authClient)
+	tweetHandler := handler.NewTweetHandler(tweetClient, authClient)
 
 	r := gin.Default()
 
@@ -39,7 +44,7 @@ func main() {
 		AllowCredentials: true,
 	}))
 
-	router.InitRouter(r, &userHandler, &authHandler)
+	router.InitRouter(r, &userHandler, &authHandler, &tweetHandler)
 
 	err = r.Run(fmt.Sprintf(":%s", port))
 

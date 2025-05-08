@@ -1,0 +1,287 @@
+package repository
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log"
+	"time"
+
+	"github.com/RyeT7/WEB-RU-242/tweet-service/internal/domain/entities"
+	"github.com/google/uuid"
+	"github.com/lib/pq"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+	"gorm.io/gorm"
+)
+
+type TweetRepository struct {
+	Database *gorm.DB
+}
+
+func NewTweetRepository(db *gorm.DB) *TweetRepository {
+	return &TweetRepository{
+		Database: db,
+	}
+}
+
+func (r *TweetRepository) GetTweets(ctx context.Context, category []string, communityId string, repliedTo *uuid.UUID, cursor *time.Time, limit int, userId *string) ([]entities.FullTweet, error) {
+	var tweets []entities.Tweet
+
+	tx := r.Database
+
+	if len(category) > 0 {
+		tx = tx.Where("category @> ?", pq.Array(category))
+	} else {
+		tx = tx.Where("category = '{}' OR category IS NULL")
+	}
+
+	if len(communityId) > 0 {
+		tx = tx.Where("community = ?", communityId)
+	} else {
+		tx = tx.Where("community = '' OR community IS NULL")
+	}
+
+	if repliedTo != nil {
+		tx = tx.Where("replied_to = ?", repliedTo)
+	} else {
+		tx = tx.Where("replied_to = '' OR replied_to IS NULL")
+	}
+
+	if cursor != nil {
+		tx = tx.Where("created_at < ?", cursor)
+	}
+
+	if userId != nil {
+		tx = tx.Where("user_id = ?", userId)
+	}
+
+	tx = tx.Order("created_at DESC").Limit(limit)
+
+	err := tx.Find(&tweets).Error
+	if err != nil {
+		log.Print(err)
+		return nil, err
+	}
+
+	fullTweets := make([]entities.FullTweet, 0)
+	for _, tweet := range tweets {
+		log.Print(tweet)
+
+		fullTweet := &entities.FullTweet{
+			Tweet: tweet,
+		}
+
+		if tweet.TweetType == "message" {
+			var tweetMessage entities.TweetMessage
+			err = r.Database.Model(&entities.TweetMessage{}).Where("tweet_id = ?", tweet.TweetID).First(&tweetMessage).Error
+			if err == nil {
+				fullTweet.TweetMessage = &tweetMessage
+			} else {
+				log.Printf("%v does not exist", tweet.TweetID)
+			}
+		} else if tweet.TweetType == "poll" {
+			var tweetPoll entities.TweetPoll
+			err = r.Database.Model(&entities.TweetPoll{}).Where("tweet_id = ?", tweet.TweetID).First(&tweetPoll).Error
+			if err == nil {
+				fullTweet.TweetPoll = &tweetPoll
+			} else {
+				log.Printf("%v does not exist", tweet.TweetID)
+			}
+		} else if tweet.TweetType == "retweet" {
+			var retweet entities.Retweet
+			err = r.Database.Model(&entities.Retweet{}).Where("tweet_id = ?", tweet.TweetID).First(&retweet).Error
+			if err == nil {
+				fullTweet.Retweet = &retweet
+			} else {
+				log.Printf("%v does not exist", tweet.TweetID)
+			}
+		} else {
+			continue
+		}
+
+		fullTweets = append(fullTweets, *fullTweet)
+	}
+
+	log.Print(fullTweets)
+
+	return fullTweets, nil
+}
+
+func (r *TweetRepository) CreateTweet(ctx context.Context, tweet entities.FullTweet) error {
+	tx := r.Database.WithContext(ctx).Begin()
+
+	err := tx.Create(&tweet.Tweet).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	if tweet.TweetMessage != nil {
+		tweet.TweetMessage.TweetID = tweet.Tweet.TweetID
+		err = tx.Create(&tweet.TweetMessage).Error
+		if err != nil {
+			tx.Rollback()
+			return err
+		}
+	} else if tweet.TweetPoll != nil {
+		tweet.TweetPoll.TweetID = tweet.Tweet.TweetID
+		err = tx.Create(&tweet.TweetPoll).Error
+		if err != nil {
+			tx.Rollback()
+			return err
+		}
+	} else if tweet.Retweet != nil {
+		tweet.Retweet.TweetID = tweet.Tweet.TweetID
+		err = tx.Create(&tweet.Retweet).Error
+		if err != nil {
+			tx.Rollback()
+			return err
+		}
+	} else {
+		tx.Rollback()
+		return status.Error(codes.Canceled, "request invalid")
+	}
+
+	err = tx.Commit().Error
+	if err != nil {
+		return status.Error(codes.Aborted, fmt.Sprintf("tweet insertion failed: %v", err))
+	}
+
+	return nil
+}
+
+func (r *TweetRepository) GetTweetById(ctx context.Context, tweetId uuid.UUID) (*entities.FullTweet, error) {
+	tweet := entities.Tweet{
+		TweetID: tweetId,
+	}
+
+	err := r.Database.First(&tweet).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, status.Error(codes.NotFound, "tweet not found")
+	} else if err != nil {
+		return nil, err
+	}
+
+	fullTweet := &entities.FullTweet{
+		Tweet: tweet,
+	}
+
+	if tweet.TweetType == "message" {
+		var tweetMessage entities.TweetMessage
+		err = r.Database.Where("tweet_id = ?", tweet.TweetID).First(&tweetMessage).Error
+		if err == nil {
+			fullTweet.TweetMessage = &tweetMessage
+		}
+	} else if tweet.TweetType == "poll" {
+		var tweetPoll entities.TweetPoll
+		err = r.Database.Where("tweet_id = ?", tweet.TweetID).First(&tweetPoll).Error
+		if err == nil {
+			fullTweet.TweetPoll = &tweetPoll
+		}
+	} else if tweet.TweetType == "retweet" {
+		var retweet entities.Retweet
+		err = r.Database.Where("tweet_id = ?", tweet.TweetID).First(&retweet).Error
+		if err == nil {
+			fullTweet.Retweet = &retweet
+		}
+	} else {
+		return nil, status.Error(codes.InvalidArgument, "tweet type invalid")
+	}
+
+	return fullTweet, nil
+}
+
+func (r *TweetRepository) Retweet(ctx context.Context, tweetId uuid.UUID, userId uuid.UUID) error {
+	var existingRetweet entities.Retweet
+
+	err := r.Database.Where("tweet_id IN (SELECT tweet_id FROM tweets WHERE user_id = ? AND tweet_type = 'retweet')", userId).Where("reposted_tweet = ?", tweetId).First(&existingRetweet).Error
+
+	if err == nil {
+		var tweet entities.Tweet
+
+		err := r.Database.Unscoped().Where("tweet_id = ?", existingRetweet.TweetID).Where("user_id = ?", userId).First(&tweet).Error
+		if err != nil {
+			return err
+		}
+
+		if tweet.DeletedAt.Time.IsZero() {
+			tx := r.Database.Begin()
+			err = tx.Delete(&tweet).Error
+			if err != nil {
+				tx.Rollback()
+				return err
+			}
+
+			err = tx.Model(&entities.Tweet{}).Where("tweet_id = ?", tweetId).Update("retweet_count", gorm.Expr("retweet_count - 1")).Error
+			if err != nil {
+				tx.Rollback()
+				return err
+			}
+
+			tx.Commit()
+		} else {
+			tx := r.Database.Begin()
+			err = tx.Unscoped().Model(&tweet).Update("DeletedAt", nil).Error
+			if err != nil {
+				tx.Rollback()
+				return err
+			}
+
+			err = tx.Model(&entities.Tweet{}).Where("tweet_id = ?", tweetId).Update("retweet_count", gorm.Expr("retweet_count + 1")).Error
+			if err != nil {
+				tx.Rollback()
+				return err
+			}
+
+			tx.Commit()
+		}
+
+		return nil
+	}
+
+	if !errors.Is(err, gorm.ErrRecordNotFound) {
+		return err
+	}
+
+	repostId := uuid.New()
+
+	retweet := entities.FullTweet{
+		Tweet: entities.Tweet{
+			TweetID:         repostId,
+			UserID:          userId,
+			TweetType:       "retweet",
+			IsAdvertisement: false,
+		},
+		Retweet: &entities.Retweet{
+			TweetID:       repostId,
+			RepostedTweet: tweetId,
+		},
+	}
+
+	tx := r.Database.Begin()
+
+	err = tx.Create(&retweet.Tweet).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	err = tx.Create(&retweet.Retweet).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	err = tx.Model(&entities.Tweet{}).Where("tweet_id = ?", tweetId).Update("retweet_count", gorm.Expr("retweet_count + 1")).Error
+	if err != nil {
+		return err
+	}
+
+	err = tx.Commit().Error
+	if err != nil {
+		return err
+	}
+
+	return nil
+}

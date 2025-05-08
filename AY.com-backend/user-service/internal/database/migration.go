@@ -8,19 +8,19 @@ import (
 )
 
 func Migrate(db *gorm.DB) {
-	err := db.Migrator().DropTable(entities.User{})
-	if err != nil {
-		log.Fatal(err)
-	}
-	err = db.AutoMigrate(&entities.User{})
+	// err := db.Migrator().DropTable(entities.User{})
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
+	err := db.AutoMigrate(&entities.User{})
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	err = db.Migrator().DropTable(entities.SecurityQuestions{})
-	if err != nil {
-		log.Fatal(err)
-	}
+	// err = db.Migrator().DropTable(entities.SecurityQuestions{})
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
 	err = db.AutoMigrate(&entities.SecurityQuestions{})
 	if err != nil {
 		log.Fatal(err)
@@ -36,10 +36,10 @@ func Migrate(db *gorm.DB) {
 		db.FirstOrCreate(&question, entities.SecurityQuestions{QuestionContent: question.QuestionContent})
 	}
 
-	err = db.Migrator().DropTable(entities.UserSecurity{})
-	if err != nil {
-		log.Fatal(err)
-	}
+	// err = db.Migrator().DropTable(entities.UserSecurity{})
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
 	err = db.AutoMigrate(&entities.UserSecurity{})
 	if err != nil {
 		log.Fatal(err)

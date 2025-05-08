@@ -43,11 +43,8 @@ func (r *UserRepository) GetUserById(userId uuid.UUID) (*entities.User, error) {
 		}
 	}
 
-	user := entities.User{
-		UserID: userId,
-	}
-
-	result := r.Database.First(&user)
+	var user entities.User
+	result := r.Database.Where("user_id = ?", userId).First(&user)
 	if result.Error != nil {
 		return nil, result.Error
 	}
@@ -86,7 +83,7 @@ func (r *UserRepository) CreateUser(user entities.User) error {
 func (r *UserRepository) GetUserByEmail(email string) (*entities.User, error) {
 	var user entities.User
 
-	result := r.Database.First(&user).Where("email = ?", email)
+	result := r.Database.Where("email = ?", email).First(&user)
 	if result.Error != nil {
 		return nil, result.Error
 	}
@@ -97,7 +94,7 @@ func (r *UserRepository) GetUserByEmail(email string) (*entities.User, error) {
 func (r *UserRepository) GetUserByUsername(username string) (*entities.User, error) {
 	var user entities.User
 
-	result := r.Database.First(&user).Where("username = ?", username)
+	result := r.Database.Where("username = ?", username).First(&user)
 	if result.Error != nil {
 		return nil, result.Error
 	}
@@ -108,7 +105,7 @@ func (r *UserRepository) GetUserByUsername(username string) (*entities.User, err
 func (r *UserRepository) GetUserByGoogleID(googleId string) (*entities.User, error) {
 	var user entities.User
 
-	result := r.Database.First(&user).Where("google_id = ?", googleId)
+	result := r.Database.Where("google_id = ?", googleId).First(&user)
 	if errors.Is(result.Error, gorm.ErrRecordNotFound) {
 		return nil, status.Error(codes.NotFound, "user not found")
 	} else if result.Error != nil {
@@ -165,5 +162,18 @@ func (r *UserRepository) UpdateUser(userId uuid.UUID, updated entities.User) err
 		return result.Error
 	}
 
-	return nil
+	var user entities.User
+	if err := r.Database.First(&user, "user_id = ?", userId).Error; err != nil {
+		return err
+	}
+
+	ctx := context.Background()
+	key := fmt.Sprintf("user:%s", user.UserID.String())
+
+	data, err := json.Marshal(user)
+	if err != nil {
+		return err
+	}
+
+	return r.redis.Set(ctx, key, data, time.Hour).Err()
 }

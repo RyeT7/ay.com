@@ -4,22 +4,26 @@ import (
 	"context"
 	"log"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/RyeT7/WEB-RU-242/clients"
 	"github.com/RyeT7/WEB-RU-242/entities"
+	"github.com/RyeT7/WEB-RU-242/pb/auth"
 	"github.com/RyeT7/WEB-RU-242/pb/user"
 	"github.com/gin-gonic/gin"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 type UserHandler struct {
-	client *clients.UserServiceClient
+	client     *clients.UserServiceClient
+	authClient *clients.AuthServiceClient
 }
 
-func NewUserHandler(client *clients.UserServiceClient) UserHandler {
+func NewUserHandler(client *clients.UserServiceClient, authClient *clients.AuthServiceClient) UserHandler {
 	return UserHandler{
-		client: client,
+		client:     client,
+		authClient: authClient,
 	}
 }
 
@@ -56,16 +60,31 @@ func (h *UserHandler) CreateUser(c *gin.Context) {
 }
 
 func (h *UserHandler) GetUser(c *gin.Context) {
-	var req entities.GetUserRequest
+	authHeader := c.GetHeader("Authorization")
+	if authHeader == "" {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
+		return
+	}
+	parts := strings.SplitN(authHeader, " ", 2)
+	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
+		log.Print(authHeader)
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
+		return
+	}
 
-	err := c.ShouldBindJSON(&req)
+	reqAcc := &auth.AccessTokenToUserIdRequest{
+		AccessToken: parts[1],
+	}
+
+	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
 	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
 		return
 	}
 
 	reqP := &user.GetUserRequest{
-		UserID: req.UserID.String(),
+		UserID: respAcc.UserId,
 	}
 
 	resp, err := h.client.GetUser(context.Background(), reqP)
@@ -74,7 +93,15 @@ func (h *UserHandler) GetUser(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{"data": resp})
+	c.JSON(http.StatusOK, gin.H{
+		"name":           resp.User.Name,
+		"username":       resp.User.Username,
+		"email":          resp.User.Email,
+		"gender":         resp.User.Gender,
+		"profilePicture": resp.User.ProfilePicture,
+		"banner":         resp.User.Banner,
+		"dob":            resp.User.Dob,
+	})
 }
 
 func (h *UserHandler) CheckEmail(c *gin.Context) {
@@ -152,14 +179,16 @@ func (h *UserHandler) UpdateGoogleUser(c *gin.Context) {
 	}
 
 	reqp := &user.UpdateUserGoogleRequest{
-		UserID:            req.UserID.String(),
-		Username:          req.Username,
-		Gender:            req.Gender,
-		Banner:            req.Banner,
-		BannerContentType: req.BannerContentType,
-		Dob:               timestamppb.New(dob),
-		SecurityQuestion:  req.SecurityQuestion,
-		SecurityAnswer:    req.SecurityAnswer,
+		UserID:                    req.UserID.String(),
+		Username:                  req.Username,
+		Gender:                    req.Gender,
+		ProfilePicture:            req.ProfilePicture,
+		ProfilePictureContentType: req.ProfilePictureContentType,
+		Banner:                    req.Banner,
+		BannerContentType:         req.BannerContentType,
+		Dob:                       timestamppb.New(dob),
+		SecurityQuestion:          req.SecurityQuestion,
+		SecurityAnswer:            req.SecurityAnswer,
 	}
 
 	resp, err := h.client.UpdateGoogleUser(context.Background(), reqp)

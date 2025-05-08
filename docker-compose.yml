@@ -8,11 +8,12 @@ services:
     depends_on:
       - auth-service
       - user-service
+      - tweet-service
     environment:
       - HTTP_PORT=7900
       - USER_SERVICE_ADDR=user-service:50051
       - AUTH_SERVICE_ADDR=auth-service:50050
-      - EMAIL_SERVICE_ADDR=email-service:50052
+      - TWEET_SERVICE_ADDR=tweet-service:50054
     restart: unless-stopped
     networks:
       - aycom
@@ -57,6 +58,8 @@ services:
       - GOOGLE_CLIENT_SECRET_ID=GOOGLE_CLIENT_SECRET_REMOVED
       - GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID_REMOVED
       - GOOGLE_REDIRECT_URI=http://localhost:5173/auth/callback
+      - JWT_ACCESS_KEY=JWT_ACCESS_KEY_REMOVED
+      - JWT_REFRESH_KEY=JWT_REFRESH_KEY_REMOVED
     restart: unless-stopped
     networks:
       - aycom
@@ -82,8 +85,6 @@ services:
       - HTTP_PORT=7988
       - REDIS_HOST=user-redis
       - REDIS_PORT=6379
-      - JWT_ACCESS_KEY=JWT_ACCESS_KEY_REMOVED
-      - JWT_REFRESH_KEY=JWT_REFRESH_KEY_REMOVED
       - MEDIA_SERVICE_ADDR=media-service:50053
     restart: unless-stopped
     networks:
@@ -102,6 +103,34 @@ services:
     networks:
       - aycom
 
+  tweet-service:
+    build:
+      context: ./AY.com-backend/tweet-service
+      dockerfile: ./Dockerfile
+    ports:
+      - 7990:7990
+      - 50054:50054
+    depends_on:
+      - user-service
+      - media-service
+      - tweet-db
+      - tweet-redis
+    environment:
+      - DB_HOST=tweet-db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=tweetdb
+      - DB_NAME=tweetdb
+      - GRPC_PORT=50054
+      - HTTP_PORT=7990
+      - REDIS_HOST=tweet-redis
+      - REDIS_PORT=6379
+      - MEDIA_SERVICE_ADDR=media-service:50053
+      - USER_SERVICE_ADDR=user-service:50051
+    restart: unless-stopped
+    networks:
+      - aycom
+
   user-db:
     image: postgres
     container_name: user-db
@@ -112,8 +141,23 @@ services:
       - POSTGRES_DB=userdb
     ports:
       - 5432:5432
-    # volumes:
-    #   - user-data:/var/lib/postgresql/data
+    volumes:
+      - user-data:/var/lib/postgresql/data
+    networks:
+      - aycom
+
+  tweet-db:
+    image: postgres
+    container_name: tweet-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=tweetdb
+      - POSTGRES_DB=tweetdb
+    ports:
+      - 5433:5432
+    volumes:
+      - tweet-data:/var/lib/postgresql/data
     networks:
       - aycom
 
@@ -122,8 +166,8 @@ services:
     container_name: user-redis
     ports:
       - 6379:6379
-    # volumes:
-    #   - user-redis-data:/data
+    volumes:
+      - user-redis-data:/data
     networks:
       - aycom
 
@@ -132,8 +176,18 @@ services:
     container_name: auth-redis
     ports:
       - 6378:6379
-    # volumes:
-    #   - auth-redis-data:/data
+    volumes:
+      - auth-redis-data:/data
+    networks:
+      - aycom
+
+  tweet-redis:
+    image: redis
+    container_name: tweet-redis
+    ports:
+      - 6377:6379
+    volumes:
+      - tweet-redis-data:/data
     networks:
       - aycom
 
@@ -147,10 +201,12 @@ services:
   #     - RECAPTCHA_ID=RECAPTCHA_ID_REMOVED
   
 
-# volumes:
-#   user-data:
-#   user-redis-data:
-#   auth-redis-data:
+volumes:
+  user-data:
+  tweet-data:
+  user-redis-data:
+  auth-redis-data:
+  tweet-redis-data:
 
 networks:
   aycom:

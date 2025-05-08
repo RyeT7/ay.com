@@ -3,6 +3,7 @@ package controller
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/RyeT7/WEB-RU-242/media-service/internal/infrastructure/repository"
 	"github.com/RyeT7/WEB-RU-242/media-service/pb/media"
@@ -23,14 +24,34 @@ func NewMediaGRPCHandler(grpc *grpc.Server, repository *repository.MediaReposito
 }
 
 func GetFileExtension(contentType string) string {
-	switch contentType {
-	case "image/jpeg":
-		return "jpg"
-	case "image/png":
-		return "png"
-	default:
+	if contentType == "" {
 		return "bin"
 	}
+
+	extensions := map[string]string{
+		"image/jpeg": "jpg",
+		"image/jpg":  "jpg",
+		"image/png":  "png",
+		"image/gif":  "gif",
+		"image/webp": "webp",
+		"video/mp4":  "mp4",
+	}
+
+	ext, ok := extensions[contentType]
+
+	if ok {
+		return ext
+	}
+
+	if strings.Contains(contentType, ";") {
+		baseType := strings.Split(contentType, ";")[0]
+		ext, ok = extensions[strings.TrimSpace(baseType)]
+		if ok {
+			return ext
+		}
+	}
+
+	return "bin"
 }
 
 func (h *MediaGRPCHandler) UploadProfilePicture(ctx context.Context, req *media.UploadProfilePictureRequest) (*media.UploadProfilePictureResponse, error) {
@@ -47,7 +68,10 @@ func (h *MediaGRPCHandler) UploadProfilePicture(ctx context.Context, req *media.
 	url, err := h.repository.UploadFile(file, req.Image, req.ContentType)
 
 	if err != nil {
-		return &media.UploadProfilePictureResponse{}, nil
+		return &media.UploadProfilePictureResponse{
+			Status:   true,
+			ImageURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultprofilepicture.jpg",
+		}, nil
 	}
 
 	return &media.UploadProfilePictureResponse{
@@ -59,7 +83,7 @@ func (h *MediaGRPCHandler) UploadProfilePicture(ctx context.Context, req *media.
 func (h *MediaGRPCHandler) UploadBanner(ctx context.Context, req *media.UploadBannerRequest) (*media.UploadBannerResponse, error) {
 	if len(req.Image) == 0 {
 		return &media.UploadBannerResponse{
-			Status:   true,
+			Status:   false,
 			ImageURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg",
 		}, nil
 	}
@@ -70,11 +94,40 @@ func (h *MediaGRPCHandler) UploadBanner(ctx context.Context, req *media.UploadBa
 	url, err := h.repository.UploadFile(file, req.Image, req.ContentType)
 
 	if err != nil {
-		return &media.UploadBannerResponse{}, nil
+		return &media.UploadBannerResponse{
+			Status:   false,
+			ImageURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg",
+		}, nil
 	}
 
 	return &media.UploadBannerResponse{
 		Status:   true,
 		ImageURL: url,
+	}, nil
+}
+
+func (h *MediaGRPCHandler) UploadTweetMedia(ctx context.Context, req *media.UploadTweetMediaRequest) (*media.UploadTweetMediaResponse, error) {
+	if len(req.Media) == 0 {
+		return &media.UploadTweetMediaResponse{
+			Status:   true,
+			MediaURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg",
+		}, nil
+	}
+
+	extension := GetFileExtension(req.ContentType)
+	file := fmt.Sprintf("%s/tweet_%s/%s_%d.%s", req.UserID, req.TweetID, req.TweetID, req.Index, extension)
+
+	url, err := h.repository.UploadFile(file, req.Media, req.ContentType)
+
+	if err != nil {
+		return &media.UploadTweetMediaResponse{
+			Status:   false,
+			MediaURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg",
+		}, nil
+	}
+
+	return &media.UploadTweetMediaResponse{
+		Status:   true,
+		MediaURL: url,
 	}, nil
 }

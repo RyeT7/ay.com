@@ -70,7 +70,6 @@ message CreateGoogleUserRequest {
     string name = 2;
     string email = 3;
     string gender = 4;
-    string profilePicture = 5;
 }
 
 message CreateGoogleUserResponse {
@@ -115,11 +114,13 @@ message UpdateUserGoogleRequest {
     string userID = 1;
     string username = 2;
     string gender = 3;
-    optional bytes banner = 4;
-    optional string bannerContentType = 5;
-    google.protobuf.Timestamp dob = 6;
-    string securityQuestion = 7;
-    string securityAnswer = 8;
+    optional bytes profilePicture = 4;
+    optional string profilePictureContentType = 5;
+    optional bytes banner = 6;
+    optional string bannerContentType = 7;
+    google.protobuf.Timestamp dob = 8;
+    string securityQuestion = 9;
+    string securityAnswer = 10;
 }
 
 message UpdateUserGoogleResponse {

@@ -48,6 +48,26 @@ media-proto:
 		--go-grpc_out=./media-service/pb/media \
 		--go-grpc_opt=paths=source_relative
 
+tweet-proto:
+	@protoc \
+		--proto_path=protobuf "protobuf/tweet.proto" \
+		--go_out=./tweet-service/pb/tweet \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./tweet-service/pb/tweet \
+		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/users.proto" \
+		--go_out=./tweet-service/pb/users \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./tweet-service/pb/users \
+		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/media.proto" \
+		--go_out=./tweet-service/pb/media \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./tweet-service/pb/media \
+		--go-grpc_opt=paths=source_relative
+
 gateway:
 	@protoc \
 		--proto_path=protobuf "protobuf/auth.proto" \
@@ -67,10 +87,16 @@ gateway:
 		--go_opt=paths=source_relative \
 		--go-grpc_out=./api-gateway/pb/email \
 		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/tweet.proto" \
+		--go_out=./api-gateway/pb/tweet \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./api-gateway/pb/tweet \
+		--go-grpc_opt=paths=source_relative
 
-all-proto: user-proto auth-proto gateway email-proto media-proto
+all-proto: user-proto auth-proto gateway email-proto media-proto tweet-proto
 
-SERVICE_NAME = media-service
+SERVICE_NAME = -service
 
 create-service:
 	@mkdir $(SERVICE_NAME)\internal\app

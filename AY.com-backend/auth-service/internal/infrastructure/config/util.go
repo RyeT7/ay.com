@@ -1,6 +1,7 @@
 package config
 
 import (
+	"fmt"
 	"log"
 	"os"
 
@@ -12,7 +13,7 @@ func Getenv(value string) (string, error) {
 	val, ok := os.LookupEnv(value)
 
 	if !ok {
-		return val, errorhandler.ErrValueNotFoundInEnv
+		return val, fmt.Errorf("%s %v", value, errorhandler.ErrValueNotFoundInEnv)
 	} else {
 		return val, nil
 	}
@@ -22,9 +23,9 @@ func Getenverr(value string) string {
 	val, ok := os.LookupEnv(value)
 
 	if !ok {
+		log.Fatalf("%s %v", value, errorhandler.ErrValueNotFoundInEnv)
 		return val
 	} else {
-		log.Fatal(errorhandler.ErrValueNotFoundInEnv)
 		return val
 	}
 }

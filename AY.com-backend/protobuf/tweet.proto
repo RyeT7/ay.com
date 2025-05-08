@@ -1,0 +1,136 @@
+syntax = "proto3";
+
+option go_package = "/tweet";
+
+import "google/protobuf/timestamp.proto";
+
+service TweetService {
+    rpc GetTweets(GetTweetsRequest) returns (GetTweetsResponse) {}
+    rpc CreateTweet(CreateTweetRequest) returns (CreateTweetResponse) {}
+    rpc Retweet(RetweetRequest) returns (RetweetResponse) {}
+    rpc GetTweetByID(GetTweetByIDRequest) returns (GetTweetByIDResponse) {}
+}
+
+message RetweetRequest {
+    string tweetId = 1;
+    string userId = 2;
+}
+
+message RetweetResponse {
+    bool status = 1;
+    Tweet ogtweet = 2;
+}
+
+message GetTweetsRequest {
+    repeated string category = 1;
+    string communityId = 2;
+    optional string repliesTo = 3;
+    optional google.protobuf.Timestamp cursor = 4;
+    int64 limit = 5;
+    string userId = 6;
+    bool filterByUser = 7;
+}
+
+message GetTweetsResponse {
+    bool status = 1;
+    repeated Tweet tweets = 2;
+    optional google.protobuf.Timestamp nextCursor = 3;
+}
+
+message CreateTweetRequest {
+    string userId = 1;
+    optional string repliedTo = 2;
+    repeated string category = 3;
+    optional string community = 4;
+    bool isAdvertisement = 5;
+    oneof tweet_type {
+        TweetMessageRequest tweetMessageRequest = 6;
+        TweetPollRequest tweetPollRequest = 7;
+        RetweetRequest retweetRequest = 8;
+    }
+}
+
+message CreateTweetResponse {
+    bool status = 1;
+}
+
+message Tweet {
+    string tweetId = 1;
+    string usernickname = 2;
+    string username = 3;
+    string userProfilePicture = 4;
+    bool isVerified = 5;
+    optional string repliedTo = 6;
+    oneof tweet_type {
+        TweetMessage tweetMessage = 7;
+        TweetPoll tweetPoll = 8;
+        Retweet retweet = 9;
+    }
+    repeated Tweet replies = 10;
+    bool isAdvertisement = 11;
+    int64 likeCount = 12;
+    int64 replyCount = 13;
+    int64 retweetCount = 14;
+    google.protobuf.Timestamp createdAt = 15;
+}
+
+message TweetMessage {
+    string content = 1;
+    repeated string media = 2;
+}
+
+message TweetMessageRequest {
+    string content = 1;
+    repeated Media medias = 2;
+}
+
+message Media {
+    bytes media = 1;
+    string type = 2;
+}
+
+message TweetPoll {
+    string content = 1;
+    string participants = 2;
+    string option1 = 3;
+    int64 option1count = 4;
+    string option2 = 5;
+    int64 option2count = 6;
+    optional string option3 = 7;
+    optional int64 option3count = 8;
+    optional string option4 = 9;
+    optional int64 option4count = 10;
+}
+
+message TweetPollRequest {
+    string content = 1;
+    string participants = 2;
+    string option1 = 3;
+    string option2 = 4;
+    optional string option3 = 5;
+    optional string option4 = 6;
+}
+
+message Retweet {
+    string repostedTweetId = 1;
+    string repostedTweetUsernickname = 2;
+    string repostedTweetUsername = 3;
+    string repostedTweetProfilePicture = 4;
+    bool repostedTweetIsVerified = 5;
+    bool repostedTweetIsAdvertisement = 6;
+    string repostedTweetContent = 7;
+    repeated string repostedTweetMedia = 8;
+    int64 repostedTweetLikes = 9;
+    int64 repostedTweetComments = 10;
+    int64 repostedTweetReposts = 11;
+    bool userReposted = 12;
+}
+
+message GetTweetByIDRequest {
+    string tweetId = 1;
+}
+
+message GetTweetByIDResponse {
+    bool status = 1;
+    Tweet tweet = 2;
+}

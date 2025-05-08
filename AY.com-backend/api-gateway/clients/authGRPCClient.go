@@ -16,7 +16,7 @@ type AuthServiceClient struct {
 }
 
 func NewAuthServiceClient() (*AuthServiceClient, error) {
-	userServiceAddr, err := util.Getenv("AUTH_SERVICE_ADDR")
+	authServiceAddr, err := util.Getenv("AUTH_SERVICE_ADDR")
 	if err != nil {
 		return nil, err
 	}
@@ -24,7 +24,7 @@ func NewAuthServiceClient() (*AuthServiceClient, error) {
 	_, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
-	conn, err := grpc.NewClient(userServiceAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	conn, err := grpc.NewClient(authServiceAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		return nil, err
 	}
@@ -59,4 +59,8 @@ func (c *AuthServiceClient) Refresh(ctx context.Context, req *auth.RefreshReques
 
 func (c *AuthServiceClient) Logout(ctx context.Context, req *auth.LogoutRequest) (*auth.LogoutResponse, error) {
 	return c.client.Logout(ctx, req)
+}
+
+func (c *AuthServiceClient) AccessTokenToUserId(ctx context.Context, req *auth.AccessTokenToUserIdRequest) (*auth.AccessTokenToUserIdResponse, error) {
+	return c.client.AccessTokenToUserId(ctx, req)
 }

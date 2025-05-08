@@ -9,10 +9,10 @@ import (
 
 type User struct {
 	UserID         uuid.UUID `gorm:"primaryKey"`
-	GoogleID       string    `gorm:"unique"`
-	Name           string    `gorm:"not null;unique"`
-	Username       string    `gorm:"not null"`
-	Email          string    `gorm:"not null;unique"`
+	GoogleID       string
+	Name           string `gorm:"not null"`
+	Username       string `gorm:"not null;unique"`
+	Email          string `gorm:"not null;unique"`
 	Password       string
 	Gender         string
 	ProfilePicture string

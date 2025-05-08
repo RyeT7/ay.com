@@ -86,7 +86,13 @@ func (h *AuthHandler) LoginUser(c *gin.Context) {
 		return
 	}
 
-	c.SetCookie("refresh_token", resp.RefreshToken, 14*24*3600, "/", "localhost", true, true)
+	if resp.AccessToken == "" || resp.RefreshToken == "" {
+		log.Printf("Failure of token generationg for %s", req.Email)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "token generated invalid"})
+		return
+	}
+
+	c.SetCookie("refresh_token", resp.RefreshToken, 14*24*3600, "/", "", true, true)
 	c.JSON(http.StatusOK, gin.H{"access_token": resp.AccessToken})
 }
 
@@ -134,8 +140,9 @@ func (h *AuthHandler) GoogleSignIn(c *gin.Context) {
 		return
 	}
 
-	if resp.AccessToken != nil && resp.RefreshToken != nil {
-		c.JSON(http.StatusOK, gin.H{"access_token": &resp.AccessToken})
+	if resp.AccessToken != "" && resp.RefreshToken != "" {
+		c.SetCookie("refresh_token", resp.RefreshToken, 14*24*3600, "/", "", true, true)
+		c.JSON(http.StatusOK, gin.H{"access_token": resp.AccessToken})
 		return
 	}
 
@@ -146,7 +153,7 @@ func (h *AuthHandler) Refresh(c *gin.Context) {
 	cookie, err := c.Cookie("refresh_token")
 
 	if err != nil || cookie == "" {
-		log.Print("token does not exist")
+		log.Print("token malformed")
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "requires a refresh token"})
 		c.Abort()
 		return
@@ -163,6 +170,7 @@ func (h *AuthHandler) Refresh(c *gin.Context) {
 		return
 	}
 
+	c.SetCookie("refresh_token", resp.RefreshToken, 14*24*3600, "/", "", true, true)
 	c.JSON(http.StatusOK, gin.H{"access_token": resp.AccessToken})
 }
 
@@ -185,6 +193,6 @@ func (h *AuthHandler) Logout(c *gin.Context) {
 		return
 	}
 
-	c.SetCookie("refresh_token", "", -1, "/", "localhost", true, true)
+	c.SetCookie("refresh_token", "", -1, "/", "", true, true)
 	c.JSON(http.StatusOK, gin.H{"data": resp})
 }

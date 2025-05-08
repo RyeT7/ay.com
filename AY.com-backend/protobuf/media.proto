@@ -8,13 +8,6 @@ service MediaService {
     rpc UploadTweetMedia(UploadTweetMediaRequest) returns (UploadTweetMediaResponse) {}
 }
 
-enum MediaType {
-    MEDIA_TYPE_OTHERS = 0;
-    MEDIA_TYPE_IMAGE = 1;
-    MEDIA_TYPE_VIDEO = 2;
-    MEDIA_TYPE_AUDIO = 3;
-}
-
 message UploadProfilePictureRequest {
     string userID = 1;
     bytes image = 2;
@@ -39,9 +32,10 @@ message UploadBannerResponse {
 
 message UploadTweetMediaRequest {
     string userID = 1;
-    bytes media = 2;
-    string contentType = 3;
-    MediaType mediaType = 4;
+    string tweetID = 2;
+    int64 index = 3;
+    bytes media = 4;
+    string contentType = 5;
 }
 
 message UploadTweetMediaResponse {

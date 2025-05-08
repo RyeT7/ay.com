@@ -5,7 +5,9 @@ import (
 	"crypto/rand"
 	"errors"
 	"fmt"
+	"log"
 	"math/big"
+	"strings"
 
 	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/internal/errorhandler"
@@ -227,19 +229,18 @@ func (c *AuthGRPCHandler) GoogleSignIn(ctx context.Context, req *auth.GoogleSign
 		return &auth.GoogleSignInResponse{
 			Status:       true,
 			Login:        true,
-			AccessToken:  &accessToken,
-			RefreshToken: &refreshToken,
+			AccessToken:  accessToken,
+			RefreshToken: refreshToken,
 			UserID:       nil,
 		}, nil
 	}
 
 	if status.Code(err) == codes.NotFound {
 		createUserReq := &user.CreateGoogleUserRequest{
-			Googleid:       userInfo.Id,
-			Name:           userInfo.Name,
-			Email:          userInfo.Email,
-			Gender:         userInfo.Gender,
-			ProfilePicture: userInfo.Picture,
+			Googleid: userInfo.Id,
+			Name:     userInfo.Name,
+			Email:    userInfo.Email,
+			Gender:   userInfo.Gender,
 		}
 
 		_, err = c.userClient.CreateGoogleUser(ctx, createUserReq)
@@ -258,19 +259,23 @@ func (c *AuthGRPCHandler) GoogleSignIn(ctx context.Context, req *auth.GoogleSign
 	return &auth.GoogleSignInResponse{
 		Status:       true,
 		Login:        false,
-		AccessToken:  nil,
-		RefreshToken: nil,
+		AccessToken:  "",
+		RefreshToken: "",
 		UserID:       &gid.User.UserID,
 	}, nil
 }
 
 func (c *AuthGRPCHandler) Refresh(ctx context.Context, req *auth.RefreshRequest) (*auth.RefreshResponse, error) {
+	if len(strings.Split(req.RefreshToken, ".")) != 3 {
+		return nil, status.Error(codes.InvalidArgument, "malformed refresh token")
+	}
+
 	token, err := jwt.ParseWithClaims(req.RefreshToken, &jwtutil.JWTClaims{}, func(token *jwt.Token) (interface{}, error) {
 		_, ok := token.Method.(*jwt.SigningMethodHMAC)
 		if !ok {
-			return nil, errors.New("wrong signing method")
+			return nil, errors.New("unexpected signing method")
 		}
-		return jwtutil.AccessTokenSecret, nil
+		return jwtutil.RefreshTokenSecret, nil
 	})
 	if err != nil {
 		return &auth.RefreshResponse{}, err
@@ -282,16 +287,15 @@ func (c *AuthGRPCHandler) Refresh(ctx context.Context, req *auth.RefreshRequest)
 	}
 
 	storedRefreshToken, err := c.repository.GetRefreshToken(ctx, claims.UserID)
+	log.Print(claims.UserID)
+	log.Printf("stored refresh token: %v", *storedRefreshToken)
+	log.Printf("requested refresh token: %v", req.RefreshToken)
 	if err != nil {
-		return &auth.RefreshResponse{}, nil
+		return &auth.RefreshResponse{}, err
 	}
 
-	if storedRefreshToken != &req.RefreshToken {
-		return &auth.RefreshResponse{
-			Status:       false,
-			AccessToken:  "",
-			RefreshToken: "",
-		}, nil
+	if storedRefreshToken == nil || *storedRefreshToken != req.RefreshToken {
+		return nil, status.Error(codes.PermissionDenied, "stored refresh token and provided token are different")
 	}
 
 	newAccessToken, err := CreateAccessToken(claims.UserID)
@@ -322,7 +326,7 @@ func (c *AuthGRPCHandler) Logout(ctx context.Context, req *auth.LogoutRequest) (
 		if !ok {
 			return nil, errors.New("wrong signing method")
 		}
-		return jwtutil.AccessTokenSecret, nil
+		return jwtutil.RefreshTokenSecret, nil
 	})
 	if err != nil {
 		return &auth.LogoutResponse{}, err
@@ -330,7 +334,7 @@ func (c *AuthGRPCHandler) Logout(ctx context.Context, req *auth.LogoutRequest) (
 
 	claims, ok := token.Claims.(*jwtutil.JWTClaims)
 	if !ok || !token.Valid {
-		return &auth.LogoutResponse{}, err
+		return &auth.LogoutResponse{}, status.Error(codes.PermissionDenied, "token is not valid")
 	}
 
 	err = c.repository.DeleteRefreshToken(ctx, claims.UserID)
@@ -340,5 +344,28 @@ func (c *AuthGRPCHandler) Logout(ctx context.Context, req *auth.LogoutRequest) (
 
 	return &auth.LogoutResponse{
 		Status: true,
+	}, nil
+}
+
+func (c *AuthGRPCHandler) AccessTokenToUserId(ctx context.Context, req *auth.AccessTokenToUserIdRequest) (*auth.AccessTokenToUserIdResponse, error) {
+	token, err := jwt.ParseWithClaims(req.AccessToken, &jwtutil.JWTClaims{}, func(token *jwt.Token) (interface{}, error) {
+		_, ok := token.Method.(*jwt.SigningMethodHMAC)
+		if !ok {
+			return nil, errors.New("wrong signing method")
+		}
+		return jwtutil.AccessTokenSecret, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	claims, ok := token.Claims.(*jwtutil.JWTClaims)
+	if !ok || !token.Valid {
+		return nil, status.Error(codes.PermissionDenied, "invalid access token")
+	}
+
+	return &auth.AccessTokenToUserIdResponse{
+		Status: true,
+		UserId: claims.UserID,
 	}, nil
 }

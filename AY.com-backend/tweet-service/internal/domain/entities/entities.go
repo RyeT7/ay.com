@@ -4,34 +4,42 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/lib/pq"
 	"gorm.io/gorm"
 )
 
+type FullTweet struct {
+	Tweet        Tweet
+	TweetMessage *TweetMessage
+	TweetPoll    *TweetPoll
+	Retweet      *Retweet
+}
+
 type Tweet struct {
-	TweetID         uuid.UUID  `gorm:"primaryKey"`
-	UserID          uuid.UUID  `gorm:"primaryKey"`
-	TweetType       string     `gorm:"not null;default:message"`
-	Category        string     `gorm:"default:null"`
-	RepliedTo       *uuid.UUID `gorm:"default:null"`
-	IsAdvertisement bool       `gorm:"not null;default:false"`
-	Community       *string    `gorm:"default:null"`
-	LikesCount      int        `gorm:"not null;default:0"`
-	RepliesCount    int        `gorm:"not null;default:0"`
+	TweetID         uuid.UUID      `gorm:"primaryKey"`
+	UserID          uuid.UUID      `gorm:"primaryKey"`
+	TweetType       string         `gorm:"not null;default:message"`
+	Category        pq.StringArray `gorm:"type:text[];default:array[]::text[]"`
+	RepliedTo       *uuid.UUID     `gorm:"default:null"`
+	IsAdvertisement bool           `gorm:"not null;default:false"`
+	Community       *string        `gorm:"default:null"`
+	LikesCount      int            `gorm:"not null;default:0"`
+	RepliesCount    int            `gorm:"not null;default:0"`
+	RetweetCount    int            `gorm:"not null;default:0"`
 	CreatedAt       time.Time
 	UpdatedAt       time.Time
 	DeletedAt       gorm.DeletedAt
 }
 
 type TweetMessage struct {
-	TweetID uuid.UUID `gorm:"primaryKey"`
-	Content string    `gorm:"not null"`
-	Image   *string   `gorm:"default:null"`
-	Video   *string   `gorm:"default:null"`
+	TweetID uuid.UUID      `gorm:"primaryKey"`
+	Content string         `gorm:"not null"`
+	Media   pq.StringArray `gorm:"type:text[];default:array[]::text[]"`
 }
 
 type TweetPoll struct {
 	TweetID      uuid.UUID `gorm:"primaryKey"`
-	Title        string    `gorm:"not null"`
+	Content      string    `gorm:"not null"`
 	Participants *string   `gorm:"default:null"`
 	Option1      string    `gorm:"not null"`
 	Option1Count int       `gorm:"not null"`
@@ -45,7 +53,7 @@ type TweetPoll struct {
 
 type Retweet struct {
 	TweetID       uuid.UUID `gorm:"primaryKey"`
-	RepostedTweet uuid.UUID
+	RepostedTweet uuid.UUID `gorm:"not null"`
 }
 
 type ScheduledTweetMessage struct {

@@ -80,21 +80,7 @@ func (r *AuthRepository) GetOTP(ctx context.Context, email string) (*entities.OT
 func (r *AuthRepository) SaveRefreshToken(ctx context.Context, userId string, token string) error {
 	key := fmt.Sprintf("refreshToken$%s", userId)
 
-	rt, err := r.redis.Get(ctx, key).Result()
-	if err == nil {
-		var temp string
-		err = json.Unmarshal([]byte(rt), &temp)
-		if err != nil {
-			return err
-		} else {
-			_, err = r.redis.Del(ctx, key).Result()
-			if err != nil {
-				return err
-			}
-		}
-	}
-
-	_, err = r.redis.Set(ctx, key, token, jwtutil.RefreshTokenExpireDuration).Result()
+	_, err := r.redis.SetEx(ctx, key, token, jwtutil.RefreshTokenExpireDuration).Result()
 	if err != nil {
 		return err
 	}
@@ -107,11 +93,7 @@ func (r *AuthRepository) GetRefreshToken(ctx context.Context, userId string) (*s
 
 	rt, err := r.redis.Get(ctx, key).Result()
 	if err == nil {
-		var temp string
-		err = json.Unmarshal([]byte(rt), &temp)
-		if err == nil {
-			return &temp, nil
-		}
+		return &rt, nil
 	}
 
 	return nil, err

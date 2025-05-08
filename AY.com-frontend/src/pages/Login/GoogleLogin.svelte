@@ -11,11 +11,12 @@
         const code = urlParams.get("code");
 
         const res = await fetch("http://localhost:7900/api/auth/google/login", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ "code": code })
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ "code": code }),
+            credentials: "include",
         });
 
         const data = await res.json();

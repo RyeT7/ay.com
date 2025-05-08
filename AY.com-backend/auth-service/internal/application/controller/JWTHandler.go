@@ -30,5 +30,5 @@ func CreateRefreshToken(userID string) (string, error) {
 	}
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 
-	return token.SignedString(jwtutil.AccessTokenSecret)
+	return token.SignedString(jwtutil.RefreshTokenSecret)
 }

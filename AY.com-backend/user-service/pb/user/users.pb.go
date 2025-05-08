@@ -499,14 +499,13 @@ func (x *GetUserByEmailResponse) GetUser() *User {
 }
 
 type CreateGoogleUserRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Googleid       string                 `protobuf:"bytes,1,opt,name=googleid,proto3" json:"googleid,omitempty"`
-	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Email          string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
-	Gender         string                 `protobuf:"bytes,4,opt,name=gender,proto3" json:"gender,omitempty"`
-	ProfilePicture string                 `protobuf:"bytes,5,opt,name=profilePicture,proto3" json:"profilePicture,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Googleid      string                 `protobuf:"bytes,1,opt,name=googleid,proto3" json:"googleid,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	Gender        string                 `protobuf:"bytes,4,opt,name=gender,proto3" json:"gender,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateGoogleUserRequest) Reset() {
@@ -563,13 +562,6 @@ func (x *CreateGoogleUserRequest) GetEmail() string {
 func (x *CreateGoogleUserRequest) GetGender() string {
 	if x != nil {
 		return x.Gender
-	}
-	return ""
-}
-
-func (x *CreateGoogleUserRequest) GetProfilePicture() string {
-	if x != nil {
-		return x.ProfilePicture
 	}
 	return ""
 }
@@ -995,17 +987,19 @@ func (x *GetSecurityQuestionsResponse) GetQuestions() []string {
 }
 
 type UpdateUserGoogleRequest struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	UserID            string                 `protobuf:"bytes,1,opt,name=userID,proto3" json:"userID,omitempty"`
-	Username          string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
-	Gender            string                 `protobuf:"bytes,3,opt,name=gender,proto3" json:"gender,omitempty"`
-	Banner            []byte                 `protobuf:"bytes,4,opt,name=banner,proto3,oneof" json:"banner,omitempty"`
-	BannerContentType *string                `protobuf:"bytes,5,opt,name=bannerContentType,proto3,oneof" json:"bannerContentType,omitempty"`
-	Dob               *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=dob,proto3" json:"dob,omitempty"`
-	SecurityQuestion  string                 `protobuf:"bytes,7,opt,name=securityQuestion,proto3" json:"securityQuestion,omitempty"`
-	SecurityAnswer    string                 `protobuf:"bytes,8,opt,name=securityAnswer,proto3" json:"securityAnswer,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state                     protoimpl.MessageState `protogen:"open.v1"`
+	UserID                    string                 `protobuf:"bytes,1,opt,name=userID,proto3" json:"userID,omitempty"`
+	Username                  string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	Gender                    string                 `protobuf:"bytes,3,opt,name=gender,proto3" json:"gender,omitempty"`
+	ProfilePicture            []byte                 `protobuf:"bytes,4,opt,name=profilePicture,proto3,oneof" json:"profilePicture,omitempty"`
+	ProfilePictureContentType *string                `protobuf:"bytes,5,opt,name=profilePictureContentType,proto3,oneof" json:"profilePictureContentType,omitempty"`
+	Banner                    []byte                 `protobuf:"bytes,6,opt,name=banner,proto3,oneof" json:"banner,omitempty"`
+	BannerContentType         *string                `protobuf:"bytes,7,opt,name=bannerContentType,proto3,oneof" json:"bannerContentType,omitempty"`
+	Dob                       *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=dob,proto3" json:"dob,omitempty"`
+	SecurityQuestion          string                 `protobuf:"bytes,9,opt,name=securityQuestion,proto3" json:"securityQuestion,omitempty"`
+	SecurityAnswer            string                 `protobuf:"bytes,10,opt,name=securityAnswer,proto3" json:"securityAnswer,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *UpdateUserGoogleRequest) Reset() {
@@ -1055,6 +1049,20 @@ func (x *UpdateUserGoogleRequest) GetUsername() string {
 func (x *UpdateUserGoogleRequest) GetGender() string {
 	if x != nil {
 		return x.Gender
+	}
+	return ""
+}
+
+func (x *UpdateUserGoogleRequest) GetProfilePicture() []byte {
+	if x != nil {
+		return x.ProfilePicture
+	}
+	return nil
+}
+
+func (x *UpdateUserGoogleRequest) GetProfilePictureContentType() string {
+	if x != nil && x.ProfilePictureContentType != nil {
+		return *x.ProfilePictureContentType
 	}
 	return ""
 }
@@ -1182,13 +1190,12 @@ const file_users_proto_rawDesc = "" +
 	"\x05email\x18\x01 \x01(\tR\x05email\"K\n" +
 	"\x16GetUserByEmailResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x19\n" +
-	"\x04user\x18\x02 \x01(\v2\x05.UserR\x04user\"\x9f\x01\n" +
+	"\x04user\x18\x02 \x01(\v2\x05.UserR\x04user\"w\n" +
 	"\x17CreateGoogleUserRequest\x12\x1a\n" +
 	"\bgoogleid\x18\x01 \x01(\tR\bgoogleid\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
 	"\x05email\x18\x03 \x01(\tR\x05email\x12\x16\n" +
-	"\x06gender\x18\x04 \x01(\tR\x06gender\x12&\n" +
-	"\x0eprofilePicture\x18\x05 \x01(\tR\x0eprofilePicture\"2\n" +
+	"\x06gender\x18\x04 \x01(\tR\x06gender\"2\n" +
 	"\x18CreateGoogleUserResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\"6\n" +
 	"\x18GetUserByGoogleIDRequest\x12\x1a\n" +
@@ -1209,16 +1216,21 @@ const file_users_proto_rawDesc = "" +
 	"\x05Empty\"T\n" +
 	"\x1cGetSecurityQuestionsResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1c\n" +
-	"\tquestions\x18\x02 \x03(\tR\tquestions\"\xd8\x02\n" +
+	"\tquestions\x18\x02 \x03(\tR\tquestions\"\xf9\x03\n" +
 	"\x17UpdateUserGoogleRequest\x12\x16\n" +
 	"\x06userID\x18\x01 \x01(\tR\x06userID\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x16\n" +
-	"\x06gender\x18\x03 \x01(\tR\x06gender\x12\x1b\n" +
-	"\x06banner\x18\x04 \x01(\fH\x00R\x06banner\x88\x01\x01\x121\n" +
-	"\x11bannerContentType\x18\x05 \x01(\tH\x01R\x11bannerContentType\x88\x01\x01\x12,\n" +
-	"\x03dob\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\x03dob\x12*\n" +
-	"\x10securityQuestion\x18\a \x01(\tR\x10securityQuestion\x12&\n" +
-	"\x0esecurityAnswer\x18\b \x01(\tR\x0esecurityAnswerB\t\n" +
+	"\x06gender\x18\x03 \x01(\tR\x06gender\x12+\n" +
+	"\x0eprofilePicture\x18\x04 \x01(\fH\x00R\x0eprofilePicture\x88\x01\x01\x12A\n" +
+	"\x19profilePictureContentType\x18\x05 \x01(\tH\x01R\x19profilePictureContentType\x88\x01\x01\x12\x1b\n" +
+	"\x06banner\x18\x06 \x01(\fH\x02R\x06banner\x88\x01\x01\x121\n" +
+	"\x11bannerContentType\x18\a \x01(\tH\x03R\x11bannerContentType\x88\x01\x01\x12,\n" +
+	"\x03dob\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\x03dob\x12*\n" +
+	"\x10securityQuestion\x18\t \x01(\tR\x10securityQuestion\x12&\n" +
+	"\x0esecurityAnswer\x18\n" +
+	" \x01(\tR\x0esecurityAnswerB\x11\n" +
+	"\x0f_profilePictureB\x1c\n" +
+	"\x1a_profilePictureContentTypeB\t\n" +
 	"\a_bannerB\x14\n" +
 	"\x12_bannerContentType\"2\n" +
 	"\x18UpdateUserGoogleResponse\x12\x16\n" +

@@ -33,12 +33,11 @@ func NewUserGRPCHandler(grpc *grpc.Server, userRepository repository.UserReposit
 
 func (c *UserGRPCHandler) CreateGoogleUser(ctx context.Context, req *user.CreateGoogleUserRequest) (*user.CreateGoogleUserResponse, error) {
 	u := entities.User{
-		UserID:         uuid.New(),
-		GoogleID:       req.Googleid,
-		Name:           req.Name,
-		Email:          req.Email,
-		Gender:         req.Gender,
-		ProfilePicture: req.ProfilePicture,
+		UserID:   uuid.New(),
+		GoogleID: req.Googleid,
+		Name:     req.Name,
+		Email:    req.Email,
+		Gender:   req.Gender,
 	}
 
 	err := c.userRepository.CreateUser(u)
@@ -174,10 +173,7 @@ func (c *UserGRPCHandler) GetUserByEmail(ctx context.Context, req *user.GetUserB
 func (c *UserGRPCHandler) GetUserByGoogleID(ctx context.Context, req *user.GetUserByGoogleIDRequest) (*user.GetUserByGoogleIDResponse, error) {
 	u, err := c.userRepository.GetUserByGoogleID(req.Googleid)
 	if err != nil {
-		return &user.GetUserByGoogleIDResponse{
-			Status: false,
-			User:   &user.User{},
-		}, err
+		return &user.GetUserByGoogleIDResponse{}, err
 	}
 
 	return &user.GetUserByGoogleIDResponse{
@@ -252,6 +248,18 @@ func (c *UserGRPCHandler) GetSecurityQuestions(ctx context.Context, req *user.Em
 }
 
 func (c *UserGRPCHandler) UpdateUserGoogle(ctx context.Context, req *user.UpdateUserGoogleRequest) (*user.UpdateUserGoogleResponse, error) {
+	profilePicture, err := c.mediaClient.UploadProfilePicture(
+		ctx,
+		&media.UploadProfilePictureRequest{
+			UserID:      req.UserID,
+			Image:       req.ProfilePicture,
+			ContentType: *req.ProfilePictureContentType,
+		},
+	)
+	if err != nil {
+		log.Panic(err)
+	}
+
 	banner, err := c.mediaClient.UploadBanner(
 		ctx,
 		&media.UploadBannerRequest{
@@ -265,10 +273,11 @@ func (c *UserGRPCHandler) UpdateUserGoogle(ctx context.Context, req *user.Update
 	}
 
 	userm := entities.User{
-		Username: req.Username,
-		Gender:   req.Gender,
-		Banner:   banner.ImageURL,
-		Dob:      req.Dob.AsTime(),
+		Username:       req.Username,
+		Gender:         req.Gender,
+		ProfilePicture: profilePicture.ImageURL,
+		Banner:         banner.ImageURL,
+		Dob:            req.Dob.AsTime(),
 	}
 
 	userId, err := uuid.Parse(req.UserID)

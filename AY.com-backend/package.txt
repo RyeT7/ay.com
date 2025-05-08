@@ -1,6 +1,8 @@
 go get -u github.com/gin-gonic/gin
 go get -u gorm.io/gorm
+go get -u gorm.io/datatypes
 go get -u gorm.io/driver/postgres
+go get -u github.com/lib/pq
 go get -u github.com/google/uuid
 go get -u github.com/joho/godotenv
 
@@ -13,6 +15,8 @@ go get -u google.golang.org/grpc
 go get -u github.com/golang-jwt/jwt/v5
 
 go get -u gopkg.in/mail.v2
+
+go get -u google.golang.org/protobuf/types/known/wrapperspb
 
 go get -u golang.org/x/oauth2
 go get -u golang.org/x/oauth2/google

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import RegisterImageUploader from "../../lib/RegisterImageUploader.svelte";
+    import RegisterImageUploader from "./RegisterImageUploader.svelte";
     import RegisterHandle from "./RegisterHandle.svelte";
     let username: string = "";
     let password: string = "";
@@ -69,6 +69,8 @@
         const data = await res.json();
         if(res.ok && data && data.data && data.data.available === false) {
             invalidInputs.username = false;
+        } else {
+            invalidInputs.username = true;
         }
     };
 
@@ -147,9 +149,9 @@
                 originalFile={profilePicture}
                 originalFileType={profilePictureContentType}
                 onFileSelected={(imageBytes: number[], imageType: string) => {
-                        profilePicture = imageBytes;
-                        profilePictureContentType = imageType;
-                    }}
+                    profilePicture = imageBytes;
+                    profilePictureContentType = imageType;
+                }}
             />
         </div>
         <div class="register-input">
