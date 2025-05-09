@@ -158,6 +158,8 @@
         } else {
             await createPollTweet();
         }
+
+        closeModal();
     };
 </script>
 
@@ -193,9 +195,9 @@
                     {#if showPoll === true}
                         <div class="tweet-modal-poll-container">
                             <h3>Create a poll</h3>
-                            {#each pollOptions as _, index (index)}
+                            {#each pollOptions as option, index (index)}
                                 <div class="tweet-modal-poll-option">
-                                    <input type="text" placeholder={`Option ${index + 1}`} class="tweet-modal-poll-input" />
+                                    <input type="text" placeholder={`Option ${index + 1}`} class="tweet-modal-poll-input" value={option} />
                                     {#if index > 1 && pollOptions.length > 2}
                                         <button type="button" class="remove-option" onclick={() => removePollOption(index)}>
                                             <Trash />

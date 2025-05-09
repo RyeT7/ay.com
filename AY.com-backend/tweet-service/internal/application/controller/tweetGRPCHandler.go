@@ -569,25 +569,24 @@ func (h *TweetGRPCHandler) CreateTweet(ctx context.Context, req *tweet.CreateTwe
 		return nil, err
 	}
 
-	var repliedTo *uuid.UUID = nil
-	if req.RepliedTo != nil {
-		parse, err := uuid.Parse(*req.RepliedTo)
-		if err != nil {
-			return nil, err
-		}
-		repliedTo = &parse
-	}
-
 	tw := entities.Tweet{
 		TweetID:         tweetId,
 		UserID:          userId,
 		Category:        req.Category,
-		RepliedTo:       repliedTo,
 		IsAdvertisement: req.IsAdvertisement,
 		Community:       req.Community,
 		LikesCount:      0,
 		RepliesCount:    0,
 		RetweetCount:    0,
+	}
+
+	if req.RepliedTo != nil && *req.RepliedTo != "" {
+		parse, err := uuid.Parse(*req.RepliedTo)
+		if err != nil {
+			return nil, err
+		}
+
+		tw.RepliedTo = &parse
 	}
 
 	if req.GetTweetMessageRequest() != nil {
