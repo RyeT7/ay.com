@@ -60,7 +60,7 @@ message Tweet {
     string username = 3;
     string userProfilePicture = 4;
     bool isVerified = 5;
-    optional string repliedTo = 6;
+    optional Tweet repliedTo = 6;
     oneof tweet_type {
         TweetMessage tweetMessage = 7;
         TweetPoll tweetPoll = 8;
@@ -118,12 +118,24 @@ message Retweet {
     string repostedTweetProfilePicture = 4;
     bool repostedTweetIsVerified = 5;
     bool repostedTweetIsAdvertisement = 6;
-    string repostedTweetContent = 7;
-    repeated string repostedTweetMedia = 8;
-    int64 repostedTweetLikes = 9;
-    int64 repostedTweetComments = 10;
-    int64 repostedTweetReposts = 11;
-    bool userReposted = 12;
+    string repostedTweetType = 7;
+    optional Tweet repliedTo = 8;
+    string repostedTweetContent = 9;
+    repeated string repostedTweetMedia = 10;
+    string repostedTweetparticipants = 11;
+    string repostedTweetoption1 = 12;
+    int64 repostedTweetoption1count = 13;
+    string repostedTweetoption2 = 14;
+    int64 repostedTweetoption2count = 15;
+    optional string repostedTweetoption3 = 16;
+    optional int64 repostedTweetoption3count = 17;
+    optional string repostedTweetoption4 = 18;
+    optional int64 repostedTweetoption4count = 19;
+    int64 repostedTweetLikes = 20;
+    int64 repostedTweetComments = 21;
+    int64 repostedTweetReposts = 22;
+    google.protobuf.Timestamp repostedTweetCreatedAt = 23;
+    bool userReposted = 24;
 }
 
 message GetTweetByIDRequest {

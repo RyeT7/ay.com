@@ -6,11 +6,13 @@
     import CreateTweetModal from "./CreateTweetModal.svelte";
     import LeftBar from "./LeftBar.svelte";
     import Tweets from "./Tweets.svelte";
+  import TweetReplies from "./TweetReplies.svelte";
 
     const currentMenu = "Home";
 
     let createTweet: boolean = $state(false);
     let currUser: User | null = $state(null);
+    let currTweet: string | null = $state(null);
 
     const fetchUser = async () => {
       const token = await getAccessToken();
@@ -41,10 +43,14 @@
     </div>
   {:else}
     <LeftBar activeMenu={currentMenu} showModal={() => createTweet = true} user={currUser} />
-    <Tweets showModal={() => createTweet = true} user={currUser} />
+    {#if currTweet === null}
+      <Tweets showModal={() => createTweet = true} user={currUser} getTweetById={(tweetId: string) => {currTweet = tweetId;}} />
+    {:else}
+      <TweetReplies tweetId={currTweet} back={() => currTweet = null} getReply={(tweetId: string) => {currTweet = tweetId;}} />
+    {/if}
     <div>help</div>
     {#if createTweet && currUser}
-      <CreateTweetModal closeModal={() => createTweet = false} user={currUser} />
+      <CreateTweetModal closeModal={() => createTweet = false} user={currUser} repliesTo={currTweet} />
     {/if}
   {/if}
 </div>

@@ -143,6 +143,14 @@ func (r *TweetRepository) CreateTweet(ctx context.Context, tweet entities.FullTw
 		return status.Error(codes.Canceled, "request invalid")
 	}
 
+	if tweet.Tweet.RepliedTo != nil {
+		err := tx.Model(&entities.Tweet{}).Where("tweet_id = ?", tweet.Tweet.RepliedTo).Update("replies_count", gorm.Expr("replies_count + 1")).Error
+		if err != nil {
+			tx.Rollback()
+			return err
+		}
+	}
+
 	err = tx.Commit().Error
 	if err != nil {
 		return status.Error(codes.Aborted, fmt.Sprintf("tweet insertion failed: %v", err))

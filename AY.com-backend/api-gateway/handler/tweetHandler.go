@@ -213,6 +213,10 @@ func (h *TweetHandler) CreateTweet(c *gin.Context) {
 					Medias:  tweetMedias,
 				},
 			},
+			RepliedTo:       tweetReq.RepliedTo,
+			Category:        tweetReq.Category,
+			Community:       tweetReq.Community,
+			IsAdvertisement: false,
 		}
 	} else if tweetReq.Poll != nil {
 		reqP = &tweet.CreateTweetRequest{

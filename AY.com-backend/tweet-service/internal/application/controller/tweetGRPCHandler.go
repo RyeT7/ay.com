@@ -64,9 +64,68 @@ func (h *TweetGRPCHandler) Retweet(ctx context.Context, req *tweet.RetweetReques
 		return nil, err
 	}
 
-	repliedTo := ""
+	var repliedToTweetResp tweet.Tweet
 	if retweeted.Tweet.RepliedTo != nil {
-		repliedTo = retweeted.Tweet.RepliedTo.String()
+		repliedToTweet, err := h.tweetRepository.GetTweetById(ctx, *retweeted.Tweet.RepliedTo)
+		if err != nil {
+			return nil, err
+		}
+
+		userRepliedReq := &user.GetUserRequest{
+			UserID: repliedToTweet.Tweet.UserID.String(),
+		}
+		u, err := h.userClient.GetUser(ctx, userRepliedReq)
+
+		repliedToTweetResp = tweet.Tweet{
+			TweetId:            repliedToTweetResp.TweetId,
+			Usernickname:       u.User.Name,
+			Username:           u.User.Username,
+			UserProfilePicture: u.User.ProfilePicture,
+			IsVerified:         false,
+			RepliedTo:          &tweet.Tweet{},
+			Replies:            make([]*tweet.Tweet, 0),
+			IsAdvertisement:    false,
+			LikeCount:          repliedToTweetResp.LikeCount,
+			ReplyCount:         repliedToTweetResp.ReplyCount,
+			RetweetCount:       repliedToTweetResp.RetweetCount,
+			CreatedAt:          repliedToTweetResp.CreatedAt,
+		}
+
+		if repliedToTweet.Tweet.TweetType == "message" {
+			repliedToTweetResp.TweetType = &tweet.Tweet_TweetMessage{
+				TweetMessage: &tweet.TweetMessage{
+					Content: repliedToTweet.TweetMessage.Content,
+					Media:   repliedToTweet.TweetMessage.Media,
+				},
+			}
+		} else if repliedToTweet.Tweet.TweetType == "poll" {
+			var option3Count *int64
+			if repliedToTweet.TweetPoll.Option3Count != nil {
+				val := int64(*repliedToTweet.TweetPoll.Option3Count)
+				option3Count = &val
+			}
+
+			var option4Count *int64
+			if repliedToTweet.TweetPoll.Option4Count != nil {
+				val := int64(*repliedToTweet.TweetPoll.Option4Count)
+				option4Count = &val
+			}
+
+			repliedToTweetResp.TweetType = &tweet.Tweet_TweetPoll{
+				TweetPoll: &tweet.TweetPoll{
+					Content:      repliedToTweet.TweetPoll.Content,
+					Participants: *repliedToTweet.TweetPoll.Participants,
+					Option1:      repliedToTweet.TweetPoll.Option1,
+					Option1Count: int64(repliedToTweet.TweetPoll.Option1Count),
+					Option2:      repliedToTweet.TweetPoll.Option2,
+					Option2Count: int64(repliedToTweet.TweetPoll.Option2Count),
+					Option3:      repliedToTweet.TweetPoll.Option3,
+					Option3Count: option3Count,
+					Option4:      repliedToTweet.TweetPoll.Option4,
+					Option4Count: option4Count,
+				},
+			}
+		}
 	}
 
 	retweetedTweet := tweet.Tweet{
@@ -75,7 +134,7 @@ func (h *TweetGRPCHandler) Retweet(ctx context.Context, req *tweet.RetweetReques
 		Username:           u.User.Username,
 		UserProfilePicture: u.User.ProfilePicture,
 		IsVerified:         false,
-		RepliedTo:          &repliedTo,
+		RepliedTo:          &repliedToTweetResp,
 		Replies:            make([]*tweet.Tweet, 0),
 		IsAdvertisement:    false,
 		LikeCount:          int64(retweeted.Tweet.LikesCount),
@@ -149,6 +208,70 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 	resp := make([]*tweet.Tweet, 0)
 
 	for _, t := range tweets {
+		var repliedToTweetResp tweet.Tweet
+		if t.Tweet.RepliedTo != nil {
+			repliedToTweet, err := h.tweetRepository.GetTweetById(ctx, *t.Tweet.RepliedTo)
+			if err != nil {
+				return nil, err
+			}
+
+			userRepliedReq := &user.GetUserRequest{
+				UserID: repliedToTweet.Tweet.UserID.String(),
+			}
+			u, err := h.userClient.GetUser(ctx, userRepliedReq)
+
+			repliedToTweetResp = tweet.Tweet{
+				TweetId:            repliedToTweetResp.TweetId,
+				Usernickname:       u.User.Name,
+				Username:           u.User.Username,
+				UserProfilePicture: u.User.ProfilePicture,
+				IsVerified:         false,
+				RepliedTo:          &tweet.Tweet{},
+				Replies:            make([]*tweet.Tweet, 0),
+				IsAdvertisement:    false,
+				LikeCount:          repliedToTweetResp.LikeCount,
+				ReplyCount:         repliedToTweetResp.ReplyCount,
+				RetweetCount:       repliedToTweetResp.RetweetCount,
+				CreatedAt:          repliedToTweetResp.CreatedAt,
+			}
+
+			if repliedToTweet.Tweet.TweetType == "message" {
+				repliedToTweetResp.TweetType = &tweet.Tweet_TweetMessage{
+					TweetMessage: &tweet.TweetMessage{
+						Content: repliedToTweet.TweetMessage.Content,
+						Media:   repliedToTweet.TweetMessage.Media,
+					},
+				}
+			} else if repliedToTweet.Tweet.TweetType == "poll" {
+				var option3Count *int64
+				if repliedToTweet.TweetPoll.Option3Count != nil {
+					val := int64(*repliedToTweet.TweetPoll.Option3Count)
+					option3Count = &val
+				}
+
+				var option4Count *int64
+				if repliedToTweet.TweetPoll.Option4Count != nil {
+					val := int64(*repliedToTweet.TweetPoll.Option4Count)
+					option4Count = &val
+				}
+
+				repliedToTweetResp.TweetType = &tweet.Tweet_TweetPoll{
+					TweetPoll: &tweet.TweetPoll{
+						Content:      repliedToTweet.TweetPoll.Content,
+						Participants: *repliedToTweet.TweetPoll.Participants,
+						Option1:      repliedToTweet.TweetPoll.Option1,
+						Option1Count: int64(repliedToTweet.TweetPoll.Option1Count),
+						Option2:      repliedToTweet.TweetPoll.Option2,
+						Option2Count: int64(repliedToTweet.TweetPoll.Option2Count),
+						Option3:      repliedToTweet.TweetPoll.Option3,
+						Option3Count: option3Count,
+						Option4:      repliedToTweet.TweetPoll.Option4,
+						Option4Count: option4Count,
+					},
+				}
+			}
+		}
+
 		userReq := &user.GetUserRequest{
 			UserID: t.Tweet.UserID.String(),
 		}
@@ -159,11 +282,6 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			continue
 		}
 
-		repliedToResp := ""
-		if t.Tweet.RepliedTo != nil {
-			repliedToResp = t.Tweet.RepliedTo.String()
-		}
-
 		var res *tweet.Tweet
 		if t.Tweet.TweetType == "message" {
 			res = &tweet.Tweet{
@@ -172,7 +290,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 				Username:           u.User.Username,
 				UserProfilePicture: u.User.ProfilePicture,
 				IsVerified:         false,
-				RepliedTo:          &repliedToResp,
+				RepliedTo:          &repliedToTweetResp,
 				TweetType: &tweet.Tweet_TweetMessage{
 					TweetMessage: &tweet.TweetMessage{
 						Content: t.TweetMessage.Content,
@@ -205,7 +323,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 				Username:           u.User.Username,
 				UserProfilePicture: u.User.ProfilePicture,
 				IsVerified:         false,
-				RepliedTo:          &repliedToResp,
+				RepliedTo:          &repliedToTweetResp,
 				TweetType: &tweet.Tweet_TweetPoll{
 					TweetPoll: &tweet.TweetPoll{
 						Content:      t.TweetPoll.Content,
@@ -243,40 +361,182 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 
 			var retweetContent string = ""
 			var retweetMedia []string = make([]string, 0)
+			var retweetParticipants string
+			var retweetOption1 string
+			var retweetOption1C int64
+			var retweetOption2 string
+			var retweetOption2C int64
+			var retweetOption3 *string
+			var retweetOption3C *int64
+			var retweetOption4 *string
+			var retweetOption4C *int64
+
+			var retweetRepliedTo tweet.Tweet
+
+			if repost.Tweet.RepliedTo != nil {
+				retweetreplieduuid, err := uuid.Parse(repost.Tweet.RepliedTo.String())
+				if err != nil {
+					return nil, err
+				}
+				retweetRepliedToEntity, err := h.tweetRepository.GetTweetById(ctx, retweetreplieduuid)
+				if err != nil {
+					return nil, err
+				}
+
+				userRetweetReplyReq := &user.GetUserRequest{
+					UserID: retweetRepliedToEntity.Tweet.UserID.String(),
+				}
+				userRetweetReply, err := h.userClient.GetUser(ctx, userRetweetReplyReq)
+				if err != nil {
+					return nil, err
+				}
+
+				retweetRepliedTo = tweet.Tweet{
+					TweetId:            retweetRepliedToEntity.Tweet.TweetID.String(),
+					Usernickname:       userRetweetReply.User.Name,
+					Username:           userRetweetReply.User.Username,
+					UserProfilePicture: userRetweetReply.User.ProfilePicture,
+					IsVerified:         false,
+					RepliedTo:          &tweet.Tweet{},
+					Replies:            make([]*tweet.Tweet, 0),
+					IsAdvertisement:    false,
+					LikeCount:          int64(retweetRepliedToEntity.Tweet.LikesCount),
+					ReplyCount:         int64(retweetRepliedToEntity.Tweet.RepliesCount),
+					RetweetCount:       int64(retweetRepliedToEntity.Tweet.RetweetCount),
+					CreatedAt:          timestamppb.New(retweetRepliedToEntity.Tweet.CreatedAt),
+				}
+
+				if retweetRepliedToEntity.Tweet.TweetType == "message" {
+					retweetRepliedTo.TweetType = &tweet.Tweet_TweetMessage{
+						TweetMessage: &tweet.TweetMessage{
+							Content: retweetRepliedToEntity.TweetMessage.Content,
+							Media:   retweetRepliedToEntity.TweetMessage.Media,
+						},
+					}
+				} else if retweetRepliedToEntity.Tweet.TweetType == "poll" {
+					var option3Count *int64
+					if retweetRepliedToEntity.TweetPoll.Option3Count != nil {
+						val := int64(*retweetRepliedToEntity.TweetPoll.Option3Count)
+						option3Count = &val
+					}
+
+					var option4Count *int64
+					if retweetRepliedToEntity.TweetPoll.Option4Count != nil {
+						val := int64(*retweetRepliedToEntity.TweetPoll.Option4Count)
+						option4Count = &val
+					}
+
+					retweetRepliedTo.TweetType = &tweet.Tweet_TweetPoll{
+						TweetPoll: &tweet.TweetPoll{
+							Content:      retweetRepliedToEntity.TweetPoll.Content,
+							Participants: *retweetRepliedToEntity.TweetPoll.Participants,
+							Option1:      retweetRepliedToEntity.TweetPoll.Option1,
+							Option1Count: int64(retweetRepliedToEntity.TweetPoll.Option1Count),
+							Option2:      retweetRepliedToEntity.TweetPoll.Option2,
+							Option2Count: int64(retweetRepliedToEntity.TweetPoll.Option2Count),
+							Option3:      retweetRepliedToEntity.TweetPoll.Option3,
+							Option3Count: option3Count,
+							Option4:      retweetRepliedToEntity.TweetPoll.Option4,
+							Option4Count: option4Count,
+						},
+					}
+				}
+			}
+
 			if repost.Tweet.TweetType == "message" {
 				retweetContent = repost.TweetMessage.Content
 				retweetMedia = repost.TweetMessage.Media
-			}
-
-			res = &tweet.Tweet{
-				TweetId:            t.Tweet.TweetID.String(),
-				Usernickname:       u.User.Name,
-				Username:           u.User.Username,
-				UserProfilePicture: u.User.ProfilePicture,
-				IsVerified:         false,
-				RepliedTo:          &repliedToResp,
-				TweetType: &tweet.Tweet_Retweet{
-					Retweet: &tweet.Retweet{
-						RepostedTweetId:              t.Retweet.RepostedTweet.String(),
-						RepostedTweetUsernickname:    userRepost.User.Username,
-						RepostedTweetUsername:        userRepost.User.Username,
-						RepostedTweetProfilePicture:  userRepost.User.ProfilePicture,
-						RepostedTweetIsVerified:      false,
-						RepostedTweetIsAdvertisement: repost.Tweet.IsAdvertisement,
-						RepostedTweetContent:         retweetContent,
-						RepostedTweetMedia:           retweetMedia,
-						RepostedTweetLikes:           int64(repost.Tweet.LikesCount),
-						RepostedTweetComments:        int64(repost.Tweet.RepliesCount),
-						RepostedTweetReposts:         int64(repost.Tweet.RetweetCount),
-						UserReposted:                 req.UserId == t.Tweet.UserID.String(),
+				res = &tweet.Tweet{
+					TweetId:            t.Tweet.TweetID.String(),
+					Usernickname:       u.User.Name,
+					Username:           u.User.Username,
+					UserProfilePicture: u.User.ProfilePicture,
+					IsVerified:         false,
+					RepliedTo:          &retweetRepliedTo,
+					TweetType: &tweet.Tweet_Retweet{
+						Retweet: &tweet.Retweet{
+							RepostedTweetId:              t.Retweet.RepostedTweet.String(),
+							RepostedTweetUsernickname:    userRepost.User.Username,
+							RepostedTweetUsername:        userRepost.User.Username,
+							RepostedTweetProfilePicture:  userRepost.User.ProfilePicture,
+							RepostedTweetIsVerified:      false,
+							RepostedTweetIsAdvertisement: repost.Tweet.IsAdvertisement,
+							RepostedTweetType:            "message",
+							RepliedTo:                    &tweet.Tweet{},
+							RepostedTweetContent:         retweetContent,
+							RepostedTweetMedia:           retweetMedia,
+							RepostedTweetLikes:           int64(repost.Tweet.LikesCount),
+							RepostedTweetComments:        int64(repost.Tweet.RepliesCount),
+							RepostedTweetReposts:         int64(repost.Tweet.RetweetCount),
+							UserReposted:                 req.UserId == t.Tweet.UserID.String(),
+							RepostedTweetCreatedAt:       timestamppb.New(repost.Tweet.CreatedAt),
+						},
 					},
-				},
-				Replies:         make([]*tweet.Tweet, 0),
-				IsAdvertisement: t.Tweet.IsAdvertisement,
-				LikeCount:       int64(t.Tweet.LikesCount),
-				ReplyCount:      int64(t.Tweet.RepliesCount),
-				RetweetCount:    int64(t.Tweet.RetweetCount),
-				CreatedAt:       timestamppb.New(t.Tweet.CreatedAt),
+					Replies:         make([]*tweet.Tweet, 0),
+					IsAdvertisement: t.Tweet.IsAdvertisement,
+					LikeCount:       int64(t.Tweet.LikesCount),
+					ReplyCount:      int64(t.Tweet.RepliesCount),
+					RetweetCount:    int64(t.Tweet.RetweetCount),
+					CreatedAt:       timestamppb.New(t.Tweet.CreatedAt),
+				}
+			} else if repost.Tweet.TweetType == "poll" {
+				retweetContent = repost.TweetPoll.Content
+				retweetParticipants = *repost.TweetPoll.Participants
+				retweetOption1 = repost.TweetPoll.Option1
+				retweetOption1C = int64(repost.TweetPoll.Option1Count)
+				retweetOption2 = repost.TweetPoll.Option2
+				retweetOption2C = int64(repost.TweetPoll.Option2Count)
+				retweetOption3 = repost.TweetPoll.Option3
+				if repost.TweetPoll.Option3 != nil {
+					val := int64(*t.TweetPoll.Option3Count)
+					retweetOption3C = &val
+				}
+				retweetOption4 = repost.TweetPoll.Option4
+				if repost.TweetPoll.Option4Count != nil {
+					val := int64(*t.TweetPoll.Option4Count)
+					retweetOption4C = &val
+				}
+
+				res = &tweet.Tweet{
+					TweetId:            t.Tweet.TweetID.String(),
+					Usernickname:       u.User.Name,
+					Username:           u.User.Username,
+					UserProfilePicture: u.User.ProfilePicture,
+					IsVerified:         false,
+					RepliedTo:          &repliedToTweetResp,
+					TweetType: &tweet.Tweet_Retweet{
+						Retweet: &tweet.Retweet{
+							RepostedTweetId:              t.Retweet.RepostedTweet.String(),
+							RepostedTweetUsernickname:    userRepost.User.Username,
+							RepostedTweetUsername:        userRepost.User.Username,
+							RepostedTweetProfilePicture:  userRepost.User.ProfilePicture,
+							RepostedTweetIsVerified:      false,
+							RepostedTweetIsAdvertisement: repost.Tweet.IsAdvertisement,
+							RepostedTweetType:            "poll",
+							RepostedTweetContent:         retweetContent,
+							RepostedTweetLikes:           int64(repost.Tweet.LikesCount),
+							RepostedTweetComments:        int64(repost.Tweet.RepliesCount),
+							RepostedTweetReposts:         int64(repost.Tweet.RetweetCount),
+							UserReposted:                 req.UserId == t.Tweet.UserID.String(),
+							RepostedTweetCreatedAt:       timestamppb.New(repost.Tweet.CreatedAt),
+							RepostedTweetparticipants:    retweetParticipants,
+							RepostedTweetoption1:         retweetOption1,
+							RepostedTweetoption1Count:    retweetOption1C,
+							RepostedTweetoption2:         retweetOption2,
+							RepostedTweetoption2Count:    retweetOption2C,
+							RepostedTweetoption3:         retweetOption3,
+							RepostedTweetoption3Count:    retweetOption3C,
+							RepostedTweetoption4:         retweetOption4,
+							RepostedTweetoption4Count:    retweetOption4C,
+						},
+					},
+					Replies:         make([]*tweet.Tweet, 0),
+					IsAdvertisement: t.Tweet.IsAdvertisement,
+					LikeCount:       int64(t.Tweet.LikesCount),
+					ReplyCount:      int64(t.Tweet.RepliesCount),
+					RetweetCount:    int64(t.Tweet.RetweetCount),
+					CreatedAt:       timestamppb.New(t.Tweet.CreatedAt),
+				}
 			}
 		} else {
 			log.Printf("tweet with id %v does not exist", t.Tweet.TweetID)
@@ -407,7 +667,7 @@ func (h *TweetGRPCHandler) CreateTweet(ctx context.Context, req *tweet.CreateTwe
 	}, nil
 }
 
-func (h *TweetGRPCHandler) GetTweetById(ctx context.Context, req *tweet.GetTweetByIDRequest) (*tweet.GetTweetByIDResponse, error) {
+func (h *TweetGRPCHandler) GetTweetByID(ctx context.Context, req *tweet.GetTweetByIDRequest) (*tweet.GetTweetByIDResponse, error) {
 	tweetId, err := uuid.Parse(req.TweetId)
 	if err != nil {
 		return nil, err
@@ -427,9 +687,68 @@ func (h *TweetGRPCHandler) GetTweetById(ctx context.Context, req *tweet.GetTweet
 		return nil, err
 	}
 
-	repliedToResp := ""
+	var repliedToTweetResp tweet.Tweet
 	if t.Tweet.RepliedTo != nil {
-		repliedToResp = t.Tweet.RepliedTo.String()
+		repliedToTweet, err := h.tweetRepository.GetTweetById(ctx, *t.Tweet.RepliedTo)
+		if err != nil {
+			return nil, err
+		}
+
+		userRepliedReq := &user.GetUserRequest{
+			UserID: repliedToTweet.Tweet.UserID.String(),
+		}
+		u, err := h.userClient.GetUser(ctx, userRepliedReq)
+
+		repliedToTweetResp = tweet.Tweet{
+			TweetId:            repliedToTweetResp.TweetId,
+			Usernickname:       u.User.Name,
+			Username:           u.User.Username,
+			UserProfilePicture: u.User.ProfilePicture,
+			IsVerified:         false,
+			RepliedTo:          &tweet.Tweet{},
+			Replies:            make([]*tweet.Tweet, 0),
+			IsAdvertisement:    false,
+			LikeCount:          repliedToTweetResp.LikeCount,
+			ReplyCount:         repliedToTweetResp.ReplyCount,
+			RetweetCount:       repliedToTweetResp.RetweetCount,
+			CreatedAt:          repliedToTweetResp.CreatedAt,
+		}
+
+		if repliedToTweet.Tweet.TweetType == "message" {
+			repliedToTweetResp.TweetType = &tweet.Tweet_TweetMessage{
+				TweetMessage: &tweet.TweetMessage{
+					Content: repliedToTweet.TweetMessage.Content,
+					Media:   repliedToTweet.TweetMessage.Media,
+				},
+			}
+		} else if repliedToTweet.Tweet.TweetType == "poll" {
+			var option3Count *int64
+			if repliedToTweet.TweetPoll.Option3Count != nil {
+				val := int64(*repliedToTweet.TweetPoll.Option3Count)
+				option3Count = &val
+			}
+
+			var option4Count *int64
+			if repliedToTweet.TweetPoll.Option4Count != nil {
+				val := int64(*repliedToTweet.TweetPoll.Option4Count)
+				option4Count = &val
+			}
+
+			repliedToTweetResp.TweetType = &tweet.Tweet_TweetPoll{
+				TweetPoll: &tweet.TweetPoll{
+					Content:      repliedToTweet.TweetPoll.Content,
+					Participants: *repliedToTweet.TweetPoll.Participants,
+					Option1:      repliedToTweet.TweetPoll.Option1,
+					Option1Count: int64(repliedToTweet.TweetPoll.Option1Count),
+					Option2:      repliedToTweet.TweetPoll.Option2,
+					Option2Count: int64(repliedToTweet.TweetPoll.Option2Count),
+					Option3:      repliedToTweet.TweetPoll.Option3,
+					Option3Count: option3Count,
+					Option4:      repliedToTweet.TweetPoll.Option4,
+					Option4Count: option4Count,
+				},
+			}
+		}
 	}
 
 	var res *tweet.Tweet
@@ -440,7 +759,7 @@ func (h *TweetGRPCHandler) GetTweetById(ctx context.Context, req *tweet.GetTweet
 			Username:           u.User.Username,
 			UserProfilePicture: u.User.ProfilePicture,
 			IsVerified:         false,
-			RepliedTo:          &repliedToResp,
+			RepliedTo:          &repliedToTweetResp,
 			TweetType: &tweet.Tweet_TweetMessage{
 				TweetMessage: &tweet.TweetMessage{
 					Content: t.TweetMessage.Content,
@@ -473,7 +792,7 @@ func (h *TweetGRPCHandler) GetTweetById(ctx context.Context, req *tweet.GetTweet
 			Username:           u.User.Username,
 			UserProfilePicture: u.User.ProfilePicture,
 			IsVerified:         false,
-			RepliedTo:          &repliedToResp,
+			RepliedTo:          &repliedToTweetResp,
 			TweetType: &tweet.Tweet_TweetPoll{
 				TweetPoll: &tweet.TweetPoll{
 					Content:      t.TweetPoll.Content,
@@ -516,7 +835,7 @@ func (h *TweetGRPCHandler) GetTweetById(ctx context.Context, req *tweet.GetTweet
 				Username:           userRepost.User.Username,
 				UserProfilePicture: userRepost.User.ProfilePicture,
 				IsVerified:         false,
-				RepliedTo:          &repliedToResp,
+				RepliedTo:          &repliedToTweetResp,
 				TweetType: &tweet.Tweet_TweetMessage{
 					TweetMessage: &tweet.TweetMessage{
 						Content: repost.TweetMessage.Content,
@@ -549,7 +868,7 @@ func (h *TweetGRPCHandler) GetTweetById(ctx context.Context, req *tweet.GetTweet
 				Username:           userRepost.User.Username,
 				UserProfilePicture: userRepost.User.ProfilePicture,
 				IsVerified:         false,
-				RepliedTo:          &repliedToResp,
+				RepliedTo:          &repliedToTweetResp,
 				TweetType: &tweet.Tweet_TweetPoll{
 					TweetPoll: &tweet.TweetPoll{
 						Content:      repost.TweetPoll.Content,

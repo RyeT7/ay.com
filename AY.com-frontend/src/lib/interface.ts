@@ -4,7 +4,7 @@ export interface Tweet {
     username: string;
     userProfilePicture: string;
     isVerified?: boolean;
-    repliedTo?: string;
+    repliedTo?: Tweet;
     TweetType: TweetType;
     replies?: Tweet[];
     isAdvertisement?: boolean;
@@ -48,12 +48,27 @@ export interface Retweet {
     repostedTweetProfilePicture: string;
     repostedTweetIsVerified?: boolean;
     repostedTweetIsAdvertisement?: boolean;
+    repostedTweetType: string;
+    repliedTo?: Tweet;
     repostedTweetContent: string;
     repostedTweetMedia?: string[];
+    repostedTweetparticipants?: string;
+    repostedTweetoption1?: string;
+    repostedTweetoption1count?: number;
+    repostedTweetoption2?: string;
+    repostedTweetoption2count?: number;
+    repostedTweetoption3?: string;
+    repostedTweetoption3count?: number;
+    repostedTweetoption4?: string;
+    repostedTweetoption4count?: number;
     repostedTweetLikes?: number;
     repostedTweetComments?: number;
     repostedTweetReposts?: number;
     userReposted: boolean;
+    repostedTweetCreatedAt: {
+        seconds: number,
+        nanos: number,
+    };
 }
 
 export interface User {

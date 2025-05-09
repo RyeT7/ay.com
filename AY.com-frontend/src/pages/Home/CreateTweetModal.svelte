@@ -2,7 +2,7 @@
 <script lang="ts">
     import { ChartBar, Image, Trash, X } from "@lucide/svelte";
     import { getAccessToken } from "../../lib/Middleware";
-    let {closeModal, user} = $props();
+    let {closeModal, user, repliesTo} = $props();
 
     let content: string = $state("");
     let medias: {
@@ -36,6 +36,9 @@
                 "Authorization": `Bearer ${token}`
             },
             body: JSON.stringify({
+                "replied_to": repliesTo || "",
+                "category": [],
+                "community": "",
                 "message": {
                     "content": content,
                     "tweet_media": medias.map((media) => ({
@@ -57,6 +60,9 @@
                 "Authorization": `Bearer ${token}`
             },
             body: JSON.stringify({
+                "replied_to": repliesTo || "",
+                "category": [],
+                "community": "",
                 "poll": {
                     "content": content,
                     "participants": "",

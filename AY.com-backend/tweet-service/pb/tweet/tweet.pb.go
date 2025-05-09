@@ -467,7 +467,7 @@ type Tweet struct {
 	Username           string                 `protobuf:"bytes,3,opt,name=username,proto3" json:"username,omitempty"`
 	UserProfilePicture string                 `protobuf:"bytes,4,opt,name=userProfilePicture,proto3" json:"userProfilePicture,omitempty"`
 	IsVerified         bool                   `protobuf:"varint,5,opt,name=isVerified,proto3" json:"isVerified,omitempty"`
-	RepliedTo          *string                `protobuf:"bytes,6,opt,name=repliedTo,proto3,oneof" json:"repliedTo,omitempty"`
+	RepliedTo          *Tweet                 `protobuf:"bytes,6,opt,name=repliedTo,proto3,oneof" json:"repliedTo,omitempty"`
 	// Types that are valid to be assigned to TweetType:
 	//
 	//	*Tweet_TweetMessage
@@ -549,11 +549,11 @@ func (x *Tweet) GetIsVerified() bool {
 	return false
 }
 
-func (x *Tweet) GetRepliedTo() string {
-	if x != nil && x.RepliedTo != nil {
-		return *x.RepliedTo
+func (x *Tweet) GetRepliedTo() *Tweet {
+	if x != nil {
+		return x.RepliedTo
 	}
-	return ""
+	return nil
 }
 
 func (x *Tweet) GetTweetType() isTweet_TweetType {
@@ -1018,12 +1018,24 @@ type Retweet struct {
 	RepostedTweetProfilePicture  string                 `protobuf:"bytes,4,opt,name=repostedTweetProfilePicture,proto3" json:"repostedTweetProfilePicture,omitempty"`
 	RepostedTweetIsVerified      bool                   `protobuf:"varint,5,opt,name=repostedTweetIsVerified,proto3" json:"repostedTweetIsVerified,omitempty"`
 	RepostedTweetIsAdvertisement bool                   `protobuf:"varint,6,opt,name=repostedTweetIsAdvertisement,proto3" json:"repostedTweetIsAdvertisement,omitempty"`
-	RepostedTweetContent         string                 `protobuf:"bytes,7,opt,name=repostedTweetContent,proto3" json:"repostedTweetContent,omitempty"`
-	RepostedTweetMedia           []string               `protobuf:"bytes,8,rep,name=repostedTweetMedia,proto3" json:"repostedTweetMedia,omitempty"`
-	RepostedTweetLikes           int64                  `protobuf:"varint,9,opt,name=repostedTweetLikes,proto3" json:"repostedTweetLikes,omitempty"`
-	RepostedTweetComments        int64                  `protobuf:"varint,10,opt,name=repostedTweetComments,proto3" json:"repostedTweetComments,omitempty"`
-	RepostedTweetReposts         int64                  `protobuf:"varint,11,opt,name=repostedTweetReposts,proto3" json:"repostedTweetReposts,omitempty"`
-	UserReposted                 bool                   `protobuf:"varint,12,opt,name=userReposted,proto3" json:"userReposted,omitempty"`
+	RepostedTweetType            string                 `protobuf:"bytes,7,opt,name=repostedTweetType,proto3" json:"repostedTweetType,omitempty"`
+	RepliedTo                    *Tweet                 `protobuf:"bytes,8,opt,name=repliedTo,proto3,oneof" json:"repliedTo,omitempty"`
+	RepostedTweetContent         string                 `protobuf:"bytes,9,opt,name=repostedTweetContent,proto3" json:"repostedTweetContent,omitempty"`
+	RepostedTweetMedia           []string               `protobuf:"bytes,10,rep,name=repostedTweetMedia,proto3" json:"repostedTweetMedia,omitempty"`
+	RepostedTweetparticipants    string                 `protobuf:"bytes,11,opt,name=repostedTweetparticipants,proto3" json:"repostedTweetparticipants,omitempty"`
+	RepostedTweetoption1         string                 `protobuf:"bytes,12,opt,name=repostedTweetoption1,proto3" json:"repostedTweetoption1,omitempty"`
+	RepostedTweetoption1Count    int64                  `protobuf:"varint,13,opt,name=repostedTweetoption1count,proto3" json:"repostedTweetoption1count,omitempty"`
+	RepostedTweetoption2         string                 `protobuf:"bytes,14,opt,name=repostedTweetoption2,proto3" json:"repostedTweetoption2,omitempty"`
+	RepostedTweetoption2Count    int64                  `protobuf:"varint,15,opt,name=repostedTweetoption2count,proto3" json:"repostedTweetoption2count,omitempty"`
+	RepostedTweetoption3         *string                `protobuf:"bytes,16,opt,name=repostedTweetoption3,proto3,oneof" json:"repostedTweetoption3,omitempty"`
+	RepostedTweetoption3Count    *int64                 `protobuf:"varint,17,opt,name=repostedTweetoption3count,proto3,oneof" json:"repostedTweetoption3count,omitempty"`
+	RepostedTweetoption4         *string                `protobuf:"bytes,18,opt,name=repostedTweetoption4,proto3,oneof" json:"repostedTweetoption4,omitempty"`
+	RepostedTweetoption4Count    *int64                 `protobuf:"varint,19,opt,name=repostedTweetoption4count,proto3,oneof" json:"repostedTweetoption4count,omitempty"`
+	RepostedTweetLikes           int64                  `protobuf:"varint,20,opt,name=repostedTweetLikes,proto3" json:"repostedTweetLikes,omitempty"`
+	RepostedTweetComments        int64                  `protobuf:"varint,21,opt,name=repostedTweetComments,proto3" json:"repostedTweetComments,omitempty"`
+	RepostedTweetReposts         int64                  `protobuf:"varint,22,opt,name=repostedTweetReposts,proto3" json:"repostedTweetReposts,omitempty"`
+	RepostedTweetCreatedAt       *timestamppb.Timestamp `protobuf:"bytes,23,opt,name=repostedTweetCreatedAt,proto3" json:"repostedTweetCreatedAt,omitempty"`
+	UserReposted                 bool                   `protobuf:"varint,24,opt,name=userReposted,proto3" json:"userReposted,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
@@ -1100,6 +1112,20 @@ func (x *Retweet) GetRepostedTweetIsAdvertisement() bool {
 	return false
 }
 
+func (x *Retweet) GetRepostedTweetType() string {
+	if x != nil {
+		return x.RepostedTweetType
+	}
+	return ""
+}
+
+func (x *Retweet) GetRepliedTo() *Tweet {
+	if x != nil {
+		return x.RepliedTo
+	}
+	return nil
+}
+
 func (x *Retweet) GetRepostedTweetContent() string {
 	if x != nil {
 		return x.RepostedTweetContent
@@ -1112,6 +1138,69 @@ func (x *Retweet) GetRepostedTweetMedia() []string {
 		return x.RepostedTweetMedia
 	}
 	return nil
+}
+
+func (x *Retweet) GetRepostedTweetparticipants() string {
+	if x != nil {
+		return x.RepostedTweetparticipants
+	}
+	return ""
+}
+
+func (x *Retweet) GetRepostedTweetoption1() string {
+	if x != nil {
+		return x.RepostedTweetoption1
+	}
+	return ""
+}
+
+func (x *Retweet) GetRepostedTweetoption1Count() int64 {
+	if x != nil {
+		return x.RepostedTweetoption1Count
+	}
+	return 0
+}
+
+func (x *Retweet) GetRepostedTweetoption2() string {
+	if x != nil {
+		return x.RepostedTweetoption2
+	}
+	return ""
+}
+
+func (x *Retweet) GetRepostedTweetoption2Count() int64 {
+	if x != nil {
+		return x.RepostedTweetoption2Count
+	}
+	return 0
+}
+
+func (x *Retweet) GetRepostedTweetoption3() string {
+	if x != nil && x.RepostedTweetoption3 != nil {
+		return *x.RepostedTweetoption3
+	}
+	return ""
+}
+
+func (x *Retweet) GetRepostedTweetoption3Count() int64 {
+	if x != nil && x.RepostedTweetoption3Count != nil {
+		return *x.RepostedTweetoption3Count
+	}
+	return 0
+}
+
+func (x *Retweet) GetRepostedTweetoption4() string {
+	if x != nil && x.RepostedTweetoption4 != nil {
+		return *x.RepostedTweetoption4
+	}
+	return ""
+}
+
+func (x *Retweet) GetRepostedTweetoption4Count() int64 {
+	if x != nil && x.RepostedTweetoption4Count != nil {
+		return *x.RepostedTweetoption4Count
+	}
+	return 0
 }
 
 func (x *Retweet) GetRepostedTweetLikes() int64 {
@@ -1133,6 +1222,13 @@ func (x *Retweet) GetRepostedTweetReposts() int64 {
 		return x.RepostedTweetReposts
 	}
 	return 0
+}
+
+func (x *Retweet) GetRepostedTweetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RepostedTweetCreatedAt
+	}
+	return nil
 }
 
 func (x *Retweet) GetUserReposted() bool {
@@ -1283,7 +1379,7 @@ const file_tweet_proto_rawDesc = "" +
 	"\n" +
 	"_community\"-\n" +
 	"\x13CreateTweetResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\"\xdf\x04\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"\xe7\x04\n" +
 	"\x05Tweet\x12\x18\n" +
 	"\atweetId\x18\x01 \x01(\tR\atweetId\x12\"\n" +
 	"\fusernickname\x18\x02 \x01(\tR\fusernickname\x12\x1a\n" +
@@ -1291,8 +1387,8 @@ const file_tweet_proto_rawDesc = "" +
 	"\x12userProfilePicture\x18\x04 \x01(\tR\x12userProfilePicture\x12\x1e\n" +
 	"\n" +
 	"isVerified\x18\x05 \x01(\bR\n" +
-	"isVerified\x12!\n" +
-	"\trepliedTo\x18\x06 \x01(\tH\x01R\trepliedTo\x88\x01\x01\x123\n" +
+	"isVerified\x12)\n" +
+	"\trepliedTo\x18\x06 \x01(\v2\x06.TweetH\x01R\trepliedTo\x88\x01\x01\x123\n" +
 	"\ftweetMessage\x18\a \x01(\v2\r.TweetMessageH\x00R\ftweetMessage\x12*\n" +
 	"\ttweetPoll\x18\b \x01(\v2\n" +
 	".TweetPollH\x00R\ttweetPoll\x12$\n" +
@@ -1347,21 +1443,39 @@ const file_tweet_proto_rawDesc = "" +
 	"\n" +
 	"\b_option3B\n" +
 	"\n" +
-	"\b_option4\"\x89\x05\n" +
+	"\b_option4\"\xcc\v\n" +
 	"\aRetweet\x12(\n" +
 	"\x0frepostedTweetId\x18\x01 \x01(\tR\x0frepostedTweetId\x12<\n" +
 	"\x19repostedTweetUsernickname\x18\x02 \x01(\tR\x19repostedTweetUsernickname\x124\n" +
 	"\x15repostedTweetUsername\x18\x03 \x01(\tR\x15repostedTweetUsername\x12@\n" +
 	"\x1brepostedTweetProfilePicture\x18\x04 \x01(\tR\x1brepostedTweetProfilePicture\x128\n" +
 	"\x17repostedTweetIsVerified\x18\x05 \x01(\bR\x17repostedTweetIsVerified\x12B\n" +
-	"\x1crepostedTweetIsAdvertisement\x18\x06 \x01(\bR\x1crepostedTweetIsAdvertisement\x122\n" +
-	"\x14repostedTweetContent\x18\a \x01(\tR\x14repostedTweetContent\x12.\n" +
-	"\x12repostedTweetMedia\x18\b \x03(\tR\x12repostedTweetMedia\x12.\n" +
-	"\x12repostedTweetLikes\x18\t \x01(\x03R\x12repostedTweetLikes\x124\n" +
-	"\x15repostedTweetComments\x18\n" +
-	" \x01(\x03R\x15repostedTweetComments\x122\n" +
-	"\x14repostedTweetReposts\x18\v \x01(\x03R\x14repostedTweetReposts\x12\"\n" +
-	"\fuserReposted\x18\f \x01(\bR\fuserReposted\"/\n" +
+	"\x1crepostedTweetIsAdvertisement\x18\x06 \x01(\bR\x1crepostedTweetIsAdvertisement\x12,\n" +
+	"\x11repostedTweetType\x18\a \x01(\tR\x11repostedTweetType\x12)\n" +
+	"\trepliedTo\x18\b \x01(\v2\x06.TweetH\x00R\trepliedTo\x88\x01\x01\x122\n" +
+	"\x14repostedTweetContent\x18\t \x01(\tR\x14repostedTweetContent\x12.\n" +
+	"\x12repostedTweetMedia\x18\n" +
+	" \x03(\tR\x12repostedTweetMedia\x12<\n" +
+	"\x19repostedTweetparticipants\x18\v \x01(\tR\x19repostedTweetparticipants\x122\n" +
+	"\x14repostedTweetoption1\x18\f \x01(\tR\x14repostedTweetoption1\x12<\n" +
+	"\x19repostedTweetoption1count\x18\r \x01(\x03R\x19repostedTweetoption1count\x122\n" +
+	"\x14repostedTweetoption2\x18\x0e \x01(\tR\x14repostedTweetoption2\x12<\n" +
+	"\x19repostedTweetoption2count\x18\x0f \x01(\x03R\x19repostedTweetoption2count\x127\n" +
+	"\x14repostedTweetoption3\x18\x10 \x01(\tH\x01R\x14repostedTweetoption3\x88\x01\x01\x12A\n" +
+	"\x19repostedTweetoption3count\x18\x11 \x01(\x03H\x02R\x19repostedTweetoption3count\x88\x01\x01\x127\n" +
+	"\x14repostedTweetoption4\x18\x12 \x01(\tH\x03R\x14repostedTweetoption4\x88\x01\x01\x12A\n" +
+	"\x19repostedTweetoption4count\x18\x13 \x01(\x03H\x04R\x19repostedTweetoption4count\x88\x01\x01\x12.\n" +
+	"\x12repostedTweetLikes\x18\x14 \x01(\x03R\x12repostedTweetLikes\x124\n" +
+	"\x15repostedTweetComments\x18\x15 \x01(\x03R\x15repostedTweetComments\x122\n" +
+	"\x14repostedTweetReposts\x18\x16 \x01(\x03R\x14repostedTweetReposts\x12R\n" +
+	"\x16repostedTweetCreatedAt\x18\x17 \x01(\v2\x1a.google.protobuf.TimestampR\x16repostedTweetCreatedAt\x12\"\n" +
+	"\fuserReposted\x18\x18 \x01(\bR\fuserRepostedB\f\n" +
+	"\n" +
+	"_repliedToB\x17\n" +
+	"\x15_repostedTweetoption3B\x1c\n" +
+	"\x1a_repostedTweetoption3countB\x17\n" +
+	"\x15_repostedTweetoption4B\x1c\n" +
+	"\x1a_repostedTweetoption4count\"/\n" +
 	"\x13GetTweetByIDRequest\x12\x18\n" +
 	"\atweetId\x18\x01 \x01(\tR\atweetId\"L\n" +
 	"\x14GetTweetByIDResponse\x12\x16\n" +
@@ -1412,26 +1526,29 @@ var file_tweet_proto_depIdxs = []int32{
 	8,  // 4: CreateTweetRequest.tweetMessageRequest:type_name -> TweetMessageRequest
 	11, // 5: CreateTweetRequest.tweetPollRequest:type_name -> TweetPollRequest
 	0,  // 6: CreateTweetRequest.retweetRequest:type_name -> RetweetRequest
-	7,  // 7: Tweet.tweetMessage:type_name -> TweetMessage
-	10, // 8: Tweet.tweetPoll:type_name -> TweetPoll
-	12, // 9: Tweet.retweet:type_name -> Retweet
-	6,  // 10: Tweet.replies:type_name -> Tweet
-	15, // 11: Tweet.createdAt:type_name -> google.protobuf.Timestamp
-	9,  // 12: TweetMessageRequest.medias:type_name -> Media
-	6,  // 13: GetTweetByIDResponse.tweet:type_name -> Tweet
-	2,  // 14: TweetService.GetTweets:input_type -> GetTweetsRequest
-	4,  // 15: TweetService.CreateTweet:input_type -> CreateTweetRequest
-	0,  // 16: TweetService.Retweet:input_type -> RetweetRequest
-	13, // 17: TweetService.GetTweetByID:input_type -> GetTweetByIDRequest
-	3,  // 18: TweetService.GetTweets:output_type -> GetTweetsResponse
-	5,  // 19: TweetService.CreateTweet:output_type -> CreateTweetResponse
-	1,  // 20: TweetService.Retweet:output_type -> RetweetResponse
-	14, // 21: TweetService.GetTweetByID:output_type -> GetTweetByIDResponse
-	18, // [18:22] is the sub-list for method output_type
-	14, // [14:18] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	6,  // 7: Tweet.repliedTo:type_name -> Tweet
+	7,  // 8: Tweet.tweetMessage:type_name -> TweetMessage
+	10, // 9: Tweet.tweetPoll:type_name -> TweetPoll
+	12, // 10: Tweet.retweet:type_name -> Retweet
+	6,  // 11: Tweet.replies:type_name -> Tweet
+	15, // 12: Tweet.createdAt:type_name -> google.protobuf.Timestamp
+	9,  // 13: TweetMessageRequest.medias:type_name -> Media
+	6,  // 14: Retweet.repliedTo:type_name -> Tweet
+	15, // 15: Retweet.repostedTweetCreatedAt:type_name -> google.protobuf.Timestamp
+	6,  // 16: GetTweetByIDResponse.tweet:type_name -> Tweet
+	2,  // 17: TweetService.GetTweets:input_type -> GetTweetsRequest
+	4,  // 18: TweetService.CreateTweet:input_type -> CreateTweetRequest
+	0,  // 19: TweetService.Retweet:input_type -> RetweetRequest
+	13, // 20: TweetService.GetTweetByID:input_type -> GetTweetByIDRequest
+	3,  // 21: TweetService.GetTweets:output_type -> GetTweetsResponse
+	5,  // 22: TweetService.CreateTweet:output_type -> CreateTweetResponse
+	1,  // 23: TweetService.Retweet:output_type -> RetweetResponse
+	14, // 24: TweetService.GetTweetByID:output_type -> GetTweetByIDResponse
+	21, // [21:25] is the sub-list for method output_type
+	17, // [17:21] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_tweet_proto_init() }
@@ -1453,6 +1570,7 @@ func file_tweet_proto_init() {
 	}
 	file_tweet_proto_msgTypes[10].OneofWrappers = []any{}
 	file_tweet_proto_msgTypes[11].OneofWrappers = []any{}
+	file_tweet_proto_msgTypes[12].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

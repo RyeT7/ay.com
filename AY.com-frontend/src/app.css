@@ -958,6 +958,15 @@ h1 {
 .tweet-modal-post-btn:hover {
   background-color: #5fbfff;
 }
+.tweet-reply {
+  display: flex;
+  align-items: center;
+  color: rgb(87, 87, 87);
+  font-size: small;
+}
+.tweet-reply .tag {
+  color: #1d9bf0;
+}
 .skeleton {
   background-color: var(--secondary-color);
   animation: pulse 1.5s ease-in-out infinite;
@@ -969,6 +978,14 @@ h1 {
   50% {
     opacity: 1;
   }
+}
+.tweet-back {
+  background-color: transparent;
+  outline: none;
+  border: none;
+  display: flex;
+  color: var(--contrast-color);
+  cursor: pointer;
 }
 
 @media (prefers-color-scheme: light) {

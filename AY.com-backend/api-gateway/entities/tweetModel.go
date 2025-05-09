@@ -10,9 +10,12 @@ type GetTweetsRequest struct {
 }
 
 type CreateTweetRequest struct {
-	Message *TweetMessageRequest `json:"message,omitempty"`
-	Poll    *TweetPollRequest    `json:"poll,omitempty"`
-	Retweet *RetweetRequest      `json:"retweet,omitempty"`
+	RepliedTo *string              `json:"replied_to,omitempty"`
+	Category  []string             `json:"category,omitempty"`
+	Community *string              `json:"community,omitempty"`
+	Message   *TweetMessageRequest `json:"message,omitempty"`
+	Poll      *TweetPollRequest    `json:"poll,omitempty"`
+	Retweet   *RetweetRequest      `json:"retweet,omitempty"`
 }
 
 type TweetMessageRequest struct {

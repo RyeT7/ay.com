@@ -2,10 +2,10 @@
     import { Bookmark, Heart, MessageCircle, Recycle, Verified } from "@lucide/svelte";
     import { onMount } from "svelte";
     import type { Tweet } from "../../lib/interface";
-  import TweetSkeleton from "./TweetSkeleton.svelte";
-  import { getAccessToken } from "../../lib/Middleware";
+    import TweetSkeleton from "./TweetSkeleton.svelte";
+    import { getAccessToken } from "../../lib/Middleware";
 
-    let {showModal, user} = $props();
+    let {showModal, user, getTweetById} = $props();
 
     let tweets: Tweet[] = $state([]);
     let cursor: {
@@ -134,6 +134,11 @@
         }
     };
 
+    const redirectToTweet = (tweetId: string) => {
+        getTweetById(tweetId);
+        return;
+    };
+
     let mainContainer: HTMLElement;
 
     onMount(async () => {
@@ -177,8 +182,18 @@
     </div>
 
     <div class="tweets-container">
+        <!-- svelte-ignore a11y_click_events_have_key_events -->
         {#each tweets as tweet (tweet)}
-            <article class="tweet">
+            <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <article class="tweet" onclick={(e: MouseEvent) => {
+                e.preventDefault();
+                if(tweet.TweetType.Retweet){
+                    redirectToTweet(tweet.TweetType.Retweet.repostedTweetId);
+                } else {
+                    redirectToTweet(tweet.tweetId);
+                }
+            }} role="main" tabindex="0">
                 {#if tweet.TweetType.Retweet}
                     <p class="retweet-label">
                         {#if tweet.TweetType.Retweet.userReposted}
@@ -195,8 +210,11 @@
                                     {#if tweet.isVerified}
                                         <Verified fill="#1d9bf0" />
                                     {/if}
-                                <span class="tweet-meta">@{tweet.TweetType.Retweet.repostedTweetUsername} · {formatTime(tweet.createdAt)}</span>
+                                <span class="tweet-meta">@{tweet.TweetType.Retweet.repostedTweetUsername} · {formatTime(tweet.TweetType.Retweet.repostedTweetCreatedAt)}</span>
                             </div>
+                            {#if tweet.repliedTo?.username}
+                                <div class="tweet-reply"><pre>Replied to </pre> <pre class="tag">@{tweet.repliedTo.username}</pre></div>
+                            {/if}
                             <p class="tweet-text">{tweet.TweetType.Retweet.repostedTweetContent}</p>
                             {#if tweet.TweetType.Retweet.repostedTweetMedia && tweet.TweetType.Retweet.repostedTweetMedia.length > 0}
                                 <div class="media-item-container" class:media-item-1={tweet.TweetType.Retweet.repostedTweetMedia.length === 1} class:media-item-2={tweet.TweetType.Retweet.repostedTweetMedia.length === 2} class:media-item-3={tweet.TweetType.Retweet.repostedTweetMedia.length === 3} class:media-item-4={tweet.TweetType.Retweet.repostedTweetMedia.length === 4}>
@@ -218,7 +236,7 @@
                                     </div>
                                     <span>{formatNumber(tweet.TweetType.Retweet.repostedTweetComments || 0)}</span>
                                 </button>
-                                <button type="button" class="tweet-action repost" onclick={async() => await retweet(tweet.TweetType.Retweet?.repostedTweetId as string)}>
+                                <button type="button" class="tweet-action repost" onclick={async(e: MouseEvent) => {e.preventDefault(); await retweet(tweet.TweetType.Retweet?.repostedTweetId as string);}}>
                                     <div class="action-icon">
                                         <Recycle />
                                     </div>
@@ -249,6 +267,9 @@
                                     {/if}
                                 <span class="tweet-meta">@{tweet.username} · {formatTime(tweet.createdAt)}</span>
                             </div>
+                            {#if tweet.repliedTo}
+                                <div class="tweet-reply"><pre>Replied to </pre> <pre class="tag">@{tweet.repliedTo.username}</pre></div>
+                            {/if}
                             <p class="tweet-text">{tweet.TweetType.TweetMessage?.content}</p>
                             {#if tweet.TweetType.TweetMessage && tweet.TweetType.TweetMessage.media && tweet.TweetType.TweetMessage.media.length > 0}
                                 <div class="media-item-container" class:media-item-1={tweet.TweetType.TweetMessage.media.length === 1} class:media-item-2={tweet.TweetType.TweetMessage.media.length === 2} class:media-item-3={tweet.TweetType.TweetMessage.media.length === 3} class:media-item-4={tweet.TweetType.TweetMessage.media.length === 4}>
