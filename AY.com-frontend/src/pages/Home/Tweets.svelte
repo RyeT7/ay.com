@@ -267,7 +267,7 @@
                                     {/if}
                                 <span class="tweet-meta">@{tweet.username} · {formatTime(tweet.createdAt)}</span>
                             </div>
-                            {#if tweet.repliedTo}
+                            {#if tweet.repliedTo?.username}
                                 <div class="tweet-reply"><pre>Replied to </pre> <pre class="tag">@{tweet.repliedTo.username}</pre></div>
                             {/if}
                             <p class="tweet-text">{tweet.TweetType.TweetMessage?.content}</p>

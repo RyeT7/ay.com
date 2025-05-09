@@ -17,10 +17,10 @@
     let showMedia: boolean = $state(true);
 
     const communities = [
-        { id: "tech", name: "Technology" },
-        { id: "design", name: "Design" },
-        { id: "marketing", name: "Marketing" },
-        { id: "gaming", name: "Gaming" }
+        { id: 1, name: "Technology" },
+        { id: 2, name: "Design" },
+        { id: 3, name: "Marketing" },
+        { id: 4, name: "Gaming" }
     ];
 
     const availableCategories = [

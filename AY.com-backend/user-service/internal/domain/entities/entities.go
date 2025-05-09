@@ -34,7 +34,7 @@ type UserSecurity struct {
 
 type SecurityQuestions struct {
 	QuestionID      int    `gorm:"autoIncrement"`
-	QuestionContent string `gorm:"not null"`
+	QuestionContent string `gorm:"not null;unique"`
 }
 
 type VerifiedUser struct {
