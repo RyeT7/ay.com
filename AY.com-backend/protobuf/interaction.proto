@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+option go_package = "/interaction";
+
+import "google/protobuf/timestamp.proto";
+
+service InteractionService {
+    rpc GetUserLikes(GetUserLikesRequest) returns (GetUserLikesResponse) {}
+    rpc GetUserBookmarks(GetUserBookmarksRequest) returns (GetUserBookmarksResponse) {}
+    rpc LikeTweet(LikeTweetRequest) returns (LikeTweetResponse) {}
+    rpc BookmarkTweet(BookmarkTweetRequest) returns (BookmarkTweetResponse) {}
+}
+
+message GetUserLikesRequest {
+    string user_id = 1;
+}
+
+message GetUserLikesResponse {
+    repeated string tweet_ids = 1;
+}
+
+message GetUserBookmarksRequest {
+    string user_id = 1;
+}
+
+message GetUserBookmarksResponse {
+    repeated string tweet_ids = 1;
+}
+
+message LikeTweetRequest {
+    string user_id = 1;
+    string tweet_id = 2;
+}
+
+message LikeTweetResponse {
+    bool success = 1;
+}
+
+message BookmarkTweetRequest {
+    string user_id = 1;
+    string tweet_id = 2;
+}
+
+message BookmarkTweetResponse {
+    bool success = 1;
+}

@@ -96,7 +96,7 @@ gateway:
 
 all-proto: user-proto auth-proto gateway email-proto media-proto tweet-proto
 
-SERVICE_NAME = -service
+SERVICE_NAME = interaction-service
 
 create-service:
 	@mkdir $(SERVICE_NAME)\internal\app
