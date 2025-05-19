@@ -67,6 +67,26 @@ tweet-proto:
 		--go_opt=paths=source_relative \
 		--go-grpc_out=./tweet-service/pb/media \
 		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/interaction.proto" \
+		--go_out=./tweet-service/pb/interaction \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./tweet-service/pb/interaction \
+		--go-grpc_opt=paths=source_relative
+
+interaction-proto:
+	@protoc \
+		--proto_path=protobuf "protobuf/interaction.proto" \
+		--go_out=./interaction-service/pb/interaction \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./interaction-service/pb/interaction \
+		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/tweet.proto" \
+		--go_out=./interaction-service/pb/tweet \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./interaction-service/pb/tweet \
+		--go-grpc_opt=paths=source_relative
 
 gateway:
 	@protoc \
@@ -94,7 +114,7 @@ gateway:
 		--go-grpc_out=./api-gateway/pb/tweet \
 		--go-grpc_opt=paths=source_relative
 
-all-proto: user-proto auth-proto gateway email-proto media-proto tweet-proto
+all-proto: user-proto auth-proto gateway email-proto media-proto tweet-proto interaction-proto
 
 SERVICE_NAME = interaction-service
 
