@@ -30,6 +30,11 @@ func main() {
 		log.Panic(err)
 	}
 
+	interactionClient, err := services.NewInteractionServiceClient()
+	if err != nil {
+		log.Panic(err)
+	}
+
 	grpcPort := os.Getenv("GRPC_PORT")
 
 	grpcServer := grpc.NewServer()
@@ -39,7 +44,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	controller.NewTweetGRPCHandler(grpcServer, *tweetRepository, *userClient, *mediaClient)
+	controller.NewTweetGRPCHandler(grpcServer, *tweetRepository, *userClient, *mediaClient, *interactionClient)
 
 	err = grpcServer.Serve(listener)
 	if err != nil {

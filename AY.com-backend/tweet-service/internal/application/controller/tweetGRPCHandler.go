@@ -19,17 +19,19 @@ import (
 )
 
 type TweetGRPCHandler struct {
-	tweetRepository repository.TweetRepository
-	userClient      services.UserServiceClient
-	mediaClient     services.MediaServiceClient
+	tweetRepository   repository.TweetRepository
+	userClient        services.UserServiceClient
+	mediaClient       services.MediaServiceClient
+	interactionClient services.InteractionServiceClient
 	tweet.UnimplementedTweetServiceServer
 }
 
-func NewTweetGRPCHandler(grpc *grpc.Server, tweetRepository repository.TweetRepository, user services.UserServiceClient, media services.MediaServiceClient) {
+func NewTweetGRPCHandler(grpc *grpc.Server, tweetRepository repository.TweetRepository, user services.UserServiceClient, media services.MediaServiceClient, interaction services.InteractionServiceClient) {
 	gRPCHandler := &TweetGRPCHandler{
-		tweetRepository: tweetRepository,
-		userClient:      user,
-		mediaClient:     media,
+		tweetRepository:   tweetRepository,
+		userClient:        user,
+		mediaClient:       media,
+		interactionClient: interaction,
 	}
 
 	tweet.RegisterTweetServiceServer(grpc, gRPCHandler)
