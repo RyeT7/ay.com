@@ -111,6 +111,7 @@ services:
       - 7990:7990
       - 50054:50054
     depends_on:
+      - interaction-service
       - user-service
       - media-service
       - tweet-db
@@ -127,6 +128,25 @@ services:
       - REDIS_PORT=6379
       - MEDIA_SERVICE_ADDR=media-service:50053
       - USER_SERVICE_ADDR=user-service:50051
+    restart: unless-stopped
+    networks:
+      - aycom
+
+  interaction-service:
+    build:
+      context: ./AY.com-backend/interaction-service
+      dockerfile: ./Dockerfile
+    depends_on:
+      - interaction-db
+    ports:
+      - 7991:7991
+      - 50055:50055
+    environment:
+      - DB_HOST=interaction-db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=interactiondb
+      - HTTP_PORT=7991
     restart: unless-stopped
     networks:
       - aycom
@@ -158,6 +178,21 @@ services:
       - 5433:5432
     volumes:
       - tweet-data:/var/lib/postgresql/data
+    networks:
+      - aycom
+
+  interaction-db:
+    image: postgres
+    container_name: interaction-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=interactiondb
+      - POSTGRES_DB=interactiondb
+    ports:
+      - 5433:5432
+    volumes:
+      - interaction-data:/var/lib/postgresql/data
     networks:
       - aycom
 
@@ -207,6 +242,7 @@ volumes:
   user-redis-data:
   auth-redis-data:
   tweet-redis-data:
+  interaction-data:
 
 networks:
   aycom:
