@@ -77,6 +77,9 @@ func (h *TweetGRPCHandler) Retweet(ctx context.Context, req *tweet.RetweetReques
 			UserID: repliedToTweet.Tweet.UserID.String(),
 		}
 		u, err := h.userClient.GetUser(ctx, userRepliedReq)
+		if err != nil {
+			return nil, err
+		}
 
 		repliedToTweetResp = tweet.Tweet{
 			TweetId:            repliedToTweetResp.TweetId,
@@ -198,7 +201,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 
 	var tweets []entities.FullTweet
 	var err error
-	if req.FilterByUser == true {
+	if req.FilterByUser {
 		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), &req.UserId)
 	} else {
 		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), nil)
@@ -221,6 +224,9 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 				UserID: repliedToTweet.Tweet.UserID.String(),
 			}
 			u, err := h.userClient.GetUser(ctx, userRepliedReq)
+			if err != nil {
+				continue
+			}
 
 			repliedToTweetResp = tweet.Tweet{
 				TweetId:            repliedToTweetResp.TweetId,
@@ -699,6 +705,9 @@ func (h *TweetGRPCHandler) GetTweetByID(ctx context.Context, req *tweet.GetTweet
 			UserID: repliedToTweet.Tweet.UserID.String(),
 		}
 		u, err := h.userClient.GetUser(ctx, userRepliedReq)
+		if err != nil {
+			return nil, err
+		}
 
 		repliedToTweetResp = tweet.Tweet{
 			TweetId:            repliedToTweetResp.TweetId,
