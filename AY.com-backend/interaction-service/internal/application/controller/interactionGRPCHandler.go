@@ -1,9 +1,15 @@
 package controller
 
 import (
+	"context"
+
+	"github.com/RyeT7/WEB-RU-242/interaction-service/internal/domain/entities"
 	"github.com/RyeT7/WEB-RU-242/interaction-service/internal/infrastructure/repository"
 	"github.com/RyeT7/WEB-RU-242/interaction-service/pb/interaction"
+	"github.com/google/uuid"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 type InteractionGRPCHandler struct {
@@ -17,4 +23,106 @@ func NewInteractionGRPCHandler(grpc *grpc.Server, interactionRepository reposito
 	}
 
 	interaction.RegisterInteractionServiceServer(grpc, gRPCHandler)
+}
+
+func (h *InteractionGRPCHandler) GetUserLikes(ctx context.Context, req *interaction.GetUserLikesRequest) (*interaction.GetUserLikesResponse, error) {
+	likes, err := h.interactionRepository.GetUserLikes(ctx, req.UserId)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to get user likes: %v", err)
+	}
+
+	return &interaction.GetUserLikesResponse{
+		TweetIds: likes,
+	}, nil
+}
+
+func (h *InteractionGRPCHandler) GetUserBookmarks(ctx context.Context, req *interaction.GetUserBookmarksRequest) (*interaction.GetUserBookmarksResponse, error) {
+	bookmarks, err := h.interactionRepository.GetUserBookmarks(ctx, req.UserId)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to get user bookmarks: %v", err)
+	}
+
+	return &interaction.GetUserBookmarksResponse{
+		TweetIds: bookmarks,
+	}, nil
+}
+
+func (h *InteractionGRPCHandler) LikeTweet(ctx context.Context, req *interaction.LikeTweetRequest) (*interaction.LikeTweetResponse, error) {
+
+	userID, err := uuid.Parse(req.UserId)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid user ID: %v", err)
+	}
+
+	tweetID, err := uuid.Parse(req.TweetId)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid tweet ID: %v", err)
+	}
+
+	likes, err := h.interactionRepository.GetTweetLikeByUserAndTweet(ctx, userID, tweetID)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to like tweet: %v", err)
+	}
+
+	if len(likes) > 0 {
+		err = h.interactionRepository.UnlikeTweet(ctx, userID, tweetID)
+		if err != nil {
+			return nil, status.Errorf(codes.Internal, "failed to unlike tweet: %v", err)
+		}
+		return &interaction.LikeTweetResponse{
+			Success: true,
+		}, nil
+	}
+
+	tweetLike := entities.Like{
+		LikedBy: userID,
+		TweetID: tweetID,
+	}
+
+	err = h.interactionRepository.LikeTweet(ctx, &tweetLike)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to like tweet: %v", err)
+	}
+
+	return &interaction.LikeTweetResponse{
+		Success: true,
+	}, nil
+}
+
+func (h *InteractionGRPCHandler) BookmarkTweet(ctx context.Context, req *interaction.BookmarkTweetRequest) (*interaction.BookmarkTweetResponse, error) {
+	userID, err := uuid.Parse(req.UserId)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid user ID: %v", err)
+	}
+
+	tweetID, err := uuid.Parse(req.TweetId)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid tweet ID: %v", err)
+	}
+
+	bookmarks, err := h.interactionRepository.GetTweetBookmarksByUserAndTweet(ctx, userID, tweetID)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to bookmark tweet: %v", err)
+	}
+
+	if len(bookmarks) > 0 {
+		err = h.interactionRepository.UnbookmarkTweet(ctx, userID, tweetID)
+		if err != nil {
+			return nil, status.Errorf(codes.Internal, "failed to unlike tweet: %v", err)
+		}
+	}
+
+	tweetBookmark := entities.Bookmark{
+		BookmarkedBy: userID,
+		TweetID:      tweetID,
+	}
+
+	err = h.interactionRepository.BookmarkTweet(ctx, &tweetBookmark)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to bookmark tweet: %v", err)
+	}
+
+	return &interaction.BookmarkTweetResponse{
+		Success: true,
+	}, nil
 }
