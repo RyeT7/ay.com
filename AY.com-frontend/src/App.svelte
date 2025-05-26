@@ -22,6 +22,7 @@
   <Route path="/auth/callback"><GoogleLogin /></Route>
 
   <Route path="/home"><HomePage /></Route>
+  <Route path="/tweet/:tweetId"><HomePage /></Route>
 
   <Route path="/logout"><Logout /></Route>
 </Router>

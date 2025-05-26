@@ -6,13 +6,24 @@
     import CreateTweetModal from "./CreateTweetModal.svelte";
     import LeftBar from "./LeftBar.svelte";
     import Tweets from "./Tweets.svelte";
-  import TweetReplies from "./TweetReplies.svelte";
+    import TweetReplies from "./TweetReplies.svelte";
 
     const currentMenu = "Home";
-
+    let url: string = $state(window.location.pathname || "");
     let createTweet: boolean = $state(false);
     let currUser: User | null = $state(null);
     let currTweet: string | null = $state(null);
+
+    let path = $derived(url.split("/")[1]);
+    let page = $derived((): string => {
+      if(path === "home") {
+        return "Home";
+      } else if(path === "tweet"){
+        return "Reply";
+      } else {
+        return "Loading";
+      }
+    });
 
     const fetchUser = async () => {
       const token = await getAccessToken();
@@ -32,25 +43,36 @@
     };
 
     onMount(async () => {
+      const updateUrl = (): void => {
+        url = window.location.pathname;
+      };
+      window.addEventListener("popstate", updateUrl);
+
       currUser = await fetchUser();
     });
 </script>
 
+{#if currUser === null}
+  <div>
+    Loading...
+  </div>
+{:else}
 <div class="home-container">
-  {#if currUser === null}
-    <div>
-      Loading...
-    </div>
-  {:else}
     <LeftBar activeMenu={currentMenu} showModal={() => createTweet = true} user={currUser} />
-    {#if currTweet === null}
-      <Tweets showModal={() => createTweet = true} user={currUser} getTweetById={(tweetId: string) => {currTweet = tweetId;}} />
-    {:else}
-      <TweetReplies tweetId={currTweet} back={() => currTweet = null} getReply={(tweetId: string) => {currTweet = tweetId;}} />
+    {#if page() === "Home"}
+      <Tweets showModal={() => createTweet = true} user={currUser} getTweetById={(tweetId: string) => {
+        currTweet = tweetId;
+        window.location.href = `/tweet/${tweetId}`;
+      }} />
+    {:else if page() === "Reply"}
+      <TweetReplies back={() => history.back()} getReply={(tweetId: string) => {
+        currTweet = tweetId;
+        window.location.href = `/tweet/${tweetId}`;
+      }} />
     {/if}
     <div>help</div>
     {#if createTweet && currUser}
       <CreateTweetModal closeModal={() => createTweet = false} user={currUser} repliesTo={currTweet} />
     {/if}
-  {/if}
-</div>
+  </div>
+{/if}

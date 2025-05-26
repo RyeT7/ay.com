@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { ArrowLeft, Bookmark, Heart, MessageCircle, Recycle, Verified } from "@lucide/svelte";
-  import type { Tweet } from "../../lib/interface";
-  import { onMount } from "svelte";
-  import TweetSkeleton from "./TweetSkeleton.svelte";
-  import { getAccessToken } from "../../lib/Middleware";
+    import { ArrowLeft, Bookmark, Heart, MessageCircle, Recycle, Verified } from "@lucide/svelte";
+    import type { Tweet } from "../../lib/interface";
+    import { onMount } from "svelte";
+    import TweetSkeleton from "./TweetSkeleton.svelte";
+    import { getAccessToken } from "../../lib/Middleware";
 
-    const {tweetId, back, getReply} = $props();
+    const {back, getReply} = $props();
 
     let tweet: Tweet | null = $state(null);
     let replies: Tweet[] = $state([]);
@@ -62,6 +62,8 @@
     };
 
     const getTweetById = async () => {
+        const tweetId: string = window.location.pathname.split("/")[2];
+
         const response = await fetch("http://localhost:7900/api/tweet/view-tweet", {
             method: "POST",
             headers: {

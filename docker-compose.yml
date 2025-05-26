@@ -191,7 +191,7 @@ services:
       - POSTGRES_PASSWORD=interactiondb
       - POSTGRES_DB=interactiondb
     ports:
-      - 5433:5432
+      - 5434:5432
     volumes:
       - interaction-data:/var/lib/postgresql/data
     networks:

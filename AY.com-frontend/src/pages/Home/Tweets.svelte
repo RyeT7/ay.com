@@ -216,7 +216,26 @@
                                 <div class="tweet-reply"><pre>Replied to </pre> <pre class="tag">@{tweet.repliedTo.username}</pre></div>
                             {/if}
                             <p class="tweet-text">{tweet.TweetType.Retweet.repostedTweetContent}</p>
-                            {#if tweet.TweetType.Retweet.repostedTweetMedia && tweet.TweetType.Retweet.repostedTweetMedia.length > 0}
+                            {#if tweet.TweetType.Retweet.repostedTweetoption1}
+                                <div class="poll-container">
+                                    <button type="button" class="poll-options">
+                                        {tweet.TweetType.Retweet.repostedTweetoption1}
+                                    </button>
+                                    <button type="button" class="poll-options">
+                                        {tweet.TweetType.Retweet.repostedTweetoption2}
+                                    </button>
+                                    {#if tweet.TweetType.Retweet.repostedTweetoption3}
+                                        <button type="button" class="poll-options">
+                                            {tweet.TweetType.Retweet.repostedTweetoption3}
+                                        </button>
+                                    {/if}
+                                    {#if tweet.TweetType.Retweet.repostedTweetoption4}
+                                        <button type="button" class="poll-options">
+                                            {tweet.TweetType.Retweet.repostedTweetoption4}
+                                        </button>
+                                    {/if}
+                                </div>
+                            {:else if tweet.TweetType.Retweet.repostedTweetMedia && tweet.TweetType.Retweet.repostedTweetMedia.length > 0}
                                 <div class="media-item-container" class:media-item-1={tweet.TweetType.Retweet.repostedTweetMedia.length === 1} class:media-item-2={tweet.TweetType.Retweet.repostedTweetMedia.length === 2} class:media-item-3={tweet.TweetType.Retweet.repostedTweetMedia.length === 3} class:media-item-4={tweet.TweetType.Retweet.repostedTweetMedia.length === 4}>
                                     {#each tweet.TweetType.Retweet.repostedTweetMedia as media, index (index)}
                                         <div class="media-item"  class:media-item-just-one={tweet.TweetType.Retweet.repostedTweetMedia.length === 1} class:media-item-3-first={tweet.TweetType.Retweet.repostedTweetMedia.length === 3 && index === 0} class:media-number-2={tweet.TweetType.Retweet.repostedTweetMedia.length === 2}>
@@ -270,18 +289,40 @@
                             {#if tweet.repliedTo?.username}
                                 <div class="tweet-reply"><pre>Replied to </pre> <pre class="tag">@{tweet.repliedTo.username}</pre></div>
                             {/if}
-                            <p class="tweet-text">{tweet.TweetType.TweetMessage?.content}</p>
-                            {#if tweet.TweetType.TweetMessage && tweet.TweetType.TweetMessage.media && tweet.TweetType.TweetMessage.media.length > 0}
-                                <div class="media-item-container" class:media-item-1={tweet.TweetType.TweetMessage.media.length === 1} class:media-item-2={tweet.TweetType.TweetMessage.media.length === 2} class:media-item-3={tweet.TweetType.TweetMessage.media.length === 3} class:media-item-4={tweet.TweetType.TweetMessage.media.length === 4}>
-                                    {#each tweet.TweetType.TweetMessage.media as media, index (index)}
-                                        <div class="media-item"  class:media-item-just-one={tweet.TweetType.TweetMessage.media.length === 1} class:media-item-3-first={tweet.TweetType.TweetMessage.media.length === 3 && index === 0} class:media-number-2={tweet.TweetType.TweetMessage.media.length === 2}>
-                                            {#if media.endsWith(".mp4")}
-                                                <video src={media} controls><track kind="captions"></video>
-                                            {:else}
-                                                <img src={media} alt="">
-                                            {/if}
-                                        </div>
-                                    {/each}
+                            {#if tweet.TweetType.TweetMessage}
+                                <p class="tweet-text">{tweet.TweetType.TweetMessage?.content}</p>
+                                {#if tweet.TweetType.TweetMessage && tweet.TweetType.TweetMessage.media && tweet.TweetType.TweetMessage.media.length > 0}
+                                    <div class="media-item-container" class:media-item-1={tweet.TweetType.TweetMessage.media.length === 1} class:media-item-2={tweet.TweetType.TweetMessage.media.length === 2} class:media-item-3={tweet.TweetType.TweetMessage.media.length === 3} class:media-item-4={tweet.TweetType.TweetMessage.media.length === 4}>
+                                        {#each tweet.TweetType.TweetMessage.media as media, index (index)}
+                                            <div class="media-item"  class:media-item-just-one={tweet.TweetType.TweetMessage.media.length === 1} class:media-item-3-first={tweet.TweetType.TweetMessage.media.length === 3 && index === 0} class:media-number-2={tweet.TweetType.TweetMessage.media.length === 2}>
+                                                {#if media.endsWith(".mp4")}
+                                                    <video src={media} controls><track kind="captions"></video>
+                                                {:else}
+                                                    <img src={media} alt="">
+                                                {/if}
+                                            </div>
+                                        {/each}
+                                    </div>
+                                {/if}
+                            {:else if tweet.TweetType.TweetPoll}
+                                <p class="tweet-text">{tweet.TweetType.TweetPoll.content}</p>
+                                <div class="poll-container">
+                                    <button type="button" class="poll-options">
+                                        {tweet.TweetType.TweetPoll.option1}
+                                    </button>
+                                    <button type="button" class="poll-options">
+                                        {tweet.TweetType.TweetPoll.option2}
+                                    </button>
+                                    {#if tweet.TweetType.TweetPoll.option3}
+                                        <button type="button" class="poll-options">
+                                            {tweet.TweetType.TweetPoll.option3}
+                                        </button>
+                                    {/if}
+                                    {#if tweet.TweetType.TweetPoll.option4}
+                                        <button type="button" class="poll-options">
+                                            {tweet.TweetType.TweetPoll.option4}
+                                        </button>
+                                    {/if}
                                 </div>
                             {/if}
                             <div class="tweet-actions">
