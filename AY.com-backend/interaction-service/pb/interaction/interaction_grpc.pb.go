@@ -23,6 +23,7 @@ const (
 	InteractionService_GetUserBookmarks_FullMethodName = "/InteractionService/GetUserBookmarks"
 	InteractionService_LikeTweet_FullMethodName        = "/InteractionService/LikeTweet"
 	InteractionService_BookmarkTweet_FullMethodName    = "/InteractionService/BookmarkTweet"
+	InteractionService_FollowUser_FullMethodName       = "/InteractionService/FollowUser"
 )
 
 // InteractionServiceClient is the client API for InteractionService service.
@@ -33,6 +34,7 @@ type InteractionServiceClient interface {
 	GetUserBookmarks(ctx context.Context, in *GetUserBookmarksRequest, opts ...grpc.CallOption) (*GetUserBookmarksResponse, error)
 	LikeTweet(ctx context.Context, in *LikeTweetRequest, opts ...grpc.CallOption) (*LikeTweetResponse, error)
 	BookmarkTweet(ctx context.Context, in *BookmarkTweetRequest, opts ...grpc.CallOption) (*BookmarkTweetResponse, error)
+	FollowUser(ctx context.Context, in *FollowUserRequest, opts ...grpc.CallOption) (*FollowUserResponse, error)
 }
 
 type interactionServiceClient struct {
@@ -83,6 +85,16 @@ func (c *interactionServiceClient) BookmarkTweet(ctx context.Context, in *Bookma
 	return out, nil
 }
 
+func (c *interactionServiceClient) FollowUser(ctx context.Context, in *FollowUserRequest, opts ...grpc.CallOption) (*FollowUserResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FollowUserResponse)
+	err := c.cc.Invoke(ctx, InteractionService_FollowUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // InteractionServiceServer is the server API for InteractionService service.
 // All implementations must embed UnimplementedInteractionServiceServer
 // for forward compatibility.
@@ -91,6 +103,7 @@ type InteractionServiceServer interface {
 	GetUserBookmarks(context.Context, *GetUserBookmarksRequest) (*GetUserBookmarksResponse, error)
 	LikeTweet(context.Context, *LikeTweetRequest) (*LikeTweetResponse, error)
 	BookmarkTweet(context.Context, *BookmarkTweetRequest) (*BookmarkTweetResponse, error)
+	FollowUser(context.Context, *FollowUserRequest) (*FollowUserResponse, error)
 	mustEmbedUnimplementedInteractionServiceServer()
 }
 
@@ -112,6 +125,9 @@ func (UnimplementedInteractionServiceServer) LikeTweet(context.Context, *LikeTwe
 }
 func (UnimplementedInteractionServiceServer) BookmarkTweet(context.Context, *BookmarkTweetRequest) (*BookmarkTweetResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method BookmarkTweet not implemented")
+}
+func (UnimplementedInteractionServiceServer) FollowUser(context.Context, *FollowUserRequest) (*FollowUserResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FollowUser not implemented")
 }
 func (UnimplementedInteractionServiceServer) mustEmbedUnimplementedInteractionServiceServer() {}
 func (UnimplementedInteractionServiceServer) testEmbeddedByValue()                            {}
@@ -206,6 +222,24 @@ func _InteractionService_BookmarkTweet_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _InteractionService_FollowUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FollowUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InteractionServiceServer).FollowUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: InteractionService_FollowUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InteractionServiceServer).FollowUser(ctx, req.(*FollowUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // InteractionService_ServiceDesc is the grpc.ServiceDesc for InteractionService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -228,6 +262,10 @@ var InteractionService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BookmarkTweet",
 			Handler:    _InteractionService_BookmarkTweet_Handler,
+		},
+		{
+			MethodName: "FollowUser",
+			Handler:    _InteractionService_FollowUser_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

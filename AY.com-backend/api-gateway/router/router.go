@@ -1,36 +1,54 @@
 package router
 
 import (
+	"context"
+
 	"github.com/RyeT7/WEB-RU-242/handler"
 	"github.com/gin-gonic/gin"
 )
 
-func InitRouter(r *gin.Engine, userHandler *handler.UserHandler, authHandler *handler.AuthHandler, tweetHandler *handler.TweetHandler) {
-	api := r.Group("api")
+type Router struct {
+	route        *gin.Engine
+	authHandler  *handler.AuthHandler
+	userHandler  *handler.UserHandler
+	tweetHandler *handler.TweetHandler
+}
+
+func NewRouter(r *gin.Engine, userHandler *handler.UserHandler, authHandler *handler.AuthHandler, tweetHandler *handler.TweetHandler) *Router {
+	return &Router{
+		route:        r,
+		authHandler:  authHandler,
+		userHandler:  userHandler,
+		tweetHandler: tweetHandler,
+	}
+}
+
+func (r *Router) InitRouter() {
+	api := r.route.Group("api")
 	{
 		user := api.Group("/user")
 		{
-			user.POST("/get-user", userHandler.GetUser)
-			user.POST("/check-email", userHandler.CheckEmail)
-			user.POST("/check-username", userHandler.CheckUsername)
-			user.GET("/security-questions", userHandler.GetSecurityQuestions)
-			user.POST("/google-login", userHandler.UpdateGoogleUser)
+			user.POST("/get-user", r.Middleware(context.Background()), r.userHandler.GetUser)
+			user.POST("/check-email", r.userHandler.CheckEmail)
+			user.POST("/check-username", r.userHandler.CheckUsername)
+			user.GET("/security-questions", r.userHandler.GetSecurityQuestions)
+			user.POST("/google-login", r.userHandler.UpdateGoogleUser)
 		}
 		auth := api.Group("/auth")
 		{
-			auth.POST("/register", authHandler.RegisterUser)
-			auth.POST("/login", authHandler.LoginUser)
-			auth.POST("/send-otp", authHandler.SendOTP)
-			auth.POST("/google/login", authHandler.GoogleSignIn)
-			auth.POST("/refresh", authHandler.Refresh)
-			auth.POST("/logout", authHandler.Logout)
+			auth.POST("/register", r.authHandler.RegisterUser)
+			auth.POST("/login", r.authHandler.LoginUser)
+			auth.POST("/send-otp", r.authHandler.SendOTP)
+			auth.POST("/google/login", r.authHandler.GoogleSignIn)
+			auth.POST("/refresh", r.authHandler.Refresh)
+			auth.POST("/logout", r.authHandler.Logout)
 		}
 		tweet := api.Group("/tweet")
 		{
-			tweet.POST("/get-tweets", tweetHandler.GetTweets)
-			tweet.POST("/create-tweet", tweetHandler.CreateTweet)
-			tweet.POST("/retweet", tweetHandler.Retweet)
-			tweet.POST("/view-tweet", tweetHandler.GetTweetByID)
+			tweet.POST("/get-tweets", r.Middleware(context.Background()), r.tweetHandler.GetTweets)
+			tweet.POST("/create-tweet", r.Middleware(context.Background()), r.tweetHandler.CreateTweet)
+			tweet.POST("/retweet", r.Middleware(context.Background()), r.tweetHandler.Retweet)
+			tweet.POST("/view-tweet", r.Middleware(context.Background()), r.tweetHandler.GetTweetByID)
 		}
 	}
 }

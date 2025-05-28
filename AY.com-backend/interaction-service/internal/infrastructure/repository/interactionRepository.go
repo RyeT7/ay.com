@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"errors"
 
 	"github.com/RyeT7/WEB-RU-242/interaction-service/internal/domain/entities"
 	"github.com/google/uuid"
@@ -72,4 +73,64 @@ func (r *InteractionRepository) GetTweetBookmarksByUserAndTweet(ctx context.Cont
 		return nil, err
 	}
 	return bookmarks, nil
+}
+
+func (r *InteractionRepository) FollowUser(ctx context.Context, userId uuid.UUID, followingId uuid.UUID) error {
+	var existingFollow entities.Follow
+
+	err := r.db.Where("user_id = ? AND following_id = ?", userId, followingId).First(&existingFollow).Error
+
+	if err == nil {
+		var follow entities.Follow
+
+		if err := r.db.Unscoped().Where("user_id = ? AND following_id = ?", userId, followingId).First(&follow).Error; err != nil {
+			return err
+		}
+
+		if follow.DeletedAt.Time.IsZero() {
+			tx := r.db.Begin()
+			err = tx.Delete(&follow).Error
+			if err != nil {
+				tx.Rollback()
+				return err
+			}
+
+			tx.Commit()
+		} else {
+			tx := r.db.Begin()
+			err = tx.Unscoped().Model(&follow).Update("DeletedAt", nil).Error
+			if err != nil {
+				tx.Rollback()
+				return err
+			}
+
+			tx.Commit()
+		}
+
+		return nil
+	}
+
+	if !errors.Is(err, gorm.ErrRecordNotFound) {
+		return err
+	}
+
+	follow := &entities.Follow{
+		FollowID:    uuid.New(),
+		UserID:      userId,
+		FollowingID: followingId,
+	}
+
+	tx := r.db.Begin()
+	err = tx.Create(follow).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	err = tx.Commit().Error
+	if err != nil {
+		return err
+	}
+
+	return nil
 }

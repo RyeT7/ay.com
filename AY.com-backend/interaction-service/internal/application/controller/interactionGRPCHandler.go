@@ -126,3 +126,24 @@ func (h *InteractionGRPCHandler) BookmarkTweet(ctx context.Context, req *interac
 		Success: true,
 	}, nil
 }
+
+func (h *InteractionGRPCHandler) FollowUser(ctx context.Context, req *interaction.FollowUserRequest) (*interaction.FollowUserResponse, error) {
+	userID, err := uuid.Parse(req.UserId)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid user ID: %v", err)
+	}
+
+	followingID, err := uuid.Parse(req.FollowingId)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid following ID: %v", err)
+	}
+
+	err = h.interactionRepository.FollowUser(ctx, userID, followingID)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to follow user: %v", err)
+	}
+
+	return &interaction.FollowUserResponse{
+		Success: true,
+	}, nil
+}

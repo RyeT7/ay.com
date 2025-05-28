@@ -196,3 +196,7 @@ func (h *AuthHandler) Logout(c *gin.Context) {
 	c.SetCookie("refresh_token", "", -1, "/", "", true, true)
 	c.JSON(http.StatusOK, gin.H{"data": resp})
 }
+
+func (h *AuthHandler) AccessTokenToUserId(ctx context.Context, req *auth.AccessTokenToUserIdRequest) (*auth.AccessTokenToUserIdResponse, error) {
+	return h.client.AccessTokenToUserId(ctx, req)
+}

@@ -1,0 +1,40 @@
+package router
+
+import (
+	"context"
+	"log"
+	"net/http"
+	"strings"
+
+	"github.com/RyeT7/WEB-RU-242/pb/auth"
+	"github.com/gin-gonic/gin"
+)
+
+func (r *Router) Middleware(ctx context.Context) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		authHeader := c.GetHeader("Authorization")
+		if authHeader == "" {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
+			return
+		}
+		parts := strings.SplitN(authHeader, " ", 2)
+		if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
+			log.Print(authHeader)
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
+			return
+		}
+
+		reqAcc := &auth.AccessTokenToUserIdRequest{
+			AccessToken: parts[1],
+		}
+
+		_, err := r.authHandler.AccessTokenToUserId(context.Background(), reqAcc)
+		if err != nil {
+			log.Panic(err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+			return
+		}
+
+		c.Next()
+	}
+}

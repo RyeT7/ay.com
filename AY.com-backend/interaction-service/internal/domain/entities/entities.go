@@ -24,3 +24,12 @@ type Bookmark struct {
 	UpdatedAt    time.Time
 	DeletedAt    gorm.DeletedAt
 }
+
+type Follow struct {
+	FollowID    uuid.UUID `gorm:"primaryKey"`
+	UserID      uuid.UUID `gorm:"not null"`
+	FollowingID uuid.UUID `gorm:"not null"`
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+	DeletedAt   gorm.DeletedAt
+}

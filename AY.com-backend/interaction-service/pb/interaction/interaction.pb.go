@@ -390,6 +390,102 @@ func (x *BookmarkTweetResponse) GetSuccess() bool {
 	return false
 }
 
+type FollowUserRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	FollowingId   string                 `protobuf:"bytes,2,opt,name=following_id,json=followingId,proto3" json:"following_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FollowUserRequest) Reset() {
+	*x = FollowUserRequest{}
+	mi := &file_interaction_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FollowUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FollowUserRequest) ProtoMessage() {}
+
+func (x *FollowUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_interaction_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FollowUserRequest.ProtoReflect.Descriptor instead.
+func (*FollowUserRequest) Descriptor() ([]byte, []int) {
+	return file_interaction_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *FollowUserRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *FollowUserRequest) GetFollowingId() string {
+	if x != nil {
+		return x.FollowingId
+	}
+	return ""
+}
+
+type FollowUserResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FollowUserResponse) Reset() {
+	*x = FollowUserResponse{}
+	mi := &file_interaction_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FollowUserResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FollowUserResponse) ProtoMessage() {}
+
+func (x *FollowUserResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_interaction_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FollowUserResponse.ProtoReflect.Descriptor instead.
+func (*FollowUserResponse) Descriptor() ([]byte, []int) {
+	return file_interaction_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *FollowUserResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
 var File_interaction_proto protoreflect.FileDescriptor
 
 const file_interaction_proto_rawDesc = "" +
@@ -412,12 +508,19 @@ const file_interaction_proto_rawDesc = "" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x19\n" +
 	"\btweet_id\x18\x02 \x01(\tR\atweetId\"1\n" +
 	"\x15BookmarkTweetResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess2\x96\x02\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\"O\n" +
+	"\x11FollowUserRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12!\n" +
+	"\ffollowing_id\x18\x02 \x01(\tR\vfollowingId\".\n" +
+	"\x12FollowUserResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess2\xcf\x02\n" +
 	"\x12InteractionService\x12=\n" +
 	"\fGetUserLikes\x12\x14.GetUserLikesRequest\x1a\x15.GetUserLikesResponse\"\x00\x12I\n" +
 	"\x10GetUserBookmarks\x12\x18.GetUserBookmarksRequest\x1a\x19.GetUserBookmarksResponse\"\x00\x124\n" +
 	"\tLikeTweet\x12\x11.LikeTweetRequest\x1a\x12.LikeTweetResponse\"\x00\x12@\n" +
-	"\rBookmarkTweet\x12\x15.BookmarkTweetRequest\x1a\x16.BookmarkTweetResponse\"\x00B\x0eZ\f/interactionb\x06proto3"
+	"\rBookmarkTweet\x12\x15.BookmarkTweetRequest\x1a\x16.BookmarkTweetResponse\"\x00\x127\n" +
+	"\n" +
+	"FollowUser\x12\x12.FollowUserRequest\x1a\x13.FollowUserResponse\"\x00B\x0eZ\f/interactionb\x06proto3"
 
 var (
 	file_interaction_proto_rawDescOnce sync.Once
@@ -431,7 +534,7 @@ func file_interaction_proto_rawDescGZIP() []byte {
 	return file_interaction_proto_rawDescData
 }
 
-var file_interaction_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_interaction_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_interaction_proto_goTypes = []any{
 	(*GetUserLikesRequest)(nil),      // 0: GetUserLikesRequest
 	(*GetUserLikesResponse)(nil),     // 1: GetUserLikesResponse
@@ -441,18 +544,22 @@ var file_interaction_proto_goTypes = []any{
 	(*LikeTweetResponse)(nil),        // 5: LikeTweetResponse
 	(*BookmarkTweetRequest)(nil),     // 6: BookmarkTweetRequest
 	(*BookmarkTweetResponse)(nil),    // 7: BookmarkTweetResponse
+	(*FollowUserRequest)(nil),        // 8: FollowUserRequest
+	(*FollowUserResponse)(nil),       // 9: FollowUserResponse
 }
 var file_interaction_proto_depIdxs = []int32{
 	0, // 0: InteractionService.GetUserLikes:input_type -> GetUserLikesRequest
 	2, // 1: InteractionService.GetUserBookmarks:input_type -> GetUserBookmarksRequest
 	4, // 2: InteractionService.LikeTweet:input_type -> LikeTweetRequest
 	6, // 3: InteractionService.BookmarkTweet:input_type -> BookmarkTweetRequest
-	1, // 4: InteractionService.GetUserLikes:output_type -> GetUserLikesResponse
-	3, // 5: InteractionService.GetUserBookmarks:output_type -> GetUserBookmarksResponse
-	5, // 6: InteractionService.LikeTweet:output_type -> LikeTweetResponse
-	7, // 7: InteractionService.BookmarkTweet:output_type -> BookmarkTweetResponse
-	4, // [4:8] is the sub-list for method output_type
-	0, // [0:4] is the sub-list for method input_type
+	8, // 4: InteractionService.FollowUser:input_type -> FollowUserRequest
+	1, // 5: InteractionService.GetUserLikes:output_type -> GetUserLikesResponse
+	3, // 6: InteractionService.GetUserBookmarks:output_type -> GetUserBookmarksResponse
+	5, // 7: InteractionService.LikeTweet:output_type -> LikeTweetResponse
+	7, // 8: InteractionService.BookmarkTweet:output_type -> BookmarkTweetResponse
+	9, // 9: InteractionService.FollowUser:output_type -> FollowUserResponse
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -469,7 +576,7 @@ func file_interaction_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_interaction_proto_rawDesc), len(file_interaction_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

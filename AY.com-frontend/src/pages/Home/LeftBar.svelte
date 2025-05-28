@@ -7,7 +7,7 @@
 <aside class="left-bar-container">
   <div class="left-container">
     <div class="left-logo">
-      <img src="./AY-dot-com-dark.jpg" alt="">
+      <img src="https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/assets/AY-dot-com-dark.jpg" alt="">
     </div>
 
     <nav class="left-nav">

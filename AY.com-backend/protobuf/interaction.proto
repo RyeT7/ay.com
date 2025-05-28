@@ -9,6 +9,7 @@ service InteractionService {
     rpc GetUserBookmarks(GetUserBookmarksRequest) returns (GetUserBookmarksResponse) {}
     rpc LikeTweet(LikeTweetRequest) returns (LikeTweetResponse) {}
     rpc BookmarkTweet(BookmarkTweetRequest) returns (BookmarkTweetResponse) {}
+    rpc FollowUser(FollowUserRequest) returns (FollowUserResponse) {}
 }
 
 message GetUserLikesRequest {
@@ -42,5 +43,14 @@ message BookmarkTweetRequest {
 }
 
 message BookmarkTweetResponse {
+    bool success = 1;
+}
+
+message FollowUserRequest {
+    string user_id = 1;
+    string following_id = 2;
+}
+
+message FollowUserResponse {
     bool success = 1;
 }
