@@ -44,7 +44,9 @@ func main() {
 		AllowCredentials: true,
 	}))
 
-	router.NewRouter(r, &userHandler, &authHandler, &tweetHandler)
+	route := router.NewRouter(r, &userHandler, &authHandler, &tweetHandler)
+
+	route.InitRouter()
 
 	err = r.Run(fmt.Sprintf(":%s", port))
 

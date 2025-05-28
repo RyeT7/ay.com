@@ -48,7 +48,7 @@ func (r *Router) InitRouter() {
 			tweet.POST("/get-tweets", r.Middleware(context.Background()), r.tweetHandler.GetTweets)
 			tweet.POST("/create-tweet", r.Middleware(context.Background()), r.tweetHandler.CreateTweet)
 			tweet.POST("/retweet", r.Middleware(context.Background()), r.tweetHandler.Retweet)
-			tweet.POST("/view-tweet", r.Middleware(context.Background()), r.tweetHandler.GetTweetByID)
+			tweet.POST("/view-tweet", r.tweetHandler.GetTweetByID)
 		}
 	}
 }
