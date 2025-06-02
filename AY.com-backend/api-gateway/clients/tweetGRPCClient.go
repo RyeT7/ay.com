@@ -52,3 +52,7 @@ func (c *TweetServiceClient) Retweet(ctx context.Context, req *tweet.RetweetRequ
 func (c *TweetServiceClient) GetTweetByID(ctx context.Context, req *tweet.GetTweetByIDRequest) (*tweet.GetTweetByIDResponse, error) {
 	return c.client.GetTweetByID(ctx, req)
 }
+
+func (c *TweetServiceClient) LikeTweet(ctx context.Context, req *tweet.LikeTweetRequest) (*tweet.LikeTweetResponse, error) {
+	return c.client.LikeTweet(ctx, req)
+}

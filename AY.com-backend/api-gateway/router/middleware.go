@@ -10,7 +10,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func (r *Router) Middleware(ctx context.Context) gin.HandlerFunc {
+func (r *Router) UserAuthorized(ctx context.Context) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		authHeader := c.GetHeader("Authorization")
 		if authHeader == "" {

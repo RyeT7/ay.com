@@ -293,3 +293,37 @@ func (r *TweetRepository) Retweet(ctx context.Context, tweetId uuid.UUID, userId
 
 	return nil
 }
+
+func (r *TweetRepository) LikeTweet(ctx context.Context, tweetId uuid.UUID) error {
+	tx := r.Database.Begin()
+
+	err := tx.Where("tweet_id = ?", tweetId).Update("likes_count", gorm.Expr("likes_count + 1")).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	err = tx.Commit().Error
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (r *TweetRepository) UnlikeTweet(ctx context.Context, tweetId uuid.UUID) error {
+	tx := r.Database.Begin()
+
+	err := tx.Where("tweet_id = ?", tweetId).Update("likes_count", gorm.Expr("likes_count - 1")).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	err = tx.Commit().Error
+	if err != nil {
+		return err
+	}
+
+	return nil
+}

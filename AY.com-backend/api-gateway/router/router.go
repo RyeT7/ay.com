@@ -28,7 +28,7 @@ func (r *Router) InitRouter() {
 	{
 		user := api.Group("/user")
 		{
-			user.POST("/get-user", r.Middleware(context.Background()), r.userHandler.GetUser)
+			user.POST("/get-user", r.UserAuthorized(context.Background()), r.userHandler.GetUser)
 			user.POST("/check-email", r.userHandler.CheckEmail)
 			user.POST("/check-username", r.userHandler.CheckUsername)
 			user.GET("/security-questions", r.userHandler.GetSecurityQuestions)
@@ -45,10 +45,11 @@ func (r *Router) InitRouter() {
 		}
 		tweet := api.Group("/tweet")
 		{
-			tweet.POST("/get-tweets", r.Middleware(context.Background()), r.tweetHandler.GetTweets)
-			tweet.POST("/create-tweet", r.Middleware(context.Background()), r.tweetHandler.CreateTweet)
-			tweet.POST("/retweet", r.Middleware(context.Background()), r.tweetHandler.Retweet)
+			tweet.POST("/get-tweets", r.UserAuthorized(context.Background()), r.tweetHandler.GetTweets)
+			tweet.POST("/create-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.CreateTweet)
+			tweet.POST("/retweet", r.UserAuthorized(context.Background()), r.tweetHandler.Retweet)
 			tweet.POST("/view-tweet", r.tweetHandler.GetTweetByID)
+			tweet.POST("/like-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.LikeTweet)
 		}
 	}
 }

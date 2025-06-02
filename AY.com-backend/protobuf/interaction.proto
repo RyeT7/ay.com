@@ -34,7 +34,8 @@ message LikeTweetRequest {
 }
 
 message LikeTweetResponse {
-    bool success = 1;
+    bool status = 1;
+    bool liked = 2;
 }
 
 message BookmarkTweetRequest {
@@ -43,7 +44,8 @@ message BookmarkTweetRequest {
 }
 
 message BookmarkTweetResponse {
-    bool success = 1;
+    bool status = 1;
+    bool bookmarked = 2;
 }
 
 message FollowUserRequest {
@@ -52,5 +54,6 @@ message FollowUserRequest {
 }
 
 message FollowUserResponse {
-    bool success = 1;
+    bool status = 1;
+    bool followed = 2;
 }

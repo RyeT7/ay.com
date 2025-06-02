@@ -252,7 +252,8 @@ func (x *LikeTweetRequest) GetTweetId() string {
 
 type LikeTweetResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Liked         bool                   `protobuf:"varint,2,opt,name=liked,proto3" json:"liked,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -287,9 +288,16 @@ func (*LikeTweetResponse) Descriptor() ([]byte, []int) {
 	return file_interaction_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *LikeTweetResponse) GetSuccess() bool {
+func (x *LikeTweetResponse) GetStatus() bool {
 	if x != nil {
-		return x.Success
+		return x.Status
+	}
+	return false
+}
+
+func (x *LikeTweetResponse) GetLiked() bool {
+	if x != nil {
+		return x.Liked
 	}
 	return false
 }
@@ -348,7 +356,8 @@ func (x *BookmarkTweetRequest) GetTweetId() string {
 
 type BookmarkTweetResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Bookmarked    bool                   `protobuf:"varint,2,opt,name=bookmarked,proto3" json:"bookmarked,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -383,9 +392,16 @@ func (*BookmarkTweetResponse) Descriptor() ([]byte, []int) {
 	return file_interaction_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *BookmarkTweetResponse) GetSuccess() bool {
+func (x *BookmarkTweetResponse) GetStatus() bool {
 	if x != nil {
-		return x.Success
+		return x.Status
+	}
+	return false
+}
+
+func (x *BookmarkTweetResponse) GetBookmarked() bool {
+	if x != nil {
+		return x.Bookmarked
 	}
 	return false
 }
@@ -444,7 +460,8 @@ func (x *FollowUserRequest) GetFollowingId() string {
 
 type FollowUserResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Followed      bool                   `protobuf:"varint,2,opt,name=followed,proto3" json:"followed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -479,9 +496,16 @@ func (*FollowUserResponse) Descriptor() ([]byte, []int) {
 	return file_interaction_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *FollowUserResponse) GetSuccess() bool {
+func (x *FollowUserResponse) GetStatus() bool {
 	if x != nil {
-		return x.Success
+		return x.Status
+	}
+	return false
+}
+
+func (x *FollowUserResponse) GetFollowed() bool {
+	if x != nil {
+		return x.Followed
 	}
 	return false
 }
@@ -501,19 +525,24 @@ const file_interaction_proto_rawDesc = "" +
 	"\ttweet_ids\x18\x01 \x03(\tR\btweetIds\"F\n" +
 	"\x10LikeTweetRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x19\n" +
-	"\btweet_id\x18\x02 \x01(\tR\atweetId\"-\n" +
-	"\x11LikeTweetResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\"J\n" +
+	"\btweet_id\x18\x02 \x01(\tR\atweetId\"A\n" +
+	"\x11LikeTweetResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x14\n" +
+	"\x05liked\x18\x02 \x01(\bR\x05liked\"J\n" +
 	"\x14BookmarkTweetRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x19\n" +
-	"\btweet_id\x18\x02 \x01(\tR\atweetId\"1\n" +
-	"\x15BookmarkTweetResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\"O\n" +
+	"\btweet_id\x18\x02 \x01(\tR\atweetId\"O\n" +
+	"\x15BookmarkTweetResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1e\n" +
+	"\n" +
+	"bookmarked\x18\x02 \x01(\bR\n" +
+	"bookmarked\"O\n" +
 	"\x11FollowUserRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12!\n" +
-	"\ffollowing_id\x18\x02 \x01(\tR\vfollowingId\".\n" +
-	"\x12FollowUserResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess2\xcf\x02\n" +
+	"\ffollowing_id\x18\x02 \x01(\tR\vfollowingId\"H\n" +
+	"\x12FollowUserResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1a\n" +
+	"\bfollowed\x18\x02 \x01(\bR\bfollowed2\xcf\x02\n" +
 	"\x12InteractionService\x12=\n" +
 	"\fGetUserLikes\x12\x14.GetUserLikesRequest\x1a\x15.GetUserLikesResponse\"\x00\x12I\n" +
 	"\x10GetUserBookmarks\x12\x18.GetUserBookmarksRequest\x1a\x19.GetUserBookmarksResponse\"\x00\x124\n" +

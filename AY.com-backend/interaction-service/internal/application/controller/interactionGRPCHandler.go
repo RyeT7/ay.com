@@ -70,7 +70,8 @@ func (h *InteractionGRPCHandler) LikeTweet(ctx context.Context, req *interaction
 			return nil, status.Errorf(codes.Internal, "failed to unlike tweet: %v", err)
 		}
 		return &interaction.LikeTweetResponse{
-			Success: true,
+			Status: true,
+			Liked:  false,
 		}, nil
 	}
 
@@ -85,7 +86,8 @@ func (h *InteractionGRPCHandler) LikeTweet(ctx context.Context, req *interaction
 	}
 
 	return &interaction.LikeTweetResponse{
-		Success: true,
+		Status: true,
+		Liked:  true,
 	}, nil
 }
 
@@ -110,6 +112,10 @@ func (h *InteractionGRPCHandler) BookmarkTweet(ctx context.Context, req *interac
 		if err != nil {
 			return nil, status.Errorf(codes.Internal, "failed to unlike tweet: %v", err)
 		}
+		return &interaction.BookmarkTweetResponse{
+			Status:     true,
+			Bookmarked: false,
+		}, nil
 	}
 
 	tweetBookmark := entities.Bookmark{
@@ -123,7 +129,8 @@ func (h *InteractionGRPCHandler) BookmarkTweet(ctx context.Context, req *interac
 	}
 
 	return &interaction.BookmarkTweetResponse{
-		Success: true,
+		Status:     true,
+		Bookmarked: true,
 	}, nil
 }
 
@@ -144,6 +151,7 @@ func (h *InteractionGRPCHandler) FollowUser(ctx context.Context, req *interactio
 	}
 
 	return &interaction.FollowUserResponse{
-		Success: true,
+		Status:   true,
+		Followed: true,
 	}, nil
 }

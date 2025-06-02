@@ -8,6 +8,7 @@ import (
 	"github.com/RyeT7/WEB-RU-242/tweet-service/internal/domain/entities"
 	"github.com/RyeT7/WEB-RU-242/tweet-service/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/tweet-service/internal/infrastructure/repository"
+	"github.com/RyeT7/WEB-RU-242/tweet-service/pb/interaction"
 	"github.com/RyeT7/WEB-RU-242/tweet-service/pb/media"
 	"github.com/RyeT7/WEB-RU-242/tweet-service/pb/tweet"
 	user "github.com/RyeT7/WEB-RU-242/tweet-service/pb/users"
@@ -907,5 +908,38 @@ func (h *TweetGRPCHandler) GetTweetByID(ctx context.Context, req *tweet.GetTweet
 	return &tweet.GetTweetByIDResponse{
 		Status: true,
 		Tweet:  res,
+	}, nil
+}
+
+func (h *TweetGRPCHandler) LikeTweet(ctx context.Context, req *tweet.LikeTweetRequest) (*tweet.LikeTweetResponse, error) {
+	tweetId, err := uuid.Parse(req.TweetId)
+	if err != nil {
+		return nil, err
+	}
+
+	likeReq := &interaction.LikeTweetRequest{
+		UserId:  req.UserId,
+		TweetId: req.TweetId,
+	}
+
+	likeResp, err := h.interactionClient.LikeTweet(ctx, likeReq)
+	if err != nil {
+		return nil, err
+	}
+
+	if likeResp.Liked {
+		err = h.tweetRepository.LikeTweet(ctx, tweetId)
+		if err != nil {
+			return nil, err
+		}
+	} else {
+		err = h.tweetRepository.UnlikeTweet(ctx, tweetId)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	return &tweet.LikeTweetResponse{
+		Status: true,
 	}, nil
 }
