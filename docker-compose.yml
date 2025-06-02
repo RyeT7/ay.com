@@ -147,6 +147,7 @@ services:
       - DB_PORT=5432
       - DB_USER=postgres
       - DB_PASSWORD=interactiondb
+      - DB_NAME=interactiondb
       - HTTP_PORT=7991
     restart: unless-stopped
     networks:
