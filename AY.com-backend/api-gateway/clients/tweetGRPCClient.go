@@ -53,6 +53,6 @@ func (c *TweetServiceClient) GetTweetByID(ctx context.Context, req *tweet.GetTwe
 	return c.client.GetTweetByID(ctx, req)
 }
 
-func (c *TweetServiceClient) LikeTweet(ctx context.Context, req *tweet.LikeTweetRequest) (*tweet.LikeTweetResponse, error) {
+func (c *TweetServiceClient) LikeTweet(ctx context.Context, req *tweet.TweetLikeTweetRequest) (*tweet.TweetLikeTweetResponse, error) {
 	return c.client.LikeTweet(ctx, req)
 }

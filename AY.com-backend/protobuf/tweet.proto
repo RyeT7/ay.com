@@ -9,7 +9,7 @@ service TweetService {
     rpc CreateTweet(CreateTweetRequest) returns (CreateTweetResponse) {}
     rpc Retweet(RetweetRequest) returns (RetweetResponse) {}
     rpc GetTweetByID(GetTweetByIDRequest) returns (GetTweetByIDResponse) {}
-    rpc LikeTweet(LikeTweetRequest) returns (LikeTweetResponse) {}
+    rpc LikeTweet(TweetLikeTweetRequest) returns (TweetLikeTweetResponse) {}
 }
 
 message RetweetRequest {
@@ -148,11 +148,11 @@ message GetTweetByIDResponse {
     Tweet tweet = 2;
 }
 
-message LikeTweetRequest {
+message TweetLikeTweetRequest {
     string tweetId = 1;
     string userId = 2;
 }
 
-message LikeTweetResponse {
+message TweetLikeTweetResponse {
     bool status = 1;
 }

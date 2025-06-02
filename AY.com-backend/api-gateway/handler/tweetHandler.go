@@ -312,7 +312,7 @@ func (h *TweetHandler) LikeTweet(c *gin.Context) {
 		return
 	}
 
-	reqP := &tweet.LikeTweetRequest{
+	reqP := &tweet.TweetLikeTweetRequest{
 		TweetId: tweetReq.TweetID,
 		UserId:  respAcc.UserId,
 	}

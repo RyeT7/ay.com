@@ -1334,7 +1334,7 @@ func (x *GetTweetByIDResponse) GetTweet() *Tweet {
 	return nil
 }
 
-type LikeTweetRequest struct {
+type TweetLikeTweetRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TweetId       string                 `protobuf:"bytes,1,opt,name=tweetId,proto3" json:"tweetId,omitempty"`
 	UserId        string                 `protobuf:"bytes,2,opt,name=userId,proto3" json:"userId,omitempty"`
@@ -1342,20 +1342,20 @@ type LikeTweetRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *LikeTweetRequest) Reset() {
-	*x = LikeTweetRequest{}
+func (x *TweetLikeTweetRequest) Reset() {
+	*x = TweetLikeTweetRequest{}
 	mi := &file_tweet_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *LikeTweetRequest) String() string {
+func (x *TweetLikeTweetRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*LikeTweetRequest) ProtoMessage() {}
+func (*TweetLikeTweetRequest) ProtoMessage() {}
 
-func (x *LikeTweetRequest) ProtoReflect() protoreflect.Message {
+func (x *TweetLikeTweetRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_tweet_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1367,46 +1367,46 @@ func (x *LikeTweetRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use LikeTweetRequest.ProtoReflect.Descriptor instead.
-func (*LikeTweetRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use TweetLikeTweetRequest.ProtoReflect.Descriptor instead.
+func (*TweetLikeTweetRequest) Descriptor() ([]byte, []int) {
 	return file_tweet_proto_rawDescGZIP(), []int{15}
 }
 
-func (x *LikeTweetRequest) GetTweetId() string {
+func (x *TweetLikeTweetRequest) GetTweetId() string {
 	if x != nil {
 		return x.TweetId
 	}
 	return ""
 }
 
-func (x *LikeTweetRequest) GetUserId() string {
+func (x *TweetLikeTweetRequest) GetUserId() string {
 	if x != nil {
 		return x.UserId
 	}
 	return ""
 }
 
-type LikeTweetResponse struct {
+type TweetLikeTweetResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *LikeTweetResponse) Reset() {
-	*x = LikeTweetResponse{}
+func (x *TweetLikeTweetResponse) Reset() {
+	*x = TweetLikeTweetResponse{}
 	mi := &file_tweet_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *LikeTweetResponse) String() string {
+func (x *TweetLikeTweetResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*LikeTweetResponse) ProtoMessage() {}
+func (*TweetLikeTweetResponse) ProtoMessage() {}
 
-func (x *LikeTweetResponse) ProtoReflect() protoreflect.Message {
+func (x *TweetLikeTweetResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_tweet_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1418,12 +1418,12 @@ func (x *LikeTweetResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use LikeTweetResponse.ProtoReflect.Descriptor instead.
-func (*LikeTweetResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use TweetLikeTweetResponse.ProtoReflect.Descriptor instead.
+func (*TweetLikeTweetResponse) Descriptor() ([]byte, []int) {
 	return file_tweet_proto_rawDescGZIP(), []int{16}
 }
 
-func (x *LikeTweetResponse) GetStatus() bool {
+func (x *TweetLikeTweetResponse) GetStatus() bool {
 	if x != nil {
 		return x.Status
 	}
@@ -1576,18 +1576,18 @@ const file_tweet_proto_rawDesc = "" +
 	"\atweetId\x18\x01 \x01(\tR\atweetId\"L\n" +
 	"\x14GetTweetByIDResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1c\n" +
-	"\x05tweet\x18\x02 \x01(\v2\x06.TweetR\x05tweet\"D\n" +
-	"\x10LikeTweetRequest\x12\x18\n" +
+	"\x05tweet\x18\x02 \x01(\v2\x06.TweetR\x05tweet\"I\n" +
+	"\x15TweetLikeTweetRequest\x12\x18\n" +
 	"\atweetId\x18\x01 \x01(\tR\atweetId\x12\x16\n" +
-	"\x06userId\x18\x02 \x01(\tR\x06userId\"+\n" +
-	"\x11LikeTweetResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status2\xa5\x02\n" +
+	"\x06userId\x18\x02 \x01(\tR\x06userId\"0\n" +
+	"\x16TweetLikeTweetResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status2\xaf\x02\n" +
 	"\fTweetService\x124\n" +
 	"\tGetTweets\x12\x11.GetTweetsRequest\x1a\x12.GetTweetsResponse\"\x00\x12:\n" +
 	"\vCreateTweet\x12\x13.CreateTweetRequest\x1a\x14.CreateTweetResponse\"\x00\x12.\n" +
 	"\aRetweet\x12\x0f.RetweetRequest\x1a\x10.RetweetResponse\"\x00\x12=\n" +
-	"\fGetTweetByID\x12\x14.GetTweetByIDRequest\x1a\x15.GetTweetByIDResponse\"\x00\x124\n" +
-	"\tLikeTweet\x12\x11.LikeTweetRequest\x1a\x12.LikeTweetResponse\"\x00B\bZ\x06/tweetb\x06proto3"
+	"\fGetTweetByID\x12\x14.GetTweetByIDRequest\x1a\x15.GetTweetByIDResponse\"\x00\x12>\n" +
+	"\tLikeTweet\x12\x16.TweetLikeTweetRequest\x1a\x17.TweetLikeTweetResponse\"\x00B\bZ\x06/tweetb\x06proto3"
 
 var (
 	file_tweet_proto_rawDescOnce sync.Once
@@ -1603,24 +1603,24 @@ func file_tweet_proto_rawDescGZIP() []byte {
 
 var file_tweet_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_tweet_proto_goTypes = []any{
-	(*RetweetRequest)(nil),        // 0: RetweetRequest
-	(*RetweetResponse)(nil),       // 1: RetweetResponse
-	(*GetTweetsRequest)(nil),      // 2: GetTweetsRequest
-	(*GetTweetsResponse)(nil),     // 3: GetTweetsResponse
-	(*CreateTweetRequest)(nil),    // 4: CreateTweetRequest
-	(*CreateTweetResponse)(nil),   // 5: CreateTweetResponse
-	(*Tweet)(nil),                 // 6: Tweet
-	(*TweetMessage)(nil),          // 7: TweetMessage
-	(*TweetMessageRequest)(nil),   // 8: TweetMessageRequest
-	(*Media)(nil),                 // 9: Media
-	(*TweetPoll)(nil),             // 10: TweetPoll
-	(*TweetPollRequest)(nil),      // 11: TweetPollRequest
-	(*Retweet)(nil),               // 12: Retweet
-	(*GetTweetByIDRequest)(nil),   // 13: GetTweetByIDRequest
-	(*GetTweetByIDResponse)(nil),  // 14: GetTweetByIDResponse
-	(*LikeTweetRequest)(nil),      // 15: LikeTweetRequest
-	(*LikeTweetResponse)(nil),     // 16: LikeTweetResponse
-	(*timestamppb.Timestamp)(nil), // 17: google.protobuf.Timestamp
+	(*RetweetRequest)(nil),         // 0: RetweetRequest
+	(*RetweetResponse)(nil),        // 1: RetweetResponse
+	(*GetTweetsRequest)(nil),       // 2: GetTweetsRequest
+	(*GetTweetsResponse)(nil),      // 3: GetTweetsResponse
+	(*CreateTweetRequest)(nil),     // 4: CreateTweetRequest
+	(*CreateTweetResponse)(nil),    // 5: CreateTweetResponse
+	(*Tweet)(nil),                  // 6: Tweet
+	(*TweetMessage)(nil),           // 7: TweetMessage
+	(*TweetMessageRequest)(nil),    // 8: TweetMessageRequest
+	(*Media)(nil),                  // 9: Media
+	(*TweetPoll)(nil),              // 10: TweetPoll
+	(*TweetPollRequest)(nil),       // 11: TweetPollRequest
+	(*Retweet)(nil),                // 12: Retweet
+	(*GetTweetByIDRequest)(nil),    // 13: GetTweetByIDRequest
+	(*GetTweetByIDResponse)(nil),   // 14: GetTweetByIDResponse
+	(*TweetLikeTweetRequest)(nil),  // 15: TweetLikeTweetRequest
+	(*TweetLikeTweetResponse)(nil), // 16: TweetLikeTweetResponse
+	(*timestamppb.Timestamp)(nil),  // 17: google.protobuf.Timestamp
 }
 var file_tweet_proto_depIdxs = []int32{
 	6,  // 0: RetweetResponse.ogtweet:type_name -> Tweet
@@ -1644,12 +1644,12 @@ var file_tweet_proto_depIdxs = []int32{
 	4,  // 18: TweetService.CreateTweet:input_type -> CreateTweetRequest
 	0,  // 19: TweetService.Retweet:input_type -> RetweetRequest
 	13, // 20: TweetService.GetTweetByID:input_type -> GetTweetByIDRequest
-	15, // 21: TweetService.LikeTweet:input_type -> LikeTweetRequest
+	15, // 21: TweetService.LikeTweet:input_type -> TweetLikeTweetRequest
 	3,  // 22: TweetService.GetTweets:output_type -> GetTweetsResponse
 	5,  // 23: TweetService.CreateTweet:output_type -> CreateTweetResponse
 	1,  // 24: TweetService.Retweet:output_type -> RetweetResponse
 	14, // 25: TweetService.GetTweetByID:output_type -> GetTweetByIDResponse
-	16, // 26: TweetService.LikeTweet:output_type -> LikeTweetResponse
+	16, // 26: TweetService.LikeTweet:output_type -> TweetLikeTweetResponse
 	22, // [22:27] is the sub-list for method output_type
 	17, // [17:22] is the sub-list for method input_type
 	17, // [17:17] is the sub-list for extension type_name

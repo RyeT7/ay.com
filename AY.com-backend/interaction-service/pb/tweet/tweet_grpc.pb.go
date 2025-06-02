@@ -34,7 +34,7 @@ type TweetServiceClient interface {
 	CreateTweet(ctx context.Context, in *CreateTweetRequest, opts ...grpc.CallOption) (*CreateTweetResponse, error)
 	Retweet(ctx context.Context, in *RetweetRequest, opts ...grpc.CallOption) (*RetweetResponse, error)
 	GetTweetByID(ctx context.Context, in *GetTweetByIDRequest, opts ...grpc.CallOption) (*GetTweetByIDResponse, error)
-	LikeTweet(ctx context.Context, in *LikeTweetRequest, opts ...grpc.CallOption) (*LikeTweetResponse, error)
+	LikeTweet(ctx context.Context, in *TweetLikeTweetRequest, opts ...grpc.CallOption) (*TweetLikeTweetResponse, error)
 }
 
 type tweetServiceClient struct {
@@ -85,9 +85,9 @@ func (c *tweetServiceClient) GetTweetByID(ctx context.Context, in *GetTweetByIDR
 	return out, nil
 }
 
-func (c *tweetServiceClient) LikeTweet(ctx context.Context, in *LikeTweetRequest, opts ...grpc.CallOption) (*LikeTweetResponse, error) {
+func (c *tweetServiceClient) LikeTweet(ctx context.Context, in *TweetLikeTweetRequest, opts ...grpc.CallOption) (*TweetLikeTweetResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LikeTweetResponse)
+	out := new(TweetLikeTweetResponse)
 	err := c.cc.Invoke(ctx, TweetService_LikeTweet_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -103,7 +103,7 @@ type TweetServiceServer interface {
 	CreateTweet(context.Context, *CreateTweetRequest) (*CreateTweetResponse, error)
 	Retweet(context.Context, *RetweetRequest) (*RetweetResponse, error)
 	GetTweetByID(context.Context, *GetTweetByIDRequest) (*GetTweetByIDResponse, error)
-	LikeTweet(context.Context, *LikeTweetRequest) (*LikeTweetResponse, error)
+	LikeTweet(context.Context, *TweetLikeTweetRequest) (*TweetLikeTweetResponse, error)
 	mustEmbedUnimplementedTweetServiceServer()
 }
 
@@ -126,7 +126,7 @@ func (UnimplementedTweetServiceServer) Retweet(context.Context, *RetweetRequest)
 func (UnimplementedTweetServiceServer) GetTweetByID(context.Context, *GetTweetByIDRequest) (*GetTweetByIDResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetTweetByID not implemented")
 }
-func (UnimplementedTweetServiceServer) LikeTweet(context.Context, *LikeTweetRequest) (*LikeTweetResponse, error) {
+func (UnimplementedTweetServiceServer) LikeTweet(context.Context, *TweetLikeTweetRequest) (*TweetLikeTweetResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LikeTweet not implemented")
 }
 func (UnimplementedTweetServiceServer) mustEmbedUnimplementedTweetServiceServer() {}
@@ -223,7 +223,7 @@ func _TweetService_GetTweetByID_Handler(srv interface{}, ctx context.Context, de
 }
 
 func _TweetService_LikeTweet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(LikeTweetRequest)
+	in := new(TweetLikeTweetRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -235,7 +235,7 @@ func _TweetService_LikeTweet_Handler(srv interface{}, ctx context.Context, dec f
 		FullMethod: TweetService_LikeTweet_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TweetServiceServer).LikeTweet(ctx, req.(*LikeTweetRequest))
+		return srv.(TweetServiceServer).LikeTweet(ctx, req.(*TweetLikeTweetRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

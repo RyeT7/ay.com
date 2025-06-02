@@ -911,7 +911,7 @@ func (h *TweetGRPCHandler) GetTweetByID(ctx context.Context, req *tweet.GetTweet
 	}, nil
 }
 
-func (h *TweetGRPCHandler) LikeTweet(ctx context.Context, req *tweet.LikeTweetRequest) (*tweet.LikeTweetResponse, error) {
+func (h *TweetGRPCHandler) LikeTweet(ctx context.Context, req *tweet.TweetLikeTweetRequest) (*tweet.TweetLikeTweetResponse, error) {
 	tweetId, err := uuid.Parse(req.TweetId)
 	if err != nil {
 		return nil, err
@@ -939,7 +939,7 @@ func (h *TweetGRPCHandler) LikeTweet(ctx context.Context, req *tweet.LikeTweetRe
 		}
 	}
 
-	return &tweet.LikeTweetResponse{
+	return &tweet.TweetLikeTweetResponse{
 		Status: true,
 	}, nil
 }
