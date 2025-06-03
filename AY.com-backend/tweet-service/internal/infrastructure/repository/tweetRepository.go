@@ -297,7 +297,7 @@ func (r *TweetRepository) Retweet(ctx context.Context, tweetId uuid.UUID, userId
 func (r *TweetRepository) LikeTweet(ctx context.Context, tweetId uuid.UUID) error {
 	tx := r.Database.Begin()
 
-	err := tx.Where("tweet_id = ?", tweetId).Update("likes_count", gorm.Expr("likes_count + 1")).Error
+	err := tx.Model(&entities.Tweet{}).Where("tweet_id = ?", tweetId).Update("likes_count", gorm.Expr("likes_count + 1")).Error
 	if err != nil {
 		tx.Rollback()
 		return err
@@ -314,7 +314,7 @@ func (r *TweetRepository) LikeTweet(ctx context.Context, tweetId uuid.UUID) erro
 func (r *TweetRepository) UnlikeTweet(ctx context.Context, tweetId uuid.UUID) error {
 	tx := r.Database.Begin()
 
-	err := tx.Where("tweet_id = ?", tweetId).Update("likes_count", gorm.Expr("likes_count - 1")).Error
+	err := tx.Model(&entities.Tweet{}).Where("tweet_id = ?", tweetId).Update("likes_count", gorm.Expr("likes_count - 1")).Error
 	if err != nil {
 		tx.Rollback()
 		return err

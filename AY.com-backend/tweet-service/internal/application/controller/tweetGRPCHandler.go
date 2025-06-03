@@ -939,7 +939,13 @@ func (h *TweetGRPCHandler) LikeTweet(ctx context.Context, req *tweet.TweetLikeTw
 		}
 	}
 
+	tw, err := h.tweetRepository.GetTweetById(ctx, tweetId)
+	if err != nil {
+		return nil, err
+	}
+
 	return &tweet.TweetLikeTweetResponse{
-		Status: true,
+		Status:    true,
+		LikeCount: int64(tw.Tweet.LikesCount),
 	}, nil
 }

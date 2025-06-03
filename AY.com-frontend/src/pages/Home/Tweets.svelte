@@ -155,6 +155,31 @@
             });
         }
     });
+
+    const like = async (tweetId: string) => {
+        const token = await getAccessToken();
+
+        const response = await fetch("http://localhost:7900/api/tweet/like-tweet", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                "tweet_id": tweetId,
+            }),
+        });
+
+        if(response.ok) {
+            const data = await response.json();
+            const count = data.data.likeCount;
+            tweets.map(tweet => {
+                if(tweet.tweetId === tweetId && count) {
+                    tweet.likeCount = count;
+                }
+            });
+        }
+    };
 </script>
 
 <main class="main-content" bind:this={mainContainer}>
@@ -255,13 +280,13 @@
                                     </div>
                                     <span>{formatNumber(tweet.TweetType.Retweet.repostedTweetComments || 0)}</span>
                                 </button>
-                                <button type="button" class="tweet-action repost" onclick={async(e: MouseEvent) => {e.preventDefault(); await retweet(tweet.TweetType.Retweet?.repostedTweetId as string);}}>
+                                <button type="button" class="tweet-action repost" onclick={async(e: MouseEvent) => {e.preventDefault(); e.stopPropagation(); await retweet(tweet.TweetType.Retweet?.repostedTweetId as string);}}>
                                     <div class="action-icon">
                                         <Recycle />
                                     </div>
                                     <span>{formatNumber(tweet.TweetType.Retweet.repostedTweetReposts || 0)}</span>
                                 </button>
-                                <button type="button" class="tweet-action like">
+                                <button type="button" class="tweet-action like" onclick={async(e: MouseEvent) => {e.preventDefault(); e.stopPropagation(); await like(tweet.TweetType.Retweet?.repostedTweetId as string);}}>
                                     <div class="action-icon">
                                         <Heart />
                                     </div>
@@ -332,13 +357,13 @@
                                     </div>
                                     <span>{formatNumber(tweet.replyCount || 0)}</span>
                                 </button>
-                                <button type="button" class="tweet-action repost" onclick={async() => await retweet(tweet.tweetId)}>
+                                <button type="button" class="tweet-action repost" onclick={async(e: MouseEvent) => {e.preventDefault(); e.stopPropagation(); await retweet(tweet.tweetId);}}>
                                     <div class="action-icon">
                                         <Recycle />
                                     </div>
                                     <span>{formatNumber(tweet.retweetCount || 0)}</span>
                                 </button>
-                                <button type="button" class="tweet-action like">
+                                <button type="button" class="tweet-action like" onclick={async(e: MouseEvent) => {e.preventDefault(); e.stopPropagation(); await like(tweet.tweetId);}}>
                                     <div class="action-icon">
                                         <Heart />
                                     </div>

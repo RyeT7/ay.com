@@ -149,6 +149,7 @@ services:
       - DB_PASSWORD=interactiondb
       - DB_NAME=interactiondb
       - HTTP_PORT=7991
+      - GRPC_PORT=50055
     restart: unless-stopped
     networks:
       - aycom
@@ -236,7 +237,6 @@ services:
   #     - GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID_REMOVED
   #     - GOOGLE_CLIENT_SECRET_ID=GOOGLE_CLIENT_SECRET_REMOVED
   #     - RECAPTCHA_ID=RECAPTCHA_ID_REMOVED
-  
 
 volumes:
   user-data:

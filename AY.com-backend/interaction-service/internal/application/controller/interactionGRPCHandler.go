@@ -2,6 +2,7 @@ package controller
 
 import (
 	"context"
+	"errors"
 
 	"github.com/RyeT7/WEB-RU-242/interaction-service/internal/domain/entities"
 	"github.com/RyeT7/WEB-RU-242/interaction-service/internal/infrastructure/repository"
@@ -10,6 +11,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"gorm.io/gorm"
 )
 
 type InteractionGRPCHandler struct {
@@ -48,7 +50,6 @@ func (h *InteractionGRPCHandler) GetUserBookmarks(ctx context.Context, req *inte
 }
 
 func (h *InteractionGRPCHandler) LikeTweet(ctx context.Context, req *interaction.LikeTweetRequest) (*interaction.LikeTweetResponse, error) {
-
 	userID, err := uuid.Parse(req.UserId)
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid user ID: %v", err)
@@ -60,11 +61,11 @@ func (h *InteractionGRPCHandler) LikeTweet(ctx context.Context, req *interaction
 	}
 
 	likes, err := h.interactionRepository.GetTweetLikeByUserAndTweet(ctx, userID, tweetID)
-	if err != nil {
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, status.Errorf(codes.Internal, "failed to like tweet: %v", err)
 	}
 
-	if len(likes) > 0 {
+	if len(likes) > 0 && !errors.Is(err, gorm.ErrRecordNotFound) {
 		err = h.interactionRepository.UnlikeTweet(ctx, userID, tweetID)
 		if err != nil {
 			return nil, status.Errorf(codes.Internal, "failed to unlike tweet: %v", err)
@@ -76,6 +77,7 @@ func (h *InteractionGRPCHandler) LikeTweet(ctx context.Context, req *interaction
 	}
 
 	tweetLike := entities.Like{
+		LikeID:  uuid.New(),
 		LikedBy: userID,
 		TweetID: tweetID,
 	}
@@ -103,11 +105,11 @@ func (h *InteractionGRPCHandler) BookmarkTweet(ctx context.Context, req *interac
 	}
 
 	bookmarks, err := h.interactionRepository.GetTweetBookmarksByUserAndTweet(ctx, userID, tweetID)
-	if err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to bookmark tweet: %v", err)
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, status.Errorf(codes.Internal, "failed to like tweet: %v", err)
 	}
 
-	if len(bookmarks) > 0 {
+	if len(bookmarks) > 0 && !errors.Is(err, gorm.ErrRecordNotFound) {
 		err = h.interactionRepository.UnbookmarkTweet(ctx, userID, tweetID)
 		if err != nil {
 			return nil, status.Errorf(codes.Internal, "failed to unlike tweet: %v", err)
@@ -119,6 +121,7 @@ func (h *InteractionGRPCHandler) BookmarkTweet(ctx context.Context, req *interac
 	}
 
 	tweetBookmark := entities.Bookmark{
+		BookmarkID:   uuid.New(),
 		BookmarkedBy: userID,
 		TweetID:      tweetID,
 	}

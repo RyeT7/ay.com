@@ -1389,6 +1389,7 @@ func (x *TweetLikeTweetRequest) GetUserId() string {
 type TweetLikeTweetResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	LikeCount     int64                  `protobuf:"varint,2,opt,name=likeCount,proto3" json:"likeCount,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1428,6 +1429,13 @@ func (x *TweetLikeTweetResponse) GetStatus() bool {
 		return x.Status
 	}
 	return false
+}
+
+func (x *TweetLikeTweetResponse) GetLikeCount() int64 {
+	if x != nil {
+		return x.LikeCount
+	}
+	return 0
 }
 
 var File_tweet_proto protoreflect.FileDescriptor
@@ -1579,9 +1587,10 @@ const file_tweet_proto_rawDesc = "" +
 	"\x05tweet\x18\x02 \x01(\v2\x06.TweetR\x05tweet\"I\n" +
 	"\x15TweetLikeTweetRequest\x12\x18\n" +
 	"\atweetId\x18\x01 \x01(\tR\atweetId\x12\x16\n" +
-	"\x06userId\x18\x02 \x01(\tR\x06userId\"0\n" +
+	"\x06userId\x18\x02 \x01(\tR\x06userId\"N\n" +
 	"\x16TweetLikeTweetResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status2\xaf\x02\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1c\n" +
+	"\tlikeCount\x18\x02 \x01(\x03R\tlikeCount2\xaf\x02\n" +
 	"\fTweetService\x124\n" +
 	"\tGetTweets\x12\x11.GetTweetsRequest\x1a\x12.GetTweetsResponse\"\x00\x12:\n" +
 	"\vCreateTweet\x12\x13.CreateTweetRequest\x1a\x14.CreateTweetResponse\"\x00\x12.\n" +
