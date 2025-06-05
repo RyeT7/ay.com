@@ -30,7 +30,7 @@ message GetTweetsRequest {
     optional google.protobuf.Timestamp cursor = 4;
     int64 limit = 5;
     string userId = 6;
-    bool filterByUser = 7;
+    string filterByUser = 7;
     bool filterByBookmark = 8;
     bool filterByLike = 9;
 }

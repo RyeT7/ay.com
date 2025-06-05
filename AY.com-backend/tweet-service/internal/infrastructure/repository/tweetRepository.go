@@ -25,7 +25,7 @@ func NewTweetRepository(db *gorm.DB) *TweetRepository {
 	}
 }
 
-func (r *TweetRepository) GetTweets(ctx context.Context, category []string, communityId string, repliedTo *uuid.UUID, cursor *time.Time, limit int, userId *string) ([]entities.FullTweet, error) {
+func (r *TweetRepository) GetTweets(ctx context.Context, category []string, communityId string, repliedTo *uuid.UUID, cursor *time.Time, limit int, userId *string, tweetIds []string) ([]entities.FullTweet, error) {
 	var tweets []entities.Tweet
 
 	tx := r.Database
@@ -50,6 +50,10 @@ func (r *TweetRepository) GetTweets(ctx context.Context, category []string, comm
 
 	if cursor != nil {
 		tx = tx.Where("created_at < ?", cursor)
+	}
+
+	if len(tweetIds) > 0 {
+		tx = tx.Where("tweet_id IN ?", tweetIds)
 	}
 
 	if userId != nil {

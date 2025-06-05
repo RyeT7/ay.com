@@ -37,3 +37,7 @@ func NewUserServiceClient() (*UserServiceClient, error) {
 func (c *UserServiceClient) GetUser(ctx context.Context, req *user.GetUserRequest) (*user.GetUserResponse, error) {
 	return c.client.GetUser(ctx, req)
 }
+
+func (c *UserServiceClient) GetUserByUsername(ctx context.Context, req *user.GetUserByUsernameRequest) (*user.GetUserByUsernameResponse, error) {
+	return c.client.GetUserByUsername(ctx, req)
+}

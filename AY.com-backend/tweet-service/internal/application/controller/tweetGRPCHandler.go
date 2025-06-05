@@ -202,8 +202,18 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 
 	var tweets []entities.FullTweet
 	var err error
-	if req.FilterByUser {
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), &req.UserId)
+	if req.FilterByUser != "" {
+		user, err := h.userClient.GetUserByUsername(ctx, &user.GetUserByUsernameRequest{
+			Username: req.FilterByUser,
+		})
+		if err != nil {
+			return nil, status.Error(codes.NotFound, "user not found")
+		}
+
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), &user.User.UserID, make([]string, 0))
+		if err != nil {
+			return nil, err
+		}
 	} else if req.FilterByBookmark {
 		bookmarks, err := h.interactionClient.GetUserBookmarks(ctx, &interaction.GetUserBookmarksRequest{
 			UserId: req.UserId,
@@ -212,51 +222,24 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, err
 		}
 
-		tweetTemp := make([]entities.FullTweet, 0)
-
-		for _, bookmark := range bookmarks.TweetIds {
-			tweetId, err := uuid.Parse(bookmark)
-			if err != nil {
-				return nil, status.Error(codes.InvalidArgument, "bookmark tweet id is not a uuid")
-			}
-
-			tweetEntity, err := h.tweetRepository.GetTweetById(ctx, tweetId)
-			if err != nil {
-				return nil, err
-			}
-
-			tweetTemp = append(tweetTemp, *tweetEntity)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), nil, bookmarks.TweetIds)
+		if err != nil {
+			return nil, err
 		}
-
-		tweets = tweetTemp
 	} else if req.FilterByLike {
 		likes, err := h.interactionClient.GetUserLikes(ctx, &interaction.GetUserLikesRequest{
 			UserId: req.UserId,
 		})
-
 		if err != nil {
 			return nil, err
 		}
 
-		tweetTemp := make([]entities.FullTweet, 0)
-
-		for _, bookmark := range likes.TweetIds {
-			tweetId, err := uuid.Parse(bookmark)
-			if err != nil {
-				return nil, status.Error(codes.InvalidArgument, "bookmark tweet id is not a uuid")
-			}
-
-			tweetEntity, err := h.tweetRepository.GetTweetById(ctx, tweetId)
-			if err != nil {
-				return nil, err
-			}
-
-			tweetTemp = append(tweetTemp, *tweetEntity)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), nil, likes.TweetIds)
+		if err != nil {
+			return nil, err
 		}
-
-		tweets = tweetTemp
 	} else {
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), nil)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), nil, make([]string, 0))
 	}
 	if err != nil {
 		return nil, err

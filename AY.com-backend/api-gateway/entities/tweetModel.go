@@ -6,7 +6,7 @@ type GetTweetsRequest struct {
 	RepliesTo        *string  `json:"replies_to,omitempty"`
 	Cursor           *string  `json:"cursor,omitempty"`
 	Limit            int      `json:"limit,omitempty"`
-	FilterByUser     bool     `json:"filter_by_user"`
+	FilterByUser     string   `json:"filter_by_user"`
 	FilterByBookmark bool     `json:"filter_by_bookmark"`
 	FilterByLike     bool     `json:"filter_by_like"`
 }

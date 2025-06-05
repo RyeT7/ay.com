@@ -4,6 +4,7 @@
     import type { Tweet } from "../../lib/interface";
     import TweetSkeleton from "./TweetSkeleton.svelte";
     import { getAccessToken } from "../../lib/Middleware";
+  import { fetchTweetsWithConditions } from "../../lib/action";
 
     let {showModal, user, getTweetById} = $props();
 
@@ -19,35 +20,22 @@
     let isFetching: boolean = $state(false);
 
     const fetchTweets = async () => {
-        const token = await getAccessToken();
-        const response = await fetch("http://localhost:7900/api/tweet/get-tweets", {
-            method: "POST",
-            headers: {
-                "Content-type": "application/json",
-                "Authorization": `Bearer ${token}`
-            },
-            body: JSON.stringify({
-                filter_by_bookmark: false,
-                filter_by_like: false,
-                filter_by_user: false,
-                category: [],
-                community: "",
-                replies_to: "",
-                cursor: typecastTimestampbbToDate(cursor),
-                limit: 10,
-            }),
-        });
-
-        if(response.ok) {
-            const data = await response.json();
-            if(!data.tweets || data.tweets.length <= 0) {
-                hasMoreTweets = false;
-                return;
-            }
-            tweets = [...tweets, ...data.tweets];
-            isFetching = false;
-            cursor = data.next_cursor;
+        const data = await fetchTweetsWithConditions(
+            false,
+            false,
+            "",
+            [],
+            "",
+            "",
+            cursor,
+        );
+        if(!data.tweets || data.tweets.length <= 0) {
+            hasMoreTweets = false;
+            return;
         }
+        tweets = [...tweets, ...data.tweets];
+        isFetching = false;
+        cursor = data.next_cursor;
     };
 
     const retweet = async (tweetId: string) => {
@@ -82,18 +70,6 @@
             return (num / 1000).toFixed(1) + "K";
         }
         return num.toString();
-    };
-
-    const typecastTimestampbbToDate = (timestamp: {
-        seconds: number,
-        nanos: number,
-    }) => {
-        if(timestamp.seconds === 0 && timestamp.nanos === 0) {
-            return "";
-        }
-
-        const date = new Date(timestamp.seconds * 1000 + timestamp.nanos / 1000000);
-        return date;
     };
 
     const formatTime = (timestamp : {

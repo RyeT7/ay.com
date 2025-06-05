@@ -31,7 +31,7 @@
         <Bookmark />
         Bookmarks
       </a>
-      <a href="#" class="left-menu" class:active={activeMenu==="Profile"}>
+      <a href={"/profile/" + user.username} class="left-menu" class:active={activeMenu==="Profile"}>
         <PersonStanding />
         Profile
       </a>

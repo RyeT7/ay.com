@@ -8,6 +8,7 @@
     import Tweets from "./Tweets.svelte";
     import TweetReplies from "./TweetReplies.svelte";
   import Bookmarks from "./Bookmarks.svelte";
+  import ProfilePage from "./ProfilePage.svelte";
 
     const currentMenu = "Home";
     let url: string = $state(window.location.pathname || "");
@@ -23,6 +24,8 @@
         return "Reply";
       } else if(path() === "bookmarks") {
         return "Bookmarks";
+      } else if(path() === "profile") {
+        return "Profile";
       } else {
         return "Loading";
       }
@@ -80,6 +83,10 @@
       }} />
     {:else if page() === "Reply"}
       <TweetReplies back={() => history.back()} getReply={(tweetId: string) => {
+        window.location.href = `/tweet/${tweetId}`;
+      }} />
+    {:else if page() === "Profile"}
+      <ProfilePage back={() => history.back()} profileUrl={url} username={url.split("/")[2] || ""} getTweetById={(tweetId: string) => {
         window.location.href = `/tweet/${tweetId}`;
       }} />
     {/if}

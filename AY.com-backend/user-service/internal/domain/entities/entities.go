@@ -15,9 +15,10 @@ type User struct {
 	Email          string `gorm:"not null;unique"`
 	Password       string
 	Gender         string
-	ProfilePicture string
-	Banner         string
+	ProfilePicture string `gorm:"default:'https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultprofilepicture.jpg'"`
+	Banner         string `gorm:"default:'https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg'"`
 	Dob            time.Time
+	Bio            string    `gorm:"default:''"`
 	LastLoginAt    time.Time `gorm:"default:current_timestamp"`
 	CreatedAt      time.Time
 	UpdatedAt      time.Time

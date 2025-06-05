@@ -80,3 +80,22 @@ export interface User {
     banner: string;
     dob: string;
 }
+
+export interface UserProfile {
+    name: string;
+    username: string;
+    profilePicture: string;
+    banner: string;
+    joinedWhen: {
+        seconds: number,
+        nanos: number,
+    };
+    followersCount: number;
+    followingCount: number;
+    bio?: string;
+    isFollowing: boolean;
+    isFollower: boolean;
+    isVerified: boolean;
+    isBlocked: boolean;
+    isCurrentUser: boolean;
+}

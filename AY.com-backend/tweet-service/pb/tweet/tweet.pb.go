@@ -134,7 +134,7 @@ type GetTweetsRequest struct {
 	Cursor           *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
 	Limit            int64                  `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
 	UserId           string                 `protobuf:"bytes,6,opt,name=userId,proto3" json:"userId,omitempty"`
-	FilterByUser     bool                   `protobuf:"varint,7,opt,name=filterByUser,proto3" json:"filterByUser,omitempty"`
+	FilterByUser     string                 `protobuf:"bytes,7,opt,name=filterByUser,proto3" json:"filterByUser,omitempty"`
 	FilterByBookmark bool                   `protobuf:"varint,8,opt,name=filterByBookmark,proto3" json:"filterByBookmark,omitempty"`
 	FilterByLike     bool                   `protobuf:"varint,9,opt,name=filterByLike,proto3" json:"filterByLike,omitempty"`
 	unknownFields    protoimpl.UnknownFields
@@ -213,11 +213,11 @@ func (x *GetTweetsRequest) GetUserId() string {
 	return ""
 }
 
-func (x *GetTweetsRequest) GetFilterByUser() bool {
+func (x *GetTweetsRequest) GetFilterByUser() string {
 	if x != nil {
 		return x.FilterByUser
 	}
-	return false
+	return ""
 }
 
 func (x *GetTweetsRequest) GetFilterByBookmark() bool {
@@ -1568,7 +1568,7 @@ const file_tweet_proto_rawDesc = "" +
 	"\x06cursor\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampH\x01R\x06cursor\x88\x01\x01\x12\x14\n" +
 	"\x05limit\x18\x05 \x01(\x03R\x05limit\x12\x16\n" +
 	"\x06userId\x18\x06 \x01(\tR\x06userId\x12\"\n" +
-	"\ffilterByUser\x18\a \x01(\bR\ffilterByUser\x12*\n" +
+	"\ffilterByUser\x18\a \x01(\tR\ffilterByUser\x12*\n" +
 	"\x10filterByBookmark\x18\b \x01(\bR\x10filterByBookmark\x12\"\n" +
 	"\ffilterByLike\x18\t \x01(\bR\ffilterByLikeB\f\n" +
 	"\n" +

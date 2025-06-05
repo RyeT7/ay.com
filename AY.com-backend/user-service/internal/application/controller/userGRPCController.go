@@ -81,6 +81,32 @@ func (c *UserGRPCHandler) GetUser(ctx context.Context, req *user.GetUserRequest)
 	}, nil
 }
 
+func (c *UserGRPCHandler) GetUserProfile(ctx context.Context, req *user.GetUserProfileRequest) (*user.GetUserProfileResponse, error) {
+	u, err := c.userRepository.GetUserByUsername(req.Username)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &user.GetUserProfileResponse{
+		Status:         true,
+		Name:           u.Name,
+		Username:       u.Username,
+		ProfilePicture: u.ProfilePicture,
+		Banner:         u.Banner,
+		JoinedWhen:     timestamppb.New(u.CreatedAt),
+		FollowersCount: 0,
+		FollowingCount: 0,
+		Bio:            u.Bio,
+		IsFollowing:    false,
+		IsFollower:     false,
+		IsVerified:     false,
+		IsBlocked:      false,
+		IsPrivate:      false,
+		IsCurrentUser:  u.UserID.String() == req.CurrUserId,
+	}, nil
+}
+
 func (c *UserGRPCHandler) CreateUser(ctx context.Context, req *user.CreateUserRequest) (*user.CreateUserResponse, error) {
 	userId := uuid.New()
 
@@ -309,5 +335,30 @@ func (c *UserGRPCHandler) UpdateUserGoogle(ctx context.Context, req *user.Update
 
 	return &user.UpdateUserGoogleResponse{
 		Status: true,
+	}, nil
+}
+
+func (c *UserGRPCHandler) GetUserByUsername(ctx context.Context, req *user.GetUserByUsernameRequest) (*user.GetUserByUsernameResponse, error) {
+	u, err := c.userRepository.GetUserByUsername(req.Username)
+	if err != nil {
+		return &user.GetUserByUsernameResponse{
+			Status: false,
+			User:   &user.User{},
+		}, err
+	}
+
+	return &user.GetUserByUsernameResponse{
+		Status: true,
+		User: &user.User{
+			UserID:         u.UserID.String(),
+			Name:           u.Name,
+			Username:       u.Username,
+			Email:          u.Email,
+			Password:       u.Password,
+			Gender:         u.Gender,
+			ProfilePicture: u.ProfilePicture,
+			Banner:         u.Banner,
+			Dob:            timestamppb.New(u.Dob),
+		},
 	}, nil
 }

@@ -33,6 +33,7 @@ func (r *Router) InitRouter() {
 			user.POST("/check-username", r.userHandler.CheckUsername)
 			user.GET("/security-questions", r.userHandler.GetSecurityQuestions)
 			user.POST("/google-login", r.userHandler.UpdateGoogleUser)
+			user.GET("/get-user-profile/:username", r.UserAuthorized((context.Background())), r.userHandler.GetUserProfile)
 		}
 		auth := api.Group("/auth")
 		{

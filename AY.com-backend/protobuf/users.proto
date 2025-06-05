@@ -14,6 +14,8 @@ service UserService {
     rpc CheckUsername(CheckUsernameRequest) returns (CheckUsernameResponse) {}
     rpc GetSecurityQuestions(Empty) returns (GetSecurityQuestionsResponse) {}
     rpc UpdateUserGoogle(UpdateUserGoogleRequest) returns (UpdateUserGoogleResponse) {}
+    rpc GetUserProfile(GetUserProfileRequest) returns (GetUserProfileResponse) {}
+    rpc GetUserByUsername(GetUserByUsernameRequest) returns (GetUserByUsernameResponse) {}
 }
 
 message User {
@@ -125,4 +127,36 @@ message UpdateUserGoogleRequest {
 
 message UpdateUserGoogleResponse {
     bool status = 1;
+}
+
+message GetUserProfileRequest {
+    string username = 1;
+    string currUserId = 2;
+}
+
+message GetUserProfileResponse {
+    bool status = 1;
+    string name = 2;
+    string username = 3;
+    string profilePicture = 4;
+    string banner = 5;
+    google.protobuf.Timestamp joinedWhen = 6;
+    int64 followersCount = 7;
+    int64 followingCount = 8;
+    string bio = 9;
+    bool isFollowing = 10;
+    bool isFollower = 11;
+    bool isVerified = 12;
+    bool isBlocked = 13;
+    bool isPrivate = 14;
+    bool isCurrentUser = 15;
+}
+
+message GetUserByUsernameRequest {
+    string username = 1;
+}
+
+message GetUserByUsernameResponse {
+    bool status = 1;
+    User user = 2;
 }
