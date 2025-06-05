@@ -1,9 +1,22 @@
 <script lang="ts">
-  import { Recycle, Verified } from "lucide-svelte";
-  import { bookmark, formatNumber, formatTime, like, retweet } from "../../lib/action";
-  import { Bookmark, Heart, MessageCircle } from "@lucide/svelte";
+    import { Recycle, Verified } from "lucide-svelte";
+    import { bookmark, formatNumber, formatTime, like, retweet } from "../../lib/action";
+    import { Bookmark, Heart, MessageCircle } from "@lucide/svelte";
+  import type { Tweet } from "../../lib/interface";
 
-    const {tweet, redirectToTweet, tweets} = $props();
+    const {
+        tweet,
+        redirectToTweet,
+        tweets,
+    } : {
+        tweet: Tweet,
+        redirectToTweet: CallableFunction,
+        tweets: Tweet[]
+    } = $props();
+
+    const redirectToProfile = (username: string) => {
+        window.location.href = `/profile/${username}`;
+    };
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -26,10 +39,11 @@
             {/if}
         </p>
         <div class="tweet-content">
-            <img src={tweet.TweetType.Retweet.repostedTweetProfilePicture} alt={tweet.TweetType.Retweet.repostedTweetUsername} class="tweet-avatar" />
+            <img src={tweet.TweetType.Retweet.repostedTweetProfilePicture} alt={tweet.TweetType.Retweet.repostedTweetUsername} class="tweet-avatar" onclick={(e: MouseEvent) => {e.stopPropagation(); redirectToProfile(tweet.TweetType.Retweet?.repostedTweetUsername as string);}} />
             <div class="tweet-body">
                 <div class="tweet-header">
-                    <span class="tweet-author">{tweet.TweetType.Retweet.repostedTweetUsernickname}</span>
+                    <!-- svelte-ignore a11y_no_static_element_interactions -->
+                    <span class="tweet-author" onclick={(e: MouseEvent) => {e.stopPropagation(); redirectToProfile(tweet.TweetType.Retweet?.repostedTweetUsername as string);}}>{tweet.TweetType.Retweet.repostedTweetUsernickname}</span>
                         {#if tweet.isVerified}
                             <Verified fill="#1d9bf0" />
                         {/if}
@@ -100,10 +114,11 @@
         </div>
     {:else}
         <div class="tweet-content">
-            <img src={tweet.userProfilePicture} alt={tweet.username} class="tweet-avatar" />
+            <img src={tweet.userProfilePicture} alt={tweet.username} class="tweet-avatar" onclick={(e: MouseEvent) => {e.stopPropagation(); redirectToProfile(tweet.username as string);}} />
             <div class="tweet-body">
                 <div class="tweet-header">
-                    <span class="tweet-author">{tweet.usernickname}</span>
+                    <!-- svelte-ignore a11y_no_static_element_interactions -->
+                    <span class="tweet-author" onclick={(e: MouseEvent) => {e.stopPropagation(); redirectToProfile(tweet.username as string);}}>{tweet.usernickname}</span>
                         {#if tweet.isVerified}
                             <Verified fill="#1d9bf0" />
                         {/if}

@@ -599,6 +599,12 @@ h1 {
   object-fit: cover;
   border-radius: 50%;
   margin-right: 12px;
+  transition: filter 0.2s;
+}
+.tweet-avatar:hover {
+  cursor: pointer;
+  filter: brightness(1.5);
+  transition: filter 0.2s;
 }
 .tweet-body {
   flex: 1;
@@ -616,6 +622,10 @@ h1 {
 .tweet-author {
   font-weight: 700;
   margin-right: 4px;
+}
+.tweet-author:hover {
+  text-decoration: underline;
+  cursor: pointer;
 }
 .verified-badge {
   width: 16px;
