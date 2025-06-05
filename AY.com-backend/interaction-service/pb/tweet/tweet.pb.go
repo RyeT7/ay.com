@@ -127,16 +127,18 @@ func (x *RetweetResponse) GetOgtweet() *Tweet {
 }
 
 type GetTweetsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Category      []string               `protobuf:"bytes,1,rep,name=category,proto3" json:"category,omitempty"`
-	CommunityId   string                 `protobuf:"bytes,2,opt,name=communityId,proto3" json:"communityId,omitempty"`
-	RepliesTo     *string                `protobuf:"bytes,3,opt,name=repliesTo,proto3,oneof" json:"repliesTo,omitempty"`
-	Cursor        *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
-	Limit         int64                  `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
-	UserId        string                 `protobuf:"bytes,6,opt,name=userId,proto3" json:"userId,omitempty"`
-	FilterByUser  bool                   `protobuf:"varint,7,opt,name=filterByUser,proto3" json:"filterByUser,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Category         []string               `protobuf:"bytes,1,rep,name=category,proto3" json:"category,omitempty"`
+	CommunityId      string                 `protobuf:"bytes,2,opt,name=communityId,proto3" json:"communityId,omitempty"`
+	RepliesTo        *string                `protobuf:"bytes,3,opt,name=repliesTo,proto3,oneof" json:"repliesTo,omitempty"`
+	Cursor           *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
+	Limit            int64                  `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
+	UserId           string                 `protobuf:"bytes,6,opt,name=userId,proto3" json:"userId,omitempty"`
+	FilterByUser     bool                   `protobuf:"varint,7,opt,name=filterByUser,proto3" json:"filterByUser,omitempty"`
+	FilterByBookmark bool                   `protobuf:"varint,8,opt,name=filterByBookmark,proto3" json:"filterByBookmark,omitempty"`
+	FilterByLike     bool                   `protobuf:"varint,9,opt,name=filterByLike,proto3" json:"filterByLike,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *GetTweetsRequest) Reset() {
@@ -214,6 +216,20 @@ func (x *GetTweetsRequest) GetUserId() string {
 func (x *GetTweetsRequest) GetFilterByUser() bool {
 	if x != nil {
 		return x.FilterByUser
+	}
+	return false
+}
+
+func (x *GetTweetsRequest) GetFilterByBookmark() bool {
+	if x != nil {
+		return x.FilterByBookmark
+	}
+	return false
+}
+
+func (x *GetTweetsRequest) GetFilterByLike() bool {
+	if x != nil {
+		return x.FilterByLike
 	}
 	return false
 }
@@ -1438,6 +1454,102 @@ func (x *TweetLikeTweetResponse) GetLikeCount() int64 {
 	return 0
 }
 
+type TweetBookmarkTweetRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TweetId       string                 `protobuf:"bytes,1,opt,name=tweetId,proto3" json:"tweetId,omitempty"`
+	UserId        string                 `protobuf:"bytes,2,opt,name=userId,proto3" json:"userId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TweetBookmarkTweetRequest) Reset() {
+	*x = TweetBookmarkTweetRequest{}
+	mi := &file_tweet_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TweetBookmarkTweetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TweetBookmarkTweetRequest) ProtoMessage() {}
+
+func (x *TweetBookmarkTweetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tweet_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TweetBookmarkTweetRequest.ProtoReflect.Descriptor instead.
+func (*TweetBookmarkTweetRequest) Descriptor() ([]byte, []int) {
+	return file_tweet_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *TweetBookmarkTweetRequest) GetTweetId() string {
+	if x != nil {
+		return x.TweetId
+	}
+	return ""
+}
+
+func (x *TweetBookmarkTweetRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type TweetBookmarkTweetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TweetBookmarkTweetResponse) Reset() {
+	*x = TweetBookmarkTweetResponse{}
+	mi := &file_tweet_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TweetBookmarkTweetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TweetBookmarkTweetResponse) ProtoMessage() {}
+
+func (x *TweetBookmarkTweetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tweet_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TweetBookmarkTweetResponse.ProtoReflect.Descriptor instead.
+func (*TweetBookmarkTweetResponse) Descriptor() ([]byte, []int) {
+	return file_tweet_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *TweetBookmarkTweetResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
 var File_tweet_proto protoreflect.FileDescriptor
 
 const file_tweet_proto_rawDesc = "" +
@@ -1448,7 +1560,7 @@ const file_tweet_proto_rawDesc = "" +
 	"\x06userId\x18\x02 \x01(\tR\x06userId\"K\n" +
 	"\x0fRetweetResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12 \n" +
-	"\aogtweet\x18\x02 \x01(\v2\x06.TweetR\aogtweet\"\x97\x02\n" +
+	"\aogtweet\x18\x02 \x01(\v2\x06.TweetR\aogtweet\"\xe7\x02\n" +
 	"\x10GetTweetsRequest\x12\x1a\n" +
 	"\bcategory\x18\x01 \x03(\tR\bcategory\x12 \n" +
 	"\vcommunityId\x18\x02 \x01(\tR\vcommunityId\x12!\n" +
@@ -1456,7 +1568,9 @@ const file_tweet_proto_rawDesc = "" +
 	"\x06cursor\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampH\x01R\x06cursor\x88\x01\x01\x12\x14\n" +
 	"\x05limit\x18\x05 \x01(\x03R\x05limit\x12\x16\n" +
 	"\x06userId\x18\x06 \x01(\tR\x06userId\x12\"\n" +
-	"\ffilterByUser\x18\a \x01(\bR\ffilterByUserB\f\n" +
+	"\ffilterByUser\x18\a \x01(\bR\ffilterByUser\x12*\n" +
+	"\x10filterByBookmark\x18\b \x01(\bR\x10filterByBookmark\x12\"\n" +
+	"\ffilterByLike\x18\t \x01(\bR\ffilterByLikeB\f\n" +
 	"\n" +
 	"_repliesToB\t\n" +
 	"\a_cursor\"\x9b\x01\n" +
@@ -1590,13 +1704,19 @@ const file_tweet_proto_rawDesc = "" +
 	"\x06userId\x18\x02 \x01(\tR\x06userId\"N\n" +
 	"\x16TweetLikeTweetResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1c\n" +
-	"\tlikeCount\x18\x02 \x01(\x03R\tlikeCount2\xaf\x02\n" +
+	"\tlikeCount\x18\x02 \x01(\x03R\tlikeCount\"M\n" +
+	"\x19TweetBookmarkTweetRequest\x12\x18\n" +
+	"\atweetId\x18\x01 \x01(\tR\atweetId\x12\x16\n" +
+	"\x06userId\x18\x02 \x01(\tR\x06userId\"4\n" +
+	"\x1aTweetBookmarkTweetResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status2\xfb\x02\n" +
 	"\fTweetService\x124\n" +
 	"\tGetTweets\x12\x11.GetTweetsRequest\x1a\x12.GetTweetsResponse\"\x00\x12:\n" +
 	"\vCreateTweet\x12\x13.CreateTweetRequest\x1a\x14.CreateTweetResponse\"\x00\x12.\n" +
 	"\aRetweet\x12\x0f.RetweetRequest\x1a\x10.RetweetResponse\"\x00\x12=\n" +
 	"\fGetTweetByID\x12\x14.GetTweetByIDRequest\x1a\x15.GetTweetByIDResponse\"\x00\x12>\n" +
-	"\tLikeTweet\x12\x16.TweetLikeTweetRequest\x1a\x17.TweetLikeTweetResponse\"\x00B\bZ\x06/tweetb\x06proto3"
+	"\tLikeTweet\x12\x16.TweetLikeTweetRequest\x1a\x17.TweetLikeTweetResponse\"\x00\x12J\n" +
+	"\rBookmarkTweet\x12\x1a.TweetBookmarkTweetRequest\x1a\x1b.TweetBookmarkTweetResponse\"\x00B\bZ\x06/tweetb\x06proto3"
 
 var (
 	file_tweet_proto_rawDescOnce sync.Once
@@ -1610,32 +1730,34 @@ func file_tweet_proto_rawDescGZIP() []byte {
 	return file_tweet_proto_rawDescData
 }
 
-var file_tweet_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_tweet_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_tweet_proto_goTypes = []any{
-	(*RetweetRequest)(nil),         // 0: RetweetRequest
-	(*RetweetResponse)(nil),        // 1: RetweetResponse
-	(*GetTweetsRequest)(nil),       // 2: GetTweetsRequest
-	(*GetTweetsResponse)(nil),      // 3: GetTweetsResponse
-	(*CreateTweetRequest)(nil),     // 4: CreateTweetRequest
-	(*CreateTweetResponse)(nil),    // 5: CreateTweetResponse
-	(*Tweet)(nil),                  // 6: Tweet
-	(*TweetMessage)(nil),           // 7: TweetMessage
-	(*TweetMessageRequest)(nil),    // 8: TweetMessageRequest
-	(*Media)(nil),                  // 9: Media
-	(*TweetPoll)(nil),              // 10: TweetPoll
-	(*TweetPollRequest)(nil),       // 11: TweetPollRequest
-	(*Retweet)(nil),                // 12: Retweet
-	(*GetTweetByIDRequest)(nil),    // 13: GetTweetByIDRequest
-	(*GetTweetByIDResponse)(nil),   // 14: GetTweetByIDResponse
-	(*TweetLikeTweetRequest)(nil),  // 15: TweetLikeTweetRequest
-	(*TweetLikeTweetResponse)(nil), // 16: TweetLikeTweetResponse
-	(*timestamppb.Timestamp)(nil),  // 17: google.protobuf.Timestamp
+	(*RetweetRequest)(nil),             // 0: RetweetRequest
+	(*RetweetResponse)(nil),            // 1: RetweetResponse
+	(*GetTweetsRequest)(nil),           // 2: GetTweetsRequest
+	(*GetTweetsResponse)(nil),          // 3: GetTweetsResponse
+	(*CreateTweetRequest)(nil),         // 4: CreateTweetRequest
+	(*CreateTweetResponse)(nil),        // 5: CreateTweetResponse
+	(*Tweet)(nil),                      // 6: Tweet
+	(*TweetMessage)(nil),               // 7: TweetMessage
+	(*TweetMessageRequest)(nil),        // 8: TweetMessageRequest
+	(*Media)(nil),                      // 9: Media
+	(*TweetPoll)(nil),                  // 10: TweetPoll
+	(*TweetPollRequest)(nil),           // 11: TweetPollRequest
+	(*Retweet)(nil),                    // 12: Retweet
+	(*GetTweetByIDRequest)(nil),        // 13: GetTweetByIDRequest
+	(*GetTweetByIDResponse)(nil),       // 14: GetTweetByIDResponse
+	(*TweetLikeTweetRequest)(nil),      // 15: TweetLikeTweetRequest
+	(*TweetLikeTweetResponse)(nil),     // 16: TweetLikeTweetResponse
+	(*TweetBookmarkTweetRequest)(nil),  // 17: TweetBookmarkTweetRequest
+	(*TweetBookmarkTweetResponse)(nil), // 18: TweetBookmarkTweetResponse
+	(*timestamppb.Timestamp)(nil),      // 19: google.protobuf.Timestamp
 }
 var file_tweet_proto_depIdxs = []int32{
 	6,  // 0: RetweetResponse.ogtweet:type_name -> Tweet
-	17, // 1: GetTweetsRequest.cursor:type_name -> google.protobuf.Timestamp
+	19, // 1: GetTweetsRequest.cursor:type_name -> google.protobuf.Timestamp
 	6,  // 2: GetTweetsResponse.tweets:type_name -> Tweet
-	17, // 3: GetTweetsResponse.nextCursor:type_name -> google.protobuf.Timestamp
+	19, // 3: GetTweetsResponse.nextCursor:type_name -> google.protobuf.Timestamp
 	8,  // 4: CreateTweetRequest.tweetMessageRequest:type_name -> TweetMessageRequest
 	11, // 5: CreateTweetRequest.tweetPollRequest:type_name -> TweetPollRequest
 	0,  // 6: CreateTweetRequest.retweetRequest:type_name -> RetweetRequest
@@ -1644,23 +1766,25 @@ var file_tweet_proto_depIdxs = []int32{
 	10, // 9: Tweet.tweetPoll:type_name -> TweetPoll
 	12, // 10: Tweet.retweet:type_name -> Retweet
 	6,  // 11: Tweet.replies:type_name -> Tweet
-	17, // 12: Tweet.createdAt:type_name -> google.protobuf.Timestamp
+	19, // 12: Tweet.createdAt:type_name -> google.protobuf.Timestamp
 	9,  // 13: TweetMessageRequest.medias:type_name -> Media
 	6,  // 14: Retweet.repliedTo:type_name -> Tweet
-	17, // 15: Retweet.repostedTweetCreatedAt:type_name -> google.protobuf.Timestamp
+	19, // 15: Retweet.repostedTweetCreatedAt:type_name -> google.protobuf.Timestamp
 	6,  // 16: GetTweetByIDResponse.tweet:type_name -> Tweet
 	2,  // 17: TweetService.GetTweets:input_type -> GetTweetsRequest
 	4,  // 18: TweetService.CreateTweet:input_type -> CreateTweetRequest
 	0,  // 19: TweetService.Retweet:input_type -> RetweetRequest
 	13, // 20: TweetService.GetTweetByID:input_type -> GetTweetByIDRequest
 	15, // 21: TweetService.LikeTweet:input_type -> TweetLikeTweetRequest
-	3,  // 22: TweetService.GetTweets:output_type -> GetTweetsResponse
-	5,  // 23: TweetService.CreateTweet:output_type -> CreateTweetResponse
-	1,  // 24: TweetService.Retweet:output_type -> RetweetResponse
-	14, // 25: TweetService.GetTweetByID:output_type -> GetTweetByIDResponse
-	16, // 26: TweetService.LikeTweet:output_type -> TweetLikeTweetResponse
-	22, // [22:27] is the sub-list for method output_type
-	17, // [17:22] is the sub-list for method input_type
+	17, // 22: TweetService.BookmarkTweet:input_type -> TweetBookmarkTweetRequest
+	3,  // 23: TweetService.GetTweets:output_type -> GetTweetsResponse
+	5,  // 24: TweetService.CreateTweet:output_type -> CreateTweetResponse
+	1,  // 25: TweetService.Retweet:output_type -> RetweetResponse
+	14, // 26: TweetService.GetTweetByID:output_type -> GetTweetByIDResponse
+	16, // 27: TweetService.LikeTweet:output_type -> TweetLikeTweetResponse
+	18, // 28: TweetService.BookmarkTweet:output_type -> TweetBookmarkTweetResponse
+	23, // [23:29] is the sub-list for method output_type
+	17, // [17:23] is the sub-list for method input_type
 	17, // [17:17] is the sub-list for extension type_name
 	17, // [17:17] is the sub-list for extension extendee
 	0,  // [0:17] is the sub-list for field type_name
@@ -1692,7 +1816,7 @@ func file_tweet_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tweet_proto_rawDesc), len(file_tweet_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   17,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

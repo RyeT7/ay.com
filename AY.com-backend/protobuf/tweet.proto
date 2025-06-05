@@ -10,6 +10,7 @@ service TweetService {
     rpc Retweet(RetweetRequest) returns (RetweetResponse) {}
     rpc GetTweetByID(GetTweetByIDRequest) returns (GetTweetByIDResponse) {}
     rpc LikeTweet(TweetLikeTweetRequest) returns (TweetLikeTweetResponse) {}
+    rpc BookmarkTweet(TweetBookmarkTweetRequest) returns (TweetBookmarkTweetResponse) {}
 }
 
 message RetweetRequest {
@@ -30,6 +31,8 @@ message GetTweetsRequest {
     int64 limit = 5;
     string userId = 6;
     bool filterByUser = 7;
+    bool filterByBookmark = 8;
+    bool filterByLike = 9;
 }
 
 message GetTweetsResponse {
@@ -156,4 +159,13 @@ message TweetLikeTweetRequest {
 message TweetLikeTweetResponse {
     bool status = 1;
     int64 likeCount = 2;
+}
+
+message TweetBookmarkTweetRequest {
+    string tweetId = 1;
+    string userId = 2;
+}
+
+message TweetBookmarkTweetResponse {
+    bool status = 1;
 }

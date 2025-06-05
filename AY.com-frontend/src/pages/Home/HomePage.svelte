@@ -7,6 +7,7 @@
     import LeftBar from "./LeftBar.svelte";
     import Tweets from "./Tweets.svelte";
     import TweetReplies from "./TweetReplies.svelte";
+  import Bookmarks from "./Bookmarks.svelte";
 
     const currentMenu = "Home";
     let url: string = $state(window.location.pathname || "");
@@ -14,14 +15,24 @@
     let currUser: User | null = $state(null);
     let currTweet: string | null = $state(null);
 
-    let path = $derived(url.split("/")[1]);
+    let path = $derived((): string => url.split("/")[1]);
     let page = $derived((): string => {
-      if(path === "home") {
+      if(path() === "home") {
         return "Home";
-      } else if(path === "tweet"){
+      } else if(path() === "tweet"){
         return "Reply";
+      } else if(path() === "bookmarks") {
+        return "Bookmarks";
       } else {
         return "Loading";
+      }
+    });
+
+    $effect(() => {
+      if (path() === "tweet") {
+        currTweet = url.split("/")[2] || null;
+      } else {
+        currTweet = null;
       }
     });
 
@@ -61,12 +72,14 @@
     <LeftBar activeMenu={currentMenu} showModal={() => createTweet = true} user={currUser} />
     {#if page() === "Home"}
       <Tweets showModal={() => createTweet = true} user={currUser} getTweetById={(tweetId: string) => {
-        currTweet = tweetId;
+        window.location.href = `/tweet/${tweetId}`;
+      }} />
+    {:else if page() === "Bookmarks"}
+      <Bookmarks back={() => history.back()} getTweetById={(tweetId: string) => {
         window.location.href = `/tweet/${tweetId}`;
       }} />
     {:else if page() === "Reply"}
       <TweetReplies back={() => history.back()} getReply={(tweetId: string) => {
-        currTweet = tweetId;
         window.location.href = `/tweet/${tweetId}`;
       }} />
     {/if}

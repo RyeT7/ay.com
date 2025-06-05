@@ -28,6 +28,8 @@
                 "Authorization": `Bearer ${token}`
             },
             body: JSON.stringify({
+                filter_by_like: false,
+                filter_by_bookmark: false,
                 filter_by_user: false,
                 category: [],
                 community: "",
@@ -170,6 +172,71 @@
             });
         }
     });
+
+    const like = async (tweetId: string) => {
+        if(!tweet) return;
+
+        const token = await getAccessToken();
+
+        const response = await fetch("http://localhost:7900/api/tweet/like-tweet", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                "tweet_id": tweetId,
+            }),
+        });
+
+        if(response.ok) {
+            const data = await response.json();
+            const count = data.data.likeCount;
+            tweet.likeCount = count || 0;
+        }
+    };
+
+    const likeReply = async (tweetId: string) => {
+        if(!tweet) return;
+
+        const token = await getAccessToken();
+
+        const response = await fetch("http://localhost:7900/api/tweet/like-tweet", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                "tweet_id": tweetId,
+            }),
+        });
+
+        if(response.ok) {
+            const data = await response.json();
+            const count = data.data.likeCount;
+            replies.map(tweet => {
+                if(tweet.tweetId === tweetId) {
+                    tweet.likeCount = count || 0;
+                }
+            });
+        }
+    };
+
+    const bookmark = async (tweetId: string) => {
+        const token = await getAccessToken();
+
+        await fetch("http://localhost:7900/api/tweet/bookmark-tweet", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                "tweet_id": tweetId,
+            }),
+        });
+    };
 </script>
 
 <main class="main-content" bind:this={mainContainer}>
@@ -224,13 +291,13 @@
                                 </div>
                                 <span>{formatNumber(tweet.retweetCount || 0)}</span>
                             </button>
-                            <button type="button" class="tweet-action like">
+                            <button type="button" class="tweet-action like" onclick={async() => await like(tweet?.tweetId as string)}>
                                 <div class="action-icon">
                                     <Heart />
                                 </div>
                                 <span>{formatNumber(tweet.likeCount || 0)}</span>
                             </button>
-                            <button type="button" class="tweet-action bookmark">
+                            <button type="button" class="tweet-action bookmark" onclick={async() => await bookmark(tweet?.tweetId as string)}>
                                 <div class="action-icon">
                                     <Bookmark />
                                 </div>
@@ -240,76 +307,76 @@
                 </div>
             </article>
             {#each replies as reply (reply)}
-            <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-            <!-- svelte-ignore a11y_click_events_have_key_events -->
-            <article class="tweet" onclick={(e: MouseEvent) => {
-                e.preventDefault();
-                if(reply.TweetType.Retweet){
-                    redirectToTweet(reply.TweetType.Retweet.repostedTweetId);
-                } else {
-                    redirectToTweet(reply.tweetId);
-                }
-            }} role="main" tabindex="0">
-                <div class="tweet-content">
-                    <img src={reply.userProfilePicture} alt={reply.username} class="tweet-avatar" />
-                    <div class="tweet-body">
-                        <div class="tweet-header">
-                            <span class="tweet-author">{reply.usernickname}</span>
-                                {#if reply.isVerified}
-                                    <Verified fill="#1d9bf0" />
-                                {/if}
-                            <span class="tweet-meta">@{reply.username} · {formatTime(reply.createdAt)}</span>
-                        </div>
-                        {#if reply.repliedTo}
-                            <div class="tweet-reply"><pre>Replied to </pre> <pre class="tag">@{reply.repliedTo.username}</pre></div>
-                        {/if}
-                        <p class="tweet-text">{reply.TweetType.TweetMessage?.content}</p>
-                        {#if reply.TweetType.TweetMessage && reply.TweetType.TweetMessage.media && reply.TweetType.TweetMessage.media.length > 0}
-                            <div class="media-item-container" class:media-item-1={reply.TweetType.TweetMessage.media.length === 1} class:media-item-2={reply.TweetType.TweetMessage.media.length === 2} class:media-item-3={reply.TweetType.TweetMessage.media.length === 3} class:media-item-4={reply.TweetType.TweetMessage.media.length === 4}>
-                                {#each reply.TweetType.TweetMessage.media as media, index (index)}
-                                    <div class="media-item"  class:media-item-just-one={reply.TweetType.TweetMessage.media.length === 1} class:media-item-3-first={reply.TweetType.TweetMessage.media.length === 3 && index === 0} class:media-number-2={reply.TweetType.TweetMessage.media.length === 2}>
-                                        {#if media.endsWith(".mp4")}
-                                            <video src={media} controls><track kind="captions"></video>
-                                        {:else}
-                                            <img src={media} alt="">
-                                        {/if}
-                                    </div>
-                                {/each}
+                <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+                <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+                <!-- svelte-ignore a11y_click_events_have_key_events -->
+                <article class="tweet" onclick={(e: MouseEvent) => {
+                    e.preventDefault();
+                    if(reply.TweetType.Retweet){
+                        redirectToTweet(reply.TweetType.Retweet.repostedTweetId);
+                    } else {
+                        redirectToTweet(reply.tweetId);
+                    }
+                }} role="main" tabindex="0">
+                    <div class="tweet-content">
+                        <img src={reply.userProfilePicture} alt={reply.username} class="tweet-avatar" />
+                        <div class="tweet-body">
+                            <div class="tweet-header">
+                                <span class="tweet-author">{reply.usernickname}</span>
+                                    {#if reply.isVerified}
+                                        <Verified fill="#1d9bf0" />
+                                    {/if}
+                                <span class="tweet-meta">@{reply.username} · {formatTime(reply.createdAt)}</span>
                             </div>
-                        {/if}
-                        <div class="tweet-actions">
-                            <button type="button" class="tweet-action reply">
-                                <div class="action-icon">
-                                    <MessageCircle />
+                            {#if reply.repliedTo}
+                                <div class="tweet-reply"><pre>Replied to </pre> <pre class="tag">@{reply.repliedTo.username}</pre></div>
+                            {/if}
+                            <p class="tweet-text">{reply.TweetType.TweetMessage?.content}</p>
+                            {#if reply.TweetType.TweetMessage && reply.TweetType.TweetMessage.media && reply.TweetType.TweetMessage.media.length > 0}
+                                <div class="media-item-container" class:media-item-1={reply.TweetType.TweetMessage.media.length === 1} class:media-item-2={reply.TweetType.TweetMessage.media.length === 2} class:media-item-3={reply.TweetType.TweetMessage.media.length === 3} class:media-item-4={reply.TweetType.TweetMessage.media.length === 4}>
+                                    {#each reply.TweetType.TweetMessage.media as media, index (index)}
+                                        <div class="media-item"  class:media-item-just-one={reply.TweetType.TweetMessage.media.length === 1} class:media-item-3-first={reply.TweetType.TweetMessage.media.length === 3 && index === 0} class:media-number-2={reply.TweetType.TweetMessage.media.length === 2}>
+                                            {#if media.endsWith(".mp4")}
+                                                <video src={media} controls><track kind="captions"></video>
+                                            {:else}
+                                                <img src={media} alt="">
+                                            {/if}
+                                        </div>
+                                    {/each}
                                 </div>
-                                <span>{formatNumber(reply.replyCount || 0)}</span>
-                            </button>
-                            <button type="button" class="tweet-action repost" onclick={async() => await retweet(reply.tweetId)}>
-                                <div class="action-icon">
-                                    <Recycle />
-                                </div>
-                                <span>{formatNumber(reply.retweetCount || 0)}</span>
-                            </button>
-                            <button type="button" class="tweet-action like">
-                                <div class="action-icon">
-                                    <Heart />
-                                </div>
-                                <span>{formatNumber(reply.likeCount || 0)}</span>
-                            </button>
-                            <button type="button" class="tweet-action bookmark">
-                                <div class="action-icon">
-                                    <Bookmark />
-                                </div>
-                            </button>
+                            {/if}
+                            <div class="tweet-actions">
+                                <button type="button" class="tweet-action reply">
+                                    <div class="action-icon">
+                                        <MessageCircle />
+                                    </div>
+                                    <span>{formatNumber(reply.replyCount || 0)}</span>
+                                </button>
+                                <button type="button" class="tweet-action repost" onclick={async(e: MouseEvent) => {e.stopPropagation(); await retweet(reply.tweetId);}}>
+                                    <div class="action-icon">
+                                        <Recycle />
+                                    </div>
+                                    <span>{formatNumber(reply.retweetCount || 0)}</span>
+                                </button>
+                                <button type="button" class="tweet-action like" onclick={async(e: MouseEvent) => {e.stopPropagation(); await likeReply(reply.tweetId);}}>
+                                    <div class="action-icon">
+                                        <Heart />
+                                    </div>
+                                    <span>{formatNumber(reply.likeCount || 0)}</span>
+                                </button>
+                                <button type="button" class="tweet-action bookmark" onclick={async(e: MouseEvent) => {e.stopPropagation(); await bookmark(reply.tweetId);}}>
+                                    <div class="action-icon">
+                                        <Bookmark />
+                                    </div>
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </article>
-        {/each}
-        {#if isFetching}
-            <TweetSkeleton />
-        {/if}
+                </article>
+            {/each}
+            {#if isFetching}
+                <TweetSkeleton />
+            {/if}
         {:else}
             <TweetSkeleton />
         {/if}

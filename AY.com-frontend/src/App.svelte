@@ -23,6 +23,7 @@
 
   <Route path="/home"><HomePage /></Route>
   <Route path="/tweet/:tweetId"><HomePage /></Route>
+  <Route path="/bookmarks"><HomePage /></Route>
 
   <Route path="/logout"><Logout /></Route>
 </Router>

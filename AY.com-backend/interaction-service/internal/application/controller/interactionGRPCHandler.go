@@ -65,7 +65,7 @@ func (h *InteractionGRPCHandler) LikeTweet(ctx context.Context, req *interaction
 		return nil, status.Errorf(codes.Internal, "failed to like tweet: %v", err)
 	}
 
-	if len(likes) > 0 && !errors.Is(err, gorm.ErrRecordNotFound) {
+	if likes != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		err = h.interactionRepository.UnlikeTweet(ctx, userID, tweetID)
 		if err != nil {
 			return nil, status.Errorf(codes.Internal, "failed to unlike tweet: %v", err)
@@ -106,13 +106,13 @@ func (h *InteractionGRPCHandler) BookmarkTweet(ctx context.Context, req *interac
 
 	bookmarks, err := h.interactionRepository.GetTweetBookmarksByUserAndTweet(ctx, userID, tweetID)
 	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
-		return nil, status.Errorf(codes.Internal, "failed to like tweet: %v", err)
+		return nil, status.Errorf(codes.Internal, "failed to bookmark tweet: %v", err)
 	}
 
-	if len(bookmarks) > 0 && !errors.Is(err, gorm.ErrRecordNotFound) {
+	if bookmarks != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		err = h.interactionRepository.UnbookmarkTweet(ctx, userID, tweetID)
 		if err != nil {
-			return nil, status.Errorf(codes.Internal, "failed to unlike tweet: %v", err)
+			return nil, status.Errorf(codes.Internal, "failed to unbookmark tweet: %v", err)
 		}
 		return &interaction.BookmarkTweetResponse{
 			Status:     true,

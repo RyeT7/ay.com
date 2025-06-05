@@ -8,11 +8,11 @@ import (
 )
 
 func Migrate(db *gorm.DB) {
-	err := db.Migrator().DropTable(entities.Like{})
-	if err != nil {
-		log.Fatal(err)
-	}
-	err = db.AutoMigrate(&entities.Like{})
+	// err := db.Migrator().DropTable(entities.Like{})
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
+	err := db.AutoMigrate(&entities.Like{})
 	if err != nil {
 		log.Fatal(err)
 	}

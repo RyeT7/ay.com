@@ -50,6 +50,7 @@ func (r *Router) InitRouter() {
 			tweet.POST("/retweet", r.UserAuthorized(context.Background()), r.tweetHandler.Retweet)
 			tweet.POST("/view-tweet", r.tweetHandler.GetTweetByID)
 			tweet.POST("/like-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.LikeTweet)
+			tweet.POST("/bookmark-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.BookmarkTweet)
 		}
 	}
 }

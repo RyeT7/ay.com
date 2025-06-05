@@ -204,6 +204,57 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 	var err error
 	if req.FilterByUser {
 		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), &req.UserId)
+	} else if req.FilterByBookmark {
+		bookmarks, err := h.interactionClient.GetUserBookmarks(ctx, &interaction.GetUserBookmarksRequest{
+			UserId: req.UserId,
+		})
+		if err != nil {
+			return nil, err
+		}
+
+		tweetTemp := make([]entities.FullTweet, 0)
+
+		for _, bookmark := range bookmarks.TweetIds {
+			tweetId, err := uuid.Parse(bookmark)
+			if err != nil {
+				return nil, status.Error(codes.InvalidArgument, "bookmark tweet id is not a uuid")
+			}
+
+			tweetEntity, err := h.tweetRepository.GetTweetById(ctx, tweetId)
+			if err != nil {
+				return nil, err
+			}
+
+			tweetTemp = append(tweetTemp, *tweetEntity)
+		}
+
+		tweets = tweetTemp
+	} else if req.FilterByLike {
+		likes, err := h.interactionClient.GetUserLikes(ctx, &interaction.GetUserLikesRequest{
+			UserId: req.UserId,
+		})
+
+		if err != nil {
+			return nil, err
+		}
+
+		tweetTemp := make([]entities.FullTweet, 0)
+
+		for _, bookmark := range likes.TweetIds {
+			tweetId, err := uuid.Parse(bookmark)
+			if err != nil {
+				return nil, status.Error(codes.InvalidArgument, "bookmark tweet id is not a uuid")
+			}
+
+			tweetEntity, err := h.tweetRepository.GetTweetById(ctx, tweetId)
+			if err != nil {
+				return nil, err
+			}
+
+			tweetTemp = append(tweetTemp, *tweetEntity)
+		}
+
+		tweets = tweetTemp
 	} else {
 		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), nil)
 	}
@@ -947,5 +998,21 @@ func (h *TweetGRPCHandler) LikeTweet(ctx context.Context, req *tweet.TweetLikeTw
 	return &tweet.TweetLikeTweetResponse{
 		Status:    true,
 		LikeCount: int64(tw.Tweet.LikesCount),
+	}, nil
+}
+
+func (h *TweetGRPCHandler) BookmarkTweet(ctx context.Context, req *tweet.TweetBookmarkTweetRequest) (*tweet.TweetBookmarkTweetResponse, error) {
+	bookmarkReq := &interaction.BookmarkTweetRequest{
+		UserId:  req.UserId,
+		TweetId: req.TweetId,
+	}
+
+	bookmarkResp, err := h.interactionClient.BookmarkTweet(ctx, bookmarkReq)
+	if err != nil {
+		return nil, err
+	}
+
+	return &tweet.TweetBookmarkTweetResponse{
+		Status: bookmarkResp.Status,
 	}, nil
 }

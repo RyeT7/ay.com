@@ -132,13 +132,15 @@ func (h *TweetHandler) GetTweets(c *gin.Context) {
 	}
 
 	reqP := &tweet.GetTweetsRequest{
-		Category:     tweetReq.Category,
-		CommunityId:  community,
-		RepliesTo:    &repliesTo,
-		Cursor:       cursor,
-		Limit:        limit,
-		UserId:       respAcc.UserId,
-		FilterByUser: tweetReq.FilterByUser,
+		Category:         tweetReq.Category,
+		CommunityId:      community,
+		RepliesTo:        &repliesTo,
+		Cursor:           cursor,
+		Limit:            limit,
+		UserId:           respAcc.UserId,
+		FilterByUser:     tweetReq.FilterByUser,
+		FilterByBookmark: tweetReq.FilterByBookmark,
+		FilterByLike:     tweetReq.FilterByLike,
 	}
 
 	resp, err := h.client.GetTweets(context.Background(), reqP)
@@ -318,6 +320,56 @@ func (h *TweetHandler) LikeTweet(c *gin.Context) {
 	}
 
 	resp, err := h.client.LikeTweet(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "tweet service failure"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"status": resp.Status,
+		"data":   resp,
+	})
+}
+
+func (h *TweetHandler) BookmarkTweet(c *gin.Context) {
+	var tweetReq entities.LikeTweetRequest
+
+	err := c.ShouldBindJSON(&tweetReq)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "data incomplete"})
+		return
+	}
+
+	authHeader := c.GetHeader("Authorization")
+	if authHeader == "" {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
+		return
+	}
+	parts := strings.SplitN(authHeader, " ", 2)
+	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
+		return
+	}
+
+	reqAcc := &auth.AccessTokenToUserIdRequest{
+		AccessToken: parts[1],
+	}
+
+	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+		return
+	}
+
+	reqP := &tweet.TweetBookmarkTweetRequest{
+		TweetId: tweetReq.TweetID,
+		UserId:  respAcc.UserId,
+	}
+
+	resp, err := h.client.BookmarkTweet(context.Background(), reqP)
 	if err != nil {
 		log.Panic(err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "tweet service failure"})

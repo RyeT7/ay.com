@@ -11,7 +11,7 @@
     </div>
 
     <nav class="left-nav">
-      <a href="#" class="left-menu" class:active={activeMenu==="Home"}>
+      <a href="/home" class="left-menu" class:active={activeMenu==="Home"}>
         <Home />
         Home
       </a>
@@ -27,7 +27,7 @@
         <MessageCircleMore />
         Messages
       </a>
-      <a href="#" class="left-menu" class:active={activeMenu==="Bookmarks"}>
+      <a href="/bookmarks" class="left-menu" class:active={activeMenu==="Bookmarks"}>
         <Bookmark />
         Bookmarks
       </a>

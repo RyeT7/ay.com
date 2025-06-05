@@ -19,11 +19,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	TweetService_GetTweets_FullMethodName    = "/TweetService/GetTweets"
-	TweetService_CreateTweet_FullMethodName  = "/TweetService/CreateTweet"
-	TweetService_Retweet_FullMethodName      = "/TweetService/Retweet"
-	TweetService_GetTweetByID_FullMethodName = "/TweetService/GetTweetByID"
-	TweetService_LikeTweet_FullMethodName    = "/TweetService/LikeTweet"
+	TweetService_GetTweets_FullMethodName     = "/TweetService/GetTweets"
+	TweetService_CreateTweet_FullMethodName   = "/TweetService/CreateTweet"
+	TweetService_Retweet_FullMethodName       = "/TweetService/Retweet"
+	TweetService_GetTweetByID_FullMethodName  = "/TweetService/GetTweetByID"
+	TweetService_LikeTweet_FullMethodName     = "/TweetService/LikeTweet"
+	TweetService_BookmarkTweet_FullMethodName = "/TweetService/BookmarkTweet"
 )
 
 // TweetServiceClient is the client API for TweetService service.
@@ -35,6 +36,7 @@ type TweetServiceClient interface {
 	Retweet(ctx context.Context, in *RetweetRequest, opts ...grpc.CallOption) (*RetweetResponse, error)
 	GetTweetByID(ctx context.Context, in *GetTweetByIDRequest, opts ...grpc.CallOption) (*GetTweetByIDResponse, error)
 	LikeTweet(ctx context.Context, in *TweetLikeTweetRequest, opts ...grpc.CallOption) (*TweetLikeTweetResponse, error)
+	BookmarkTweet(ctx context.Context, in *TweetBookmarkTweetRequest, opts ...grpc.CallOption) (*TweetBookmarkTweetResponse, error)
 }
 
 type tweetServiceClient struct {
@@ -95,6 +97,16 @@ func (c *tweetServiceClient) LikeTweet(ctx context.Context, in *TweetLikeTweetRe
 	return out, nil
 }
 
+func (c *tweetServiceClient) BookmarkTweet(ctx context.Context, in *TweetBookmarkTweetRequest, opts ...grpc.CallOption) (*TweetBookmarkTweetResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TweetBookmarkTweetResponse)
+	err := c.cc.Invoke(ctx, TweetService_BookmarkTweet_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TweetServiceServer is the server API for TweetService service.
 // All implementations must embed UnimplementedTweetServiceServer
 // for forward compatibility.
@@ -104,6 +116,7 @@ type TweetServiceServer interface {
 	Retweet(context.Context, *RetweetRequest) (*RetweetResponse, error)
 	GetTweetByID(context.Context, *GetTweetByIDRequest) (*GetTweetByIDResponse, error)
 	LikeTweet(context.Context, *TweetLikeTweetRequest) (*TweetLikeTweetResponse, error)
+	BookmarkTweet(context.Context, *TweetBookmarkTweetRequest) (*TweetBookmarkTweetResponse, error)
 	mustEmbedUnimplementedTweetServiceServer()
 }
 
@@ -128,6 +141,9 @@ func (UnimplementedTweetServiceServer) GetTweetByID(context.Context, *GetTweetBy
 }
 func (UnimplementedTweetServiceServer) LikeTweet(context.Context, *TweetLikeTweetRequest) (*TweetLikeTweetResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LikeTweet not implemented")
+}
+func (UnimplementedTweetServiceServer) BookmarkTweet(context.Context, *TweetBookmarkTweetRequest) (*TweetBookmarkTweetResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method BookmarkTweet not implemented")
 }
 func (UnimplementedTweetServiceServer) mustEmbedUnimplementedTweetServiceServer() {}
 func (UnimplementedTweetServiceServer) testEmbeddedByValue()                      {}
@@ -240,6 +256,24 @@ func _TweetService_LikeTweet_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TweetService_BookmarkTweet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TweetBookmarkTweetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TweetServiceServer).BookmarkTweet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TweetService_BookmarkTweet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TweetServiceServer).BookmarkTweet(ctx, req.(*TweetBookmarkTweetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TweetService_ServiceDesc is the grpc.ServiceDesc for TweetService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -266,6 +300,10 @@ var TweetService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "LikeTweet",
 			Handler:    _TweetService_LikeTweet_Handler,
+		},
+		{
+			MethodName: "BookmarkTweet",
+			Handler:    _TweetService_BookmarkTweet_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

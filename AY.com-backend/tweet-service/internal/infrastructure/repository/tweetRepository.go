@@ -66,8 +66,6 @@ func (r *TweetRepository) GetTweets(ctx context.Context, category []string, comm
 
 	fullTweets := make([]entities.FullTweet, 0)
 	for _, tweet := range tweets {
-		log.Print(tweet)
-
 		fullTweet := &entities.FullTweet{
 			Tweet: tweet,
 		}
@@ -102,8 +100,6 @@ func (r *TweetRepository) GetTweets(ctx context.Context, category []string, comm
 
 		fullTweets = append(fullTweets, *fullTweet)
 	}
-
-	log.Print(fullTweets)
 
 	return fullTweets, nil
 }
