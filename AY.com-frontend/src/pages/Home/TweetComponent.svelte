@@ -7,11 +7,9 @@
     const {
         tweet,
         redirectToTweet,
-        tweets,
     } : {
         tweet: Tweet,
         redirectToTweet: CallableFunction,
-        tweets: Tweet[]
     } = $props();
 
     const redirectToProfile = (username: string) => {
@@ -92,13 +90,13 @@
                         </div>
                         <span>{formatNumber(tweet.TweetType.Retweet.repostedTweetComments || 0)}</span>
                     </button>
-                    <button type="button" class="tweet-action repost" onclick={async(e: MouseEvent) => {e.stopPropagation(); await retweet(tweet.TweetType.Retweet?.repostedTweetId as string, tweets);}}>
+                    <button type="button" class="tweet-action repost" onclick={async(e: MouseEvent) => {e.stopPropagation(); await retweet(tweet.TweetType.Retweet?.repostedTweetId as string, tweet);}}>
                         <div class="action-icon">
                             <Recycle />
                         </div>
                         <span>{formatNumber(tweet.TweetType.Retweet.repostedTweetReposts || 0)}</span>
                     </button>
-                    <button type="button" class="tweet-action like" onclick={async(e: MouseEvent) => {e.stopPropagation(); await like(tweet.TweetType.Retweet?.repostedTweetId as string, tweets);}}>
+                    <button type="button" class="tweet-action like" onclick={async(e: MouseEvent) => {e.stopPropagation(); await like(tweet.TweetType.Retweet?.repostedTweetId as string, tweet);}}>
                         <div class="action-icon">
                             <Heart />
                         </div>
@@ -170,13 +168,13 @@
                         </div>
                         <span>{formatNumber(tweet.replyCount || 0)}</span>
                     </button>
-                    <button type="button" class="tweet-action repost" onclick={async(e: MouseEvent) => {e.stopPropagation(); await retweet(tweet.tweetId, tweets);}}>
+                    <button type="button" class="tweet-action repost" onclick={async(e: MouseEvent) => {e.stopPropagation(); await retweet(tweet.tweetId, tweet);}}>
                         <div class="action-icon">
                             <Recycle />
                         </div>
                         <span>{formatNumber(tweet.retweetCount || 0)}</span>
                     </button>
-                    <button type="button" class="tweet-action like" onclick={async(e: MouseEvent) => {e.stopPropagation(); await like(tweet.tweetId, tweets);}}>
+                    <button type="button" class="tweet-action like" onclick={async(e: MouseEvent) => {e.stopPropagation(); await like(tweet.tweetId, tweet);}}>
                         <div class="action-icon">
                             <Heart />
                         </div>

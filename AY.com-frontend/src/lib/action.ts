@@ -41,7 +41,7 @@ export const formatTime = (timestamp : {
     }
 };
 
-export const like = async (tweetId: string, tweets: Tweet[]) => {
+export const like = async (tweetId: string, tweet: Tweet) => {
     const token = await getAccessToken();
 
     const response = await fetch("http://localhost:7900/api/tweet/like-tweet", {
@@ -58,11 +58,7 @@ export const like = async (tweetId: string, tweets: Tweet[]) => {
     if(response.ok) {
         const data = await response.json();
         const count = data.data.likeCount;
-        tweets.map(tweet => {
-            if(tweet.tweetId === tweetId) {
-                tweet.likeCount = count || 0;
-            }
-        });
+        tweet.likeCount = count || 0;
     }
 };
 
@@ -81,7 +77,7 @@ export const bookmark = async (tweetId: string) => {
     });
 };
 
-export const retweet = async (tweetId: string, tweets: Tweet[]) => {
+export const retweet = async (tweetId: string, tweet: Tweet) => {
     const token = await getAccessToken();
 
     const response = await fetch("http://localhost:7900/api/tweet/retweet", {
@@ -98,11 +94,7 @@ export const retweet = async (tweetId: string, tweets: Tweet[]) => {
     if(response.ok) {
         const data = await response.json();
         const repostedTweet = data.data.ogtweet;
-        tweets.map(tweet => {
-            if(tweet.tweetId === repostedTweet.tweetId) {
-                tweet.retweetCount = repostedTweet.retweetCount || 0;
-            }
-        });
+        tweet.retweetCount = repostedTweet.retweetCount || 0;
     }
 };
 

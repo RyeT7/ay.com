@@ -72,7 +72,7 @@
     </header>
     <div class="tweets-container">
         {#each tweets as tweet (tweet)}
-            <TweetComponent {redirectToTweet} {tweet} {tweets} />
+            <TweetComponent {redirectToTweet} {tweet} />
         {/each}
         {#if isFetching}
             <TweetSkeleton />
