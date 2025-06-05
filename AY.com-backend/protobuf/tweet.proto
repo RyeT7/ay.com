@@ -33,6 +33,7 @@ message GetTweetsRequest {
     string filterByUser = 7;
     bool filterByBookmark = 8;
     bool filterByLike = 9;
+    bool mediaOnly = 10;
 }
 
 message GetTweetsResponse {

@@ -25,7 +25,7 @@ func NewTweetRepository(db *gorm.DB) *TweetRepository {
 	}
 }
 
-func (r *TweetRepository) GetTweets(ctx context.Context, category []string, communityId string, repliedTo *string, cursor *time.Time, limit int, userId *string, tweetIds []string) ([]entities.FullTweet, error) {
+func (r *TweetRepository) GetTweets(ctx context.Context, category []string, communityId string, repliedTo *string, cursor *time.Time, limit int, userId *string, tweetIds []string, mediaOnly bool) ([]entities.FullTweet, error) {
 	var tweets []entities.Tweet
 
 	tx := r.Database
@@ -58,6 +58,10 @@ func (r *TweetRepository) GetTweets(ctx context.Context, category []string, comm
 
 	if userId != nil {
 		tx = tx.Where("user_id = ?", userId)
+	}
+
+	if mediaOnly {
+		tx = tx.Joins("JOIN tweet_messages ON tweets.tweet_id = tweet_messages.tweet_id").Where("tweet_type = 'message'").Where("tweet_messages.media IS NOT NULL").Where("array_length(tweet_messages.media, 1) > 0")
 	}
 
 	tx = tx.Order("created_at DESC").Limit(limit)

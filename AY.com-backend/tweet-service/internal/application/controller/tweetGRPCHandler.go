@@ -193,7 +193,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 
 	var tweets []entities.FullTweet
 	var err error
-	if req.FilterByUser != "" {
+	if req.MediaOnly && req.FilterByUser != "" {
 		user, err := h.userClient.GetUserByUsername(ctx, &user.GetUserByUsernameRequest{
 			Username: req.FilterByUser,
 		})
@@ -201,7 +201,19 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, status.Error(codes.NotFound, "user not found")
 		}
 
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), &user.User.UserID, make([]string, 0))
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), &user.User.UserID, make([]string, 0), true)
+		if err != nil {
+			return nil, err
+		}
+	} else if req.FilterByUser != "" {
+		user, err := h.userClient.GetUserByUsername(ctx, &user.GetUserByUsernameRequest{
+			Username: req.FilterByUser,
+		})
+		if err != nil {
+			return nil, status.Error(codes.NotFound, "user not found")
+		}
+
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), &user.User.UserID, make([]string, 0), false)
 		if err != nil {
 			return nil, err
 		}
@@ -213,7 +225,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, err
 		}
 
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, bookmarks.TweetIds)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, bookmarks.TweetIds, false)
 		if err != nil {
 			return nil, err
 		}
@@ -225,12 +237,12 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, err
 		}
 
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, likes.TweetIds)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, likes.TweetIds, false)
 		if err != nil {
 			return nil, err
 		}
 	} else {
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, make([]string, 0))
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, make([]string, 0), false)
 	}
 	if err != nil {
 		return nil, err

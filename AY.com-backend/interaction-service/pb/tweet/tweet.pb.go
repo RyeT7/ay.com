@@ -137,6 +137,7 @@ type GetTweetsRequest struct {
 	FilterByUser     string                 `protobuf:"bytes,7,opt,name=filterByUser,proto3" json:"filterByUser,omitempty"`
 	FilterByBookmark bool                   `protobuf:"varint,8,opt,name=filterByBookmark,proto3" json:"filterByBookmark,omitempty"`
 	FilterByLike     bool                   `protobuf:"varint,9,opt,name=filterByLike,proto3" json:"filterByLike,omitempty"`
+	MediaOnly        bool                   `protobuf:"varint,10,opt,name=mediaOnly,proto3" json:"mediaOnly,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -230,6 +231,13 @@ func (x *GetTweetsRequest) GetFilterByBookmark() bool {
 func (x *GetTweetsRequest) GetFilterByLike() bool {
 	if x != nil {
 		return x.FilterByLike
+	}
+	return false
+}
+
+func (x *GetTweetsRequest) GetMediaOnly() bool {
+	if x != nil {
+		return x.MediaOnly
 	}
 	return false
 }
@@ -1560,7 +1568,7 @@ const file_tweet_proto_rawDesc = "" +
 	"\x06userId\x18\x02 \x01(\tR\x06userId\"K\n" +
 	"\x0fRetweetResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12 \n" +
-	"\aogtweet\x18\x02 \x01(\v2\x06.TweetR\aogtweet\"\xe7\x02\n" +
+	"\aogtweet\x18\x02 \x01(\v2\x06.TweetR\aogtweet\"\x85\x03\n" +
 	"\x10GetTweetsRequest\x12\x1a\n" +
 	"\bcategory\x18\x01 \x03(\tR\bcategory\x12 \n" +
 	"\vcommunityId\x18\x02 \x01(\tR\vcommunityId\x12!\n" +
@@ -1570,7 +1578,9 @@ const file_tweet_proto_rawDesc = "" +
 	"\x06userId\x18\x06 \x01(\tR\x06userId\x12\"\n" +
 	"\ffilterByUser\x18\a \x01(\tR\ffilterByUser\x12*\n" +
 	"\x10filterByBookmark\x18\b \x01(\bR\x10filterByBookmark\x12\"\n" +
-	"\ffilterByLike\x18\t \x01(\bR\ffilterByLikeB\f\n" +
+	"\ffilterByLike\x18\t \x01(\bR\ffilterByLike\x12\x1c\n" +
+	"\tmediaOnly\x18\n" +
+	" \x01(\bR\tmediaOnlyB\f\n" +
 	"\n" +
 	"_repliesToB\t\n" +
 	"\a_cursor\"\x9b\x01\n" +

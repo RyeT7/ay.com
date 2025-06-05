@@ -126,6 +126,7 @@ export const fetchTweetsWithConditions = async (
         seconds: number,
         nanos: number,
     },
+    media_only: boolean,
 ) => {
     const token = await getAccessToken();
     const response = await fetch("http://localhost:7900/api/tweet/get-tweets", {
@@ -143,6 +144,7 @@ export const fetchTweetsWithConditions = async (
             replies_to: replies_to,
             cursor: typecastTimestampbbToDate(cursor),
             limit: 10,
+            media_only: media_only,
         }),
     });
 

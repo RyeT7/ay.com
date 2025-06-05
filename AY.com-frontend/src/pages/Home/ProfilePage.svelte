@@ -39,6 +39,7 @@
     const fetchTweets = async () => {
         let filter_by_like: boolean = false;
         let filter_by_user: string = "";
+        let media_only: boolean = false;
         let replies_to: string = "";
 
         switch (activeTab) {
@@ -50,6 +51,8 @@
                 replies_to = "any";
                 break;
             case "media":
+                filter_by_user = username;
+                media_only = true;
                 break;
             case "likes":
                 filter_by_like = true;
@@ -66,6 +69,7 @@
             "",
             replies_to,
             cursor,
+            media_only,
         );
         if(!data.tweets || data.tweets.length <= 0) {
             hasMoreTweets = false;

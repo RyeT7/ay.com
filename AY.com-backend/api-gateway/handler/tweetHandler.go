@@ -141,6 +141,7 @@ func (h *TweetHandler) GetTweets(c *gin.Context) {
 		FilterByUser:     tweetReq.FilterByUser,
 		FilterByBookmark: tweetReq.FilterByBookmark,
 		FilterByLike:     tweetReq.FilterByLike,
+		MediaOnly:        tweetReq.MediaOnly,
 	}
 
 	resp, err := h.client.GetTweets(context.Background(), reqP)

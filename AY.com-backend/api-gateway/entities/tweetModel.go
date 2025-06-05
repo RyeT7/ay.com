@@ -9,6 +9,7 @@ type GetTweetsRequest struct {
 	FilterByUser     string   `json:"filter_by_user"`
 	FilterByBookmark bool     `json:"filter_by_bookmark"`
 	FilterByLike     bool     `json:"filter_by_like"`
+	MediaOnly        bool     `json:"media_only"`
 }
 
 type CreateTweetRequest struct {
