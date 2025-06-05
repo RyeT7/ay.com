@@ -183,15 +183,6 @@ func (h *TweetGRPCHandler) Retweet(ctx context.Context, req *tweet.RetweetReques
 }
 
 func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRequest) (*tweet.GetTweetsResponse, error) {
-	var repliedToUuid *uuid.UUID
-	if req.RepliesTo != nil && *req.RepliesTo != "" {
-		parsedUuid, err := uuid.Parse(*req.RepliesTo)
-		if err != nil {
-			return nil, status.Error(codes.InvalidArgument, "replied to is not a uuid")
-		}
-		repliedToUuid = &parsedUuid
-	}
-
 	var cursor *time.Time
 	if req.Cursor != nil {
 		temp := req.Cursor.AsTime()
@@ -210,7 +201,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, status.Error(codes.NotFound, "user not found")
 		}
 
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), &user.User.UserID, make([]string, 0))
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), &user.User.UserID, make([]string, 0))
 		if err != nil {
 			return nil, err
 		}
@@ -222,7 +213,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, err
 		}
 
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), nil, bookmarks.TweetIds)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, bookmarks.TweetIds)
 		if err != nil {
 			return nil, err
 		}
@@ -234,12 +225,12 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, err
 		}
 
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), nil, likes.TweetIds)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, likes.TweetIds)
 		if err != nil {
 			return nil, err
 		}
 	} else {
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, repliedToUuid, cursor, int(req.Limit), nil, make([]string, 0))
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, make([]string, 0))
 	}
 	if err != nil {
 		return nil, err

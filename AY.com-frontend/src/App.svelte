@@ -26,6 +26,8 @@
   <Route path="/bookmarks"><HomePage /></Route>
   <Route path="/profile/:username"><HomePage /></Route>
   <Route path="/profile/:username/likes"><HomePage /></Route>
+  <Route path="/profile/:username/replies"><HomePage /></Route>
+  <Route path="/profile/:username/media"><HomePage /></Route>
 
   <Route path="/logout"><Logout /></Route>
 </Router>

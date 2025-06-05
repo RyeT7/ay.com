@@ -46,7 +46,8 @@
                 filter_by_user = username;
                 break;
             case "replies":
-                replies_to = "";
+                filter_by_user = username;
+                replies_to = "any";
                 break;
             case "media":
                 break;
