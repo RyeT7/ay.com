@@ -7,8 +7,8 @@
     import LeftBar from "./LeftBar.svelte";
     import Tweets from "./Tweets.svelte";
     import TweetReplies from "./TweetReplies.svelte";
-  import Bookmarks from "./Bookmarks.svelte";
-  import ProfilePage from "./ProfilePage.svelte";
+    import Bookmarks from "./Bookmarks.svelte";
+    import ProfilePage from "./ProfilePage.svelte";
 
     const currentMenu = "Home";
     let url: string = $state(window.location.pathname || "");
