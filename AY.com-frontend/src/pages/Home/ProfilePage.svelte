@@ -118,7 +118,6 @@
 
         if(res.ok && currUser){
             const data = await res.json();
-            console.log(data);
             currUser.followersCount = data.data.followingFollowerCount || 0;
         }
     };
