@@ -86,10 +86,10 @@ message TweetMessage {
 
 message TweetMessageRequest {
     string content = 1;
-    repeated Media medias = 2;
+    repeated TweetMedia medias = 2;
 }
 
-message Media {
+message TweetMedia {
     bytes media = 1;
     string type = 2;
 }

@@ -25,6 +25,10 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	chatClient, err := clients.NewChatServiceClient()
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	port, err := util.Getenv("HTTP_PORT")
 	if err != nil {
@@ -34,6 +38,7 @@ func main() {
 	userHandler := handler.NewUserHandler(userClient, authClient)
 	authHandler := handler.NewAuthHandler(authClient)
 	tweetHandler := handler.NewTweetHandler(tweetClient, authClient)
+	chatHandler := handler.NewChatHandler(chatClient, userClient)
 
 	r := gin.Default()
 
@@ -44,7 +49,7 @@ func main() {
 		AllowCredentials: true,
 	}))
 
-	route := router.NewRouter(r, &userHandler, &authHandler, &tweetHandler)
+	route := router.NewRouter(r, &userHandler, &authHandler, &tweetHandler, &chatHandler)
 
 	route.InitRouter()
 

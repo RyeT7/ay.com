@@ -6,6 +6,8 @@ service MediaService {
     rpc UploadProfilePicture(UploadProfilePictureRequest) returns (UploadProfilePictureResponse) {}
     rpc UploadBanner(UploadBannerRequest) returns (UploadBannerResponse) {}
     rpc UploadTweetMedia(UploadTweetMediaRequest) returns (UploadTweetMediaResponse) {}
+    rpc UploadChatroomPicture(UploadChatroomPictureRequest) returns (UploadChatroomPictureResponse) {}
+    rpc UploadChatMessageMedia(UploadChatMessageMediaRequest) returns (UploadChatMessageMediaResponse) {}
 }
 
 message UploadProfilePictureRequest {
@@ -43,3 +45,25 @@ message UploadTweetMediaResponse {
     string mediaURL = 2;
 }
 
+message UploadChatroomPictureRequest {
+    string chatroomID = 1;
+    bytes media = 2;
+    string contentType = 3;
+}
+
+message UploadChatroomPictureResponse {
+    bool status = 1;
+    string mediaURL = 2;
+}
+
+message UploadChatMessageMediaRequest {
+    string chatroomID = 1;
+    string messageID = 2;
+    bytes media = 3;
+    string contentType = 4;
+}
+
+message UploadChatMessageMediaResponse {
+    bool status = 1;
+    string mediaURL = 2;
+}

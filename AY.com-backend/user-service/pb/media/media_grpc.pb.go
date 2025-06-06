@@ -19,9 +19,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MediaService_UploadProfilePicture_FullMethodName = "/MediaService/UploadProfilePicture"
-	MediaService_UploadBanner_FullMethodName         = "/MediaService/UploadBanner"
-	MediaService_UploadTweetMedia_FullMethodName     = "/MediaService/UploadTweetMedia"
+	MediaService_UploadProfilePicture_FullMethodName   = "/MediaService/UploadProfilePicture"
+	MediaService_UploadBanner_FullMethodName           = "/MediaService/UploadBanner"
+	MediaService_UploadTweetMedia_FullMethodName       = "/MediaService/UploadTweetMedia"
+	MediaService_UploadChatroomPicture_FullMethodName  = "/MediaService/UploadChatroomPicture"
+	MediaService_UploadChatMessageMedia_FullMethodName = "/MediaService/UploadChatMessageMedia"
 )
 
 // MediaServiceClient is the client API for MediaService service.
@@ -31,6 +33,8 @@ type MediaServiceClient interface {
 	UploadProfilePicture(ctx context.Context, in *UploadProfilePictureRequest, opts ...grpc.CallOption) (*UploadProfilePictureResponse, error)
 	UploadBanner(ctx context.Context, in *UploadBannerRequest, opts ...grpc.CallOption) (*UploadBannerResponse, error)
 	UploadTweetMedia(ctx context.Context, in *UploadTweetMediaRequest, opts ...grpc.CallOption) (*UploadTweetMediaResponse, error)
+	UploadChatroomPicture(ctx context.Context, in *UploadChatroomPictureRequest, opts ...grpc.CallOption) (*UploadChatroomPictureResponse, error)
+	UploadChatMessageMedia(ctx context.Context, in *UploadChatMessageMediaRequest, opts ...grpc.CallOption) (*UploadChatMessageMediaResponse, error)
 }
 
 type mediaServiceClient struct {
@@ -71,6 +75,26 @@ func (c *mediaServiceClient) UploadTweetMedia(ctx context.Context, in *UploadTwe
 	return out, nil
 }
 
+func (c *mediaServiceClient) UploadChatroomPicture(ctx context.Context, in *UploadChatroomPictureRequest, opts ...grpc.CallOption) (*UploadChatroomPictureResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UploadChatroomPictureResponse)
+	err := c.cc.Invoke(ctx, MediaService_UploadChatroomPicture_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *mediaServiceClient) UploadChatMessageMedia(ctx context.Context, in *UploadChatMessageMediaRequest, opts ...grpc.CallOption) (*UploadChatMessageMediaResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UploadChatMessageMediaResponse)
+	err := c.cc.Invoke(ctx, MediaService_UploadChatMessageMedia_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MediaServiceServer is the server API for MediaService service.
 // All implementations must embed UnimplementedMediaServiceServer
 // for forward compatibility.
@@ -78,6 +102,8 @@ type MediaServiceServer interface {
 	UploadProfilePicture(context.Context, *UploadProfilePictureRequest) (*UploadProfilePictureResponse, error)
 	UploadBanner(context.Context, *UploadBannerRequest) (*UploadBannerResponse, error)
 	UploadTweetMedia(context.Context, *UploadTweetMediaRequest) (*UploadTweetMediaResponse, error)
+	UploadChatroomPicture(context.Context, *UploadChatroomPictureRequest) (*UploadChatroomPictureResponse, error)
+	UploadChatMessageMedia(context.Context, *UploadChatMessageMediaRequest) (*UploadChatMessageMediaResponse, error)
 	mustEmbedUnimplementedMediaServiceServer()
 }
 
@@ -96,6 +122,12 @@ func (UnimplementedMediaServiceServer) UploadBanner(context.Context, *UploadBann
 }
 func (UnimplementedMediaServiceServer) UploadTweetMedia(context.Context, *UploadTweetMediaRequest) (*UploadTweetMediaResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UploadTweetMedia not implemented")
+}
+func (UnimplementedMediaServiceServer) UploadChatroomPicture(context.Context, *UploadChatroomPictureRequest) (*UploadChatroomPictureResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UploadChatroomPicture not implemented")
+}
+func (UnimplementedMediaServiceServer) UploadChatMessageMedia(context.Context, *UploadChatMessageMediaRequest) (*UploadChatMessageMediaResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UploadChatMessageMedia not implemented")
 }
 func (UnimplementedMediaServiceServer) mustEmbedUnimplementedMediaServiceServer() {}
 func (UnimplementedMediaServiceServer) testEmbeddedByValue()                      {}
@@ -172,6 +204,42 @@ func _MediaService_UploadTweetMedia_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MediaService_UploadChatroomPicture_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UploadChatroomPictureRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MediaServiceServer).UploadChatroomPicture(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MediaService_UploadChatroomPicture_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MediaServiceServer).UploadChatroomPicture(ctx, req.(*UploadChatroomPictureRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MediaService_UploadChatMessageMedia_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UploadChatMessageMediaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MediaServiceServer).UploadChatMessageMedia(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MediaService_UploadChatMessageMedia_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MediaServiceServer).UploadChatMessageMedia(ctx, req.(*UploadChatMessageMediaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MediaService_ServiceDesc is the grpc.ServiceDesc for MediaService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +258,14 @@ var MediaService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UploadTweetMedia",
 			Handler:    _MediaService_UploadTweetMedia_Handler,
+		},
+		{
+			MethodName: "UploadChatroomPicture",
+			Handler:    _MediaService_UploadChatroomPicture_Handler,
+		},
+		{
+			MethodName: "UploadChatMessageMedia",
+			Handler:    _MediaService_UploadChatMessageMedia_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

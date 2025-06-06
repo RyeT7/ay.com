@@ -131,3 +131,55 @@ func (h *MediaGRPCHandler) UploadTweetMedia(ctx context.Context, req *media.Uplo
 		MediaURL: url,
 	}, nil
 }
+
+func (h *MediaGRPCHandler) UploadChatroomPicture(ctx context.Context, req *media.UploadChatroomPictureRequest) (*media.UploadChatroomPictureResponse, error) {
+	if len(req.Media) == 0 {
+		return &media.UploadChatroomPictureResponse{
+			Status:   false,
+			MediaURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg",
+		}, nil
+	}
+
+	extension := GetFileExtension(req.ContentType)
+	file := fmt.Sprintf("chatroom/%s/chatroom_pic_%s.%s", req.ChatroomID, req.ChatroomID, extension)
+
+	url, err := h.repository.UploadFile(file, req.Media, req.ContentType)
+
+	if err != nil {
+		return &media.UploadChatroomPictureResponse{
+			Status:   false,
+			MediaURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg",
+		}, nil
+	}
+
+	return &media.UploadChatroomPictureResponse{
+		Status:   true,
+		MediaURL: url,
+	}, nil
+}
+
+func (h *MediaGRPCHandler) UploadChatMessageMedia(ctx context.Context, req *media.UploadChatMessageMediaRequest) (*media.UploadChatMessageMediaResponse, error) {
+	if len(req.Media) == 0 {
+		return &media.UploadChatMessageMediaResponse{
+			Status:   true,
+			MediaURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg",
+		}, nil
+	}
+
+	extension := GetFileExtension(req.ContentType)
+	file := fmt.Sprintf("chatroom/%s/chat/message_%s.%s", req.ChatroomID, req.MessageID, extension)
+
+	url, err := h.repository.UploadFile(file, req.Media, req.ContentType)
+
+	if err != nil {
+		return &media.UploadChatMessageMediaResponse{
+			Status:   false,
+			MediaURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg",
+		}, nil
+	}
+
+	return &media.UploadChatMessageMediaResponse{
+		Status:   true,
+		MediaURL: url,
+	}, nil
+}

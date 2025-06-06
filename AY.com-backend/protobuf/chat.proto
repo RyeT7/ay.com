@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+option go_package = "/chat";
+
+import "google/protobuf/timestamp.proto";
+
+service ChatService {
+    rpc GetChatroomsByUser(GetChatroomsByUserRequest) returns (GetChatroomsByUserResponse) {}
+    rpc GetChatroomHistory(GetChatroomHistoryRequest) returns (GetChatroomHistoryResponse) {}
+    rpc SendMessage(SendMessageRequest) returns (SendMessageResponse) {}
+    rpc CreateChatroomPrivate(CreateChatroomPrivateRequest) returns (CreateChatroomPrivateResponse) {}
+    rpc CreateChatroomGroup(CreateChatroomGroupRequest) returns (CreateChatroomGroupResponse) {}
+}
+
+message Message {
+    string messageId = 1;
+    string chatroomId = 2;
+    string senderId = 3;
+    string messageContent = 4;
+    string media = 5;
+    bool isSender = 6;
+    google.protobuf.Timestamp createdAt = 7;
+}
+
+message Chatroom {
+    string chatroomId = 1;
+    string chatroomName = 2;
+    string chatroomPicture = 3;
+    string type = 4;
+    string lastMessage = 5;
+    google.protobuf.Timestamp lastMessageTime = 6;
+}
+
+message GetChatroomsByUserRequest {
+    string userId = 1;
+}
+
+message GetChatroomsByUserResponse {
+    bool status = 1;
+    repeated Chatroom chatrooms = 2;
+}
+
+message GetChatroomHistoryRequest {
+    string chatroomId = 1;
+    string senderId = 2;
+}
+
+message GetChatroomHistoryResponse {
+    bool status = 1;
+    repeated Message messages = 2;
+}
+
+message ChatMedia {
+    bytes media = 1;
+    string type = 2;
+}
+
+message SendMessageRequest {
+    string chatroomId = 1;
+    string senderId = 2;
+    string messageContent = 3;
+    optional ChatMedia media = 4;
+}
+
+message SendMessageResponse {
+    bool status = 1;
+}
+
+message CreateChatroomPrivateRequest {
+    repeated string userIds = 1;
+}
+
+message CreateChatroomPrivateResponse {
+    bool status = 1;
+}
+
+message CreateChatroomGroupRequest {
+    repeated string userIds = 1;
+    string name = 2;
+    ChatMedia picture = 3;
+}
+
+message CreateChatroomGroupResponse {
+    bool status = 1;
+}

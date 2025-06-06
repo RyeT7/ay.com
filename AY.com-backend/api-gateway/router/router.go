@@ -12,14 +12,22 @@ type Router struct {
 	authHandler  *handler.AuthHandler
 	userHandler  *handler.UserHandler
 	tweetHandler *handler.TweetHandler
+	chatHandler  *handler.ChatHandler
 }
 
-func NewRouter(r *gin.Engine, userHandler *handler.UserHandler, authHandler *handler.AuthHandler, tweetHandler *handler.TweetHandler) *Router {
+func NewRouter(
+	r *gin.Engine,
+	userHandler *handler.UserHandler,
+	authHandler *handler.AuthHandler,
+	tweetHandler *handler.TweetHandler,
+	chatHandler *handler.ChatHandler,
+) *Router {
 	return &Router{
 		route:        r,
 		authHandler:  authHandler,
 		userHandler:  userHandler,
 		tweetHandler: tweetHandler,
+		chatHandler:  chatHandler,
 	}
 }
 
@@ -53,6 +61,10 @@ func (r *Router) InitRouter() {
 			tweet.POST("/view-tweet", r.tweetHandler.GetTweetByID)
 			tweet.POST("/like-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.LikeTweet)
 			tweet.POST("/bookmark-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.BookmarkTweet)
+		}
+		chat := api.Group("/chat")
+		{
+			chat.GET("/get-chatrooms", r.UserAuthorized(context.Background()), r.chatHandler.GetChatroomsByUser)
 		}
 	}
 }

@@ -198,9 +198,9 @@ func (h *TweetHandler) CreateTweet(c *gin.Context) {
 
 	var reqP *tweet.CreateTweetRequest
 	if tweetReq.Message != nil {
-		var tweetMedias []*tweet.Media
+		var tweetMedias []*tweet.TweetMedia
 		for _, m := range tweetReq.Message.Media {
-			tweetMedia := &tweet.Media{
+			tweetMedia := &tweet.TweetMedia{
 				Media: m.Media,
 				Type:  m.MediaType,
 			}

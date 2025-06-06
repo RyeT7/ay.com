@@ -94,6 +94,20 @@ interaction-proto:
 		--go-grpc_out=./interaction-service/pb/tweet \
 		--go-grpc_opt=paths=source_relative
 
+chat-proto:
+	@protoc \
+		--proto_path=protobuf "protobuf/chat.proto" \
+		--go_out=./chat-service/pb/chat \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./chat-service/pb/chat \
+		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/media.proto" \
+		--go_out=./chat-service/pb/media \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./chat-service/pb/media \
+		--go-grpc_opt=paths=source_relative
+
 gateway:
 	@protoc \
 		--proto_path=protobuf "protobuf/auth.proto" \
@@ -119,10 +133,17 @@ gateway:
 		--go_opt=paths=source_relative \
 		--go-grpc_out=./api-gateway/pb/tweet \
 		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/chat.proto" \
+		--go_out=./api-gateway/pb/chat \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./api-gateway/pb/chat \
+		--go-grpc_opt=paths=source_relative
+	
 
-all-proto: user-proto auth-proto gateway email-proto media-proto tweet-proto interaction-proto
+all-proto: user-proto auth-proto gateway email-proto media-proto tweet-proto interaction-proto chat-proto
 
-SERVICE_NAME = interaction-service
+SERVICE_NAME = chat-service
 
 create-service:
 	@mkdir $(SERVICE_NAME)\internal\app

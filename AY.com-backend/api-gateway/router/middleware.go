@@ -4,6 +4,7 @@ import (
 	"context"
 	"log"
 	"net/http"
+	"os"
 	"strings"
 
 	"github.com/RyeT7/WEB-RU-242/pb/auth"
@@ -28,12 +29,14 @@ func (r *Router) UserAuthorized(ctx context.Context) gin.HandlerFunc {
 			AccessToken: parts[1],
 		}
 
-		_, err := r.authHandler.AccessTokenToUserId(context.Background(), reqAcc)
+		respAcc, err := r.authHandler.AccessTokenToUserId(context.Background(), reqAcc)
 		if err != nil {
 			log.Panic(err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
 			return
 		}
+
+		c.Set(os.Getenv("CTX_USER_KEY"), respAcc.UserId)
 
 		c.Next()
 	}

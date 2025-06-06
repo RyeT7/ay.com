@@ -733,7 +733,7 @@ func (x *TweetMessage) GetMedia() []string {
 type TweetMessageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Content       string                 `protobuf:"bytes,1,opt,name=content,proto3" json:"content,omitempty"`
-	Medias        []*Media               `protobuf:"bytes,2,rep,name=medias,proto3" json:"medias,omitempty"`
+	Medias        []*TweetMedia          `protobuf:"bytes,2,rep,name=medias,proto3" json:"medias,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -775,14 +775,14 @@ func (x *TweetMessageRequest) GetContent() string {
 	return ""
 }
 
-func (x *TweetMessageRequest) GetMedias() []*Media {
+func (x *TweetMessageRequest) GetMedias() []*TweetMedia {
 	if x != nil {
 		return x.Medias
 	}
 	return nil
 }
 
-type Media struct {
+type TweetMedia struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Media         []byte                 `protobuf:"bytes,1,opt,name=media,proto3" json:"media,omitempty"`
 	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
@@ -790,20 +790,20 @@ type Media struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Media) Reset() {
-	*x = Media{}
+func (x *TweetMedia) Reset() {
+	*x = TweetMedia{}
 	mi := &file_tweet_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *Media) String() string {
+func (x *TweetMedia) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*Media) ProtoMessage() {}
+func (*TweetMedia) ProtoMessage() {}
 
-func (x *Media) ProtoReflect() protoreflect.Message {
+func (x *TweetMedia) ProtoReflect() protoreflect.Message {
 	mi := &file_tweet_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -815,19 +815,19 @@ func (x *Media) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Media.ProtoReflect.Descriptor instead.
-func (*Media) Descriptor() ([]byte, []int) {
+// Deprecated: Use TweetMedia.ProtoReflect.Descriptor instead.
+func (*TweetMedia) Descriptor() ([]byte, []int) {
 	return file_tweet_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *Media) GetMedia() []byte {
+func (x *TweetMedia) GetMedia() []byte {
 	if x != nil {
 		return x.Media
 	}
 	return nil
 }
 
-func (x *Media) GetType() string {
+func (x *TweetMedia) GetType() string {
 	if x != nil {
 		return x.Type
 	}
@@ -1636,11 +1636,12 @@ const file_tweet_proto_rawDesc = "" +
 	"_repliedTo\">\n" +
 	"\fTweetMessage\x12\x18\n" +
 	"\acontent\x18\x01 \x01(\tR\acontent\x12\x14\n" +
-	"\x05media\x18\x02 \x03(\tR\x05media\"O\n" +
+	"\x05media\x18\x02 \x03(\tR\x05media\"T\n" +
 	"\x13TweetMessageRequest\x12\x18\n" +
-	"\acontent\x18\x01 \x01(\tR\acontent\x12\x1e\n" +
-	"\x06medias\x18\x02 \x03(\v2\x06.MediaR\x06medias\"1\n" +
-	"\x05Media\x12\x14\n" +
+	"\acontent\x18\x01 \x01(\tR\acontent\x12#\n" +
+	"\x06medias\x18\x02 \x03(\v2\v.TweetMediaR\x06medias\"6\n" +
+	"\n" +
+	"TweetMedia\x12\x14\n" +
 	"\x05media\x18\x01 \x01(\fR\x05media\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\"\x8f\x03\n" +
 	"\tTweetPoll\x12\x18\n" +
@@ -1751,7 +1752,7 @@ var file_tweet_proto_goTypes = []any{
 	(*Tweet)(nil),                      // 6: Tweet
 	(*TweetMessage)(nil),               // 7: TweetMessage
 	(*TweetMessageRequest)(nil),        // 8: TweetMessageRequest
-	(*Media)(nil),                      // 9: Media
+	(*TweetMedia)(nil),                 // 9: TweetMedia
 	(*TweetPoll)(nil),                  // 10: TweetPoll
 	(*TweetPollRequest)(nil),           // 11: TweetPollRequest
 	(*Retweet)(nil),                    // 12: Retweet
@@ -1777,7 +1778,7 @@ var file_tweet_proto_depIdxs = []int32{
 	12, // 10: Tweet.retweet:type_name -> Retweet
 	6,  // 11: Tweet.replies:type_name -> Tweet
 	19, // 12: Tweet.createdAt:type_name -> google.protobuf.Timestamp
-	9,  // 13: TweetMessageRequest.medias:type_name -> Media
+	9,  // 13: TweetMessageRequest.medias:type_name -> TweetMedia
 	6,  // 14: Retweet.repliedTo:type_name -> Tweet
 	19, // 15: Retweet.repostedTweetCreatedAt:type_name -> google.protobuf.Timestamp
 	6,  // 16: GetTweetByIDResponse.tweet:type_name -> Tweet
