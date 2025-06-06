@@ -148,7 +148,26 @@ func (h *InteractionGRPCHandler) FollowUser(ctx context.Context, req *interactio
 		return nil, status.Errorf(codes.InvalidArgument, "invalid following ID: %v", err)
 	}
 
-	err = h.interactionRepository.FollowUser(ctx, userID, followingID)
+	follows, err := h.interactionRepository.GetFollowByUserAndFollowing(ctx, userID, followingID)
+
+	if follows != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		err = h.interactionRepository.UnfollowUser(ctx, userID, followingID)
+		if err != nil {
+			return nil, status.Errorf(codes.Internal, "failed to unbookmark tweet: %v", err)
+		}
+		return &interaction.FollowUserResponse{
+			Status:   true,
+			Followed: false,
+		}, nil
+	}
+
+	following := entities.Follow{
+		FollowID:    uuid.New(),
+		UserID:      userID,
+		FollowingID: followingID,
+	}
+
+	err = h.interactionRepository.FollowUser(ctx, &following)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to follow user: %v", err)
 	}

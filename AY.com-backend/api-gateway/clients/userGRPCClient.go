@@ -64,3 +64,7 @@ func (c *UserServiceClient) UpdateGoogleUser(ctx context.Context, req *user.Upda
 func (c *UserServiceClient) GetUserProfile(ctx context.Context, req *user.GetUserProfileRequest) (*user.GetUserProfileResponse, error) {
 	return c.client.GetUserProfile(ctx, req)
 }
+
+func (c *UserServiceClient) FollowUser(ctx context.Context, req *user.UserFollowUserRequest) (*user.UserFollowUserResponse, error) {
+	return c.client.FollowUser(ctx, req)
+}

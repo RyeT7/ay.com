@@ -11,6 +11,12 @@ user-proto:
 		--go_opt=paths=source_relative \
 		--go-grpc_out=./user-service/pb/media \
 		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/interaction.proto" \
+		--go_out=./user-service/pb/interaction \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./user-service/pb/interaction \
+		--go-grpc_opt=paths=source_relative
 
 auth-proto:
 	@protoc \

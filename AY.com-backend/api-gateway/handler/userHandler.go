@@ -241,3 +241,50 @@ func (h *UserHandler) GetUserProfile(c *gin.Context) {
 		"data":   resp,
 	})
 }
+
+func (h *UserHandler) FollowUser(c *gin.Context) {
+	authHeader := c.GetHeader("Authorization")
+	if authHeader == "" {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
+		return
+	}
+	parts := strings.SplitN(authHeader, " ", 2)
+	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
+		log.Print(authHeader)
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
+		return
+	}
+
+	reqAcc := &auth.AccessTokenToUserIdRequest{
+		AccessToken: parts[1],
+	}
+
+	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+		return
+	}
+
+	var req entities.FollowUserRequest
+
+	err = c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
+		return
+	}
+
+	reqP := &user.UserFollowUserRequest{
+		UserID:            respAcc.UserId,
+		FollowingUsername: req.FollowingUsername,
+	}
+
+	resp, err := h.client.FollowUser(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}

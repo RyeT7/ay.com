@@ -19,6 +19,8 @@ type User struct {
 	Banner         string `gorm:"default:'https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultbanner.jpg'"`
 	Dob            time.Time
 	Bio            string    `gorm:"default:''"`
+	FollowersCount int       `gorm:"not null;default:0"`
+	FollowingCount int       `gorm:"not null;default:0"`
 	LastLoginAt    time.Time `gorm:"default:current_timestamp"`
 	CreatedAt      time.Time
 	UpdatedAt      time.Time

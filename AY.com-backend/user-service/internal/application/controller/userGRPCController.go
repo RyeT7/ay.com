@@ -8,6 +8,7 @@ import (
 	"github.com/RyeT7/WEB-RU-242/internal/domain/entities"
 	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/repository"
+	"github.com/RyeT7/WEB-RU-242/pb/interaction"
 	"github.com/RyeT7/WEB-RU-242/pb/media"
 	"github.com/RyeT7/WEB-RU-242/pb/user"
 	"github.com/google/uuid"
@@ -17,15 +18,17 @@ import (
 )
 
 type UserGRPCHandler struct {
-	userRepository repository.UserRepository
-	mediaClient    services.MediaServiceClient
+	userRepository    repository.UserRepository
+	mediaClient       services.MediaServiceClient
+	interactionClient services.InteractionServiceClient
 	user.UnimplementedUserServiceServer
 }
 
-func NewUserGRPCHandler(grpc *grpc.Server, userRepository repository.UserRepository, media services.MediaServiceClient) {
+func NewUserGRPCHandler(grpc *grpc.Server, userRepository repository.UserRepository, media services.MediaServiceClient, interaction services.InteractionServiceClient) {
 	gRPCHandler := &UserGRPCHandler{
-		userRepository: userRepository,
-		mediaClient:    media,
+		userRepository:    userRepository,
+		mediaClient:       media,
+		interactionClient: interaction,
 	}
 
 	user.RegisterUserServiceServer(grpc, gRPCHandler)
@@ -95,8 +98,8 @@ func (c *UserGRPCHandler) GetUserProfile(ctx context.Context, req *user.GetUserP
 		ProfilePicture: u.ProfilePicture,
 		Banner:         u.Banner,
 		JoinedWhen:     timestamppb.New(u.CreatedAt),
-		FollowersCount: 0,
-		FollowingCount: 0,
+		FollowersCount: int64(u.FollowersCount),
+		FollowingCount: int64(u.FollowingCount),
 		Bio:            u.Bio,
 		IsFollowing:    false,
 		IsFollower:     false,
@@ -360,5 +363,50 @@ func (c *UserGRPCHandler) GetUserByUsername(ctx context.Context, req *user.GetUs
 			Banner:         u.Banner,
 			Dob:            timestamppb.New(u.Dob),
 		},
+	}, nil
+}
+
+func (c *UserGRPCHandler) FollowUser(ctx context.Context, req *user.UserFollowUserRequest) (*user.UserFollowUserResponse, error) {
+	followingUser, err := c.userRepository.GetUserByUsername(req.FollowingUsername)
+	if err != nil {
+		return &user.UserFollowUserResponse{}, err
+	}
+
+	if followingUser.UserID.String() == req.UserID {
+		return &user.UserFollowUserResponse{}, errors.New("cannot follow yourself")
+	}
+
+	followReq := &interaction.FollowUserRequest{
+		UserId:      req.UserID,
+		FollowingId: followingUser.UserID.String(),
+	}
+
+	resp, err := c.interactionClient.FollowUser(ctx, followReq)
+	if err != nil {
+		return &user.UserFollowUserResponse{}, err
+	}
+
+	if resp.Followed {
+		err = c.userRepository.FollowUser(req.UserID, followingUser.UserID.String())
+		if err != nil {
+			return &user.UserFollowUserResponse{}, err
+		}
+	} else {
+		err = c.userRepository.UnfollowUser(req.UserID, followingUser.UserID.String())
+		if err != nil {
+			return &user.UserFollowUserResponse{}, err
+		}
+	}
+
+	updatedFollowingUser, err := c.userRepository.GetUserById(followingUser.UserID)
+	if err != nil {
+		return &user.UserFollowUserResponse{}, err
+	}
+
+	log.Print(updatedFollowingUser.FollowersCount)
+
+	return &user.UserFollowUserResponse{
+		Status:                 resp.Status,
+		FollowingFollowerCount: int64(updatedFollowingUser.FollowersCount),
 	}, nil
 }

@@ -5,8 +5,8 @@
     import { getAccessToken } from "../../lib/Middleware";
     import { Calendar } from "@lucide/svelte";
     import TweetSkeleton from "./TweetSkeleton.svelte";
-    import { fetchTweetsWithConditions } from "../../lib/action";
-  import TweetComponent from "./TweetComponent.svelte";
+    import { fetchTweetsWithConditions, formatNumber, typecastTimestampbbToDate } from "../../lib/action";
+    import TweetComponent from "./TweetComponent.svelte";
 
     const {back, username, getTweetById, profileUrl} = $props();
 
@@ -99,25 +99,28 @@
         currUser = data.data as UserProfile;
     };
 
-    const typecastTimestampbbToDate = (timestamp: {
-        seconds: number,
-        nanos: number,
-    }) => {
-        if(!timestamp || (timestamp.seconds === 0 && timestamp.nanos === 0)) {
-            return "";
+    const followUser = async () => {
+        if (currUser?.isCurrentUser){
+          return;
         }
 
-        const date = new Date(timestamp.seconds * 1000 + timestamp.nanos / 1000000);
-        return date;
-    };
+        const token = await getAccessToken();
+        const res = await fetch("http://localhost:7900/api/user/follow-user", {
+            method: "POST",
+            headers: {
+              "Content-type": "application/json",
+              "Authorization": `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              followingUsername: username,
+            }),
+        });
 
-    const formatNumber = (num: number) => {
-        if (num >= 1000000) {
-            return (num / 1000000).toFixed(1) + "M";
-        } else if (num >= 1000) {
-            return (num / 1000).toFixed(1) + "K";
+        if(res.ok && currUser){
+            const data = await res.json();
+            console.log(data);
+            currUser.followersCount = data.data.followingFollowerCount || 0;
         }
-        return num.toString();
     };
 
     let mainContainer: HTMLElement;
@@ -193,6 +196,10 @@
             type="button"
             class="follow-button"
             class:following={currUser?.isFollowing}
+            onclick={(e: MouseEvent) => {
+              e.stopPropagation();
+              followUser();
+            }}
           >
             {currUser?.isFollowing ? "Following" : "Follow"}
           </button>

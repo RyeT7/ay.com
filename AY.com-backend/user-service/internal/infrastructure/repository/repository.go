@@ -177,3 +177,85 @@ func (r *UserRepository) UpdateUser(userId uuid.UUID, updated entities.User) err
 
 	return r.redis.Set(ctx, key, data, time.Hour).Err()
 }
+
+func (r *UserRepository) UpdateUserJson(userId string) error {
+	var userData entities.User
+	err := r.Database.Where("user_id = ?", userId).First(&userData).Error
+	if err != nil {
+		return err
+	}
+
+	ctx := context.Background()
+	key := fmt.Sprintf("user:%s", userData.UserID.String())
+
+	data, err := json.Marshal(userData)
+	if err != nil {
+		return err
+	}
+
+	return r.redis.Set(ctx, key, data, time.Hour).Err()
+}
+
+func (r *UserRepository) FollowUser(userId string, followingId string) error {
+	tx := r.Database.Begin()
+
+	err := tx.Model(&entities.User{}).Where("user_id = ?", userId).Update("following_count", gorm.Expr("following_count + 1")).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	err = tx.Model(&entities.User{}).Where("user_id = ?", followingId).Update("followers_count", gorm.Expr("followers_count + 1")).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	if err := tx.Commit().Error; err != nil {
+		return err
+	}
+
+	err = r.UpdateUserJson(userId)
+	if err != nil {
+		return err
+	}
+
+	err = r.UpdateUserJson(followingId)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (r *UserRepository) UnfollowUser(userId string, followingId string) error {
+	tx := r.Database.Begin()
+
+	err := tx.Model(&entities.User{}).Where("user_id = ?", userId).Update("following_count", gorm.Expr("following_count - 1")).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	err = tx.Model(&entities.User{}).Where("user_id = ?", followingId).Update("followers_count", gorm.Expr("followers_count - 1")).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	if err := tx.Commit().Error; err != nil {
+		return err
+	}
+
+	err = r.UpdateUserJson(userId)
+	if err != nil {
+		return err
+	}
+
+	err = r.UpdateUserJson(followingId)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}

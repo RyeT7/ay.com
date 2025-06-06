@@ -17,5 +17,5 @@ type BookmarkTweetRequest struct {
 }
 
 type FollowUserRequest struct {
-	FollowingID string `json:"following_id" binding:"required"`
+	FollowingUsername string `json:"followingUsername" binding:"required"`
 }

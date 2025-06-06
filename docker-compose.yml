@@ -75,6 +75,7 @@ services:
       - user-db
       - user-redis
       - media-service
+      - interaction-service
     environment:
       - DB_HOST=user-db
       - DB_PORT=5432
@@ -86,6 +87,7 @@ services:
       - REDIS_HOST=user-redis
       - REDIS_PORT=6379
       - MEDIA_SERVICE_ADDR=media-service:50053
+      - INTERACTION_SERVICE_ADDR=interaction-service:50055
     restart: unless-stopped
     networks:
       - aycom
