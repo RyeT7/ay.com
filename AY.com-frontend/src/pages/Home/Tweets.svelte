@@ -2,8 +2,8 @@
     import { onMount } from "svelte";
     import type { Tweet } from "../../lib/interface";
     import TweetSkeleton from "./TweetSkeleton.svelte";
-  import { fetchTweetsWithConditions } from "../../lib/action";
-  import TweetComponent from "./TweetComponent.svelte";
+    import { fetchTweetsWithConditions } from "../../lib/action";
+    import TweetComponent from "./TweetComponent.svelte";
 
     let {showModal, user, getTweetById} = $props();
 

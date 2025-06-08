@@ -65,6 +65,10 @@ func (c *UserServiceClient) GetUserProfile(ctx context.Context, req *user.GetUse
 	return c.client.GetUserProfile(ctx, req)
 }
 
+func (c *UserServiceClient) GetAllUserProfiles(ctx context.Context, req *user.GetAllUserProfilesRequest) (*user.GetAllUserProfilesResponse, error) {
+	return c.client.GetAllUserProfiles(ctx, req)
+}
+
 func (c *UserServiceClient) FollowUser(ctx context.Context, req *user.UserFollowUserRequest) (*user.UserFollowUserResponse, error) {
 	return c.client.FollowUser(ctx, req)
 }

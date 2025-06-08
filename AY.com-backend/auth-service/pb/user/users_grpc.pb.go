@@ -29,6 +29,7 @@ const (
 	UserService_GetSecurityQuestions_FullMethodName = "/UserService/GetSecurityQuestions"
 	UserService_UpdateUserGoogle_FullMethodName     = "/UserService/UpdateUserGoogle"
 	UserService_GetUserProfile_FullMethodName       = "/UserService/GetUserProfile"
+	UserService_GetAllUserProfiles_FullMethodName   = "/UserService/GetAllUserProfiles"
 	UserService_GetUserByUsername_FullMethodName    = "/UserService/GetUserByUsername"
 	UserService_FollowUser_FullMethodName           = "/UserService/FollowUser"
 )
@@ -47,6 +48,7 @@ type UserServiceClient interface {
 	GetSecurityQuestions(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*GetSecurityQuestionsResponse, error)
 	UpdateUserGoogle(ctx context.Context, in *UpdateUserGoogleRequest, opts ...grpc.CallOption) (*UpdateUserGoogleResponse, error)
 	GetUserProfile(ctx context.Context, in *GetUserProfileRequest, opts ...grpc.CallOption) (*GetUserProfileResponse, error)
+	GetAllUserProfiles(ctx context.Context, in *GetAllUserProfilesRequest, opts ...grpc.CallOption) (*GetAllUserProfilesResponse, error)
 	GetUserByUsername(ctx context.Context, in *GetUserByUsernameRequest, opts ...grpc.CallOption) (*GetUserByUsernameResponse, error)
 	FollowUser(ctx context.Context, in *UserFollowUserRequest, opts ...grpc.CallOption) (*UserFollowUserResponse, error)
 }
@@ -159,6 +161,16 @@ func (c *userServiceClient) GetUserProfile(ctx context.Context, in *GetUserProfi
 	return out, nil
 }
 
+func (c *userServiceClient) GetAllUserProfiles(ctx context.Context, in *GetAllUserProfilesRequest, opts ...grpc.CallOption) (*GetAllUserProfilesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetAllUserProfilesResponse)
+	err := c.cc.Invoke(ctx, UserService_GetAllUserProfiles_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *userServiceClient) GetUserByUsername(ctx context.Context, in *GetUserByUsernameRequest, opts ...grpc.CallOption) (*GetUserByUsernameResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetUserByUsernameResponse)
@@ -193,6 +205,7 @@ type UserServiceServer interface {
 	GetSecurityQuestions(context.Context, *Empty) (*GetSecurityQuestionsResponse, error)
 	UpdateUserGoogle(context.Context, *UpdateUserGoogleRequest) (*UpdateUserGoogleResponse, error)
 	GetUserProfile(context.Context, *GetUserProfileRequest) (*GetUserProfileResponse, error)
+	GetAllUserProfiles(context.Context, *GetAllUserProfilesRequest) (*GetAllUserProfilesResponse, error)
 	GetUserByUsername(context.Context, *GetUserByUsernameRequest) (*GetUserByUsernameResponse, error)
 	FollowUser(context.Context, *UserFollowUserRequest) (*UserFollowUserResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
@@ -234,6 +247,9 @@ func (UnimplementedUserServiceServer) UpdateUserGoogle(context.Context, *UpdateU
 }
 func (UnimplementedUserServiceServer) GetUserProfile(context.Context, *GetUserProfileRequest) (*GetUserProfileResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserProfile not implemented")
+}
+func (UnimplementedUserServiceServer) GetAllUserProfiles(context.Context, *GetAllUserProfilesRequest) (*GetAllUserProfilesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAllUserProfiles not implemented")
 }
 func (UnimplementedUserServiceServer) GetUserByUsername(context.Context, *GetUserByUsernameRequest) (*GetUserByUsernameResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserByUsername not implemented")
@@ -442,6 +458,24 @@ func _UserService_GetUserProfile_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_GetAllUserProfiles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAllUserProfilesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetAllUserProfiles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetAllUserProfiles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetAllUserProfiles(ctx, req.(*GetAllUserProfilesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _UserService_GetUserByUsername_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetUserByUsernameRequest)
 	if err := dec(in); err != nil {
@@ -524,6 +558,10 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetUserProfile",
 			Handler:    _UserService_GetUserProfile_Handler,
+		},
+		{
+			MethodName: "GetAllUserProfiles",
+			Handler:    _UserService_GetAllUserProfiles_Handler,
 		},
 		{
 			MethodName: "GetUserByUsername",

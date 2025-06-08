@@ -2,6 +2,7 @@ package handler
 
 import (
 	"context"
+	"fmt"
 	"log"
 	"net/http"
 	"strings"
@@ -239,6 +240,28 @@ func (h *UserHandler) GetUserProfile(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"status": resp.Status,
 		"data":   resp,
+	})
+}
+
+func (h *UserHandler) GetAllUserProfiles(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	req := &user.GetAllUserProfilesRequest{
+		UserId: userId.(string),
+	}
+
+	resp, err := h.client.GetAllUserProfiles(context.Background(), req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"data": resp,
 	})
 }
 

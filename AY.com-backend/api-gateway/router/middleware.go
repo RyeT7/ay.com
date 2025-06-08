@@ -4,9 +4,9 @@ import (
 	"context"
 	"log"
 	"net/http"
-	"os"
 	"strings"
 
+	"github.com/RyeT7/WEB-RU-242/entities"
 	"github.com/RyeT7/WEB-RU-242/pb/auth"
 	"github.com/gin-gonic/gin"
 )
@@ -36,7 +36,7 @@ func (r *Router) UserAuthorized(ctx context.Context) gin.HandlerFunc {
 			return
 		}
 
-		c.Set(os.Getenv("CTX_USER_KEY"), respAcc.UserId)
+		c.Set(entities.CTX_USER_KEY, respAcc.UserId)
 
 		c.Next()
 	}

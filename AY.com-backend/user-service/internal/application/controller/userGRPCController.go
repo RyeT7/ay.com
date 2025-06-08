@@ -110,6 +110,33 @@ func (c *UserGRPCHandler) GetUserProfile(ctx context.Context, req *user.GetUserP
 	}, nil
 }
 
+func (c *UserGRPCHandler) GetAllUserProfiles(ctx context.Context, req *user.GetAllUserProfilesRequest) (*user.GetAllUserProfilesResponse, error) {
+	users, err := c.userRepository.GetUsers(make([]string, 0))
+	if err != nil {
+		return &user.GetAllUserProfilesResponse{}, err
+	}
+
+	profiles := make([]*user.UserProfile, 0)
+
+	for _, u := range users {
+		if u.UserID.String() != req.UserId {
+			profiles = append(profiles, &user.UserProfile{
+				Name:           u.Name,
+				Username:       u.Username,
+				ProfilePicture: u.ProfilePicture,
+				IsVerified:     false,
+				IsBlocked:      false,
+				IsPrivate:      false,
+			})
+		}
+	}
+
+	return &user.GetAllUserProfilesResponse{
+		Status:       true,
+		UserProfiles: profiles,
+	}, nil
+}
+
 func (c *UserGRPCHandler) CreateUser(ctx context.Context, req *user.CreateUserRequest) (*user.CreateUserResponse, error) {
 	userId := uuid.New()
 

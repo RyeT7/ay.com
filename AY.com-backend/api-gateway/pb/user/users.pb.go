@@ -1354,6 +1354,186 @@ func (x *GetUserProfileResponse) GetIsCurrentUser() bool {
 	return false
 }
 
+type UserProfile struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Name           string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Username       string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	ProfilePicture string                 `protobuf:"bytes,3,opt,name=profilePicture,proto3" json:"profilePicture,omitempty"`
+	IsVerified     bool                   `protobuf:"varint,4,opt,name=isVerified,proto3" json:"isVerified,omitempty"`
+	IsBlocked      bool                   `protobuf:"varint,5,opt,name=isBlocked,proto3" json:"isBlocked,omitempty"`
+	IsPrivate      bool                   `protobuf:"varint,6,opt,name=isPrivate,proto3" json:"isPrivate,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *UserProfile) Reset() {
+	*x = UserProfile{}
+	mi := &file_users_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserProfile) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserProfile) ProtoMessage() {}
+
+func (x *UserProfile) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserProfile.ProtoReflect.Descriptor instead.
+func (*UserProfile) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *UserProfile) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *UserProfile) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *UserProfile) GetProfilePicture() string {
+	if x != nil {
+		return x.ProfilePicture
+	}
+	return ""
+}
+
+func (x *UserProfile) GetIsVerified() bool {
+	if x != nil {
+		return x.IsVerified
+	}
+	return false
+}
+
+func (x *UserProfile) GetIsBlocked() bool {
+	if x != nil {
+		return x.IsBlocked
+	}
+	return false
+}
+
+func (x *UserProfile) GetIsPrivate() bool {
+	if x != nil {
+		return x.IsPrivate
+	}
+	return false
+}
+
+type GetAllUserProfilesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=userId,proto3" json:"userId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAllUserProfilesRequest) Reset() {
+	*x = GetAllUserProfilesRequest{}
+	mi := &file_users_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAllUserProfilesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAllUserProfilesRequest) ProtoMessage() {}
+
+func (x *GetAllUserProfilesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAllUserProfilesRequest.ProtoReflect.Descriptor instead.
+func (*GetAllUserProfilesRequest) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *GetAllUserProfilesRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type GetAllUserProfilesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	UserProfiles  []*UserProfile         `protobuf:"bytes,2,rep,name=userProfiles,proto3" json:"userProfiles,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAllUserProfilesResponse) Reset() {
+	*x = GetAllUserProfilesResponse{}
+	mi := &file_users_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAllUserProfilesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAllUserProfilesResponse) ProtoMessage() {}
+
+func (x *GetAllUserProfilesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAllUserProfilesResponse.ProtoReflect.Descriptor instead.
+func (*GetAllUserProfilesResponse) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *GetAllUserProfilesResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *GetAllUserProfilesResponse) GetUserProfiles() []*UserProfile {
+	if x != nil {
+		return x.UserProfiles
+	}
+	return nil
+}
+
 type GetUserByUsernameRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
@@ -1363,7 +1543,7 @@ type GetUserByUsernameRequest struct {
 
 func (x *GetUserByUsernameRequest) Reset() {
 	*x = GetUserByUsernameRequest{}
-	mi := &file_users_proto_msgTypes[21]
+	mi := &file_users_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1375,7 +1555,7 @@ func (x *GetUserByUsernameRequest) String() string {
 func (*GetUserByUsernameRequest) ProtoMessage() {}
 
 func (x *GetUserByUsernameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_users_proto_msgTypes[21]
+	mi := &file_users_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1388,7 +1568,7 @@ func (x *GetUserByUsernameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserByUsernameRequest.ProtoReflect.Descriptor instead.
 func (*GetUserByUsernameRequest) Descriptor() ([]byte, []int) {
-	return file_users_proto_rawDescGZIP(), []int{21}
+	return file_users_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GetUserByUsernameRequest) GetUsername() string {
@@ -1408,7 +1588,7 @@ type GetUserByUsernameResponse struct {
 
 func (x *GetUserByUsernameResponse) Reset() {
 	*x = GetUserByUsernameResponse{}
-	mi := &file_users_proto_msgTypes[22]
+	mi := &file_users_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1420,7 +1600,7 @@ func (x *GetUserByUsernameResponse) String() string {
 func (*GetUserByUsernameResponse) ProtoMessage() {}
 
 func (x *GetUserByUsernameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_users_proto_msgTypes[22]
+	mi := &file_users_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1433,7 +1613,7 @@ func (x *GetUserByUsernameResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserByUsernameResponse.ProtoReflect.Descriptor instead.
 func (*GetUserByUsernameResponse) Descriptor() ([]byte, []int) {
-	return file_users_proto_rawDescGZIP(), []int{22}
+	return file_users_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetUserByUsernameResponse) GetStatus() bool {
@@ -1460,7 +1640,7 @@ type UserFollowUserRequest struct {
 
 func (x *UserFollowUserRequest) Reset() {
 	*x = UserFollowUserRequest{}
-	mi := &file_users_proto_msgTypes[23]
+	mi := &file_users_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1472,7 +1652,7 @@ func (x *UserFollowUserRequest) String() string {
 func (*UserFollowUserRequest) ProtoMessage() {}
 
 func (x *UserFollowUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_users_proto_msgTypes[23]
+	mi := &file_users_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1485,7 +1665,7 @@ func (x *UserFollowUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserFollowUserRequest.ProtoReflect.Descriptor instead.
 func (*UserFollowUserRequest) Descriptor() ([]byte, []int) {
-	return file_users_proto_rawDescGZIP(), []int{23}
+	return file_users_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *UserFollowUserRequest) GetUserID() string {
@@ -1512,7 +1692,7 @@ type UserFollowUserResponse struct {
 
 func (x *UserFollowUserResponse) Reset() {
 	*x = UserFollowUserResponse{}
-	mi := &file_users_proto_msgTypes[24]
+	mi := &file_users_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1524,7 +1704,7 @@ func (x *UserFollowUserResponse) String() string {
 func (*UserFollowUserResponse) ProtoMessage() {}
 
 func (x *UserFollowUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_users_proto_msgTypes[24]
+	mi := &file_users_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1537,7 +1717,7 @@ func (x *UserFollowUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserFollowUserResponse.ProtoReflect.Descriptor instead.
 func (*UserFollowUserResponse) Descriptor() ([]byte, []int) {
-	return file_users_proto_rawDescGZIP(), []int{24}
+	return file_users_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *UserFollowUserResponse) GetStatus() bool {
@@ -1670,7 +1850,21 @@ const file_users_proto_rawDesc = "" +
 	"isVerified\x12\x1c\n" +
 	"\tisBlocked\x18\r \x01(\bR\tisBlocked\x12\x1c\n" +
 	"\tisPrivate\x18\x0e \x01(\bR\tisPrivate\x12$\n" +
-	"\risCurrentUser\x18\x0f \x01(\bR\risCurrentUser\"6\n" +
+	"\risCurrentUser\x18\x0f \x01(\bR\risCurrentUser\"\xc1\x01\n" +
+	"\vUserProfile\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1a\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12&\n" +
+	"\x0eprofilePicture\x18\x03 \x01(\tR\x0eprofilePicture\x12\x1e\n" +
+	"\n" +
+	"isVerified\x18\x04 \x01(\bR\n" +
+	"isVerified\x12\x1c\n" +
+	"\tisBlocked\x18\x05 \x01(\bR\tisBlocked\x12\x1c\n" +
+	"\tisPrivate\x18\x06 \x01(\bR\tisPrivate\"3\n" +
+	"\x19GetAllUserProfilesRequest\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\tR\x06userId\"f\n" +
+	"\x1aGetAllUserProfilesResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x120\n" +
+	"\fuserProfiles\x18\x02 \x03(\v2\f.UserProfileR\fuserProfiles\"6\n" +
 	"\x18GetUserByUsernameRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\"N\n" +
 	"\x19GetUserByUsernameResponse\x12\x16\n" +
@@ -1681,7 +1875,7 @@ const file_users_proto_rawDesc = "" +
 	"\x11followingUsername\x18\x02 \x01(\tR\x11followingUsername\"h\n" +
 	"\x16UserFollowUserResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x126\n" +
-	"\x16followingFollowerCount\x18\x02 \x01(\x03R\x16followingFollowerCount2\xaf\x06\n" +
+	"\x16followingFollowerCount\x18\x02 \x01(\x03R\x16followingFollowerCount2\x80\a\n" +
 	"\vUserService\x12.\n" +
 	"\aGetUser\x12\x0f.GetUserRequest\x1a\x10.GetUserResponse\"\x00\x127\n" +
 	"\n" +
@@ -1694,7 +1888,8 @@ const file_users_proto_rawDesc = "" +
 	"\rCheckUsername\x12\x15.CheckUsernameRequest\x1a\x16.CheckUsernameResponse\"\x00\x12?\n" +
 	"\x14GetSecurityQuestions\x12\x06.Empty\x1a\x1d.GetSecurityQuestionsResponse\"\x00\x12I\n" +
 	"\x10UpdateUserGoogle\x12\x18.UpdateUserGoogleRequest\x1a\x19.UpdateUserGoogleResponse\"\x00\x12C\n" +
-	"\x0eGetUserProfile\x12\x16.GetUserProfileRequest\x1a\x17.GetUserProfileResponse\"\x00\x12L\n" +
+	"\x0eGetUserProfile\x12\x16.GetUserProfileRequest\x1a\x17.GetUserProfileResponse\"\x00\x12O\n" +
+	"\x12GetAllUserProfiles\x12\x1a.GetAllUserProfilesRequest\x1a\x1b.GetAllUserProfilesResponse\"\x00\x12L\n" +
 	"\x11GetUserByUsername\x12\x19.GetUserByUsernameRequest\x1a\x1a.GetUserByUsernameResponse\"\x00\x12?\n" +
 	"\n" +
 	"FollowUser\x12\x16.UserFollowUserRequest\x1a\x17.UserFollowUserResponse\"\x00B\aZ\x05/userb\x06proto3"
@@ -1711,7 +1906,7 @@ func file_users_proto_rawDescGZIP() []byte {
 	return file_users_proto_rawDescData
 }
 
-var file_users_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_users_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
 var file_users_proto_goTypes = []any{
 	(*User)(nil),                         // 0: User
 	(*GetUserRequest)(nil),               // 1: GetUserRequest
@@ -1734,50 +1929,56 @@ var file_users_proto_goTypes = []any{
 	(*UpdateUserGoogleResponse)(nil),     // 18: UpdateUserGoogleResponse
 	(*GetUserProfileRequest)(nil),        // 19: GetUserProfileRequest
 	(*GetUserProfileResponse)(nil),       // 20: GetUserProfileResponse
-	(*GetUserByUsernameRequest)(nil),     // 21: GetUserByUsernameRequest
-	(*GetUserByUsernameResponse)(nil),    // 22: GetUserByUsernameResponse
-	(*UserFollowUserRequest)(nil),        // 23: UserFollowUserRequest
-	(*UserFollowUserResponse)(nil),       // 24: UserFollowUserResponse
-	(*timestamppb.Timestamp)(nil),        // 25: google.protobuf.Timestamp
+	(*UserProfile)(nil),                  // 21: UserProfile
+	(*GetAllUserProfilesRequest)(nil),    // 22: GetAllUserProfilesRequest
+	(*GetAllUserProfilesResponse)(nil),   // 23: GetAllUserProfilesResponse
+	(*GetUserByUsernameRequest)(nil),     // 24: GetUserByUsernameRequest
+	(*GetUserByUsernameResponse)(nil),    // 25: GetUserByUsernameResponse
+	(*UserFollowUserRequest)(nil),        // 26: UserFollowUserRequest
+	(*UserFollowUserResponse)(nil),       // 27: UserFollowUserResponse
+	(*timestamppb.Timestamp)(nil),        // 28: google.protobuf.Timestamp
 }
 var file_users_proto_depIdxs = []int32{
-	25, // 0: User.dob:type_name -> google.protobuf.Timestamp
+	28, // 0: User.dob:type_name -> google.protobuf.Timestamp
 	0,  // 1: GetUserResponse.user:type_name -> User
-	25, // 2: CreateUserRequest.dob:type_name -> google.protobuf.Timestamp
+	28, // 2: CreateUserRequest.dob:type_name -> google.protobuf.Timestamp
 	0,  // 3: GetUserByEmailResponse.user:type_name -> User
 	0,  // 4: GetUserByGoogleIDResponse.user:type_name -> User
-	25, // 5: UpdateUserGoogleRequest.dob:type_name -> google.protobuf.Timestamp
-	25, // 6: GetUserProfileResponse.joinedWhen:type_name -> google.protobuf.Timestamp
-	0,  // 7: GetUserByUsernameResponse.user:type_name -> User
-	1,  // 8: UserService.GetUser:input_type -> GetUserRequest
-	3,  // 9: UserService.CreateUser:input_type -> CreateUserRequest
-	5,  // 10: UserService.GetUserByEmail:input_type -> GetUserByEmailRequest
-	7,  // 11: UserService.CreateGoogleUser:input_type -> CreateGoogleUserRequest
-	9,  // 12: UserService.GetUserByGoogleID:input_type -> GetUserByGoogleIDRequest
-	11, // 13: UserService.CheckEmail:input_type -> CheckEmailRequest
-	13, // 14: UserService.CheckUsername:input_type -> CheckUsernameRequest
-	15, // 15: UserService.GetSecurityQuestions:input_type -> Empty
-	17, // 16: UserService.UpdateUserGoogle:input_type -> UpdateUserGoogleRequest
-	19, // 17: UserService.GetUserProfile:input_type -> GetUserProfileRequest
-	21, // 18: UserService.GetUserByUsername:input_type -> GetUserByUsernameRequest
-	23, // 19: UserService.FollowUser:input_type -> UserFollowUserRequest
-	2,  // 20: UserService.GetUser:output_type -> GetUserResponse
-	4,  // 21: UserService.CreateUser:output_type -> CreateUserResponse
-	6,  // 22: UserService.GetUserByEmail:output_type -> GetUserByEmailResponse
-	8,  // 23: UserService.CreateGoogleUser:output_type -> CreateGoogleUserResponse
-	10, // 24: UserService.GetUserByGoogleID:output_type -> GetUserByGoogleIDResponse
-	12, // 25: UserService.CheckEmail:output_type -> CheckEmailResponse
-	14, // 26: UserService.CheckUsername:output_type -> CheckUsernameResponse
-	16, // 27: UserService.GetSecurityQuestions:output_type -> GetSecurityQuestionsResponse
-	18, // 28: UserService.UpdateUserGoogle:output_type -> UpdateUserGoogleResponse
-	20, // 29: UserService.GetUserProfile:output_type -> GetUserProfileResponse
-	22, // 30: UserService.GetUserByUsername:output_type -> GetUserByUsernameResponse
-	24, // 31: UserService.FollowUser:output_type -> UserFollowUserResponse
-	20, // [20:32] is the sub-list for method output_type
-	8,  // [8:20] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	28, // 5: UpdateUserGoogleRequest.dob:type_name -> google.protobuf.Timestamp
+	28, // 6: GetUserProfileResponse.joinedWhen:type_name -> google.protobuf.Timestamp
+	21, // 7: GetAllUserProfilesResponse.userProfiles:type_name -> UserProfile
+	0,  // 8: GetUserByUsernameResponse.user:type_name -> User
+	1,  // 9: UserService.GetUser:input_type -> GetUserRequest
+	3,  // 10: UserService.CreateUser:input_type -> CreateUserRequest
+	5,  // 11: UserService.GetUserByEmail:input_type -> GetUserByEmailRequest
+	7,  // 12: UserService.CreateGoogleUser:input_type -> CreateGoogleUserRequest
+	9,  // 13: UserService.GetUserByGoogleID:input_type -> GetUserByGoogleIDRequest
+	11, // 14: UserService.CheckEmail:input_type -> CheckEmailRequest
+	13, // 15: UserService.CheckUsername:input_type -> CheckUsernameRequest
+	15, // 16: UserService.GetSecurityQuestions:input_type -> Empty
+	17, // 17: UserService.UpdateUserGoogle:input_type -> UpdateUserGoogleRequest
+	19, // 18: UserService.GetUserProfile:input_type -> GetUserProfileRequest
+	22, // 19: UserService.GetAllUserProfiles:input_type -> GetAllUserProfilesRequest
+	24, // 20: UserService.GetUserByUsername:input_type -> GetUserByUsernameRequest
+	26, // 21: UserService.FollowUser:input_type -> UserFollowUserRequest
+	2,  // 22: UserService.GetUser:output_type -> GetUserResponse
+	4,  // 23: UserService.CreateUser:output_type -> CreateUserResponse
+	6,  // 24: UserService.GetUserByEmail:output_type -> GetUserByEmailResponse
+	8,  // 25: UserService.CreateGoogleUser:output_type -> CreateGoogleUserResponse
+	10, // 26: UserService.GetUserByGoogleID:output_type -> GetUserByGoogleIDResponse
+	12, // 27: UserService.CheckEmail:output_type -> CheckEmailResponse
+	14, // 28: UserService.CheckUsername:output_type -> CheckUsernameResponse
+	16, // 29: UserService.GetSecurityQuestions:output_type -> GetSecurityQuestionsResponse
+	18, // 30: UserService.UpdateUserGoogle:output_type -> UpdateUserGoogleResponse
+	20, // 31: UserService.GetUserProfile:output_type -> GetUserProfileResponse
+	23, // 32: UserService.GetAllUserProfiles:output_type -> GetAllUserProfilesResponse
+	25, // 33: UserService.GetUserByUsername:output_type -> GetUserByUsernameResponse
+	27, // 34: UserService.FollowUser:output_type -> UserFollowUserResponse
+	22, // [22:35] is the sub-list for method output_type
+	9,  // [9:22] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_users_proto_init() }
@@ -1793,7 +1994,7 @@ func file_users_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_users_proto_rawDesc), len(file_users_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   25,
+			NumMessages:   28,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

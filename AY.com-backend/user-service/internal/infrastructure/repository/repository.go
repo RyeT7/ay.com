@@ -91,6 +91,26 @@ func (r *UserRepository) GetUserByEmail(email string) (*entities.User, error) {
 	return &user, nil
 }
 
+func (r *UserRepository) GetUsers(notAllowedUserIds []string) ([]entities.User, error) {
+	var users []entities.User
+
+	if len(notAllowedUserIds) == 0 {
+		err := r.Database.Find(&users).Error
+		if err != nil {
+			return nil, err
+		}
+
+		return users, nil
+	}
+
+	err := r.Database.Where("user_id NOT IN ?", notAllowedUserIds).Find(&users).Error
+	if err != nil {
+		return nil, err
+	}
+
+	return users, nil
+}
+
 func (r *UserRepository) GetUserByUsername(username string) (*entities.User, error) {
 	var user entities.User
 

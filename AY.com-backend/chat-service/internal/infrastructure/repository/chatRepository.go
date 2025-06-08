@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"log"
 
 	"github.com/RyeT7/WEB-RU-242/chat-service/internal/domain/entities"
 	"gorm.io/gorm"
@@ -20,13 +21,13 @@ func NewChatRepository(db *gorm.DB) *ChatRepository {
 func (r *ChatRepository) CreateChatroom(ctx context.Context, chatroom entities.Chatroom, chatroomDetails []entities.ChatroomDetail) error {
 	tx := r.Database.WithContext(ctx).Begin()
 
-	err := tx.Create(chatroom).Error
+	err := tx.Create(&chatroom).Error
 	if err != nil {
 		tx.Rollback()
 		return err
 	}
 
-	err = tx.Create(chatroomDetails).Error
+	err = tx.Create(&chatroomDetails).Error
 	if err != nil {
 		tx.Rollback()
 		return err
@@ -35,8 +36,38 @@ func (r *ChatRepository) CreateChatroom(ctx context.Context, chatroom entities.C
 	return tx.Commit().Error
 }
 
+func (r *ChatRepository) GetChatroomsByUsers(ctx context.Context, userIds []string) ([]entities.ChatroomDetail, error) {
+	chatrooms := make([]entities.ChatroomDetail, 0)
+
+	subquery := r.Database.Model(&entities.ChatroomDetail{}).Select("chatroom_id").Where("user_id IN ?", userIds).Group("chatroom_id").Having("COUNT(DISTINCT user_id) = ?", len(userIds))
+
+	err := r.Database.Where("chatroom_id IN (?)", subquery).Find(&chatrooms).Error
+	if err != nil {
+		return nil, err
+	}
+
+	log.Print(chatrooms)
+
+	return chatrooms, nil
+}
+
+func (r *ChatRepository) GetChatrooms(ctx context.Context, chatroomIds []string) ([]entities.Chatroom, error) {
+	chatrooms := make([]entities.Chatroom, 0)
+
+	if len(chatroomIds) == 0 {
+		return chatrooms, nil
+	}
+
+	err := r.Database.Where("chatroom_id IN ?", chatroomIds).Find(&chatrooms).Error
+	if err != nil {
+		return nil, err
+	}
+
+	return chatrooms, nil
+}
+
 func (r *ChatRepository) GetChatroomsByUser(ctx context.Context, userId string) ([]entities.ChatroomDetail, error) {
-	var chatrooms []entities.ChatroomDetail
+	chatrooms := make([]entities.ChatroomDetail, 0)
 
 	err := r.Database.Where("user_id = ?", userId).Where("deleted_for_me = false").Find(&chatrooms).Error
 	if err != nil {
@@ -50,6 +81,17 @@ func (r *ChatRepository) GetChatroom(ctx context.Context, chatroomid string) (*e
 	var chatroom entities.Chatroom
 
 	err := r.Database.Where("chatroom_id = ?", chatroomid).First(&chatroom).Error
+	if err != nil {
+		return nil, err
+	}
+
+	return &chatroom, nil
+}
+
+func (r *ChatRepository) GetChatroomPrivateName(ctx context.Context, chatroomId string, userId string) (*entities.ChatroomDetail, error) {
+	var chatroom entities.ChatroomDetail
+
+	err := r.Database.Where("chatroom_id = ? AND user_id != ?", chatroomId, userId).First(&chatroom).Error
 	if err != nil {
 		return nil, err
 	}
@@ -80,9 +122,9 @@ func (r *ChatRepository) GetChatroomLastMessage(ctx context.Context, chatroomid 
 }
 
 func (r *ChatRepository) GetChatHistory(ctx context.Context, chatroomid string) ([]entities.Message, error) {
-	var messages []entities.Message
+	messages := make([]entities.Message, 0)
 
-	err := r.Database.Where("chatroom_id = ?", chatroomid).Order("created_at DESC").First(&messages).Error
+	err := r.Database.Where("chatroom_id = ?", chatroomid).Order("created_at ASC").Find(&messages).Error
 	if err != nil {
 		return nil, err
 	}
@@ -91,5 +133,5 @@ func (r *ChatRepository) GetChatHistory(ctx context.Context, chatroomid string) 
 }
 
 func (r *ChatRepository) SendMessage(ctx context.Context, message entities.Message) error {
-	return r.Database.Create(message).Error
+	return r.Database.Create(&message).Error
 }

@@ -183,6 +183,18 @@ services:
     networks:
       - aycom
 
+  socket-service:
+    build:
+      context: ./AY.com-backend/socket-service
+      dockerfile: ./Dockerfile
+    ports:
+      - 7993:7993
+    environment:
+      - HTTP_PORT=7993
+    restart: unless-stopped
+    networks:
+      - aycom
+
   user-db:
     image: postgres
     container_name: user-db

@@ -99,3 +99,39 @@ export interface UserProfile {
     isBlocked: boolean;
     isCurrentUser: boolean;
 }
+
+export interface Chatroom {
+    chatroomId: string;
+    chatroomName: string;
+    chatroomHandler: string;
+    chatroomPicture: string;
+    type: string;
+    lastMessage: string;
+    lastMessageTime: {
+        seconds: number,
+        nanos: number,
+    };
+}
+
+export interface Message {
+    messageId: string;
+    chatroomId: string;
+    senderName: string;
+    senderPicture: string;
+    message: string;
+    media: string;
+    isSender: boolean;
+    createdAt: {
+        seconds: number,
+        nanos: number,
+    };
+}
+
+export interface ChatroomHistory {
+    chatroomId: string;
+    chatroomName: string;
+    chatroomHandler: string;
+    chatroomPicture: string;
+    type: string;
+    messages: Message[]
+}

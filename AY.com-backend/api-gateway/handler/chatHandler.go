@@ -25,7 +25,7 @@ func NewChatHandler(client *clients.ChatServiceClient, userClient *clients.UserS
 }
 
 func (h *ChatHandler) GetChatroomsByUser(c *gin.Context) {
-	userId, exists := c.Get("CTX_USER_KEY")
+	userId, exists := c.Get(entities.CTX_USER_KEY)
 	if !exists {
 		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
@@ -41,13 +41,49 @@ func (h *ChatHandler) GetChatroomsByUser(c *gin.Context) {
 		return
 	}
 
+	dto := make([]entities.Chatroom, 0)
+	for _, chat := range resp.Chatrooms {
+		if chat.Type == "" {
+			reqU := &user.GetUserRequest{
+				UserID: chat.ChatroomName,
+			}
+			user, err := h.userClient.GetUser(context.Background(), reqU)
+			if err != nil {
+				c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+				return
+			}
+
+			dto = append(dto, entities.Chatroom{
+				ChatroomId:      chat.ChatroomId,
+				ChatroomName:    user.User.Name,
+				ChatroomHandler: user.User.Username,
+				ChatroomPicture: user.User.ProfilePicture,
+				Type:            chat.Type,
+				LastMessage:     chat.LastMessage,
+				LastMessageTime: chat.LastMessageTime,
+			})
+		} else {
+			dto = append(dto, entities.Chatroom{
+				ChatroomId:      chat.ChatroomId,
+				ChatroomName:    chat.ChatroomName,
+				ChatroomHandler: "",
+				ChatroomPicture: chat.ChatroomPicture,
+				Type:            chat.Type,
+				LastMessage:     chat.LastMessage,
+				LastMessageTime: chat.LastMessageTime,
+			})
+		}
+	}
+
 	c.JSON(http.StatusOK, gin.H{
-		"data": resp,
+		"data": entities.GetChatroomsByUserResponse{
+			Chatrooms: dto,
+		},
 	})
 }
 
 func (h *ChatHandler) CreateChatroomPrivate(c *gin.Context) {
-	userId, exists := c.Get("CTX_USER_KEY")
+	userId, exists := c.Get(entities.CTX_USER_KEY)
 	if !exists {
 		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
@@ -88,7 +124,7 @@ func (h *ChatHandler) CreateChatroomPrivate(c *gin.Context) {
 }
 
 func (h *ChatHandler) CreateChatroomGroup(c *gin.Context) {
-	userId, exists := c.Get("CTX_USER_KEY")
+	userId, exists := c.Get(entities.CTX_USER_KEY)
 	if !exists {
 		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
@@ -128,5 +164,127 @@ func (h *ChatHandler) CreateChatroomGroup(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{
 		"data": resp,
+	})
+}
+
+func (h *ChatHandler) GetChatroomHistory(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	chatroomId := c.Param("chatroomId")
+
+	req := &chat.GetChatroomHistoryRequest{
+		ChatroomId: chatroomId,
+		SenderId:   userId.(string),
+	}
+
+	resp, err := h.client.GetChatroomHistory(context.Background(), req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"message": fmt.Sprintf("chat service failure: %v", err),
+		})
+		return
+	}
+
+	var dto entities.ChatroomHistory
+	messages := make([]entities.Message, 0)
+	for _, m := range resp.Messages {
+		reqM := &user.GetUserRequest{
+			UserID: m.SenderId,
+		}
+
+		senderName := "User Not Available"
+		senderPicture := "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultprofilepicture.jpg"
+
+		sender, err := h.userClient.GetUser(context.Background(), reqM)
+		if err == nil {
+			senderName = sender.User.Name
+			senderPicture = sender.User.ProfilePicture
+		}
+
+		messages = append(messages, entities.Message{
+			MessageId:     m.MessageId,
+			ChatroomId:    chatroomId,
+			SenderPicture: senderPicture,
+			SenderName:    senderName,
+			Message:       m.MessageContent,
+			Media:         m.Media,
+			IsSender:      m.IsSender,
+			CreatedAt:     m.CreatedAt,
+		})
+	}
+
+	if resp.Type == "" {
+		reqU := &user.GetUserRequest{
+			UserID: resp.ChatroomName,
+		}
+		u, err := h.userClient.GetUser(context.Background(), reqU)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+			return
+		}
+
+		dto = entities.ChatroomHistory{
+			ChatroomId:      resp.ChatroomId,
+			ChatroomName:    u.User.Name,
+			ChatroomHandler: u.User.Username,
+			ChatroomPicture: u.User.ProfilePicture,
+			Type:            resp.Type,
+			Messages:        messages,
+		}
+	} else {
+		dto = entities.ChatroomHistory{
+			ChatroomId:      resp.ChatroomId,
+			ChatroomName:    resp.ChatroomName,
+			ChatroomHandler: "",
+			ChatroomPicture: resp.ChatroomPicture,
+			Type:            resp.Type,
+			Messages:        messages,
+		}
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"data": dto,
+	})
+}
+
+func (h *ChatHandler) SendMessage(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.SendMessageRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "invalid request to send message"})
+		return
+	}
+
+	reqP := &chat.SendMessageRequest{
+		ChatroomId:     req.ChatroomId,
+		SenderId:       userId.(string),
+		MessageContent: req.Message,
+	}
+
+	if req.Media != nil {
+		reqP.Media = &chat.ChatMedia{
+			Media: req.Media.Media,
+			Type:  req.Media.MediaType,
+		}
+	}
+
+	resp, err := h.client.SendMessage(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("chat service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": resp,
 	})
 }

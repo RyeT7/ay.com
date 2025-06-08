@@ -43,6 +43,7 @@ func (r *Router) InitRouter() {
 			user.POST("/google-login", r.userHandler.UpdateGoogleUser)
 			user.GET("/get-user-profile/:username", r.UserAuthorized((context.Background())), r.userHandler.GetUserProfile)
 			user.POST("/follow-user", r.UserAuthorized(context.Background()), r.userHandler.FollowUser)
+			user.GET("/get-user-profiles", r.UserAuthorized(context.Background()), r.userHandler.GetAllUserProfiles)
 		}
 		auth := api.Group("/auth")
 		{
@@ -65,6 +66,10 @@ func (r *Router) InitRouter() {
 		chat := api.Group("/chat")
 		{
 			chat.GET("/get-chatrooms", r.UserAuthorized(context.Background()), r.chatHandler.GetChatroomsByUser)
+			chat.POST("/create-chatroom/private", r.UserAuthorized(context.Background()), r.chatHandler.CreateChatroomPrivate)
+			chat.POST("/create-chatroom/group", r.UserAuthorized(context.Background()), r.chatHandler.CreateChatroomGroup)
+			chat.GET("/get-chatroom-history/:chatroomId", r.UserAuthorized(context.Background()), r.chatHandler.GetChatroomHistory)
+			chat.POST("/send-message", r.UserAuthorized(context.Background()), r.chatHandler.SendMessage)
 		}
 	}
 }

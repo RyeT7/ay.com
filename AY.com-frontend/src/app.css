@@ -44,9 +44,8 @@ h1 {
 }
 
 #app {
-  margin: 0 auto;
-  padding: 0 2rem;
-  text-align: center;
+  margin: 0;
+  padding: 0;
 }
 
 .landing-button {
@@ -80,7 +79,10 @@ h1 {
 }
 
 .landing-container {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 10%;
 }
 .right-landing-container {
   background-image: url("./AY-dot-com-dark.jpg");
@@ -304,12 +306,24 @@ h1 {
   color: red;
 }
 
+.login-body {
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .login-container {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
-.login-container .login-form {
+.login-header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.login-form {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -317,7 +331,7 @@ h1 {
   gap: 24px;
   width: 100%;
 }
-.login-container .login-form input {
+.login-form input {
   padding: 1rem;
   border: 1px solid var(--contrast-color);
   color: var(--contrast-color);
@@ -325,9 +339,9 @@ h1 {
   font-size: 16px;
   transition: all 0.2s;
   background-color: var(--primary-color);
-  width: 100%;
+  width: inherit;
 }
-.login-container .login-form .login-btn {
+.login-btn {
   padding: 1rem;
   border-radius: 10px;
   font-weight: 600;
@@ -348,6 +362,11 @@ h1 {
   height: 1px;
   background-color: var(--contrast-color);
 }
+.register-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .login-btn-container {
   display: flex;
@@ -360,6 +379,9 @@ h1 {
   grid-template-columns: 1fr 4fr 1fr;
   padding: 0;
   margin: 0;
+}
+.home-container.chat-page {
+  grid-template-columns: 1fr 5fr;
 }
 
 .left-bar-container {
@@ -374,6 +396,10 @@ h1 {
   height: 100%;
   display: flex;
   flex-direction: column;
+}
+.left-logo {
+  display: flex;
+  justify-content: center;
 }
 .left-logo img {
   aspect-ratio: 1/1;
@@ -391,12 +417,17 @@ h1 {
   border-radius: 9999px;
   text-decoration: none;
   color: inherit;
-  font-weight: 400;
+  font-weight: 500;
+  font-size: medium;
   transition: all 0.2s;
   gap: 1rem;
+  background-color: var(--primary-color);
+  border: none;
 }
 .left-menu.active {
   font-weight: 700;
+  background-color: var(--secondary-color);
+  color: var(--blue);
 }
 .left-menu:hover {
   background-color: var(--secondary-color);
@@ -435,12 +466,13 @@ h1 {
   justify-content: center;
   align-items: center;
 }
-.left-user-profile-content img {
+.left-user-profile-picture img {
   width: 55px;
   height: 55px;
   aspect-ratio: 1/1;
   border-radius: 100%;
   margin-right: 12px;
+  object-fit: cover;
 }
 .left-user-handler {
   display: flex;
@@ -527,6 +559,7 @@ h1 {
   height: 48px;
   border-radius: 50%;
   margin-right: 16px;
+  object-fit: cover;
 }
 .compose-input-area {
   flex: 1;
@@ -1155,6 +1188,320 @@ h1 {
   height: 4px;
   background-color: var(--blue);
   border-radius: 2px;
+}
+
+.message-page-container {
+  display: grid;
+  grid-template-columns: 3fr 5fr;
+  height: 100vh;
+  width: 100%;
+  border: var(--secondary-color);
+  overflow: hidden;
+}
+.chatrooms-container {
+  border-right: 1px solid var(--secondary-color);
+  overflow-y: scroll;
+  padding: 10px;
+}
+.chatrooms-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chatrooms-title h1 {
+  font-size: 24px;
+}
+.chatroom-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--secondary-color);
+  border-radius: 20px;
+  padding: 12px 16px;
+  gap: 12px;
+  color: var(--tertiary-color);
+}
+.chatroom-search-bar {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--contrast-colors);
+  font-size: 15px;
+  outline: none;
+  font-family: inherit;
+}
+.chatroom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--secondary-color);
+  position: relative;
+}
+.chatroom-info-picture {
+  width: 40px;
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+.chatroom-info {
+  flex: 1;
+  min-width: 0;
+}
+.chatroom-info-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chatroom-info-name {
+  font-weight: 700;
+  color: var(--contrast-color);
+}
+.chatroom-info-username {
+  color: var(--tertiary-color);
+  font-size: 14px;
+}
+.chatroom-last-message-time {
+  color: var(--tertiary-color);
+  font-size: 14px;
+}
+.chat-room-last-message {
+  color: var(--tertiary-color);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chatroom-modal-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4)  ;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.chatroom-modal {
+  background-color: var(--primary-color);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  border: 1px solid var(--secondary-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 20px;
+}
+.chatroom-modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--secondary-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chatroom-modal-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+.chatroom-modal-button {
+  background-color: var(--tertiary-color);
+  color: var(--primary-color);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;  
+  font-weight: 700;
+  cursor: not-allowed;
+  font-size: 14px;
+}
+.chatroom-modal-button.active {
+  background-color: var(--blue);
+  color: white;
+  cursor: pointer;
+}
+.chatroom-modal-selected-users {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--secondary-color);
+}
+.chatroom-modal-selected-users-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chatroom-modal-selected-user-chip {
+  display: flex;
+  align-items: center;
+  background-color: var(--blue);
+  border-radius: 20px;
+  padding: 4px 12px 4px 4px;
+  gap: 8px;
+}
+.chatroom-modal-selected-user-picture {
+  width: 24px;
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+.chatroom-modal-selected-user-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+.chatroom-modal-remove-user-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.chatroom-modal-users-list {
+  flex: 1;
+  overflow-y: scroll;
+  padding: 8px 0;
+  min-height: 50vh;
+}
+.chatroom-modal-user-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.chatroom-modal-user-picture-container {
+  position: relative;
+  margin-right: 12px;
+}
+.chatroom-modal-user-picture {
+  width: 40px;
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+.chatroom-modal-user-info {
+  flex: 1;
+}
+.chatroom-modal-user-name {
+  font-weight: 700;
+  color: var(--contrast-color);
+  margin-bottom: 2px;
+}
+.chatroom-modal-user-username {
+  color: var(--tertiary-color);
+  font-size: 14px;
+}
+
+.chatroom-container {
+  overflow-y: scroll;
+}
+.chatroom-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--secondary-color);
+}
+.chatroom-picture img {
+  width: 48px;
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+.messages-container {
+  flex: 1;
+  overflow-y: scroll;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 70%;
+  max-height: 70%;
+}
+.message {
+  display: flex;
+  gap: 12px;
+  max-width: 70%;
+}
+.message.is-sender {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.message-sender-picture img {
+  width: 40px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.message-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+.message.is-sender .message-container {
+  align-items: flex-end;
+}
+.message-text {
+  background-color: var(--secondary-color);
+  color: var(--contrast-color);
+  padding: 12px 16px;
+  border-radius: 18px;
+  word-wrap: break-word;
+}
+.message.is-sender .message-text {
+  background-color: var(--blue);
+  color: white;
+}
+.message-time {
+  color: var(--tertiary-color);
+  font-size: 12px;
+}
+.message-input-container {
+  padding: 16px;
+  border-top: 1px solid var(--secondary-color);
+}
+.message-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--secondary-color);
+  border-radius: 1000px;
+  padding: 12px 16px;
+}
+.message-text-area {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--contrast-color);
+  font-size: 16px;
+  resize: none;
+  line-height: 16px;
+  max-height: 120px;
+  font-family: inherit;
+}
+.message-send-btn {
+  background: none;
+  outline: none;
+  border: none;
+  color: var(--contrast-color);
+  cursor: pointer;
+}
+.message-send-btn:disabled {
+  color: var(--tertiary-color);
+  cursor: not-allowed;
+}
+.no-chatroom-selected {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @media (prefers-color-scheme: light) {

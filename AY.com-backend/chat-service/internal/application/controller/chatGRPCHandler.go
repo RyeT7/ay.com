@@ -56,7 +56,53 @@ func (h *ChatGRPCHandler) CreateChatroomPrivate(ctx context.Context, req *chat.C
 		})
 	}
 
-	err := h.chatRepository.CreateChatroom(ctx, chatroom, chatroomDetails)
+	cd, err := h.chatRepository.GetChatroomsByUsers(ctx, req.UserIds)
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return &chat.CreateChatroomPrivateResponse{}, err
+	}
+
+	if len(cd) == 0 || cd == nil || errors.Is(err, gorm.ErrRecordNotFound) {
+		err = h.chatRepository.CreateChatroom(ctx, chatroom, chatroomDetails)
+		if err != nil {
+			return &chat.CreateChatroomPrivateResponse{}, err
+		}
+
+		return &chat.CreateChatroomPrivateResponse{
+			Status: true,
+		}, nil
+	}
+
+	cdId := make([]string, 0)
+
+	for _, room := range cd {
+		cdId = append(cdId, room.ChatroomID.String())
+	}
+
+	ch, err := h.chatRepository.GetChatrooms(ctx, cdId)
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return &chat.CreateChatroomPrivateResponse{}, err
+	}
+
+	if len(ch) == 0 || errors.Is(err, gorm.ErrRecordNotFound) {
+		err = h.chatRepository.CreateChatroom(ctx, chatroom, chatroomDetails)
+		if err != nil {
+			return &chat.CreateChatroomPrivateResponse{}, err
+		}
+
+		return &chat.CreateChatroomPrivateResponse{
+			Status: true,
+		}, nil
+	}
+
+	for _, room := range ch {
+		if room.Type == "" {
+			return &chat.CreateChatroomPrivateResponse{
+				Status: false,
+			}, nil
+		}
+	}
+
+	err = h.chatRepository.CreateChatroom(ctx, chatroom, chatroomDetails)
 	if err != nil {
 		return &chat.CreateChatroomPrivateResponse{}, err
 	}
@@ -130,6 +176,21 @@ func (h *ChatGRPCHandler) GetChatroomsByUser(ctx context.Context, req *chat.GetC
 			return &chat.GetChatroomsByUserResponse{}, err
 		}
 
+		chatroomName := ""
+		chatroomPicture := ""
+		if chatroom.Type == "" {
+			cn, err := h.chatRepository.GetChatroomPrivateName(ctx, detail.ChatroomID.String(), detail.UserID.String())
+			if err != nil {
+				return &chat.GetChatroomsByUserResponse{}, err
+			}
+
+			chatroomName = cn.UserID.String()
+			chatroomPicture = ""
+		} else {
+			chatroomName = chatroom.ChatroomName
+			chatroomPicture = chatroom.ChatroomPicture
+		}
+
 		lastMessage, err := h.chatRepository.GetChatroomLastMessage(ctx, chatroom.ChatroomID.String())
 		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 			return &chat.GetChatroomsByUserResponse{}, err
@@ -138,8 +199,8 @@ func (h *ChatGRPCHandler) GetChatroomsByUser(ctx context.Context, req *chat.GetC
 		if errors.Is(err, gorm.ErrRecordNotFound) || lastMessage == nil {
 			chatrooms = append(chatrooms, &chat.Chatroom{
 				ChatroomId:      chatroom.ChatroomID.String(),
-				ChatroomName:    chatroom.ChatroomName,
-				ChatroomPicture: chatroom.ChatroomPicture,
+				ChatroomName:    chatroomName,
+				ChatroomPicture: chatroomPicture,
 				Type:            chatroom.Type,
 				LastMessage:     "",
 				LastMessageTime: nil,
@@ -151,8 +212,8 @@ func (h *ChatGRPCHandler) GetChatroomsByUser(ctx context.Context, req *chat.GetC
 		if lastMessage.Message != "" {
 			chatrooms = append(chatrooms, &chat.Chatroom{
 				ChatroomId:      chatroom.ChatroomID.String(),
-				ChatroomName:    chatroom.ChatroomName,
-				ChatroomPicture: chatroom.ChatroomPicture,
+				ChatroomName:    chatroomName,
+				ChatroomPicture: chatroomPicture,
 				Type:            chatroom.Type,
 				LastMessage:     lastMessage.Message,
 				LastMessageTime: timestamppb.New(lastMessage.CreatedAt),
@@ -160,7 +221,7 @@ func (h *ChatGRPCHandler) GetChatroomsByUser(ctx context.Context, req *chat.GetC
 		} else if lastMessage.Message == "" && lastMessage.Media != "" {
 			chatrooms = append(chatrooms, &chat.Chatroom{
 				ChatroomId:      chatroom.ChatroomID.String(),
-				ChatroomName:    chatroom.ChatroomName,
+				ChatroomName:    chatroomName,
 				ChatroomPicture: chatroom.ChatroomPicture,
 				Type:            chatroom.Type,
 				LastMessage:     "Sent you a media item",
@@ -176,28 +237,54 @@ func (h *ChatGRPCHandler) GetChatroomsByUser(ctx context.Context, req *chat.GetC
 }
 
 func (h *ChatGRPCHandler) GetChatroomHistory(ctx context.Context, req *chat.GetChatroomHistoryRequest) (*chat.GetChatroomHistoryResponse, error) {
-	messages, err := h.chatRepository.GetChatHistory(ctx, req.ChatroomId)
+	chatroom, err := h.chatRepository.GetChatroom(ctx, req.ChatroomId)
 	if err != nil {
+		return &chat.GetChatroomHistoryResponse{}, err
+	}
+
+	chatroomName := ""
+	chatroomPicture := ""
+	if chatroom.Type == "" {
+		cn, err := h.chatRepository.GetChatroomPrivateName(ctx, chatroom.ChatroomID.String(), req.SenderId)
+		if err != nil {
+			return &chat.GetChatroomHistoryResponse{}, err
+		}
+
+		chatroomName = cn.UserID.String()
+		chatroomPicture = ""
+	} else {
+		chatroomName = chatroom.ChatroomName
+		chatroomPicture = chatroom.ChatroomPicture
+	}
+
+	messages, err := h.chatRepository.GetChatHistory(ctx, req.ChatroomId)
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return &chat.GetChatroomHistoryResponse{}, err
 	}
 
 	resp := make([]*chat.Message, 0)
 
-	for _, message := range messages {
-		resp = append(resp, &chat.Message{
-			MessageId:      message.MessageID.String(),
-			ChatroomId:     message.ChatroomID.String(),
-			SenderId:       message.SenderID.String(),
-			MessageContent: message.Message,
-			Media:          message.Media,
-			IsSender:       message.SenderID.String() == req.SenderId,
-			CreatedAt:      timestamppb.New(message.CreatedAt),
-		})
+	if len(messages) > 0 && !errors.Is(err, gorm.ErrRecordNotFound) {
+		for _, message := range messages {
+			resp = append(resp, &chat.Message{
+				MessageId:      message.MessageID.String(),
+				ChatroomId:     message.ChatroomID.String(),
+				SenderId:       message.SenderID.String(),
+				MessageContent: message.Message,
+				Media:          message.Media,
+				IsSender:       message.SenderID.String() == req.SenderId,
+				CreatedAt:      timestamppb.New(message.CreatedAt),
+			})
+		}
 	}
 
 	return &chat.GetChatroomHistoryResponse{
-		Status:   true,
-		Messages: resp,
+		Status:          true,
+		Messages:        resp,
+		ChatroomId:      chatroom.ChatroomID.String(),
+		ChatroomName:    chatroomName,
+		ChatroomPicture: chatroomPicture,
+		Type:            chatroom.Type,
 	}, nil
 }
 

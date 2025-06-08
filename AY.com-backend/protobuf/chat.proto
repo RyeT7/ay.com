@@ -48,6 +48,10 @@ message GetChatroomHistoryRequest {
 message GetChatroomHistoryResponse {
     bool status = 1;
     repeated Message messages = 2;
+    string chatroomId = 3;
+    string chatroomName = 4;
+    string chatroomPicture = 5;
+    string type = 6;
 }
 
 message ChatMedia {

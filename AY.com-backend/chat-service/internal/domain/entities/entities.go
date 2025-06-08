@@ -9,7 +9,7 @@ import (
 
 type Chatroom struct {
 	ChatroomID      uuid.UUID `gorm:"primaryKey"`
-	ChatroomName    string    `gorm:"default"`
+	ChatroomName    string    `gorm:"default:''"`
 	ChatroomPicture string    `gorm:"default:''"`
 	Type            string    `gorm:"default:''"`
 	CreatedAt       time.Time

@@ -15,6 +15,7 @@ service UserService {
     rpc GetSecurityQuestions(Empty) returns (GetSecurityQuestionsResponse) {}
     rpc UpdateUserGoogle(UpdateUserGoogleRequest) returns (UpdateUserGoogleResponse) {}
     rpc GetUserProfile(GetUserProfileRequest) returns (GetUserProfileResponse) {}
+    rpc GetAllUserProfiles(GetAllUserProfilesRequest) returns (GetAllUserProfilesResponse) {}
     rpc GetUserByUsername(GetUserByUsernameRequest) returns (GetUserByUsernameResponse) {}
     rpc FollowUser(UserFollowUserRequest) returns (UserFollowUserResponse) {}
 }
@@ -151,6 +152,24 @@ message GetUserProfileResponse {
     bool isBlocked = 13;
     bool isPrivate = 14;
     bool isCurrentUser = 15;
+}
+
+message UserProfile {
+    string name = 1;
+    string username = 2;
+    string profilePicture = 3;
+    bool isVerified = 4;
+    bool isBlocked = 5;
+    bool isPrivate = 6;
+}
+
+message GetAllUserProfilesRequest {
+    string userId = 1;
+}
+
+message GetAllUserProfilesResponse {
+    bool status = 1;
+    repeated UserProfile userProfiles = 2;
 }
 
 message GetUserByUsernameRequest {

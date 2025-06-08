@@ -24,6 +24,11 @@
   <Route path="/home"><HomePage /></Route>
   <Route path="/tweet/:tweetId"><HomePage /></Route>
   <Route path="/bookmarks"><HomePage /></Route>
+  <Route path="/messages"><HomePage /></Route>
+  <Route path="/messages/:chatroom"><HomePage /></Route>
+  <Route path="/explore"><HomePage /></Route>
+  <Route path="/notification"><HomePage /></Route>
+  <Route path="/settings"><HomePage /></Route>
   <Route path="/profile/:username"><HomePage /></Route>
   <Route path="/profile/:username/likes"><HomePage /></Route>
   <Route path="/profile/:username/replies"><HomePage /></Route>

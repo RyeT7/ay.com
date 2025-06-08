@@ -1,7 +1,29 @@
 <script lang="ts">
   import { Bell, Bookmark, Home, MessageCircleMore, MoreHorizontal, PersonStanding, Search } from "@lucide/svelte";
+  import { Settings } from "lucide-svelte";
+  import { navigate } from "svelte-routing";
 
   const {activeMenu, showModal, user} = $props();
+
+  const changePage = (tab: string) => {
+    if(tab === "Home") {
+      navigate("/home");
+    } else if(tab === "Explore"){
+      navigate("/explore");
+    } else if(tab === "Notification"){
+      navigate("/notification");
+    } else if(tab === "Messages"){
+      navigate("/messages");
+    } else if(tab === "Bookmarks"){
+      navigate("/bookmarks");
+    } else if(tab === "Profile"){
+      navigate(`/profile/${user.username}`);
+    } else if(tab === "Settings"){
+      navigate("/settings");
+    } else {
+      navigate("/home");
+    }
+  };
 </script>
 
 <aside class="left-bar-container">
@@ -11,34 +33,34 @@
     </div>
 
     <nav class="left-nav">
-      <a href="/home" class="left-menu" class:active={activeMenu==="Home"}>
+      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Home");}} class="left-menu" class:active={activeMenu==="Home"}>
         <Home />
         Home
-      </a>
-      <a href="#" class="left-menu" class:active={activeMenu==="Explore"}>
+      </button>
+      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Explore");}} class="left-menu" class:active={activeMenu==="Explore"}>
         <Search />
         Explore
-      </a>
-      <a href="#" class="left-menu" class:active={activeMenu==="Notifications"}>
+      </button>
+      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Notification");}} class="left-menu" class:active={activeMenu==="Notifications"}>
         <Bell />
         Notifications
-      </a>
-      <a href="#" class="left-menu" class:active={activeMenu==="Messages"}>
+      </button>
+      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Messages");}} class="left-menu" class:active={activeMenu==="Messages"}>
         <MessageCircleMore />
         Messages
-      </a>
-      <a href="/bookmarks" class="left-menu" class:active={activeMenu==="Bookmarks"}>
+      </button>
+      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Bookmarks");}} class="left-menu" class:active={activeMenu==="Bookmarks"}>
         <Bookmark />
         Bookmarks
-      </a>
-      <a href={"/profile/" + user.username} class="left-menu" class:active={activeMenu==="Profile"}>
+      </button>
+      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Profile");}} class="left-menu" class:active={activeMenu==="Profile"}>
         <PersonStanding />
         Profile
-      </a>
-      <a href="#" class="left-menu" class:active={activeMenu==="More"}>
-        <MoreHorizontal />
-        More
-      </a>
+      </button>
+      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Settings");}} class="left-menu" class:active={activeMenu==="More"}>
+        <Settings />
+        Settings
+      </button>
     </nav>
 
     <button type="button" class="left-post-btn" onclick={() => showModal()}>
@@ -47,7 +69,9 @@
 
     <div class="left-user-profile">
       <div class="left-user-profile-content">
-        <img src={user.profilePicture} alt="Profile" />
+        <div class="left-user-profile-picture">
+          <img src={user.profilePicture} alt="Profile" />
+        </div>
         <div class="left-user-handler">
           <p class="left-user-nickname">{user.name}</p>
           <p class="left-username">@{user.username}</p>

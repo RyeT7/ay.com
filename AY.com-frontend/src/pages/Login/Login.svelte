@@ -41,28 +41,32 @@
     };
 </script>
 
-<div class="login-container">
-    <h1>Login</h1>
-    <button type="button" class="google-btn" on:click={googleLogin}>
-        <h1>G</h1>
-        Sign in using Google
-    </button>
-    <div class="divider">
-        <span></span><h5>or</h5><span></span>
-    </div>
+<div class="login-body">
     <div class="login-container">
-        <form action="" method="POST" class="login-form" on:submit|preventDefault={login}>
-            <input type="text" name="email" placeholder="Email" required bind:value={email} />
-            <input type="password" name="password" placeholder="Password" required bind:value={password} />
-            <div class="login-btn-container">
-                <button type="submit" class="login-btn">Login</button>
-                {#if error === false}
-                    <p class="error">That user does not exist</p>
-                {/if}
+        <div class="login-header">
+            <h1>Login</h1>
+        </div>
+        <button type="button" class="google-btn" on:click={googleLogin}>
+            <h1>G</h1>
+            Sign in using Google
+        </button>
+        <div class="divider">
+            <span></span><h5>or</h5><span></span>
+        </div>
+        <div class="login-container">
+            <form action="" method="POST" class="login-form" on:submit|preventDefault={login}>
+                <input type="text" name="email" placeholder="Email" required bind:value={email} />
+                <input type="password" name="password" placeholder="Password" required bind:value={password} />
+                <div class="login-btn-container">
+                    <button type="submit" class="login-btn">Login</button>
+                    {#if error === false}
+                        <p class="error">That user does not exist</p>
+                    {/if}
+                </div>
+            </form>
+            <div class="register-link">
+                <p>Don't have an account? <a href="/register">Register</a></p>
             </div>
-        </form>
-        <div class="register-link">
-            <p>Don't have an account? <a href="/register">Register</a></p>
         </div>
     </div>
 </div>

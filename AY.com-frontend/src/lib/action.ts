@@ -5,6 +5,10 @@ export const formatTime = (timestamp : {
     seconds: number,
     nanos: number,
 }) => {
+    if(!timestamp) {
+        return "";
+    }
+
     const date = new Date(timestamp.seconds * 1000 + timestamp.nanos / 1000000);
     const now = new Date();
     const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);

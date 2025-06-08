@@ -9,6 +9,7 @@
     import TweetReplies from "./TweetReplies.svelte";
     import Bookmarks from "./Bookmarks.svelte";
     import ProfilePage from "./ProfilePage.svelte";
+    import MessagePage from "./Message/MessagePage.svelte";
 
     const currentMenu = "Home";
     let url: string = $state(window.location.pathname || "");
@@ -26,6 +27,8 @@
         return "Bookmarks";
       } else if(path() === "profile") {
         return "Profile";
+      } else if(path() === "messages"){
+        return "Messages";
       } else {
         return "Loading";
       }
@@ -71,7 +74,7 @@
     Loading...
   </div>
 {:else}
-<div class="home-container">
+<div class="home-container" class:chat-page={page() === "Messages"}>
     <LeftBar activeMenu={currentMenu} showModal={() => createTweet = true} user={currUser} />
     {#if page() === "Home"}
       <Tweets showModal={() => createTweet = true} user={currUser} getTweetById={(tweetId: string) => {
@@ -89,8 +92,12 @@
       <ProfilePage back={() => history.back()} profileUrl={url} username={url.split("/")[2] || ""} getTweetById={(tweetId: string) => {
         window.location.href = `/tweet/${tweetId}`;
       }} />
+    {:else if page() === "Messages"}
+      <MessagePage chatroomId={url.split("/")[2] || null} />
     {/if}
-    <div>help</div>
+    {#if page() !== "Messages"}
+      <div>help</div>
+    {/if}
     {#if createTweet && currUser}
       <CreateTweetModal closeModal={() => createTweet = false} user={currUser} repliesTo={currTweet} />
     {/if}

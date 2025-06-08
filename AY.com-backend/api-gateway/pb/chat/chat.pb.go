@@ -347,11 +347,15 @@ func (x *GetChatroomHistoryRequest) GetSenderId() string {
 }
 
 type GetChatroomHistoryResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
-	Messages      []*Message             `protobuf:"bytes,2,rep,name=messages,proto3" json:"messages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Status          bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Messages        []*Message             `protobuf:"bytes,2,rep,name=messages,proto3" json:"messages,omitempty"`
+	ChatroomId      string                 `protobuf:"bytes,3,opt,name=chatroomId,proto3" json:"chatroomId,omitempty"`
+	ChatroomName    string                 `protobuf:"bytes,4,opt,name=chatroomName,proto3" json:"chatroomName,omitempty"`
+	ChatroomPicture string                 `protobuf:"bytes,5,opt,name=chatroomPicture,proto3" json:"chatroomPicture,omitempty"`
+	Type            string                 `protobuf:"bytes,6,opt,name=type,proto3" json:"type,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *GetChatroomHistoryResponse) Reset() {
@@ -396,6 +400,34 @@ func (x *GetChatroomHistoryResponse) GetMessages() []*Message {
 		return x.Messages
 	}
 	return nil
+}
+
+func (x *GetChatroomHistoryResponse) GetChatroomId() string {
+	if x != nil {
+		return x.ChatroomId
+	}
+	return ""
+}
+
+func (x *GetChatroomHistoryResponse) GetChatroomName() string {
+	if x != nil {
+		return x.ChatroomName
+	}
+	return ""
+}
+
+func (x *GetChatroomHistoryResponse) GetChatroomPicture() string {
+	if x != nil {
+		return x.ChatroomPicture
+	}
+	return ""
+}
+
+func (x *GetChatroomHistoryResponse) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
 }
 
 type ChatMedia struct {
@@ -788,10 +820,16 @@ const file_chat_proto_rawDesc = "" +
 	"\n" +
 	"chatroomId\x18\x01 \x01(\tR\n" +
 	"chatroomId\x12\x1a\n" +
-	"\bsenderId\x18\x02 \x01(\tR\bsenderId\"Z\n" +
+	"\bsenderId\x18\x02 \x01(\tR\bsenderId\"\xdc\x01\n" +
 	"\x1aGetChatroomHistoryResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12$\n" +
-	"\bmessages\x18\x02 \x03(\v2\b.MessageR\bmessages\"5\n" +
+	"\bmessages\x18\x02 \x03(\v2\b.MessageR\bmessages\x12\x1e\n" +
+	"\n" +
+	"chatroomId\x18\x03 \x01(\tR\n" +
+	"chatroomId\x12\"\n" +
+	"\fchatroomName\x18\x04 \x01(\tR\fchatroomName\x12(\n" +
+	"\x0fchatroomPicture\x18\x05 \x01(\tR\x0fchatroomPicture\x12\x12\n" +
+	"\x04type\x18\x06 \x01(\tR\x04type\"5\n" +
 	"\tChatMedia\x12\x14\n" +
 	"\x05media\x18\x01 \x01(\fR\x05media\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\"\xa9\x01\n" +
