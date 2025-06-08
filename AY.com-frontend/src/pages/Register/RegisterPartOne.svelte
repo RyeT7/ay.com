@@ -92,71 +92,73 @@
     const years = Array.from({length:currentYear - 1970 + 1}, (_, i) => currentYear - i);
 </script>
 
-<div class="register-container">
-    <h1>Step 1</h1>
-    <RegisterHandle currentStep={1} />
-    <form on:submit|preventDefault={onSubmit} class="register-form">
-        <div class="register-input">
-            <label class="register-label" for="name">
-                Name
-                {#if invalidInputs.name === false}
-                    <p class="error">Name must be 4 or more characters and alphabetic</p>
-                {/if}
-            </label>
-            <input type="text" name="name" id="name" bind:value={name} required>
-        </div>
-        <div class="register-input">
-            <label class="register-label" for="email">
-                Email
-                {#if invalidInputs.emailInvalidFormat === false}
-                    <p class="error">Email invalid format</p>
-                {:else if invalidInputs.emailUnavailable === false}
-                    <p class="error">Email already in use</p>
-                {/if}
-            </label>
-            <input type="email" name="email" id="email" bind:value={email} required>
-        </div>
-        <div class="register-input">
-            <label for="dob" class="register-label">
-                Date of Birth
-                {#if invalidInputs.invalidDob === false}
-                    <p class="error">DOB invalid format</p>
-                {:else if invalidInputs.invalidAge === false}
-                    <p class="error">You must be at least 13 years old</p>
-                {/if}
-            </label>
-            <div class="dob-form">
-                <select name="dob" id="month" bind:value={dobmonth} required>
-                    <option value="" disabled selected>Month</option>
-                    <option value={1}>January</option>
-                    <option value={2}>February</option>
-                    <option value={3}>March</option>
-                    <option value={4}>April</option>
-                    <option value={5}>May</option>
-                    <option value={6}>June</option>
-                    <option value={7}>July</option>
-                    <option value={8}>August</option>
-                    <option value={9}>September</option>
-                    <option value={10}>October</option>
-                    <option value={11}>November</option>
-                    <option value={12}>December</option>
-                </select>
-                <select name="dob" id="day" bind:value={dobday} required>
-                    <option value="" disabled selected>Day</option>
-                    {#each days as day (day)}
-                        <option value={day}>{day}</option>
-                    {/each}
-                </select>
-                <select name="dob" id="year" bind:value={dobyear} required>
-                    <option value="" disabled selected>Year</option>
-                    {#each years as year (year)}
-                        <option value={year}>{year}</option>
-                    {/each}
-                </select>
+<div class="register-body">
+    <div class="register-container">
+        <h1 class="register-header">Step 1</h1>
+        <RegisterHandle currentStep={1} />
+        <form on:submit|preventDefault={onSubmit} class="register-form">
+            <div class="register-input">
+                <label class="register-label" for="name">
+                    Name
+                    {#if invalidInputs.name === false}
+                        <p class="error">Name must be 4 or more characters and alphabetic</p>
+                    {/if}
+                </label>
+                <input type="text" name="name" id="name" bind:value={name} required>
             </div>
-        </div>
-        <button class="sign-up-btn" type="submit">Next</button>
-        <a href="/login">Already have an account?</a>
-    </form>
-    <script src="https://www.google.com/recaptcha/enterprise.js" async defer></script>
+            <div class="register-input">
+                <label class="register-label" for="email">
+                    Email
+                    {#if invalidInputs.emailInvalidFormat === false}
+                        <p class="error">Email invalid format</p>
+                    {:else if invalidInputs.emailUnavailable === false}
+                        <p class="error">Email already in use</p>
+                    {/if}
+                </label>
+                <input type="email" name="email" id="email" bind:value={email} required>
+            </div>
+            <div class="register-input">
+                <label for="dob" class="register-label">
+                    Date of Birth
+                    {#if invalidInputs.invalidDob === false}
+                        <p class="error">DOB invalid format</p>
+                    {:else if invalidInputs.invalidAge === false}
+                        <p class="error">You must be at least 13 years old</p>
+                    {/if}
+                </label>
+                <div class="dob-form">
+                    <select name="dob" id="month" bind:value={dobmonth} required>
+                        <option value="" disabled selected>Month</option>
+                        <option value={1}>January</option>
+                        <option value={2}>February</option>
+                        <option value={3}>March</option>
+                        <option value={4}>April</option>
+                        <option value={5}>May</option>
+                        <option value={6}>June</option>
+                        <option value={7}>July</option>
+                        <option value={8}>August</option>
+                        <option value={9}>September</option>
+                        <option value={10}>October</option>
+                        <option value={11}>November</option>
+                        <option value={12}>December</option>
+                    </select>
+                    <select name="dob" id="day" bind:value={dobday} required>
+                        <option value="" disabled selected>Day</option>
+                        {#each days as day (day)}
+                            <option value={day}>{day}</option>
+                        {/each}
+                    </select>
+                    <select name="dob" id="year" bind:value={dobyear} required>
+                        <option value="" disabled selected>Year</option>
+                        {#each years as year (year)}
+                            <option value={year}>{year}</option>
+                        {/each}
+                    </select>
+                </div>
+            </div>
+            <button class="sign-up-btn" type="submit">Next</button>
+            <a class="login-link" href="/login">Already have an account?</a>
+        </form>
+        <script src="https://www.google.com/recaptcha/enterprise.js" async defer></script>
+    </div>
 </div>

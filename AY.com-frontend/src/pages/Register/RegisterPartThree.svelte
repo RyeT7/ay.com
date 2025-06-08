@@ -60,33 +60,35 @@
     };
 </script>
 
-<div class="register-container">
-    <h1>Step 3</h1>
-    <RegisterHandle currentStep={3} />
-    <form on:submit|preventDefault={onSubmit} action="" class="register-form">
-        <div class="register-input">
-            <label for="security" class="register-label">
-                Security Question
-                {#if invalidInput.question === false}
-                    <p class="error">Security Question must not be empty!</p>
-                {/if}
-            </label>
-            <select name="security" id="security" class="security-select" bind:value={selectedQuestion} required>
-                {#each securityQuestions as securityQuestion (securityQuestion)}
-                    <option value={securityQuestion}>{securityQuestion}</option>
-                {/each}
-            </select>
-        </div>
-        <div class="register-input">
-            <label for="answer" class="register-label">
-                Answer
-                {#if invalidInput.answer === false}
-                    <p class="error">Answer can not be empty!</p>
-                {/if}
-            </label>
-            <input type="text" name="answer" id="answer" placeholder="Enter your answer" bind:value={answer} required />
-        </div>
-        <button class="sign-up-btn" type="submit">Next</button>
-        <a href="/login">Already have an account?</a>
-    </form>
+<div class="register-body">
+    <div class="register-container">
+        <h1>Step 3</h1>
+        <RegisterHandle currentStep={3} />
+        <form on:submit|preventDefault={onSubmit} action="" class="register-form">
+            <div class="register-input">
+                <label for="security" class="register-label">
+                    Security Question
+                    {#if invalidInput.question === false}
+                        <p class="error">Security Question must not be empty!</p>
+                    {/if}
+                </label>
+                <select name="security" id="security" class="security-select" bind:value={selectedQuestion} required>
+                    {#each securityQuestions as securityQuestion (securityQuestion)}
+                        <option value={securityQuestion}>{securityQuestion}</option>
+                    {/each}
+                </select>
+            </div>
+            <div class="register-input">
+                <label for="answer" class="register-label">
+                    Answer
+                    {#if invalidInput.answer === false}
+                        <p class="error">Answer can not be empty!</p>
+                    {/if}
+                </label>
+                <input type="text" name="answer" id="answer" placeholder="Enter your answer" bind:value={answer} required />
+            </div>
+            <button class="sign-up-btn" type="submit">Next</button>
+            <a class="login-link" href="/login">Already have an account?</a>
+        </form>
+    </div>
 </div>

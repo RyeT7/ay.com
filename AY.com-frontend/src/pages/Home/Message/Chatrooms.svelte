@@ -5,7 +5,6 @@
     import { formatTime } from "../../../lib/action";
     import { onMount } from "svelte";
     import { getAccessToken } from "../../../lib/Middleware";
-    import { navigate } from "svelte-routing";
 
     let chatrooms: Chatroom[] = $state([]);
     let users: UserProfile[] = $state([]);
@@ -77,7 +76,7 @@
     };
 
     const openChatroom = async (chatroom: Chatroom) => {
-        navigate(`/messages/${chatroom.chatroomId}`);
+        window.location.href = `/messages/${chatroom.chatroomId}`;
     };
 
     onMount(async() => {

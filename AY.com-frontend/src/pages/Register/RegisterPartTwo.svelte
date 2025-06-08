@@ -99,74 +99,76 @@
     };
 </script>
 
-<div class="register-container">
-    <h1>Step 2</h1>
-    <RegisterHandle currentStep={2} />
-    <form on:submit|preventDefault={onSubmit} action="" class="register-form">
-        <div class="register-input">
-            <label class="register-label" for="username">
-                Username
-                {#if invalidInputs.username === false}
-                    <p class="error">That username is taken!</p>
-                {/if}
-            </label>
-            <input type="text" name="username" id="username" bind:value={username} required>
-        </div>
-        <div class="register-input">
-            <label class="register-label" for="password">
-                Password
-                {#if invalidInputs.password === false}
-                    <p class="error">Password must be 8-20 characters long, alphanumeric, and must contain one of these symbols .,@!_</p>
-                {/if}
-            </label>
-            <input type="password" name="password" id="password" bind:value={password} required>
-        </div>
-        <div class="register-input">
-            <label class="register-label" for="password">
-                Confirm your password
-                {#if invalidInputs.confpassword === false}
-                    <p class="error">Must be the same as your password!</p>
-                {/if}
-            </label>
-            <input type="password" name="confpass" id="confpass" bind:value={confpassword} required>
-        </div>
-        <div class="register-input">
-            <label for="gender" class="register-label">
-                Gender
-                {#if invalidInputs.gender === false}
-                    <p class="error">You must pick between these two options</p>
-                {/if}
-            </label>
-            <div class="gender-container">
-                <input type="radio" name="gender" id="gender-male" value="male" required bind:group={gender}><p class="gender-label">Male</p>
-                <input type="radio" name="gender" id="gender-female" value="female" required bind:group={gender}><p class="gender-label">Female</p>
+<div class="register-body">
+    <div class="register-container">
+        <h1>Step 2</h1>
+        <RegisterHandle currentStep={2} />
+        <form on:submit|preventDefault={onSubmit} action="" class="register-form">
+            <div class="register-input">
+                <label class="register-label" for="username">
+                    Username
+                    {#if invalidInputs.username === false}
+                        <p class="error">That username is taken!</p>
+                    {/if}
+                </label>
+                <input type="text" name="username" id="username" bind:value={username} required>
             </div>
-        </div>
-        <div class="register-input">
-            <label class="register-label" for="profile-picture">Profile Picture</label>
-            <RegisterImageUploader
-                uploadType="profile"
-                originalFile={profilePicture}
-                originalFileType={profilePictureContentType}
-                onFileSelected={(imageBytes: number[], imageType: string) => {
-                    profilePicture = imageBytes;
-                    profilePictureContentType = imageType;
-                }}
-            />
-        </div>
-        <div class="register-input">
-            <label class="register-label" for="banner">Banner</label>
-            <RegisterImageUploader
-                uploadType="banner"
-                originalFile={banner}
-                originalFileType={bannerContentType}
-                onFileSelected={(imageBytes: number[], imageType: string) => {
-                    banner = imageBytes;
-                    bannerContentType = imageType;
-                }}
-            />
-        </div>
-        <button class="sign-up-btn" type="submit">Next</button>
-        <a href="/login">Already have an account?</a>
-    </form>
+            <div class="register-input">
+                <label class="register-label" for="password">
+                    Password
+                    {#if invalidInputs.password === false}
+                        <p class="error">Password must be 8-20 characters long, alphanumeric, and must contain one of these symbols .,@!_</p>
+                    {/if}
+                </label>
+                <input type="password" name="password" id="password" bind:value={password} required>
+            </div>
+            <div class="register-input">
+                <label class="register-label" for="password">
+                    Confirm your password
+                    {#if invalidInputs.confpassword === false}
+                        <p class="error">Must be the same as your password!</p>
+                    {/if}
+                </label>
+                <input type="password" name="confpass" id="confpass" bind:value={confpassword} required>
+            </div>
+            <div class="register-input">
+                <label for="gender" class="register-label">
+                    Gender
+                    {#if invalidInputs.gender === false}
+                        <p class="error">You must pick between these two options</p>
+                    {/if}
+                </label>
+                <div class="gender-container">
+                    <input type="radio" name="gender" id="gender-male" value="male" required bind:group={gender}><p class="gender-label">Male</p>
+                    <input type="radio" name="gender" id="gender-female" value="female" required bind:group={gender}><p class="gender-label">Female</p>
+                </div>
+            </div>
+            <div class="register-input">
+                <label class="register-label" for="profile-picture">Profile Picture</label>
+                <RegisterImageUploader
+                    uploadType="profile"
+                    originalFile={profilePicture}
+                    originalFileType={profilePictureContentType}
+                    onFileSelected={(imageBytes: number[], imageType: string) => {
+                        profilePicture = imageBytes;
+                        profilePictureContentType = imageType;
+                    }}
+                />
+            </div>
+            <div class="register-input">
+                <label class="register-label" for="banner">Banner</label>
+                <RegisterImageUploader
+                    uploadType="banner"
+                    originalFile={banner}
+                    originalFileType={bannerContentType}
+                    onFileSelected={(imageBytes: number[], imageType: string) => {
+                        banner = imageBytes;
+                        bannerContentType = imageType;
+                    }}
+                />
+            </div>
+            <button class="sign-up-btn" type="submit">Next</button>
+            <a class="login-link" href="/login">Already have an account?</a>
+        </form>
+    </div>
 </div>

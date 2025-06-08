@@ -99,10 +99,25 @@ h1 {
   text-align: left;
 }
 
+.register-body {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 .register-container {
   /* width: 100%; */
   width: 600px;
   padding: 16px;
+}
+.login-link {
+  display: flex;
+  justify-content: center;
+}
+.register-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 .register-form {
   display: flex;

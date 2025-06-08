@@ -16,6 +16,7 @@
     let createTweet: boolean = $state(false);
     let currUser: User | null = $state(null);
     let currTweet: string | null = $state(null);
+    let currChatroom: string | null = $state(null);
 
     let path = $derived((): string => url.split("/")[1]);
     let page = $derived((): string => {
@@ -39,6 +40,12 @@
         currTweet = url.split("/")[2] || null;
       } else {
         currTweet = null;
+      }
+
+      if (path() === "messages") {
+        currChatroom = url.split("/")[2] || null;
+      } else {
+        currChatroom = null;
       }
     });
 
@@ -93,7 +100,7 @@
         window.location.href = `/tweet/${tweetId}`;
       }} />
     {:else if page() === "Messages"}
-      <MessagePage chatroomId={url.split("/")[2] || null} />
+      <MessagePage chatroomId={currChatroom} />
     {/if}
     {#if page() !== "Messages"}
       <div>help</div>

@@ -84,29 +84,31 @@
     };
   </script>
 
-<div class="register-container">
-    <h1>Step 4</h1>
-    <RegisterHandle currentStep={4} />
-    <form on:submit|preventDefault={onSubmit} action="" class="register-form">
-        <div class="register-input">
-            <label for="otp" class="register-label">
-                OTP
-                {#if invalidInput.otpEmpty === false}
-                    <p class="error">OTP can not be empty!</p>
-                {:else if invalidInput.wrongOTP === false}
-                    <p class="error">Wrong OTP code!</p>
-                {/if}
-            </label>
-            <div class="otp-input-container">
-                <input type="text" name="otp" id="otp" placeholder="Enter your OTP" bind:value={otp} required />
-                {#if isSending}
-                    <button type="button" class="otp-btn inactive" disabled>Sending...</button>
-                {:else}
-                    <button type="button" class="otp-btn" on:click={fetchOTP}>Send OTP</button>
-                {/if}
+<div class="register-body">
+    <div class="register-container">
+        <h1>Step 4</h1>
+        <RegisterHandle currentStep={4} />
+        <form on:submit|preventDefault={onSubmit} action="" class="register-form">
+            <div class="register-input">
+                <label for="otp" class="register-label">
+                    OTP
+                    {#if invalidInput.otpEmpty === false}
+                        <p class="error">OTP can not be empty!</p>
+                    {:else if invalidInput.wrongOTP === false}
+                        <p class="error">Wrong OTP code!</p>
+                    {/if}
+                </label>
+                <div class="otp-input-container">
+                    <input type="text" name="otp" id="otp" placeholder="Enter your OTP" bind:value={otp} required />
+                    {#if isSending}
+                        <button type="button" class="otp-btn inactive" disabled>Sending...</button>
+                    {:else}
+                        <button type="button" class="otp-btn" on:click={fetchOTP}>Send OTP</button>
+                    {/if}
+                </div>
             </div>
-        </div>
-        <button class="sign-up-btn" type="submit">Sign Up</button>
-        <a href="/login">Already have an account?</a>
-    </form>
+            <button class="sign-up-btn" type="submit">Sign Up</button>
+            <a class="login-link" href="/login">Already have an account?</a>
+        </form>
+    </div>
 </div>
