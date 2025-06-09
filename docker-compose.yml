@@ -195,6 +195,30 @@ services:
     networks:
       - aycom
 
+  community-service:
+    build:
+      context: ./AY.com-backend/community-service
+      dockerfile: ./Dockerfile
+    ports:
+      - 7994:7994
+      - 50057:50057
+    depends_on:
+      - chat-db
+      - media-service
+      - user-service
+    environment:
+      - DB_HOST=community-db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=communitydb
+      - DB_NAME=communitydb
+      - GRPC_PORT=50057
+      - HTTP_PORT=7994
+      - MEDIA_SERVICE_ADDR=media-service:50053
+    restart: unless-stopped
+    networks:
+      - aycom
+
   user-db:
     image: postgres
     container_name: user-db
@@ -255,6 +279,21 @@ services:
     networks:
       - aycom
 
+  community-db:
+    image: postgres
+    container_name: community-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=communitydb
+      - POSTGRES_DB=communitydb
+    ports:
+      - 5436:5432
+    volumes:
+      - community-data:/var/lib/postgresql/data
+    networks:
+      - aycom
+
   user-redis:
     image: redis
     container_name: user-redis
@@ -302,6 +341,7 @@ volumes:
   tweet-redis-data:
   interaction-data:
   chat-data:
+  community-data:
 
 networks:
   aycom:

@@ -108,6 +108,20 @@ chat-proto:
 		--go-grpc_out=./chat-service/pb/media \
 		--go-grpc_opt=paths=source_relative
 
+community-proto:
+	@protoc \
+		--proto_path=protobuf "protobuf/community.proto" \
+		--go_out=./community-service/pb/community \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./community-service/pb/community \
+		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/media.proto" \
+		--go_out=./community-service/pb/media \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./community-service/pb/media \
+		--go-grpc_opt=paths=source_relative
+
 gateway:
 	@protoc \
 		--proto_path=protobuf "protobuf/auth.proto" \
@@ -139,11 +153,17 @@ gateway:
 		--go_opt=paths=source_relative \
 		--go-grpc_out=./api-gateway/pb/chat \
 		--go-grpc_opt=paths=source_relative
+	@protoc \
+		--proto_path=protobuf "protobuf/community.proto" \
+		--go_out=./api-gateway/pb/community \
+		--go_opt=paths=source_relative \
+		--go-grpc_out=./api-gateway/pb/community \
+		--go-grpc_opt=paths=source_relative
 	
 
-all-proto: user-proto auth-proto gateway email-proto media-proto tweet-proto interaction-proto chat-proto
+all-proto: user-proto auth-proto gateway email-proto media-proto tweet-proto interaction-proto chat-proto community-proto
 
-SERVICE_NAME = chat-service
+SERVICE_NAME = community-service
 
 create-service:
 	@mkdir $(SERVICE_NAME)\internal\app

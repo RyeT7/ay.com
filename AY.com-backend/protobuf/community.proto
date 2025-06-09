@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+option go_package = "/community";
+
+import "google/protobuf/timestamp.proto";
+
+service CommunityService {
+    rpc CreateCommunity(CreateCommunityRequest) returns (CreateCommunityResponse) {};
+    rpc GetCommunities(GetCommunitiesRequest) returns (GetCommunitiesResponse) {};
+    rpc GetCommunityById(GetCommunityByIdRequest) returns (GetCommunityByIdResponse) {};
+    rpc RequestJoinCommunity(RequestJoinCommunityRequest) returns (RequestJoinCommunityResponse) {};
+    rpc UpdateJoinRequest(UpdateJoinRequestRequest) returns (UpdateJoinRequestResponse) {};
+    rpc UpdateMemberRole(UpdateMemberRoleRequest) returns (UpdateMemberRoleResponse) {};
+    rpc HandleCommunityProposal(HandleCommunityProposalRequest) returns (HandleCommunityProposalResponse) {};
+}
+
+message CreateCommunityRequest {
+    string communityName = 1;
+    string description = 2;
+    bytes icon = 3;
+    string iconType = 4;
+    repeated string category = 5;
+    bytes banner = 6;
+    string bannerType = 7;
+    repeated string rules = 8;
+}
+
+message CreateCommunityResponse {
+    bool status = 1;
+}
+
+message GetCommunitiesRequest {
+    bool byUser = 1;
+    string userId = 2;
+    bool byCategories = 3;
+    repeated string categories = 4;
+    bool byTitle = 5;
+    string title = 6;
+}
+
+message Member {
+    string userId = 1;
+    string role = 2;
+}
+
+message Community {
+    string communityId = 1;
+    string communityName = 2;
+    string description = 3;
+    string icon = 4;
+    repeated string category = 5;
+    string banner = 7;
+    int64 memberCount = 8;
+    repeated Member members = 9;
+    bool joined = 10;
+}
+
+message GetCommunitiesResponse {
+    bool status = 1;
+    repeated Community communities = 2;
+}
+
+message GetCommunityByIdRequest {
+    string communityId = 1;
+    string userId = 2;
+}
+
+message GetCommunityByIdResponse {
+    bool status = 1;
+    Community community = 2;
+}
+
+message RequestJoinCommunityRequest {
+    string communityId = 1;
+    string userId = 2;
+}
+
+message RequestJoinCommunityResponse {
+    bool status = 1;
+}
+
+message UpdateJoinRequestRequest {
+    string communityId = 1;
+    string userId = 2;
+    string status = 3;
+}
+
+message UpdateJoinRequestResponse {
+    bool status = 1;
+}
+
+message UpdateMemberRoleRequest {
+    string communityId = 1;
+    string memberId = 2;
+    string userId = 3;
+    string type = 4;
+}
+
+message UpdateMemberRoleResponse {
+    bool status = 1;
+}
+
+message HandleCommunityProposalRequest {
+    string communityId = 1;
+    string status = 2;
+}
+
+message HandleCommunityProposalResponse {
+    bool status = 1;
+}
