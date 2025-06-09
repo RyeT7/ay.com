@@ -63,7 +63,8 @@ type CreateChatroomPrivateRequest struct {
 }
 
 type CreateChatroomGroupRequest struct {
-	WithUsers []string  `json:"withUsers"`
-	Name      string    `json:"name"`
-	Picture   ChatMedia `json:"picture"`
+	WithUsers        []string `json:"withUsers"`
+	Name             string   `json:"name"`
+	GroupPicture     []byte   `json:"groupPicture"`
+	GroupPictureType string   `json:"groupPictureType"`
 }

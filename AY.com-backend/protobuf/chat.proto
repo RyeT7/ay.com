@@ -81,7 +81,8 @@ message CreateChatroomPrivateResponse {
 message CreateChatroomGroupRequest {
     repeated string userIds = 1;
     string name = 2;
-    ChatMedia picture = 3;
+    bytes groupPicture = 3;
+    string groupPictureType = 4;
 }
 
 message CreateChatroomGroupResponse {

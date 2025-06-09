@@ -683,12 +683,13 @@ func (x *CreateChatroomPrivateResponse) GetStatus() bool {
 }
 
 type CreateChatroomGroupRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserIds       []string               `protobuf:"bytes,1,rep,name=userIds,proto3" json:"userIds,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Picture       *ChatMedia             `protobuf:"bytes,3,opt,name=picture,proto3" json:"picture,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	UserIds          []string               `protobuf:"bytes,1,rep,name=userIds,proto3" json:"userIds,omitempty"`
+	Name             string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	GroupPicture     []byte                 `protobuf:"bytes,3,opt,name=groupPicture,proto3" json:"groupPicture,omitempty"`
+	GroupPictureType string                 `protobuf:"bytes,4,opt,name=groupPictureType,proto3" json:"groupPictureType,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *CreateChatroomGroupRequest) Reset() {
@@ -735,11 +736,18 @@ func (x *CreateChatroomGroupRequest) GetName() string {
 	return ""
 }
 
-func (x *CreateChatroomGroupRequest) GetPicture() *ChatMedia {
+func (x *CreateChatroomGroupRequest) GetGroupPicture() []byte {
 	if x != nil {
-		return x.Picture
+		return x.GroupPicture
 	}
 	return nil
+}
+
+func (x *CreateChatroomGroupRequest) GetGroupPictureType() string {
+	if x != nil {
+		return x.GroupPictureType
+	}
+	return ""
 }
 
 type CreateChatroomGroupResponse struct {
@@ -847,12 +855,12 @@ const file_chat_proto_rawDesc = "" +
 	"\x1cCreateChatroomPrivateRequest\x12\x18\n" +
 	"\auserIds\x18\x01 \x03(\tR\auserIds\"7\n" +
 	"\x1dCreateChatroomPrivateResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\"p\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"\x9a\x01\n" +
 	"\x1aCreateChatroomGroupRequest\x12\x18\n" +
 	"\auserIds\x18\x01 \x03(\tR\auserIds\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12$\n" +
-	"\apicture\x18\x03 \x01(\v2\n" +
-	".ChatMediaR\apicture\"5\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\"\n" +
+	"\fgroupPicture\x18\x03 \x01(\fR\fgroupPicture\x12*\n" +
+	"\x10groupPictureType\x18\x04 \x01(\tR\x10groupPictureType\"5\n" +
 	"\x1bCreateChatroomGroupResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status2\x99\x03\n" +
 	"\vChatService\x12O\n" +
@@ -897,22 +905,21 @@ var file_chat_proto_depIdxs = []int32{
 	1,  // 2: GetChatroomsByUserResponse.chatrooms:type_name -> Chatroom
 	0,  // 3: GetChatroomHistoryResponse.messages:type_name -> Message
 	6,  // 4: SendMessageRequest.media:type_name -> ChatMedia
-	6,  // 5: CreateChatroomGroupRequest.picture:type_name -> ChatMedia
-	2,  // 6: ChatService.GetChatroomsByUser:input_type -> GetChatroomsByUserRequest
-	4,  // 7: ChatService.GetChatroomHistory:input_type -> GetChatroomHistoryRequest
-	7,  // 8: ChatService.SendMessage:input_type -> SendMessageRequest
-	9,  // 9: ChatService.CreateChatroomPrivate:input_type -> CreateChatroomPrivateRequest
-	11, // 10: ChatService.CreateChatroomGroup:input_type -> CreateChatroomGroupRequest
-	3,  // 11: ChatService.GetChatroomsByUser:output_type -> GetChatroomsByUserResponse
-	5,  // 12: ChatService.GetChatroomHistory:output_type -> GetChatroomHistoryResponse
-	8,  // 13: ChatService.SendMessage:output_type -> SendMessageResponse
-	10, // 14: ChatService.CreateChatroomPrivate:output_type -> CreateChatroomPrivateResponse
-	12, // 15: ChatService.CreateChatroomGroup:output_type -> CreateChatroomGroupResponse
-	11, // [11:16] is the sub-list for method output_type
-	6,  // [6:11] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	2,  // 5: ChatService.GetChatroomsByUser:input_type -> GetChatroomsByUserRequest
+	4,  // 6: ChatService.GetChatroomHistory:input_type -> GetChatroomHistoryRequest
+	7,  // 7: ChatService.SendMessage:input_type -> SendMessageRequest
+	9,  // 8: ChatService.CreateChatroomPrivate:input_type -> CreateChatroomPrivateRequest
+	11, // 9: ChatService.CreateChatroomGroup:input_type -> CreateChatroomGroupRequest
+	3,  // 10: ChatService.GetChatroomsByUser:output_type -> GetChatroomsByUserResponse
+	5,  // 11: ChatService.GetChatroomHistory:output_type -> GetChatroomHistoryResponse
+	8,  // 12: ChatService.SendMessage:output_type -> SendMessageResponse
+	10, // 13: ChatService.CreateChatroomPrivate:output_type -> CreateChatroomPrivateResponse
+	12, // 14: ChatService.CreateChatroomGroup:output_type -> CreateChatroomGroupResponse
+	10, // [10:15] is the sub-list for method output_type
+	5,  // [5:10] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_chat_proto_init() }

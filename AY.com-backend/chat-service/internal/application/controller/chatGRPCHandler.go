@@ -121,8 +121,8 @@ func (h *ChatGRPCHandler) CreateChatroomGroup(ctx context.Context, req *chat.Cre
 
 	mediaReq := media.UploadChatroomPictureRequest{
 		ChatroomID:  chatroomId.String(),
-		Media:       req.Picture.Media,
-		ContentType: req.Picture.Type,
+		Media:       req.GroupPicture,
+		ContentType: req.GroupPictureType,
 	}
 
 	temp, err := h.mediaClient.UploadChatroomPicture(ctx, &mediaReq)

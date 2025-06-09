@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Bell, Bookmark, Home, MessageCircleMore, MoreHorizontal, PersonStanding, Search } from "@lucide/svelte";
+  import { Bell, Bookmark, Home, MessageCircleMore, MoreHorizontal, PersonStanding, Scroll, Search } from "@lucide/svelte";
   import { Settings } from "lucide-svelte";
   import { navigate } from "svelte-routing";
 
@@ -52,6 +52,10 @@
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Bookmarks");}} class="left-menu" class:active={activeMenu==="Bookmarks"}>
         <Bookmark />
         Bookmarks
+      </button>
+      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Community");}} class="left-menu" class:active={activeMenu==="Community"}>
+        <Scroll />
+        Community
       </button>
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Profile");}} class="left-menu" class:active={activeMenu==="Profile"}>
         <PersonStanding />

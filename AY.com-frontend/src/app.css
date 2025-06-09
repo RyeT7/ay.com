@@ -1310,6 +1310,7 @@ h1 {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  overflow-y: scroll;
   padding: 20px;
 }
 .chatroom-modal-header {
@@ -1411,6 +1412,91 @@ h1 {
 .chatroom-modal-user-username {
   color: var(--tertiary-color);
   font-size: 14px;
+}
+.group-details {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+}
+.group-image-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.group-image-preview {
+  width: 100px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.group-image-placeholder {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: var(--secondary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.group-image-upload-btn {
+  color: var(--blue);
+  font-size: 14px;
+  cursor: pointer;
+}
+.group-name-container {
+  width: 100%;
+}
+.group-name-input {
+  width: 100%;
+  background-color: var(--secondary-color);
+  border: none;
+  border-radius: 4px;
+  padding: 12px 16px;
+  color: var(--contrast-color);
+  font-size: 16px;
+  outline: none;
+  box-sizing: border-box;
+}
+.group-members {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.group-members-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--contrast-color);
+}
+.group-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.group-member-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: var(--primary-color);
+  border-radius: 8px;
+}
+.group-modal-remove-member-btn {
+  background: none;
+  border: none;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.group-modal-remove-member-btn:hover {
+  color: var(--contrast-color);
+  background-color: var(--secondary-color);
 }
 
 .chatroom-container {

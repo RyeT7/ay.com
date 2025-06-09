@@ -153,7 +153,10 @@ func (h *ChatHandler) CreateChatroomGroup(c *gin.Context) {
 	}
 
 	reqP := &chat.CreateChatroomGroupRequest{
-		UserIds: userIds,
+		UserIds:          userIds,
+		Name:             req.Name,
+		GroupPicture:     req.GroupPicture,
+		GroupPictureType: req.GroupPictureType,
 	}
 
 	resp, err := h.client.CreateChatroomGroup(context.Background(), reqP)
