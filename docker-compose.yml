@@ -203,9 +203,8 @@ services:
       - 7994:7994
       - 50057:50057
     depends_on:
-      - chat-db
+      - community-db
       - media-service
-      - user-service
     environment:
       - DB_HOST=community-db
       - DB_PORT=5432

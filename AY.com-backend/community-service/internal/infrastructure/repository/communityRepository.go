@@ -1,6 +1,12 @@
 package repository
 
-import "gorm.io/gorm"
+import (
+	"context"
+
+	"github.com/RyeT7/WEB-RU-242/community/internal/domain/entities"
+	"github.com/google/uuid"
+	"gorm.io/gorm"
+)
 
 type CommunityRepository struct {
 	Database *gorm.DB
@@ -10,4 +16,151 @@ func NewCommunityRepository(db *gorm.DB) *CommunityRepository {
 	return &CommunityRepository{
 		Database: db,
 	}
+}
+
+func (r *CommunityRepository) GetCommunities(ctx context.Context, byUser bool, userId string, byCategories bool, categories []string, byTitle bool, title string) ([]entities.Community, error) {
+	tx := r.Database.WithContext(ctx).Begin()
+
+	if byUser {
+		communitiesByUser := make([]string, 0)
+
+		err := tx.Select("community_id").Where("member_id = ?", userId).Where("role != rejected").Find(&communitiesByUser).Error
+		if err != nil {
+			return nil, err
+		}
+
+		tx = tx.Model(&entities.Community{})
+
+		tx = tx.Where("community_id IN ?", communitiesByUser)
+
+		if byCategories {
+			tx = tx.Where("categories @> ?", categories)
+		}
+
+		if byTitle {
+			tx = tx.Where(`EXISTS (SELECT 1 FROM REGEXP_SPLIT_TO_TABLE(LOWER(title), '\s+') AS token, REGEXP_SPLIT_TO_TABLE(LOWER(?), '\s+') AS token_title WHERE damerau_levenshtein(LOWER(token_title), token) < ?)`, title, 3)
+		}
+
+		var communities []entities.Community
+		err = tx.Find(&communities).Error
+		if err != nil {
+			return nil, err
+		}
+
+		return communities, nil
+	}
+
+	tx = tx.Model(&entities.Community{})
+
+	if byCategories {
+		tx = tx.Where("categories @> ?", categories)
+	}
+
+	if byTitle {
+		tx = tx.Where(`EXISTS (SELECT 1 FROM REGEXP_SPLIT_TO_TABLE(LOWER(title), '\s+') AS token WHERE damerau_levenshtein(LOWER(?), token) < ?)`, title, 3)
+	}
+
+	var communities []entities.Community
+	err := tx.Find(&communities).Error
+	if err != nil {
+		return nil, err
+	}
+
+	return communities, nil
+}
+
+func (r *CommunityRepository) CreateCommunity(ctx context.Context, community entities.Community, communityDetail entities.CommunityDetail) error {
+	tx := r.Database.WithContext(ctx).Begin()
+
+	err := tx.Create(&community).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	err = tx.Create(&communityDetail).Error
+	if err != nil {
+		tx.Rollback()
+		return err
+	}
+
+	return tx.Commit().Error
+}
+
+func (r *CommunityRepository) GetCommunityById(ctx context.Context, communityId string) (*entities.Community, error) {
+	var community entities.Community
+
+	err := r.Database.Where("community_id = ?", communityId).First(&community).Error
+	if err != nil {
+		return nil, err
+	}
+
+	return &community, nil
+}
+
+func (r *CommunityRepository) GetCommunityMembers(ctx context.Context, communityId string) ([]entities.CommunityDetail, error) {
+	communityDetails := make([]entities.CommunityDetail, 0)
+
+	err := r.Database.Where("community_id = ?", communityId).Where("role NOT IN ?", []string{"pending", "rejected"}).Find(&communityDetails).Error
+	if err != nil {
+		return nil, err
+	}
+
+	return communityDetails, nil
+}
+
+func (r *CommunityRepository) JoinCommunity(ctx context.Context, communityId uuid.UUID, userId uuid.UUID) error {
+	return r.Database.Create(&entities.CommunityDetail{
+		CommunityId: communityId,
+		MemberId:    userId,
+	}).Error
+}
+
+func (r *CommunityRepository) UpdateJoinRequest(ctx context.Context, communityId string, userId string, accepted bool) error {
+	if accepted {
+		tx := r.Database.WithContext(ctx).Begin()
+
+		err := tx.Model(&entities.CommunityDetail{}).Where("community_id = ?", communityId).Where("member_id = ?", userId).Update("role = ?", "member").Error
+		if err != nil {
+			tx.Rollback()
+			return err
+		}
+
+		err = tx.Model(&entities.Community{}).Where("community_id = ?", communityId).Update("member_count = ?", gorm.Expr("member_count + 1")).Error
+		if err != nil {
+			tx.Rollback()
+			return err
+		}
+
+		return tx.Commit().Error
+	} else {
+		return r.Database.Model(&entities.CommunityDetail{}).Where("community_id = ?", communityId).Where("member_id = ?", userId).Update("role = ?", "rejected").Error
+	}
+}
+
+func (r *CommunityRepository) UpdateMemberRole(ctx context.Context, communityId string, userId string, promoted bool) error {
+	if promoted {
+		return r.Database.Model(&entities.CommunityDetail{}).Where("community_id = ?", communityId).Where("member_id = ?", userId).Update("role = ?", "moderator").Error
+	} else {
+		return r.Database.Model(&entities.CommunityDetail{}).Where("community_id = ?", communityId).Where("member_id = ?", userId).Update("role = ?", "member").Error
+	}
+}
+
+func (r *CommunityRepository) HandleCommunityProposal(ctx context.Context, communityId string, accepted bool) error {
+	if accepted {
+		return r.Database.Model(&entities.Community{}).Where("community_id = ?", communityId).Update("status = ?", "accepted").Error
+	} else {
+		return r.Database.Model(&entities.Community{}).Where("community_id = ?", communityId).Update("status = ?", "rejected").Error
+	}
+}
+
+func (r *CommunityRepository) GetCommunityByUserAndCommunity(ctx context.Context, communityId string, userId string) (*entities.CommunityDetail, error) {
+	var c entities.CommunityDetail
+
+	err := r.Database.Where("community_id = ?", communityId).Where("member_id = ?", userId).First(&c).Error
+	if err != nil {
+		return nil, err
+	}
+
+	return &c, nil
 }

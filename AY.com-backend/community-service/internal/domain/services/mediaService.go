@@ -33,3 +33,11 @@ func NewMediaServiceClient() (*MediaServiceClient, error) {
 		conn:   conn,
 	}, nil
 }
+
+func (c *MediaServiceClient) UploadCommunityPicture(ctx context.Context, req *media.UploadCommunityPictureRequest) (*media.UploadCommunityPictureResponse, error) {
+	return c.client.UploadCommunityPicture(ctx, req)
+}
+
+func (c *MediaServiceClient) UploadCommunityBanner(ctx context.Context, req *media.UploadCommunityBannerRequest) (*media.UploadCommunityBannerResponse, error) {
+	return c.client.UploadCommunityBanner(ctx, req)
+}

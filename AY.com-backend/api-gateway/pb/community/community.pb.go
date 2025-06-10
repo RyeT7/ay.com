@@ -32,6 +32,7 @@ type CreateCommunityRequest struct {
 	Banner        []byte                 `protobuf:"bytes,6,opt,name=banner,proto3" json:"banner,omitempty"`
 	BannerType    string                 `protobuf:"bytes,7,opt,name=bannerType,proto3" json:"bannerType,omitempty"`
 	Rules         []string               `protobuf:"bytes,8,rep,name=rules,proto3" json:"rules,omitempty"`
+	UserId        string                 `protobuf:"bytes,9,opt,name=userId,proto3" json:"userId,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -120,6 +121,13 @@ func (x *CreateCommunityRequest) GetRules() []string {
 		return x.Rules
 	}
 	return nil
+}
+
+func (x *CreateCommunityRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
 }
 
 type CreateCommunityResponse struct {
@@ -666,7 +674,7 @@ type UpdateJoinRequestRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CommunityId   string                 `protobuf:"bytes,1,opt,name=communityId,proto3" json:"communityId,omitempty"`
 	UserId        string                 `protobuf:"bytes,2,opt,name=userId,proto3" json:"userId,omitempty"`
-	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	Accepted      bool                   `protobuf:"varint,3,opt,name=accepted,proto3" json:"accepted,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -715,11 +723,11 @@ func (x *UpdateJoinRequestRequest) GetUserId() string {
 	return ""
 }
 
-func (x *UpdateJoinRequestRequest) GetStatus() string {
+func (x *UpdateJoinRequestRequest) GetAccepted() bool {
 	if x != nil {
-		return x.Status
+		return x.Accepted
 	}
-	return ""
+	return false
 }
 
 type UpdateJoinRequestResponse struct {
@@ -770,8 +778,7 @@ type UpdateMemberRoleRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CommunityId   string                 `protobuf:"bytes,1,opt,name=communityId,proto3" json:"communityId,omitempty"`
 	MemberId      string                 `protobuf:"bytes,2,opt,name=memberId,proto3" json:"memberId,omitempty"`
-	UserId        string                 `protobuf:"bytes,3,opt,name=userId,proto3" json:"userId,omitempty"`
-	Type          string                 `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`
+	Promoted      bool                   `protobuf:"varint,3,opt,name=promoted,proto3" json:"promoted,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -820,18 +827,11 @@ func (x *UpdateMemberRoleRequest) GetMemberId() string {
 	return ""
 }
 
-func (x *UpdateMemberRoleRequest) GetUserId() string {
+func (x *UpdateMemberRoleRequest) GetPromoted() bool {
 	if x != nil {
-		return x.UserId
+		return x.Promoted
 	}
-	return ""
-}
-
-func (x *UpdateMemberRoleRequest) GetType() string {
-	if x != nil {
-		return x.Type
-	}
-	return ""
+	return false
 }
 
 type UpdateMemberRoleResponse struct {
@@ -978,7 +978,7 @@ var File_community_proto protoreflect.FileDescriptor
 
 const file_community_proto_rawDesc = "" +
 	"\n" +
-	"\x0fcommunity.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfa\x01\n" +
+	"\x0fcommunity.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x92\x02\n" +
 	"\x16CreateCommunityRequest\x12$\n" +
 	"\rcommunityName\x18\x01 \x01(\tR\rcommunityName\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x12\n" +
@@ -989,7 +989,8 @@ const file_community_proto_rawDesc = "" +
 	"\n" +
 	"bannerType\x18\a \x01(\tR\n" +
 	"bannerType\x12\x14\n" +
-	"\x05rules\x18\b \x03(\tR\x05rules\"1\n" +
+	"\x05rules\x18\b \x03(\tR\x05rules\x12\x16\n" +
+	"\x06userId\x18\t \x01(\tR\x06userId\"1\n" +
 	"\x17CreateCommunityResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\"\xbb\x01\n" +
 	"\x15GetCommunitiesRequest\x12\x16\n" +
@@ -1030,18 +1031,17 @@ const file_community_proto_rawDesc = "" +
 	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12\x16\n" +
 	"\x06userId\x18\x02 \x01(\tR\x06userId\"6\n" +
 	"\x1cRequestJoinCommunityResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\"l\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"p\n" +
 	"\x18UpdateJoinRequestRequest\x12 \n" +
 	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12\x16\n" +
-	"\x06userId\x18\x02 \x01(\tR\x06userId\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\tR\x06status\"3\n" +
+	"\x06userId\x18\x02 \x01(\tR\x06userId\x12\x1a\n" +
+	"\baccepted\x18\x03 \x01(\bR\baccepted\"3\n" +
 	"\x19UpdateJoinRequestResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\"\x83\x01\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"s\n" +
 	"\x17UpdateMemberRoleRequest\x12 \n" +
 	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12\x1a\n" +
-	"\bmemberId\x18\x02 \x01(\tR\bmemberId\x12\x16\n" +
-	"\x06userId\x18\x03 \x01(\tR\x06userId\x12\x12\n" +
-	"\x04type\x18\x04 \x01(\tR\x04type\"2\n" +
+	"\bmemberId\x18\x02 \x01(\tR\bmemberId\x12\x1a\n" +
+	"\bpromoted\x18\x03 \x01(\bR\bpromoted\"2\n" +
 	"\x18UpdateMemberRoleResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\"Z\n" +
 	"\x1eHandleCommunityProposalRequest\x12 \n" +

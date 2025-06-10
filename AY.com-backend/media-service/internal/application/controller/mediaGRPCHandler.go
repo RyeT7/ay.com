@@ -183,3 +183,55 @@ func (h *MediaGRPCHandler) UploadChatMessageMedia(ctx context.Context, req *medi
 		MediaURL: url,
 	}, nil
 }
+
+func (h *MediaGRPCHandler) UploadCommunityPicture(ctx context.Context, req *media.UploadCommunityPictureRequest) (*media.UploadCommunityPictureResponse, error) {
+	if len(req.Picture) == 0 {
+		return &media.UploadCommunityPictureResponse{
+			Status:     true,
+			PictureURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultprofilepicture.jpg",
+		}, nil
+	}
+
+	extension := GetFileExtension(req.ContentType)
+	file := fmt.Sprintf("community/%s/icon_%s.%s", req.CommunityId, req.CommunityId, extension)
+
+	url, err := h.repository.UploadFile(file, req.Picture, req.ContentType)
+
+	if err != nil {
+		return &media.UploadCommunityPictureResponse{
+			Status:     true,
+			PictureURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultprofilepicture.jpg",
+		}, nil
+	}
+
+	return &media.UploadCommunityPictureResponse{
+		Status:     true,
+		PictureURL: url,
+	}, nil
+}
+
+func (h *MediaGRPCHandler) UploadCommunityBanner(ctx context.Context, req *media.UploadCommunityBannerRequest) (*media.UploadCommunityBannerResponse, error) {
+	if len(req.Picture) == 0 {
+		return &media.UploadCommunityBannerResponse{
+			Status:     true,
+			PictureURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultprofilepicture.jpg",
+		}, nil
+	}
+
+	extension := GetFileExtension(req.ContentType)
+	file := fmt.Sprintf("community/%s/banner_%s.%s", req.CommunityId, req.CommunityId, extension)
+
+	url, err := h.repository.UploadFile(file, req.Picture, req.ContentType)
+
+	if err != nil {
+		return &media.UploadCommunityBannerResponse{
+			Status:     true,
+			PictureURL: "https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/default/defaultprofilepicture.jpg",
+		}, nil
+	}
+
+	return &media.UploadCommunityBannerResponse{
+		Status:     true,
+		PictureURL: url,
+	}, nil
+}

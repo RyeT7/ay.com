@@ -605,6 +605,230 @@ func (x *UploadChatMessageMediaResponse) GetMediaURL() string {
 	return ""
 }
 
+type UploadCommunityPictureRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommunityId   string                 `protobuf:"bytes,1,opt,name=communityId,proto3" json:"communityId,omitempty"`
+	Picture       []byte                 `protobuf:"bytes,2,opt,name=picture,proto3" json:"picture,omitempty"`
+	ContentType   string                 `protobuf:"bytes,3,opt,name=contentType,proto3" json:"contentType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadCommunityPictureRequest) Reset() {
+	*x = UploadCommunityPictureRequest{}
+	mi := &file_media_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadCommunityPictureRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadCommunityPictureRequest) ProtoMessage() {}
+
+func (x *UploadCommunityPictureRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_media_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadCommunityPictureRequest.ProtoReflect.Descriptor instead.
+func (*UploadCommunityPictureRequest) Descriptor() ([]byte, []int) {
+	return file_media_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *UploadCommunityPictureRequest) GetCommunityId() string {
+	if x != nil {
+		return x.CommunityId
+	}
+	return ""
+}
+
+func (x *UploadCommunityPictureRequest) GetPicture() []byte {
+	if x != nil {
+		return x.Picture
+	}
+	return nil
+}
+
+func (x *UploadCommunityPictureRequest) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+type UploadCommunityPictureResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	PictureURL    string                 `protobuf:"bytes,2,opt,name=pictureURL,proto3" json:"pictureURL,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadCommunityPictureResponse) Reset() {
+	*x = UploadCommunityPictureResponse{}
+	mi := &file_media_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadCommunityPictureResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadCommunityPictureResponse) ProtoMessage() {}
+
+func (x *UploadCommunityPictureResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_media_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadCommunityPictureResponse.ProtoReflect.Descriptor instead.
+func (*UploadCommunityPictureResponse) Descriptor() ([]byte, []int) {
+	return file_media_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *UploadCommunityPictureResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *UploadCommunityPictureResponse) GetPictureURL() string {
+	if x != nil {
+		return x.PictureURL
+	}
+	return ""
+}
+
+type UploadCommunityBannerRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommunityId   string                 `protobuf:"bytes,1,opt,name=communityId,proto3" json:"communityId,omitempty"`
+	Picture       []byte                 `protobuf:"bytes,2,opt,name=picture,proto3" json:"picture,omitempty"`
+	ContentType   string                 `protobuf:"bytes,3,opt,name=contentType,proto3" json:"contentType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadCommunityBannerRequest) Reset() {
+	*x = UploadCommunityBannerRequest{}
+	mi := &file_media_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadCommunityBannerRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadCommunityBannerRequest) ProtoMessage() {}
+
+func (x *UploadCommunityBannerRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_media_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadCommunityBannerRequest.ProtoReflect.Descriptor instead.
+func (*UploadCommunityBannerRequest) Descriptor() ([]byte, []int) {
+	return file_media_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *UploadCommunityBannerRequest) GetCommunityId() string {
+	if x != nil {
+		return x.CommunityId
+	}
+	return ""
+}
+
+func (x *UploadCommunityBannerRequest) GetPicture() []byte {
+	if x != nil {
+		return x.Picture
+	}
+	return nil
+}
+
+func (x *UploadCommunityBannerRequest) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+type UploadCommunityBannerResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	PictureURL    string                 `protobuf:"bytes,2,opt,name=pictureURL,proto3" json:"pictureURL,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadCommunityBannerResponse) Reset() {
+	*x = UploadCommunityBannerResponse{}
+	mi := &file_media_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadCommunityBannerResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadCommunityBannerResponse) ProtoMessage() {}
+
+func (x *UploadCommunityBannerResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_media_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadCommunityBannerResponse.ProtoReflect.Descriptor instead.
+func (*UploadCommunityBannerResponse) Descriptor() ([]byte, []int) {
+	return file_media_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *UploadCommunityBannerResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *UploadCommunityBannerResponse) GetPictureURL() string {
+	if x != nil {
+		return x.PictureURL
+	}
+	return ""
+}
+
 var File_media_proto protoreflect.FileDescriptor
 
 const file_media_proto_rawDesc = "" +
@@ -651,13 +875,33 @@ const file_media_proto_rawDesc = "" +
 	"\vcontentType\x18\x04 \x01(\tR\vcontentType\"T\n" +
 	"\x1eUploadChatMessageMediaResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1a\n" +
-	"\bmediaURL\x18\x02 \x01(\tR\bmediaURL2\xa6\x03\n" +
+	"\bmediaURL\x18\x02 \x01(\tR\bmediaURL\"}\n" +
+	"\x1dUploadCommunityPictureRequest\x12 \n" +
+	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12\x18\n" +
+	"\apicture\x18\x02 \x01(\fR\apicture\x12 \n" +
+	"\vcontentType\x18\x03 \x01(\tR\vcontentType\"X\n" +
+	"\x1eUploadCommunityPictureResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1e\n" +
+	"\n" +
+	"pictureURL\x18\x02 \x01(\tR\n" +
+	"pictureURL\"|\n" +
+	"\x1cUploadCommunityBannerRequest\x12 \n" +
+	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12\x18\n" +
+	"\apicture\x18\x02 \x01(\fR\apicture\x12 \n" +
+	"\vcontentType\x18\x03 \x01(\tR\vcontentType\"W\n" +
+	"\x1dUploadCommunityBannerResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1e\n" +
+	"\n" +
+	"pictureURL\x18\x02 \x01(\tR\n" +
+	"pictureURL2\xdd\x04\n" +
 	"\fMediaService\x12U\n" +
 	"\x14UploadProfilePicture\x12\x1c.UploadProfilePictureRequest\x1a\x1d.UploadProfilePictureResponse\"\x00\x12=\n" +
 	"\fUploadBanner\x12\x14.UploadBannerRequest\x1a\x15.UploadBannerResponse\"\x00\x12I\n" +
 	"\x10UploadTweetMedia\x12\x18.UploadTweetMediaRequest\x1a\x19.UploadTweetMediaResponse\"\x00\x12X\n" +
 	"\x15UploadChatroomPicture\x12\x1d.UploadChatroomPictureRequest\x1a\x1e.UploadChatroomPictureResponse\"\x00\x12[\n" +
-	"\x16UploadChatMessageMedia\x12\x1e.UploadChatMessageMediaRequest\x1a\x1f.UploadChatMessageMediaResponse\"\x00B\bZ\x06/mediab\x06proto3"
+	"\x16UploadChatMessageMedia\x12\x1e.UploadChatMessageMediaRequest\x1a\x1f.UploadChatMessageMediaResponse\"\x00\x12[\n" +
+	"\x16UploadCommunityPicture\x12\x1e.UploadCommunityPictureRequest\x1a\x1f.UploadCommunityPictureResponse\"\x00\x12X\n" +
+	"\x15UploadCommunityBanner\x12\x1d.UploadCommunityBannerRequest\x1a\x1e.UploadCommunityBannerResponse\"\x00B\bZ\x06/mediab\x06proto3"
 
 var (
 	file_media_proto_rawDescOnce sync.Once
@@ -671,7 +915,7 @@ func file_media_proto_rawDescGZIP() []byte {
 	return file_media_proto_rawDescData
 }
 
-var file_media_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_media_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_media_proto_goTypes = []any{
 	(*UploadProfilePictureRequest)(nil),    // 0: UploadProfilePictureRequest
 	(*UploadProfilePictureResponse)(nil),   // 1: UploadProfilePictureResponse
@@ -683,23 +927,31 @@ var file_media_proto_goTypes = []any{
 	(*UploadChatroomPictureResponse)(nil),  // 7: UploadChatroomPictureResponse
 	(*UploadChatMessageMediaRequest)(nil),  // 8: UploadChatMessageMediaRequest
 	(*UploadChatMessageMediaResponse)(nil), // 9: UploadChatMessageMediaResponse
+	(*UploadCommunityPictureRequest)(nil),  // 10: UploadCommunityPictureRequest
+	(*UploadCommunityPictureResponse)(nil), // 11: UploadCommunityPictureResponse
+	(*UploadCommunityBannerRequest)(nil),   // 12: UploadCommunityBannerRequest
+	(*UploadCommunityBannerResponse)(nil),  // 13: UploadCommunityBannerResponse
 }
 var file_media_proto_depIdxs = []int32{
-	0, // 0: MediaService.UploadProfilePicture:input_type -> UploadProfilePictureRequest
-	2, // 1: MediaService.UploadBanner:input_type -> UploadBannerRequest
-	4, // 2: MediaService.UploadTweetMedia:input_type -> UploadTweetMediaRequest
-	6, // 3: MediaService.UploadChatroomPicture:input_type -> UploadChatroomPictureRequest
-	8, // 4: MediaService.UploadChatMessageMedia:input_type -> UploadChatMessageMediaRequest
-	1, // 5: MediaService.UploadProfilePicture:output_type -> UploadProfilePictureResponse
-	3, // 6: MediaService.UploadBanner:output_type -> UploadBannerResponse
-	5, // 7: MediaService.UploadTweetMedia:output_type -> UploadTweetMediaResponse
-	7, // 8: MediaService.UploadChatroomPicture:output_type -> UploadChatroomPictureResponse
-	9, // 9: MediaService.UploadChatMessageMedia:output_type -> UploadChatMessageMediaResponse
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: MediaService.UploadProfilePicture:input_type -> UploadProfilePictureRequest
+	2,  // 1: MediaService.UploadBanner:input_type -> UploadBannerRequest
+	4,  // 2: MediaService.UploadTweetMedia:input_type -> UploadTweetMediaRequest
+	6,  // 3: MediaService.UploadChatroomPicture:input_type -> UploadChatroomPictureRequest
+	8,  // 4: MediaService.UploadChatMessageMedia:input_type -> UploadChatMessageMediaRequest
+	10, // 5: MediaService.UploadCommunityPicture:input_type -> UploadCommunityPictureRequest
+	12, // 6: MediaService.UploadCommunityBanner:input_type -> UploadCommunityBannerRequest
+	1,  // 7: MediaService.UploadProfilePicture:output_type -> UploadProfilePictureResponse
+	3,  // 8: MediaService.UploadBanner:output_type -> UploadBannerResponse
+	5,  // 9: MediaService.UploadTweetMedia:output_type -> UploadTweetMediaResponse
+	7,  // 10: MediaService.UploadChatroomPicture:output_type -> UploadChatroomPictureResponse
+	9,  // 11: MediaService.UploadChatMessageMedia:output_type -> UploadChatMessageMediaResponse
+	11, // 12: MediaService.UploadCommunityPicture:output_type -> UploadCommunityPictureResponse
+	13, // 13: MediaService.UploadCommunityBanner:output_type -> UploadCommunityBannerResponse
+	7,  // [7:14] is the sub-list for method output_type
+	0,  // [0:7] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_media_proto_init() }
@@ -713,7 +965,7 @@ func file_media_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_media_proto_rawDesc), len(file_media_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

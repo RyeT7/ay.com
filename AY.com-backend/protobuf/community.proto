@@ -23,6 +23,7 @@ message CreateCommunityRequest {
     bytes banner = 6;
     string bannerType = 7;
     repeated string rules = 8;
+    string userId = 9;
 }
 
 message CreateCommunityResponse {
@@ -82,7 +83,7 @@ message RequestJoinCommunityResponse {
 message UpdateJoinRequestRequest {
     string communityId = 1;
     string userId = 2;
-    string status = 3;
+    bool accepted = 3;
 }
 
 message UpdateJoinRequestResponse {
@@ -92,8 +93,7 @@ message UpdateJoinRequestResponse {
 message UpdateMemberRoleRequest {
     string communityId = 1;
     string memberId = 2;
-    string userId = 3;
-    string type = 4;
+    bool promoted = 3;
 }
 
 message UpdateMemberRoleResponse {
