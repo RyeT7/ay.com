@@ -64,3 +64,19 @@ func (c *CommunityServiceClient) UpdateMemberRole(ctx context.Context, req *comm
 func (c *CommunityServiceClient) HandleCommunityProposal(ctx context.Context, req *community.HandleCommunityProposalRequest) (*community.HandleCommunityProposalResponse, error) {
 	return c.client.HandleCommunityProposal(ctx, req)
 }
+
+func (c *CommunityServiceClient) GetCommunityMember(ctx context.Context, req *community.GetCommunityMemberRequest) (*community.GetCommunityMemberResponse, error) {
+	return c.client.GetCommunityMember(ctx, req)
+}
+
+func (c *CommunityServiceClient) GetCommunityModerator(ctx context.Context, req *community.GetCommunityModeratorRequest) (*community.GetCommunityModeratorResponse, error) {
+	return c.client.GetCommunityModerator(ctx, req)
+}
+
+func (c *CommunityServiceClient) GetCommunityPending(ctx context.Context, req *community.GetCommunityPendingRequest) (*community.GetCommunityPendingResponse, error) {
+	return c.client.GetCommunityPending(ctx, req)
+}
+
+func (c *CommunityServiceClient) GetCommunityProposals(ctx context.Context, req *community.GetCommunityProposalsRequest) (*community.GetCommunityProposalsResponse, error) {
+	return c.client.GetCommunityProposals(ctx, req)
+}
