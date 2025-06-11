@@ -18,7 +18,7 @@ func NewCommunityRepository(db *gorm.DB) *CommunityRepository {
 	}
 }
 
-func (r *CommunityRepository) GetCommunities(ctx context.Context, byUser bool, userId string, byCategories bool, categories []string, byTitle bool, title string) ([]entities.Community, error) {
+func (r *CommunityRepository) GetCommunities(ctx context.Context, byUser bool, userId string, byCategories bool, categories []string, byTitle bool, title string, communityType []string, page int, limit int) ([]entities.Community, error) {
 	tx := r.Database.WithContext(ctx).Begin()
 
 	if byUser {
@@ -31,7 +31,11 @@ func (r *CommunityRepository) GetCommunities(ctx context.Context, byUser bool, u
 
 		tx = tx.Model(&entities.Community{})
 
+		tx = tx.Offset(limit * (page - 1)).Limit(limit)
+
 		tx = tx.Where("community_id IN ?", communitiesByUser)
+
+		tx = tx.Where("status IN ?", communityType)
 
 		if byCategories {
 			tx = tx.Where("categories @> ?", categories)
@@ -40,6 +44,8 @@ func (r *CommunityRepository) GetCommunities(ctx context.Context, byUser bool, u
 		if byTitle {
 			tx = tx.Where(`EXISTS (SELECT 1 FROM REGEXP_SPLIT_TO_TABLE(LOWER(title), '\s+') AS token, REGEXP_SPLIT_TO_TABLE(LOWER(?), '\s+') AS token_title WHERE damerau_levenshtein(LOWER(token_title), token) < ?)`, title, 3)
 		}
+
+		tx = tx.Order("member_count DESC")
 
 		var communities []entities.Community
 		err = tx.Find(&communities).Error
@@ -52,6 +58,10 @@ func (r *CommunityRepository) GetCommunities(ctx context.Context, byUser bool, u
 
 	tx = tx.Model(&entities.Community{})
 
+	tx = tx.Offset(limit * (page - 1)).Limit(limit)
+
+	tx = tx.Where("status IN ?", communityType)
+
 	if byCategories {
 		tx = tx.Where("categories @> ?", categories)
 	}
@@ -59,6 +69,8 @@ func (r *CommunityRepository) GetCommunities(ctx context.Context, byUser bool, u
 	if byTitle {
 		tx = tx.Where(`EXISTS (SELECT 1 FROM REGEXP_SPLIT_TO_TABLE(LOWER(title), '\s+') AS token WHERE damerau_levenshtein(LOWER(?), token) < ?)`, title, 3)
 	}
+
+	tx = tx.Order("member_count DESC")
 
 	var communities []entities.Community
 	err := tx.Find(&communities).Error
@@ -98,10 +110,21 @@ func (r *CommunityRepository) GetCommunityById(ctx context.Context, communityId 
 	return &community, nil
 }
 
-func (r *CommunityRepository) GetCommunityMembers(ctx context.Context, communityId string) ([]entities.CommunityDetail, error) {
+func (r *CommunityRepository) GetCommunityMembers(ctx context.Context, communityId string, memberType []string, page int, limit int) ([]entities.CommunityDetail, error) {
 	communityDetails := make([]entities.CommunityDetail, 0)
 
-	err := r.Database.Where("community_id = ?", communityId).Where("role NOT IN ?", []string{"pending", "rejected"}).Find(&communityDetails).Error
+	err := r.Database.Offset(limit*(page-1)).Limit(limit).Where("community_id = ?", communityId).Where("role IN ?", memberType).Order("member_id ASC").Find(&communityDetails).Error
+	if err != nil {
+		return nil, err
+	}
+
+	return communityDetails, nil
+}
+
+func (r *CommunityRepository) GetAllCommunityMembers(ctx context.Context, communityId string, memberType []string) ([]entities.CommunityDetail, error) {
+	communityDetails := make([]entities.CommunityDetail, 0)
+
+	err := r.Database.Where("community_id = ?", communityId).Where("role IN ?", memberType).Order("member_id ASC").Find(&communityDetails).Error
 	if err != nil {
 		return nil, err
 	}

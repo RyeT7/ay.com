@@ -15,6 +15,7 @@ services:
       - AUTH_SERVICE_ADDR=auth-service:50050
       - TWEET_SERVICE_ADDR=tweet-service:50054
       - CHAT_SERVICE_ADDR=chat-service:50056
+      - CHAT_SERVICE_ADDR=community-service:50057
       - CTX_USER_KEY=user
     restart: unless-stopped
     networks:

@@ -16,7 +16,7 @@ type ChatServiceClient struct {
 }
 
 func NewChatServiceClient() (*ChatServiceClient, error) {
-	authServiceAddr, err := util.Getenv("CHAT_SERVICE_ADDR")
+	chatServiceAddr, err := util.Getenv("CHAT_SERVICE_ADDR")
 	if err != nil {
 		return nil, err
 	}
@@ -24,7 +24,7 @@ func NewChatServiceClient() (*ChatServiceClient, error) {
 	_, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
-	conn, err := grpc.NewClient(authServiceAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	conn, err := grpc.NewClient(chatServiceAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		return nil, err
 	}

@@ -12,6 +12,10 @@ service CommunityService {
     rpc UpdateJoinRequest(UpdateJoinRequestRequest) returns (UpdateJoinRequestResponse) {};
     rpc UpdateMemberRole(UpdateMemberRoleRequest) returns (UpdateMemberRoleResponse) {};
     rpc HandleCommunityProposal(HandleCommunityProposalRequest) returns (HandleCommunityProposalResponse) {};
+    rpc GetCommunityMember(GetCommunityMemberRequest) returns (GetCommunityMemberResponse) {};
+    rpc GetCommunityModerator(GetCommunityModeratorRequest) returns (GetCommunityModeratorResponse) {};
+    rpc GetCommunityPending(GetCommunityPendingRequest) returns (GetCommunityPendingResponse) {};
+    rpc GetCommunityProposals(GetCommunityProposalsRequest) returns (GetCommunityProposalsResponse) {};
 }
 
 message CreateCommunityRequest {
@@ -37,6 +41,8 @@ message GetCommunitiesRequest {
     repeated string categories = 4;
     bool byTitle = 5;
     string title = 6;
+    int64 page = 7;
+    int64 limit = 8;
 }
 
 message Member {
@@ -52,8 +58,7 @@ message Community {
     repeated string category = 5;
     string banner = 7;
     int64 memberCount = 8;
-    repeated Member members = 9;
-    bool joined = 10;
+    bool joined = 9;
 }
 
 message GetCommunitiesResponse {
@@ -107,4 +112,52 @@ message HandleCommunityProposalRequest {
 
 message HandleCommunityProposalResponse {
     bool status = 1;
+}
+
+message GetCommunityMemberRequest {
+    string communityId = 1;
+    string userId = 2;
+    int64 page = 3;
+    int64 limit = 4;
+}
+
+message GetCommunityMemberResponse {
+    bool status = 1;
+    repeated Member members = 2;
+}
+
+message GetCommunityModeratorRequest {
+    string communityId = 1;
+    string userId = 2;
+    int64 page = 3;
+    int64 limit = 4;
+}
+
+message GetCommunityModeratorResponse {
+    bool status = 1;
+    repeated Member members = 2;
+    int64 page = 3;
+    int64 limit = 4;
+}
+
+message GetCommunityPendingRequest {
+    string communityId = 1;
+    string userId = 2;
+    int64 page = 3;
+    int64 limit = 4;
+}
+
+message GetCommunityPendingResponse {
+    bool status = 1;
+    repeated Member members = 2;
+}
+
+message GetCommunityProposalsRequest {
+    int64 page = 1;
+    int64 limit = 2;
+}
+
+message GetCommunityProposalsResponse {
+    bool status = 1;
+    repeated Community communities = 2;
 }

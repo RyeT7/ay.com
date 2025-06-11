@@ -26,6 +26,10 @@ const (
 	CommunityService_UpdateJoinRequest_FullMethodName       = "/CommunityService/UpdateJoinRequest"
 	CommunityService_UpdateMemberRole_FullMethodName        = "/CommunityService/UpdateMemberRole"
 	CommunityService_HandleCommunityProposal_FullMethodName = "/CommunityService/HandleCommunityProposal"
+	CommunityService_GetCommunityMember_FullMethodName      = "/CommunityService/GetCommunityMember"
+	CommunityService_GetCommunityModerator_FullMethodName   = "/CommunityService/GetCommunityModerator"
+	CommunityService_GetCommunityPending_FullMethodName     = "/CommunityService/GetCommunityPending"
+	CommunityService_GetCommunityProposals_FullMethodName   = "/CommunityService/GetCommunityProposals"
 )
 
 // CommunityServiceClient is the client API for CommunityService service.
@@ -39,6 +43,10 @@ type CommunityServiceClient interface {
 	UpdateJoinRequest(ctx context.Context, in *UpdateJoinRequestRequest, opts ...grpc.CallOption) (*UpdateJoinRequestResponse, error)
 	UpdateMemberRole(ctx context.Context, in *UpdateMemberRoleRequest, opts ...grpc.CallOption) (*UpdateMemberRoleResponse, error)
 	HandleCommunityProposal(ctx context.Context, in *HandleCommunityProposalRequest, opts ...grpc.CallOption) (*HandleCommunityProposalResponse, error)
+	GetCommunityMember(ctx context.Context, in *GetCommunityMemberRequest, opts ...grpc.CallOption) (*GetCommunityMemberResponse, error)
+	GetCommunityModerator(ctx context.Context, in *GetCommunityModeratorRequest, opts ...grpc.CallOption) (*GetCommunityModeratorResponse, error)
+	GetCommunityPending(ctx context.Context, in *GetCommunityPendingRequest, opts ...grpc.CallOption) (*GetCommunityPendingResponse, error)
+	GetCommunityProposals(ctx context.Context, in *GetCommunityProposalsRequest, opts ...grpc.CallOption) (*GetCommunityProposalsResponse, error)
 }
 
 type communityServiceClient struct {
@@ -119,6 +127,46 @@ func (c *communityServiceClient) HandleCommunityProposal(ctx context.Context, in
 	return out, nil
 }
 
+func (c *communityServiceClient) GetCommunityMember(ctx context.Context, in *GetCommunityMemberRequest, opts ...grpc.CallOption) (*GetCommunityMemberResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCommunityMemberResponse)
+	err := c.cc.Invoke(ctx, CommunityService_GetCommunityMember_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *communityServiceClient) GetCommunityModerator(ctx context.Context, in *GetCommunityModeratorRequest, opts ...grpc.CallOption) (*GetCommunityModeratorResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCommunityModeratorResponse)
+	err := c.cc.Invoke(ctx, CommunityService_GetCommunityModerator_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *communityServiceClient) GetCommunityPending(ctx context.Context, in *GetCommunityPendingRequest, opts ...grpc.CallOption) (*GetCommunityPendingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCommunityPendingResponse)
+	err := c.cc.Invoke(ctx, CommunityService_GetCommunityPending_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *communityServiceClient) GetCommunityProposals(ctx context.Context, in *GetCommunityProposalsRequest, opts ...grpc.CallOption) (*GetCommunityProposalsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCommunityProposalsResponse)
+	err := c.cc.Invoke(ctx, CommunityService_GetCommunityProposals_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CommunityServiceServer is the server API for CommunityService service.
 // All implementations must embed UnimplementedCommunityServiceServer
 // for forward compatibility.
@@ -130,6 +178,10 @@ type CommunityServiceServer interface {
 	UpdateJoinRequest(context.Context, *UpdateJoinRequestRequest) (*UpdateJoinRequestResponse, error)
 	UpdateMemberRole(context.Context, *UpdateMemberRoleRequest) (*UpdateMemberRoleResponse, error)
 	HandleCommunityProposal(context.Context, *HandleCommunityProposalRequest) (*HandleCommunityProposalResponse, error)
+	GetCommunityMember(context.Context, *GetCommunityMemberRequest) (*GetCommunityMemberResponse, error)
+	GetCommunityModerator(context.Context, *GetCommunityModeratorRequest) (*GetCommunityModeratorResponse, error)
+	GetCommunityPending(context.Context, *GetCommunityPendingRequest) (*GetCommunityPendingResponse, error)
+	GetCommunityProposals(context.Context, *GetCommunityProposalsRequest) (*GetCommunityProposalsResponse, error)
 	mustEmbedUnimplementedCommunityServiceServer()
 }
 
@@ -160,6 +212,18 @@ func (UnimplementedCommunityServiceServer) UpdateMemberRole(context.Context, *Up
 }
 func (UnimplementedCommunityServiceServer) HandleCommunityProposal(context.Context, *HandleCommunityProposalRequest) (*HandleCommunityProposalResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method HandleCommunityProposal not implemented")
+}
+func (UnimplementedCommunityServiceServer) GetCommunityMember(context.Context, *GetCommunityMemberRequest) (*GetCommunityMemberResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCommunityMember not implemented")
+}
+func (UnimplementedCommunityServiceServer) GetCommunityModerator(context.Context, *GetCommunityModeratorRequest) (*GetCommunityModeratorResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCommunityModerator not implemented")
+}
+func (UnimplementedCommunityServiceServer) GetCommunityPending(context.Context, *GetCommunityPendingRequest) (*GetCommunityPendingResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCommunityPending not implemented")
+}
+func (UnimplementedCommunityServiceServer) GetCommunityProposals(context.Context, *GetCommunityProposalsRequest) (*GetCommunityProposalsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCommunityProposals not implemented")
 }
 func (UnimplementedCommunityServiceServer) mustEmbedUnimplementedCommunityServiceServer() {}
 func (UnimplementedCommunityServiceServer) testEmbeddedByValue()                          {}
@@ -308,6 +372,78 @@ func _CommunityService_HandleCommunityProposal_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommunityService_GetCommunityMember_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCommunityMemberRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommunityServiceServer).GetCommunityMember(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommunityService_GetCommunityMember_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommunityServiceServer).GetCommunityMember(ctx, req.(*GetCommunityMemberRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommunityService_GetCommunityModerator_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCommunityModeratorRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommunityServiceServer).GetCommunityModerator(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommunityService_GetCommunityModerator_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommunityServiceServer).GetCommunityModerator(ctx, req.(*GetCommunityModeratorRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommunityService_GetCommunityPending_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCommunityPendingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommunityServiceServer).GetCommunityPending(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommunityService_GetCommunityPending_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommunityServiceServer).GetCommunityPending(ctx, req.(*GetCommunityPendingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommunityService_GetCommunityProposals_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCommunityProposalsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommunityServiceServer).GetCommunityProposals(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommunityService_GetCommunityProposals_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommunityServiceServer).GetCommunityProposals(ctx, req.(*GetCommunityProposalsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CommunityService_ServiceDesc is the grpc.ServiceDesc for CommunityService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -342,6 +478,22 @@ var CommunityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "HandleCommunityProposal",
 			Handler:    _CommunityService_HandleCommunityProposal_Handler,
+		},
+		{
+			MethodName: "GetCommunityMember",
+			Handler:    _CommunityService_GetCommunityMember_Handler,
+		},
+		{
+			MethodName: "GetCommunityModerator",
+			Handler:    _CommunityService_GetCommunityModerator_Handler,
+		},
+		{
+			MethodName: "GetCommunityPending",
+			Handler:    _CommunityService_GetCommunityPending_Handler,
+		},
+		{
+			MethodName: "GetCommunityProposals",
+			Handler:    _CommunityService_GetCommunityProposals_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

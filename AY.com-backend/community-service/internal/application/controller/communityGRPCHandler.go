@@ -85,7 +85,7 @@ func (h *CommunityGRPCHandler) CreateCommunity(ctx context.Context, req *communi
 }
 
 func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *community.GetCommunitiesRequest) (*community.GetCommunitiesResponse, error) {
-	c, err := h.communityRepository.GetCommunities(ctx, req.ByUser, req.UserId, req.ByCategories, req.Categories, req.ByTitle, req.Title)
+	c, err := h.communityRepository.GetCommunities(ctx, req.ByUser, req.UserId, req.ByCategories, req.Categories, req.ByTitle, req.Title, []string{"accepted"}, int(req.Page), int(req.Limit))
 	if err != nil {
 		return &community.GetCommunitiesResponse{}, err
 	}
@@ -93,23 +93,17 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 	communities := make([]*community.Community, 0)
 
 	for _, comm := range c {
-		m, err := h.communityRepository.GetCommunityMembers(ctx, comm.CommunityId.String())
+		m, err := h.communityRepository.GetAllCommunityMembers(ctx, comm.CommunityId.String(), []string{"member", "moderator", "owner"})
 		if err != nil {
 			return &community.GetCommunitiesResponse{}, err
 		}
-
-		members := make([]*community.Member, 0)
 
 		userJoined := false
 		for _, mem := range m {
 			if mem.MemberId.String() == req.UserId {
 				userJoined = true
+				break
 			}
-
-			members = append(members, &community.Member{
-				UserId: mem.MemberId.String(),
-				Role:   mem.Role,
-			})
 		}
 
 		communities = append(communities, &community.Community{
@@ -120,12 +114,38 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 			Category:      comm.Categories,
 			Banner:        comm.Banner,
 			MemberCount:   comm.MemberCount,
-			Members:       members,
 			Joined:        userJoined,
 		})
 	}
 
 	return &community.GetCommunitiesResponse{
+		Status:      true,
+		Communities: communities,
+	}, nil
+}
+
+func (h *CommunityGRPCHandler) GetCommunityProposals(ctx context.Context, req *community.GetCommunityProposalsRequest) (*community.GetCommunityProposalsResponse, error) {
+	c, err := h.communityRepository.GetCommunities(ctx, false, "", false, make([]string, 0), false, "", []string{"pending"}, int(req.Page), int(req.Limit))
+	if err != nil {
+		return &community.GetCommunityProposalsResponse{}, err
+	}
+
+	communities := make([]*community.Community, 0)
+
+	for _, comm := range c {
+		communities = append(communities, &community.Community{
+			CommunityId:   comm.CommunityId.String(),
+			CommunityName: comm.Name,
+			Description:   comm.Description,
+			Icon:          comm.Icon,
+			Category:      comm.Categories,
+			Banner:        comm.Banner,
+			MemberCount:   comm.MemberCount,
+			Joined:        false,
+		})
+	}
+
+	return &community.GetCommunityProposalsResponse{
 		Status:      true,
 		Communities: communities,
 	}, nil
@@ -137,23 +157,18 @@ func (h *CommunityGRPCHandler) GetCommunityById(ctx context.Context, req *commun
 		return &community.GetCommunityByIdResponse{}, err
 	}
 
-	m, err := h.communityRepository.GetCommunityMembers(ctx, req.CommunityId)
+	m, err := h.communityRepository.GetAllCommunityMembers(ctx, req.CommunityId, []string{"member", "moderator", "owner"})
 	if err != nil {
 		return &community.GetCommunityByIdResponse{}, err
 	}
 
 	userJoined := false
-	members := make([]*community.Member, 0)
 
 	for _, mem := range m {
 		if req.UserId == mem.MemberId.String() {
 			userJoined = true
+			break
 		}
-
-		members = append(members, &community.Member{
-			UserId: mem.MemberId.String(),
-			Role:   mem.Role,
-		})
 	}
 
 	return &community.GetCommunityByIdResponse{
@@ -166,9 +181,92 @@ func (h *CommunityGRPCHandler) GetCommunityById(ctx context.Context, req *commun
 			Category:      c.Categories,
 			Banner:        c.Banner,
 			MemberCount:   c.MemberCount,
-			Members:       members,
 			Joined:        userJoined,
 		},
+	}, nil
+}
+
+func (h *CommunityGRPCHandler) GetCommunityMember(ctx context.Context, req *community.GetCommunityMemberRequest) (*community.GetCommunityMemberResponse, error) {
+	m, err := h.communityRepository.GetCommunityMembers(ctx, req.CommunityId, []string{"member"}, int(req.Page), int(req.Limit))
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return &community.GetCommunityMemberResponse{}, err
+	}
+
+	members := make([]*community.Member, 0)
+
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return &community.GetCommunityMemberResponse{
+			Status:  true,
+			Members: members,
+		}, nil
+	}
+
+	for _, mem := range m {
+		members = append(members, &community.Member{
+			UserId: mem.MemberId.String(),
+			Role:   mem.Role,
+		})
+	}
+
+	return &community.GetCommunityMemberResponse{
+		Status:  true,
+		Members: members,
+	}, nil
+}
+
+func (h *CommunityGRPCHandler) GetCommunityModerator(ctx context.Context, req *community.GetCommunityModeratorRequest) (*community.GetCommunityModeratorResponse, error) {
+	m, err := h.communityRepository.GetCommunityMembers(ctx, req.CommunityId, []string{"moderator", "owner"}, int(req.Page), int(req.Limit))
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return &community.GetCommunityModeratorResponse{}, err
+	}
+
+	members := make([]*community.Member, 0)
+
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return &community.GetCommunityModeratorResponse{
+			Status:  true,
+			Members: members,
+		}, nil
+	}
+
+	for _, mem := range m {
+		members = append(members, &community.Member{
+			UserId: mem.MemberId.String(),
+			Role:   mem.Role,
+		})
+	}
+
+	return &community.GetCommunityModeratorResponse{
+		Status:  true,
+		Members: members,
+	}, nil
+}
+
+func (h *CommunityGRPCHandler) GetCommunityPending(ctx context.Context, req *community.GetCommunityPendingRequest) (*community.GetCommunityPendingResponse, error) {
+	m, err := h.communityRepository.GetCommunityMembers(ctx, req.CommunityId, []string{"pending"}, int(req.Page), int(req.Limit))
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return &community.GetCommunityPendingResponse{}, err
+	}
+
+	members := make([]*community.Member, 0)
+
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return &community.GetCommunityPendingResponse{
+			Status:  true,
+			Members: members,
+		}, nil
+	}
+
+	for _, mem := range m {
+		members = append(members, &community.Member{
+			UserId: mem.MemberId.String(),
+			Role:   mem.Role,
+		})
+	}
+
+	return &community.GetCommunityPendingResponse{
+		Status:  true,
+		Members: members,
 	}, nil
 }
 
