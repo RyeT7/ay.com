@@ -107,7 +107,7 @@ message UpdateMemberRoleResponse {
 
 message HandleCommunityProposalRequest {
     string communityId = 1;
-    string status = 2;
+    bool accepted = 2;
 }
 
 message HandleCommunityProposalResponse {
@@ -136,8 +136,6 @@ message GetCommunityModeratorRequest {
 message GetCommunityModeratorResponse {
     bool status = 1;
     repeated Member members = 2;
-    int64 page = 3;
-    int64 limit = 4;
 }
 
 message GetCommunityPendingRequest {

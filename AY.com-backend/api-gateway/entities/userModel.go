@@ -83,3 +83,12 @@ type UpdateGoogleUserRequest struct {
 type UpdateGoogleUserResponse struct {
 	Status bool `json:"status" binding:"required"`
 }
+
+type UserProfile struct {
+	Name           string `json:"name"`
+	Username       string `json:"username"`
+	ProfilePicture string `json:"profilePicture"`
+	IsVerified     bool   `json:"isVerified"`
+	IsBlocked      bool   `json:"isBlocked"`
+	IsPrivate      bool   `json:"isPrivate"`
+}

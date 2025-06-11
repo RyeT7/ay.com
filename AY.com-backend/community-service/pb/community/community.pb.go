@@ -889,7 +889,7 @@ func (x *UpdateMemberRoleResponse) GetStatus() bool {
 type HandleCommunityProposalRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CommunityId   string                 `protobuf:"bytes,1,opt,name=communityId,proto3" json:"communityId,omitempty"`
-	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	Accepted      bool                   `protobuf:"varint,2,opt,name=accepted,proto3" json:"accepted,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -931,11 +931,11 @@ func (x *HandleCommunityProposalRequest) GetCommunityId() string {
 	return ""
 }
 
-func (x *HandleCommunityProposalRequest) GetStatus() string {
+func (x *HandleCommunityProposalRequest) GetAccepted() bool {
 	if x != nil {
-		return x.Status
+		return x.Accepted
 	}
-	return ""
+	return false
 }
 
 type HandleCommunityProposalResponse struct {
@@ -1174,8 +1174,6 @@ type GetCommunityModeratorResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
 	Members       []*Member              `protobuf:"bytes,2,rep,name=members,proto3" json:"members,omitempty"`
-	Page          int64                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
-	Limit         int64                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1222,20 +1220,6 @@ func (x *GetCommunityModeratorResponse) GetMembers() []*Member {
 		return x.Members
 	}
 	return nil
-}
-
-func (x *GetCommunityModeratorResponse) GetPage() int64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *GetCommunityModeratorResponse) GetLimit() int64 {
-	if x != nil {
-		return x.Limit
-	}
-	return 0
 }
 
 type GetCommunityPendingRequest struct {
@@ -1531,10 +1515,10 @@ const file_community_proto_rawDesc = "" +
 	"\bmemberId\x18\x02 \x01(\tR\bmemberId\x12\x1a\n" +
 	"\bpromoted\x18\x03 \x01(\bR\bpromoted\"2\n" +
 	"\x18UpdateMemberRoleResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\"Z\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"^\n" +
 	"\x1eHandleCommunityProposalRequest\x12 \n" +
-	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12\x16\n" +
-	"\x06status\x18\x02 \x01(\tR\x06status\"9\n" +
+	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12\x1a\n" +
+	"\baccepted\x18\x02 \x01(\bR\baccepted\"9\n" +
 	"\x1fHandleCommunityProposalResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\"\x7f\n" +
 	"\x19GetCommunityMemberRequest\x12 \n" +
@@ -1549,12 +1533,10 @@ const file_community_proto_rawDesc = "" +
 	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12\x16\n" +
 	"\x06userId\x18\x02 \x01(\tR\x06userId\x12\x12\n" +
 	"\x04page\x18\x03 \x01(\x03R\x04page\x12\x14\n" +
-	"\x05limit\x18\x04 \x01(\x03R\x05limit\"\x84\x01\n" +
+	"\x05limit\x18\x04 \x01(\x03R\x05limit\"Z\n" +
 	"\x1dGetCommunityModeratorResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12!\n" +
-	"\amembers\x18\x02 \x03(\v2\a.MemberR\amembers\x12\x12\n" +
-	"\x04page\x18\x03 \x01(\x03R\x04page\x12\x14\n" +
-	"\x05limit\x18\x04 \x01(\x03R\x05limit\"\x80\x01\n" +
+	"\amembers\x18\x02 \x03(\v2\a.MemberR\amembers\"\x80\x01\n" +
 	"\x1aGetCommunityPendingRequest\x12 \n" +
 	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12\x16\n" +
 	"\x06userId\x18\x02 \x01(\tR\x06userId\x12\x12\n" +

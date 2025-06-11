@@ -1,0 +1,79 @@
+package entities
+
+type CreateCommunityRequest struct {
+	CommunityName string   `json:"communityName"`
+	Description   string   `json:"description"`
+	Icon          []byte   `json:"icon"`
+	IconType      string   `json:"iconType"`
+	Category      []string `json:"category"`
+	Banner        []byte   `json:"banner"`
+	BannerType    string   `json:"bannerType"`
+	Rules         []string `json:"rules"`
+}
+
+type GetCommunitiesRequest struct {
+	ByUser       bool     `json:"byUser"`
+	ByCategories bool     `json:"byCategories"`
+	Categories   []string `json:"categories"`
+	ByTitle      bool     `json:"byTitle"`
+	Title        string   `json:"title"`
+	Page         int      `json:"page"`
+	Limit        int      `json:"limit"`
+}
+
+type GetCommunityByIdRequest struct {
+	CommunityId string `json:"communityId"`
+}
+
+type RequestJoinCommunityRequest struct {
+	CommunityId string `json:"communityId"`
+}
+
+type UpdateJoinRequestRequest struct {
+	CommunityId string `json:"communityId"`
+	Username    string `json:"username"`
+	Accepted    bool   `json:"accepted"`
+}
+
+type UpdateMemberRoleRequest struct {
+	CommunityId string `json:"communityId"`
+	MemberId    string `json:"memberName"`
+	Promoted    bool   `json:"promoted"`
+}
+
+type HandleCommunityProposalRequest struct {
+	CommunityId string `json:"communityId"`
+	Status      bool   `json:"status"`
+}
+
+type GetCommunityMemberRequest struct {
+	CommunityId string `json:"communityId"`
+	Page        int    `json:"page"`
+	Limit       int    `json:"limit"`
+}
+
+type GetCommunityModeratorRequest struct {
+	CommunityId string `json:"communityId"`
+	Page        int    `json:"page"`
+	Limit       int    `json:"limit"`
+}
+
+type GetCommunityPendingRequest struct {
+	CommunityId string `json:"communityId"`
+	Page        int    `json:"page"`
+	Limit       int    `json:"limit"`
+}
+
+type GetCommunityProposalsRequest struct {
+	Page  int `json:"page"`
+	Limit int `json:"limit"`
+}
+
+type Member struct {
+	UserProfile UserProfile `json:"userProfile"`
+	Role        string      `json:"role"`
+}
+
+type GetCommunityMemberResponse struct {
+	Members Member `json:"members"`
+}

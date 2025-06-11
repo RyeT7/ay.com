@@ -302,3 +302,14 @@ func (h *CommunityGRPCHandler) UpdateMemberRole(ctx context.Context, req *commun
 		Status: true,
 	}, nil
 }
+
+func (h *CommunityGRPCHandler) HandleCommunityProposal(ctx context.Context, req *community.HandleCommunityProposalRequest) (*community.HandleCommunityProposalResponse, error) {
+	err := h.communityRepository.HandleCommunityProposal(ctx, req.CommunityId, req.Accepted)
+	if err != nil {
+		return &community.HandleCommunityProposalResponse{}, err
+	}
+
+	return &community.HandleCommunityProposalResponse{
+		Status: true,
+	}, nil
+}
