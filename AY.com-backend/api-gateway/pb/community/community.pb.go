@@ -336,6 +336,8 @@ type Community struct {
 	Banner        string                 `protobuf:"bytes,7,opt,name=banner,proto3" json:"banner,omitempty"`
 	MemberCount   int64                  `protobuf:"varint,8,opt,name=memberCount,proto3" json:"memberCount,omitempty"`
 	Joined        bool                   `protobuf:"varint,9,opt,name=joined,proto3" json:"joined,omitempty"`
+	IsModerator   bool                   `protobuf:"varint,10,opt,name=isModerator,proto3" json:"isModerator,omitempty"`
+	IsOwner       bool                   `protobuf:"varint,11,opt,name=isOwner,proto3" json:"isOwner,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -422,6 +424,20 @@ func (x *Community) GetMemberCount() int64 {
 func (x *Community) GetJoined() bool {
 	if x != nil {
 		return x.Joined
+	}
+	return false
+}
+
+func (x *Community) GetIsModerator() bool {
+	if x != nil {
+		return x.IsModerator
+	}
+	return false
+}
+
+func (x *Community) GetIsOwner() bool {
+	if x != nil {
+		return x.IsOwner
 	}
 	return false
 }
@@ -1446,6 +1462,418 @@ func (x *GetCommunityProposalsResponse) GetCommunities() []*Community {
 	return nil
 }
 
+type CreateCommunityCategoryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CategoryName  string                 `protobuf:"bytes,1,opt,name=categoryName,proto3" json:"categoryName,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateCommunityCategoryRequest) Reset() {
+	*x = CreateCommunityCategoryRequest{}
+	mi := &file_community_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateCommunityCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateCommunityCategoryRequest) ProtoMessage() {}
+
+func (x *CreateCommunityCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_community_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateCommunityCategoryRequest.ProtoReflect.Descriptor instead.
+func (*CreateCommunityCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_community_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *CreateCommunityCategoryRequest) GetCategoryName() string {
+	if x != nil {
+		return x.CategoryName
+	}
+	return ""
+}
+
+type CreateCommunityCategoryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateCommunityCategoryResponse) Reset() {
+	*x = CreateCommunityCategoryResponse{}
+	mi := &file_community_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateCommunityCategoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateCommunityCategoryResponse) ProtoMessage() {}
+
+func (x *CreateCommunityCategoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_community_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateCommunityCategoryResponse.ProtoReflect.Descriptor instead.
+func (*CreateCommunityCategoryResponse) Descriptor() ([]byte, []int) {
+	return file_community_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *CreateCommunityCategoryResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+type UpdateCommunityCategoryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CategoryId    int64                  `protobuf:"varint,1,opt,name=categoryId,proto3" json:"categoryId,omitempty"`
+	CategoryName  string                 `protobuf:"bytes,2,opt,name=categoryName,proto3" json:"categoryName,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateCommunityCategoryRequest) Reset() {
+	*x = UpdateCommunityCategoryRequest{}
+	mi := &file_community_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateCommunityCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateCommunityCategoryRequest) ProtoMessage() {}
+
+func (x *UpdateCommunityCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_community_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateCommunityCategoryRequest.ProtoReflect.Descriptor instead.
+func (*UpdateCommunityCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_community_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *UpdateCommunityCategoryRequest) GetCategoryId() int64 {
+	if x != nil {
+		return x.CategoryId
+	}
+	return 0
+}
+
+func (x *UpdateCommunityCategoryRequest) GetCategoryName() string {
+	if x != nil {
+		return x.CategoryName
+	}
+	return ""
+}
+
+type UpdateCommunityCategoryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateCommunityCategoryResponse) Reset() {
+	*x = UpdateCommunityCategoryResponse{}
+	mi := &file_community_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateCommunityCategoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateCommunityCategoryResponse) ProtoMessage() {}
+
+func (x *UpdateCommunityCategoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_community_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateCommunityCategoryResponse.ProtoReflect.Descriptor instead.
+func (*UpdateCommunityCategoryResponse) Descriptor() ([]byte, []int) {
+	return file_community_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *UpdateCommunityCategoryResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+type DeleteCommunityCategoryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CategoryId    int64                  `protobuf:"varint,1,opt,name=categoryId,proto3" json:"categoryId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteCommunityCategoryRequest) Reset() {
+	*x = DeleteCommunityCategoryRequest{}
+	mi := &file_community_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteCommunityCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteCommunityCategoryRequest) ProtoMessage() {}
+
+func (x *DeleteCommunityCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_community_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteCommunityCategoryRequest.ProtoReflect.Descriptor instead.
+func (*DeleteCommunityCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_community_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *DeleteCommunityCategoryRequest) GetCategoryId() int64 {
+	if x != nil {
+		return x.CategoryId
+	}
+	return 0
+}
+
+type DeleteCommunityCategoryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteCommunityCategoryResponse) Reset() {
+	*x = DeleteCommunityCategoryResponse{}
+	mi := &file_community_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteCommunityCategoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteCommunityCategoryResponse) ProtoMessage() {}
+
+func (x *DeleteCommunityCategoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_community_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteCommunityCategoryResponse.ProtoReflect.Descriptor instead.
+func (*DeleteCommunityCategoryResponse) Descriptor() ([]byte, []int) {
+	return file_community_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *DeleteCommunityCategoryResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+type GetCommunityCategoryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCommunityCategoryRequest) Reset() {
+	*x = GetCommunityCategoryRequest{}
+	mi := &file_community_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCommunityCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCommunityCategoryRequest) ProtoMessage() {}
+
+func (x *GetCommunityCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_community_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCommunityCategoryRequest.ProtoReflect.Descriptor instead.
+func (*GetCommunityCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_community_proto_rawDescGZIP(), []int{30}
+}
+
+type CommunityCategory struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CategoryId    int64                  `protobuf:"varint,1,opt,name=categoryId,proto3" json:"categoryId,omitempty"`
+	CategoryName  string                 `protobuf:"bytes,2,opt,name=categoryName,proto3" json:"categoryName,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommunityCategory) Reset() {
+	*x = CommunityCategory{}
+	mi := &file_community_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommunityCategory) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommunityCategory) ProtoMessage() {}
+
+func (x *CommunityCategory) ProtoReflect() protoreflect.Message {
+	mi := &file_community_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommunityCategory.ProtoReflect.Descriptor instead.
+func (*CommunityCategory) Descriptor() ([]byte, []int) {
+	return file_community_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *CommunityCategory) GetCategoryId() int64 {
+	if x != nil {
+		return x.CategoryId
+	}
+	return 0
+}
+
+func (x *CommunityCategory) GetCategoryName() string {
+	if x != nil {
+		return x.CategoryName
+	}
+	return ""
+}
+
+type GetCommunityCategoryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Categories    []*CommunityCategory   `protobuf:"bytes,2,rep,name=categories,proto3" json:"categories,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCommunityCategoryResponse) Reset() {
+	*x = GetCommunityCategoryResponse{}
+	mi := &file_community_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCommunityCategoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCommunityCategoryResponse) ProtoMessage() {}
+
+func (x *GetCommunityCategoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_community_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCommunityCategoryResponse.ProtoReflect.Descriptor instead.
+func (*GetCommunityCategoryResponse) Descriptor() ([]byte, []int) {
+	return file_community_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *GetCommunityCategoryResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *GetCommunityCategoryResponse) GetCategories() []*CommunityCategory {
+	if x != nil {
+		return x.Categories
+	}
+	return nil
+}
+
 var File_community_proto protoreflect.FileDescriptor
 
 const file_community_proto_rawDesc = "" +
@@ -1478,7 +1906,7 @@ const file_community_proto_rawDesc = "" +
 	"\x05limit\x18\b \x01(\x03R\x05limit\"4\n" +
 	"\x06Member\x12\x16\n" +
 	"\x06userId\x18\x01 \x01(\tR\x06userId\x12\x12\n" +
-	"\x04role\x18\x02 \x01(\tR\x04role\"\xf7\x01\n" +
+	"\x04role\x18\x02 \x01(\tR\x04role\"\xb3\x02\n" +
 	"\tCommunity\x12 \n" +
 	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12$\n" +
 	"\rcommunityName\x18\x02 \x01(\tR\rcommunityName\x12 \n" +
@@ -1487,7 +1915,10 @@ const file_community_proto_rawDesc = "" +
 	"\bcategory\x18\x05 \x03(\tR\bcategory\x12\x16\n" +
 	"\x06banner\x18\a \x01(\tR\x06banner\x12 \n" +
 	"\vmemberCount\x18\b \x01(\x03R\vmemberCount\x12\x16\n" +
-	"\x06joined\x18\t \x01(\bR\x06joined\"^\n" +
+	"\x06joined\x18\t \x01(\bR\x06joined\x12 \n" +
+	"\visModerator\x18\n" +
+	" \x01(\bR\visModerator\x12\x18\n" +
+	"\aisOwner\x18\v \x01(\bR\aisOwner\"^\n" +
 	"\x16GetCommunitiesResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12,\n" +
 	"\vcommunities\x18\x02 \x03(\v2\n" +
@@ -1551,7 +1982,36 @@ const file_community_proto_rawDesc = "" +
 	"\x1dGetCommunityProposalsResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12,\n" +
 	"\vcommunities\x18\x02 \x03(\v2\n" +
-	".CommunityR\vcommunities2\x93\a\n" +
+	".CommunityR\vcommunities\"D\n" +
+	"\x1eCreateCommunityCategoryRequest\x12\"\n" +
+	"\fcategoryName\x18\x01 \x01(\tR\fcategoryName\"9\n" +
+	"\x1fCreateCommunityCategoryResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"d\n" +
+	"\x1eUpdateCommunityCategoryRequest\x12\x1e\n" +
+	"\n" +
+	"categoryId\x18\x01 \x01(\x03R\n" +
+	"categoryId\x12\"\n" +
+	"\fcategoryName\x18\x02 \x01(\tR\fcategoryName\"9\n" +
+	"\x1fUpdateCommunityCategoryResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"@\n" +
+	"\x1eDeleteCommunityCategoryRequest\x12\x1e\n" +
+	"\n" +
+	"categoryId\x18\x01 \x01(\x03R\n" +
+	"categoryId\"9\n" +
+	"\x1fDeleteCommunityCategoryResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"\x1d\n" +
+	"\x1bGetCommunityCategoryRequest\"W\n" +
+	"\x11CommunityCategory\x12\x1e\n" +
+	"\n" +
+	"categoryId\x18\x01 \x01(\x03R\n" +
+	"categoryId\x12\"\n" +
+	"\fcategoryName\x18\x02 \x01(\tR\fcategoryName\"j\n" +
+	"\x1cGetCommunityCategoryResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x122\n" +
+	"\n" +
+	"categories\x18\x02 \x03(\v2\x12.CommunityCategoryR\n" +
+	"categories2\x8a\n" +
+	"\n" +
 	"\x10CommunityService\x12F\n" +
 	"\x0fCreateCommunity\x12\x17.CreateCommunityRequest\x1a\x18.CreateCommunityResponse\"\x00\x12C\n" +
 	"\x0eGetCommunities\x12\x16.GetCommunitiesRequest\x1a\x17.GetCommunitiesResponse\"\x00\x12I\n" +
@@ -1563,7 +2023,11 @@ const file_community_proto_rawDesc = "" +
 	"\x12GetCommunityMember\x12\x1a.GetCommunityMemberRequest\x1a\x1b.GetCommunityMemberResponse\"\x00\x12X\n" +
 	"\x15GetCommunityModerator\x12\x1d.GetCommunityModeratorRequest\x1a\x1e.GetCommunityModeratorResponse\"\x00\x12R\n" +
 	"\x13GetCommunityPending\x12\x1b.GetCommunityPendingRequest\x1a\x1c.GetCommunityPendingResponse\"\x00\x12X\n" +
-	"\x15GetCommunityProposals\x12\x1d.GetCommunityProposalsRequest\x1a\x1e.GetCommunityProposalsResponse\"\x00B\fZ\n" +
+	"\x15GetCommunityProposals\x12\x1d.GetCommunityProposalsRequest\x1a\x1e.GetCommunityProposalsResponse\"\x00\x12^\n" +
+	"\x17CreateCommunityCategory\x12\x1f.CreateCommunityCategoryRequest\x1a .CreateCommunityCategoryResponse\"\x00\x12^\n" +
+	"\x17UpdateCommunityCategory\x12\x1f.UpdateCommunityCategoryRequest\x1a .UpdateCommunityCategoryResponse\"\x00\x12^\n" +
+	"\x17DeleteCommunityCategory\x12\x1f.DeleteCommunityCategoryRequest\x1a .DeleteCommunityCategoryResponse\"\x00\x12U\n" +
+	"\x14GetCommunityCategory\x12\x1c.GetCommunityCategoryRequest\x1a\x1d.GetCommunityCategoryResponse\"\x00B\fZ\n" +
 	"/communityb\x06proto3"
 
 var (
@@ -1578,7 +2042,7 @@ func file_community_proto_rawDescGZIP() []byte {
 	return file_community_proto_rawDescData
 }
 
-var file_community_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_community_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
 var file_community_proto_goTypes = []any{
 	(*CreateCommunityRequest)(nil),          // 0: CreateCommunityRequest
 	(*CreateCommunityResponse)(nil),         // 1: CreateCommunityResponse
@@ -1604,6 +2068,15 @@ var file_community_proto_goTypes = []any{
 	(*GetCommunityPendingResponse)(nil),     // 21: GetCommunityPendingResponse
 	(*GetCommunityProposalsRequest)(nil),    // 22: GetCommunityProposalsRequest
 	(*GetCommunityProposalsResponse)(nil),   // 23: GetCommunityProposalsResponse
+	(*CreateCommunityCategoryRequest)(nil),  // 24: CreateCommunityCategoryRequest
+	(*CreateCommunityCategoryResponse)(nil), // 25: CreateCommunityCategoryResponse
+	(*UpdateCommunityCategoryRequest)(nil),  // 26: UpdateCommunityCategoryRequest
+	(*UpdateCommunityCategoryResponse)(nil), // 27: UpdateCommunityCategoryResponse
+	(*DeleteCommunityCategoryRequest)(nil),  // 28: DeleteCommunityCategoryRequest
+	(*DeleteCommunityCategoryResponse)(nil), // 29: DeleteCommunityCategoryResponse
+	(*GetCommunityCategoryRequest)(nil),     // 30: GetCommunityCategoryRequest
+	(*CommunityCategory)(nil),               // 31: CommunityCategory
+	(*GetCommunityCategoryResponse)(nil),    // 32: GetCommunityCategoryResponse
 }
 var file_community_proto_depIdxs = []int32{
 	4,  // 0: GetCommunitiesResponse.communities:type_name -> Community
@@ -1612,33 +2085,42 @@ var file_community_proto_depIdxs = []int32{
 	3,  // 3: GetCommunityModeratorResponse.members:type_name -> Member
 	3,  // 4: GetCommunityPendingResponse.members:type_name -> Member
 	4,  // 5: GetCommunityProposalsResponse.communities:type_name -> Community
-	0,  // 6: CommunityService.CreateCommunity:input_type -> CreateCommunityRequest
-	2,  // 7: CommunityService.GetCommunities:input_type -> GetCommunitiesRequest
-	6,  // 8: CommunityService.GetCommunityById:input_type -> GetCommunityByIdRequest
-	8,  // 9: CommunityService.RequestJoinCommunity:input_type -> RequestJoinCommunityRequest
-	10, // 10: CommunityService.UpdateJoinRequest:input_type -> UpdateJoinRequestRequest
-	12, // 11: CommunityService.UpdateMemberRole:input_type -> UpdateMemberRoleRequest
-	14, // 12: CommunityService.HandleCommunityProposal:input_type -> HandleCommunityProposalRequest
-	16, // 13: CommunityService.GetCommunityMember:input_type -> GetCommunityMemberRequest
-	18, // 14: CommunityService.GetCommunityModerator:input_type -> GetCommunityModeratorRequest
-	20, // 15: CommunityService.GetCommunityPending:input_type -> GetCommunityPendingRequest
-	22, // 16: CommunityService.GetCommunityProposals:input_type -> GetCommunityProposalsRequest
-	1,  // 17: CommunityService.CreateCommunity:output_type -> CreateCommunityResponse
-	5,  // 18: CommunityService.GetCommunities:output_type -> GetCommunitiesResponse
-	7,  // 19: CommunityService.GetCommunityById:output_type -> GetCommunityByIdResponse
-	9,  // 20: CommunityService.RequestJoinCommunity:output_type -> RequestJoinCommunityResponse
-	11, // 21: CommunityService.UpdateJoinRequest:output_type -> UpdateJoinRequestResponse
-	13, // 22: CommunityService.UpdateMemberRole:output_type -> UpdateMemberRoleResponse
-	15, // 23: CommunityService.HandleCommunityProposal:output_type -> HandleCommunityProposalResponse
-	17, // 24: CommunityService.GetCommunityMember:output_type -> GetCommunityMemberResponse
-	19, // 25: CommunityService.GetCommunityModerator:output_type -> GetCommunityModeratorResponse
-	21, // 26: CommunityService.GetCommunityPending:output_type -> GetCommunityPendingResponse
-	23, // 27: CommunityService.GetCommunityProposals:output_type -> GetCommunityProposalsResponse
-	17, // [17:28] is the sub-list for method output_type
-	6,  // [6:17] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	31, // 6: GetCommunityCategoryResponse.categories:type_name -> CommunityCategory
+	0,  // 7: CommunityService.CreateCommunity:input_type -> CreateCommunityRequest
+	2,  // 8: CommunityService.GetCommunities:input_type -> GetCommunitiesRequest
+	6,  // 9: CommunityService.GetCommunityById:input_type -> GetCommunityByIdRequest
+	8,  // 10: CommunityService.RequestJoinCommunity:input_type -> RequestJoinCommunityRequest
+	10, // 11: CommunityService.UpdateJoinRequest:input_type -> UpdateJoinRequestRequest
+	12, // 12: CommunityService.UpdateMemberRole:input_type -> UpdateMemberRoleRequest
+	14, // 13: CommunityService.HandleCommunityProposal:input_type -> HandleCommunityProposalRequest
+	16, // 14: CommunityService.GetCommunityMember:input_type -> GetCommunityMemberRequest
+	18, // 15: CommunityService.GetCommunityModerator:input_type -> GetCommunityModeratorRequest
+	20, // 16: CommunityService.GetCommunityPending:input_type -> GetCommunityPendingRequest
+	22, // 17: CommunityService.GetCommunityProposals:input_type -> GetCommunityProposalsRequest
+	24, // 18: CommunityService.CreateCommunityCategory:input_type -> CreateCommunityCategoryRequest
+	26, // 19: CommunityService.UpdateCommunityCategory:input_type -> UpdateCommunityCategoryRequest
+	28, // 20: CommunityService.DeleteCommunityCategory:input_type -> DeleteCommunityCategoryRequest
+	30, // 21: CommunityService.GetCommunityCategory:input_type -> GetCommunityCategoryRequest
+	1,  // 22: CommunityService.CreateCommunity:output_type -> CreateCommunityResponse
+	5,  // 23: CommunityService.GetCommunities:output_type -> GetCommunitiesResponse
+	7,  // 24: CommunityService.GetCommunityById:output_type -> GetCommunityByIdResponse
+	9,  // 25: CommunityService.RequestJoinCommunity:output_type -> RequestJoinCommunityResponse
+	11, // 26: CommunityService.UpdateJoinRequest:output_type -> UpdateJoinRequestResponse
+	13, // 27: CommunityService.UpdateMemberRole:output_type -> UpdateMemberRoleResponse
+	15, // 28: CommunityService.HandleCommunityProposal:output_type -> HandleCommunityProposalResponse
+	17, // 29: CommunityService.GetCommunityMember:output_type -> GetCommunityMemberResponse
+	19, // 30: CommunityService.GetCommunityModerator:output_type -> GetCommunityModeratorResponse
+	21, // 31: CommunityService.GetCommunityPending:output_type -> GetCommunityPendingResponse
+	23, // 32: CommunityService.GetCommunityProposals:output_type -> GetCommunityProposalsResponse
+	25, // 33: CommunityService.CreateCommunityCategory:output_type -> CreateCommunityCategoryResponse
+	27, // 34: CommunityService.UpdateCommunityCategory:output_type -> UpdateCommunityCategoryResponse
+	29, // 35: CommunityService.DeleteCommunityCategory:output_type -> DeleteCommunityCategoryResponse
+	32, // 36: CommunityService.GetCommunityCategory:output_type -> GetCommunityCategoryResponse
+	22, // [22:37] is the sub-list for method output_type
+	7,  // [7:22] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_community_proto_init() }
@@ -1652,7 +2134,7 @@ func file_community_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_community_proto_rawDesc), len(file_community_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   24,
+			NumMessages:   33,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -93,4 +93,13 @@ func Migrate(db *gorm.DB) {
 	if err != nil {
 		log.Fatal(err)
 	}
+
+	// err = db.Migrator().DropTable(entities.TweetCategory{})
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
+	err = db.AutoMigrate(&entities.TweetCategory{})
+	if err != nil {
+		log.Fatal(err)
+	}
 }

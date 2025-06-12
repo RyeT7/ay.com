@@ -99,9 +99,16 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 		}
 
 		userJoined := false
+		isOwner := false
+		isModerator := false
 		for _, mem := range m {
 			if mem.MemberId.String() == req.UserId {
 				userJoined = true
+				if mem.Role == "moderator" {
+					isModerator = true
+				} else if mem.Role == "owner" {
+					isOwner = true
+				}
 				break
 			}
 		}
@@ -115,6 +122,8 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 			Banner:        comm.Banner,
 			MemberCount:   comm.MemberCount,
 			Joined:        userJoined,
+			IsModerator:   isModerator,
+			IsOwner:       isOwner,
 		})
 	}
 
@@ -142,6 +151,8 @@ func (h *CommunityGRPCHandler) GetCommunityProposals(ctx context.Context, req *c
 			Banner:        comm.Banner,
 			MemberCount:   comm.MemberCount,
 			Joined:        false,
+			IsModerator:   false,
+			IsOwner:       false,
 		})
 	}
 
@@ -163,10 +174,17 @@ func (h *CommunityGRPCHandler) GetCommunityById(ctx context.Context, req *commun
 	}
 
 	userJoined := false
+	isModerator := false
+	isOwner := false
 
 	for _, mem := range m {
 		if req.UserId == mem.MemberId.String() {
 			userJoined = true
+			if mem.Role == "moderator" {
+				isModerator = true
+			} else if mem.Role == "owner" {
+				isOwner = true
+			}
 			break
 		}
 	}
@@ -182,6 +200,8 @@ func (h *CommunityGRPCHandler) GetCommunityById(ctx context.Context, req *commun
 			Banner:        c.Banner,
 			MemberCount:   c.MemberCount,
 			Joined:        userJoined,
+			IsModerator:   isModerator,
+			IsOwner:       isOwner,
 		},
 	}, nil
 }
@@ -311,5 +331,63 @@ func (h *CommunityGRPCHandler) HandleCommunityProposal(ctx context.Context, req 
 
 	return &community.HandleCommunityProposalResponse{
 		Status: true,
+	}, nil
+}
+
+func (h *CommunityGRPCHandler) CreateCommunityCategory(ctx context.Context, req *community.CreateCommunityCategoryRequest) (*community.CreateCommunityCategoryResponse, error) {
+	cat := entities.CommunityCategory{
+		CategoryName: req.CategoryName,
+	}
+
+	err := h.communityRepository.CreateCommunityCategory(ctx, cat)
+	if err != nil {
+		return &community.CreateCommunityCategoryResponse{}, err
+	}
+
+	return &community.CreateCommunityCategoryResponse{
+		Status: true,
+	}, nil
+}
+
+func (h *CommunityGRPCHandler) UpdateCommunityCategory(ctx context.Context, req *community.UpdateCommunityCategoryRequest) (*community.UpdateCommunityCategoryResponse, error) {
+	err := h.communityRepository.UpdateCommunityCategory(ctx, int(req.CategoryId), req.CategoryName)
+	if err != nil {
+		return &community.UpdateCommunityCategoryResponse{}, err
+	}
+
+	return &community.UpdateCommunityCategoryResponse{
+		Status: true,
+	}, nil
+}
+
+func (h *CommunityGRPCHandler) DeleteCommunityCategory(ctx context.Context, req *community.DeleteCommunityCategoryRequest) (*community.DeleteCommunityCategoryResponse, error) {
+	err := h.communityRepository.DeleteCommunityCategory(ctx, int(req.CategoryId))
+	if err != nil {
+		return &community.DeleteCommunityCategoryResponse{}, err
+	}
+
+	return &community.DeleteCommunityCategoryResponse{
+		Status: true,
+	}, nil
+}
+
+func (h *CommunityGRPCHandler) GetCommunityCategory(ctx context.Context, req *community.GetCommunityCategoryRequest) (*community.GetCommunityCategoryResponse, error) {
+	cc, err := h.communityRepository.GetAllCategories(ctx)
+	if err != nil {
+		return &community.GetCommunityCategoryResponse{}, err
+	}
+
+	resp := make([]*community.CommunityCategory, 0)
+
+	for _, cat := range cc {
+		resp = append(resp, &community.CommunityCategory{
+			CategoryId:   int64(cat.CategoryId),
+			CategoryName: cat.CategoryName,
+		})
+	}
+
+	return &community.GetCommunityCategoryResponse{
+		Status:     true,
+		Categories: resp,
 	}, nil
 }

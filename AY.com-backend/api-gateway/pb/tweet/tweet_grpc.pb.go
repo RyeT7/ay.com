@@ -19,12 +19,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	TweetService_GetTweets_FullMethodName     = "/TweetService/GetTweets"
-	TweetService_CreateTweet_FullMethodName   = "/TweetService/CreateTweet"
-	TweetService_Retweet_FullMethodName       = "/TweetService/Retweet"
-	TweetService_GetTweetByID_FullMethodName  = "/TweetService/GetTweetByID"
-	TweetService_LikeTweet_FullMethodName     = "/TweetService/LikeTweet"
-	TweetService_BookmarkTweet_FullMethodName = "/TweetService/BookmarkTweet"
+	TweetService_GetTweets_FullMethodName           = "/TweetService/GetTweets"
+	TweetService_CreateTweet_FullMethodName         = "/TweetService/CreateTweet"
+	TweetService_Retweet_FullMethodName             = "/TweetService/Retweet"
+	TweetService_GetTweetByID_FullMethodName        = "/TweetService/GetTweetByID"
+	TweetService_LikeTweet_FullMethodName           = "/TweetService/LikeTweet"
+	TweetService_BookmarkTweet_FullMethodName       = "/TweetService/BookmarkTweet"
+	TweetService_CreateTweetCategory_FullMethodName = "/TweetService/CreateTweetCategory"
+	TweetService_UpdateTweetCategory_FullMethodName = "/TweetService/UpdateTweetCategory"
+	TweetService_DeleteTweetCategory_FullMethodName = "/TweetService/DeleteTweetCategory"
+	TweetService_GetTweetCategory_FullMethodName    = "/TweetService/GetTweetCategory"
 )
 
 // TweetServiceClient is the client API for TweetService service.
@@ -37,6 +41,10 @@ type TweetServiceClient interface {
 	GetTweetByID(ctx context.Context, in *GetTweetByIDRequest, opts ...grpc.CallOption) (*GetTweetByIDResponse, error)
 	LikeTweet(ctx context.Context, in *TweetLikeTweetRequest, opts ...grpc.CallOption) (*TweetLikeTweetResponse, error)
 	BookmarkTweet(ctx context.Context, in *TweetBookmarkTweetRequest, opts ...grpc.CallOption) (*TweetBookmarkTweetResponse, error)
+	CreateTweetCategory(ctx context.Context, in *CreateTweetCategoryRequest, opts ...grpc.CallOption) (*CreateTweetCategoryResponse, error)
+	UpdateTweetCategory(ctx context.Context, in *UpdateTweetCategoryRequest, opts ...grpc.CallOption) (*UpdateTweetCategoryResponse, error)
+	DeleteTweetCategory(ctx context.Context, in *DeleteTweetCategoryRequest, opts ...grpc.CallOption) (*DeleteTweetCategoryResponse, error)
+	GetTweetCategory(ctx context.Context, in *GetTweetCategoryRequest, opts ...grpc.CallOption) (*GetTweetCategoryResponse, error)
 }
 
 type tweetServiceClient struct {
@@ -107,6 +115,46 @@ func (c *tweetServiceClient) BookmarkTweet(ctx context.Context, in *TweetBookmar
 	return out, nil
 }
 
+func (c *tweetServiceClient) CreateTweetCategory(ctx context.Context, in *CreateTweetCategoryRequest, opts ...grpc.CallOption) (*CreateTweetCategoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateTweetCategoryResponse)
+	err := c.cc.Invoke(ctx, TweetService_CreateTweetCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *tweetServiceClient) UpdateTweetCategory(ctx context.Context, in *UpdateTweetCategoryRequest, opts ...grpc.CallOption) (*UpdateTweetCategoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateTweetCategoryResponse)
+	err := c.cc.Invoke(ctx, TweetService_UpdateTweetCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *tweetServiceClient) DeleteTweetCategory(ctx context.Context, in *DeleteTweetCategoryRequest, opts ...grpc.CallOption) (*DeleteTweetCategoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteTweetCategoryResponse)
+	err := c.cc.Invoke(ctx, TweetService_DeleteTweetCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *tweetServiceClient) GetTweetCategory(ctx context.Context, in *GetTweetCategoryRequest, opts ...grpc.CallOption) (*GetTweetCategoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTweetCategoryResponse)
+	err := c.cc.Invoke(ctx, TweetService_GetTweetCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TweetServiceServer is the server API for TweetService service.
 // All implementations must embed UnimplementedTweetServiceServer
 // for forward compatibility.
@@ -117,6 +165,10 @@ type TweetServiceServer interface {
 	GetTweetByID(context.Context, *GetTweetByIDRequest) (*GetTweetByIDResponse, error)
 	LikeTweet(context.Context, *TweetLikeTweetRequest) (*TweetLikeTweetResponse, error)
 	BookmarkTweet(context.Context, *TweetBookmarkTweetRequest) (*TweetBookmarkTweetResponse, error)
+	CreateTweetCategory(context.Context, *CreateTweetCategoryRequest) (*CreateTweetCategoryResponse, error)
+	UpdateTweetCategory(context.Context, *UpdateTweetCategoryRequest) (*UpdateTweetCategoryResponse, error)
+	DeleteTweetCategory(context.Context, *DeleteTweetCategoryRequest) (*DeleteTweetCategoryResponse, error)
+	GetTweetCategory(context.Context, *GetTweetCategoryRequest) (*GetTweetCategoryResponse, error)
 	mustEmbedUnimplementedTweetServiceServer()
 }
 
@@ -144,6 +196,18 @@ func (UnimplementedTweetServiceServer) LikeTweet(context.Context, *TweetLikeTwee
 }
 func (UnimplementedTweetServiceServer) BookmarkTweet(context.Context, *TweetBookmarkTweetRequest) (*TweetBookmarkTweetResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method BookmarkTweet not implemented")
+}
+func (UnimplementedTweetServiceServer) CreateTweetCategory(context.Context, *CreateTweetCategoryRequest) (*CreateTweetCategoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateTweetCategory not implemented")
+}
+func (UnimplementedTweetServiceServer) UpdateTweetCategory(context.Context, *UpdateTweetCategoryRequest) (*UpdateTweetCategoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateTweetCategory not implemented")
+}
+func (UnimplementedTweetServiceServer) DeleteTweetCategory(context.Context, *DeleteTweetCategoryRequest) (*DeleteTweetCategoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteTweetCategory not implemented")
+}
+func (UnimplementedTweetServiceServer) GetTweetCategory(context.Context, *GetTweetCategoryRequest) (*GetTweetCategoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetTweetCategory not implemented")
 }
 func (UnimplementedTweetServiceServer) mustEmbedUnimplementedTweetServiceServer() {}
 func (UnimplementedTweetServiceServer) testEmbeddedByValue()                      {}
@@ -274,6 +338,78 @@ func _TweetService_BookmarkTweet_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TweetService_CreateTweetCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateTweetCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TweetServiceServer).CreateTweetCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TweetService_CreateTweetCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TweetServiceServer).CreateTweetCategory(ctx, req.(*CreateTweetCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TweetService_UpdateTweetCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateTweetCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TweetServiceServer).UpdateTweetCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TweetService_UpdateTweetCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TweetServiceServer).UpdateTweetCategory(ctx, req.(*UpdateTweetCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TweetService_DeleteTweetCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteTweetCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TweetServiceServer).DeleteTweetCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TweetService_DeleteTweetCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TweetServiceServer).DeleteTweetCategory(ctx, req.(*DeleteTweetCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TweetService_GetTweetCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTweetCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TweetServiceServer).GetTweetCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TweetService_GetTweetCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TweetServiceServer).GetTweetCategory(ctx, req.(*GetTweetCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TweetService_ServiceDesc is the grpc.ServiceDesc for TweetService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -304,6 +440,22 @@ var TweetService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BookmarkTweet",
 			Handler:    _TweetService_BookmarkTweet_Handler,
+		},
+		{
+			MethodName: "CreateTweetCategory",
+			Handler:    _TweetService_CreateTweetCategory_Handler,
+		},
+		{
+			MethodName: "UpdateTweetCategory",
+			Handler:    _TweetService_UpdateTweetCategory_Handler,
+		},
+		{
+			MethodName: "DeleteTweetCategory",
+			Handler:    _TweetService_DeleteTweetCategory_Handler,
+		},
+		{
+			MethodName: "GetTweetCategory",
+			Handler:    _TweetService_GetTweetCategory_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

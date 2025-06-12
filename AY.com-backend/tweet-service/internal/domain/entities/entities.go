@@ -84,3 +84,11 @@ type ScheduledTweet struct {
 	UpdatedAt       time.Time
 	DeletedAt       gorm.DeletedAt
 }
+
+type TweetCategory struct {
+	CategoryId   int    `gorm:"autoIncrement"`
+	CategoryName string `gorm:"not null"`
+	CreatedAt    time.Time
+	UpdatedAt    time.Time
+	DeletedAt    gorm.DeletedAt
+}

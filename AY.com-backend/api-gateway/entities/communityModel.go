@@ -37,13 +37,13 @@ type UpdateJoinRequestRequest struct {
 
 type UpdateMemberRoleRequest struct {
 	CommunityId string `json:"communityId"`
-	MemberId    string `json:"memberName"`
+	MemberName  string `json:"memberName"`
 	Promoted    bool   `json:"promoted"`
 }
 
 type HandleCommunityProposalRequest struct {
 	CommunityId string `json:"communityId"`
-	Status      bool   `json:"status"`
+	Accepted    bool   `json:"accepted"`
 }
 
 type GetCommunityMemberRequest struct {

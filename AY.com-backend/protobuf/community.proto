@@ -16,6 +16,10 @@ service CommunityService {
     rpc GetCommunityModerator(GetCommunityModeratorRequest) returns (GetCommunityModeratorResponse) {};
     rpc GetCommunityPending(GetCommunityPendingRequest) returns (GetCommunityPendingResponse) {};
     rpc GetCommunityProposals(GetCommunityProposalsRequest) returns (GetCommunityProposalsResponse) {};
+    rpc CreateCommunityCategory(CreateCommunityCategoryRequest) returns (CreateCommunityCategoryResponse) {};
+    rpc UpdateCommunityCategory(UpdateCommunityCategoryRequest) returns (UpdateCommunityCategoryResponse) {};
+    rpc DeleteCommunityCategory(DeleteCommunityCategoryRequest) returns (DeleteCommunityCategoryResponse) {};
+    rpc GetCommunityCategory(GetCommunityCategoryRequest) returns (GetCommunityCategoryResponse) {};
 }
 
 message CreateCommunityRequest {
@@ -59,6 +63,8 @@ message Community {
     string banner = 7;
     int64 memberCount = 8;
     bool joined = 9;
+    bool isModerator = 10;
+    bool isOwner = 11;
 }
 
 message GetCommunitiesResponse {
@@ -158,4 +164,43 @@ message GetCommunityProposalsRequest {
 message GetCommunityProposalsResponse {
     bool status = 1;
     repeated Community communities = 2;
+}
+
+message CreateCommunityCategoryRequest {
+    string categoryName = 1;
+}
+
+message CreateCommunityCategoryResponse {
+    bool status = 1;
+}
+
+message UpdateCommunityCategoryRequest {
+    int64 categoryId = 1;
+    string categoryName = 2;
+}
+
+message UpdateCommunityCategoryResponse {
+    bool status = 1;
+}
+
+message DeleteCommunityCategoryRequest {
+    int64 categoryId = 1;
+}
+
+message DeleteCommunityCategoryResponse {
+    bool status = 1;
+}
+
+message GetCommunityCategoryRequest {
+
+}
+
+message CommunityCategory {
+    int64 categoryId = 1;
+    string categoryName = 2;
+}
+
+message GetCommunityCategoryResponse {
+    bool status = 1;
+    repeated CommunityCategory categories = 2;
 }

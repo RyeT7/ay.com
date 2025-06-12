@@ -9,6 +9,7 @@ import (
 	"github.com/RyeT7/WEB-RU-242/clients"
 	"github.com/RyeT7/WEB-RU-242/entities"
 	"github.com/RyeT7/WEB-RU-242/pb/community"
+	"github.com/RyeT7/WEB-RU-242/pb/user"
 	"github.com/gin-gonic/gin"
 )
 
@@ -57,5 +58,303 @@ func (h *CommunityHandler) CreateCommunity(c *gin.Context) {
 		return
 	}
 
-	
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) GetCommunities(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.GetCommunitiesRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
+	}
+
+	reqP := &community.GetCommunitiesRequest{
+		ByUser:       req.ByUser,
+		UserId:       userId.(string),
+		ByCategories: req.ByCategories,
+		Categories:   req.Categories,
+		ByTitle:      req.ByTitle,
+		Title:        req.Title,
+		Page:         int64(req.Page),
+		Limit:        int64(req.Limit),
+	}
+
+	resp, err := h.client.GetCommunities(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) GetCommunityById(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.GetCommunityByIdRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
+	}
+
+	reqP := &community.GetCommunityByIdRequest{
+		CommunityId: req.CommunityId,
+		UserId:      userId.(string),
+	}
+
+	resp, err := h.client.GetCommunityById(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) RequestJoinCommunity(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.RequestJoinCommunityRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
+	}
+
+	reqP := &community.RequestJoinCommunityRequest{
+		CommunityId: req.CommunityId,
+		UserId:      userId.(string),
+	}
+
+	resp, err := h.client.RequestJoinCommunity(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) UpdateJoinRequest(c *gin.Context) {
+	var req entities.UpdateJoinRequestRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
+	}
+
+	respU, err := h.userClient.GetUserByUsername(context.Background(), &user.GetUserByUsernameRequest{
+		Username: req.Username,
+	})
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+		return
+	}
+
+	reqP := &community.UpdateJoinRequestRequest{
+		CommunityId: req.CommunityId,
+		UserId:      respU.User.UserID,
+		Accepted:    req.Accepted,
+	}
+
+	resp, err := h.client.UpdateJoinRequest(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) UpdateMemberRole(c *gin.Context) {
+	var req entities.UpdateMemberRoleRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
+	}
+
+	respU, err := h.userClient.GetUserByUsername(context.Background(), &user.GetUserByUsernameRequest{
+		Username: req.MemberName,
+	})
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+		return
+	}
+
+	reqP := &community.UpdateMemberRoleRequest{
+		CommunityId: req.CommunityId,
+		MemberId:    respU.User.UserID,
+		Promoted:    req.Promoted,
+	}
+
+	resp, err := h.client.UpdateMemberRole(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) HandleCommunityProposal(c *gin.Context) {
+	var req entities.HandleCommunityProposalRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
+	}
+
+	reqP := &community.HandleCommunityProposalRequest{
+		CommunityId: req.CommunityId,
+		Accepted:    req.Accepted,
+	}
+
+	resp, err := h.client.HandleCommunityProposal(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) GetCommunityMember(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.GetCommunityMemberRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
+	}
+
+	reqP := &community.GetCommunityMemberRequest{
+		CommunityId: req.CommunityId,
+		UserId:      userId.(string),
+		Page:        int64(req.Page),
+		Limit:       int64(req.Limit),
+	}
+
+	resp, err := h.client.GetCommunityMember(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) GetCommunityModerator(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.GetCommunityMemberRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
+	}
+
+	reqP := &community.GetCommunityModeratorRequest{
+		CommunityId: req.CommunityId,
+		UserId:      userId.(string),
+		Page:        int64(req.Page),
+		Limit:       int64(req.Limit),
+	}
+
+	resp, err := h.client.GetCommunityModerator(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) GetCommunityPending(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.GetCommunityPendingRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
+	}
+
+	reqP := &community.GetCommunityPendingRequest{
+		CommunityId: req.CommunityId,
+		UserId:      userId.(string),
+		Page:        int64(req.Page),
+		Limit:       int64(req.Limit),
+	}
+
+	resp, err := h.client.GetCommunityPending(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) GetCommunityProposals(c *gin.Context) {
+	var req entities.GetCommunityProposalsRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
+	}
+
+	reqP := &community.GetCommunityProposalsRequest{
+		Page:  int64(req.Page),
+		Limit: int64(req.Limit),
+	}
+
+	resp, err := h.client.GetCommunityProposals(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
 }

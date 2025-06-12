@@ -331,3 +331,26 @@ func (r *TweetRepository) UnlikeTweet(ctx context.Context, tweetId uuid.UUID) er
 
 	return nil
 }
+
+func (r *TweetRepository) CreateTweetCategory(ctx context.Context, cat entities.TweetCategory) error {
+	return r.Database.Create(&cat).Error
+}
+
+func (r *TweetRepository) UpdateTweetCategory(ctx context.Context, categoryId int, categoryName string) error {
+	return r.Database.Where("categoryId = ?", categoryId).Update("category_name = ?", categoryName).Error
+}
+
+func (r *TweetRepository) DeleteTweetCategory(ctx context.Context, categoryId int) error {
+	return r.Database.Where("category_id = ?", categoryId).Delete(&entities.TweetCategory{}).Error
+}
+
+func (r *TweetRepository) GetAllTweetCategory(ctx context.Context) ([]entities.TweetCategory, error) {
+	cat := make([]entities.TweetCategory, 0)
+	err := r.Database.Find(&cat).Error
+
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, err
+	}
+
+	return cat, nil
+}

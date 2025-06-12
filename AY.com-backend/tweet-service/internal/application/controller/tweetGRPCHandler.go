@@ -1002,3 +1002,61 @@ func (h *TweetGRPCHandler) BookmarkTweet(ctx context.Context, req *tweet.TweetBo
 		Status: bookmarkResp.Status,
 	}, nil
 }
+
+func (h *TweetGRPCHandler) CreateCommunityCategory(ctx context.Context, req *tweet.CreateTweetCategoryRequest) (*tweet.CreateTweetCategoryResponse, error) {
+	cat := entities.TweetCategory{
+		CategoryName: req.CategoryName,
+	}
+
+	err := h.tweetRepository.CreateTweetCategory(ctx, cat)
+	if err != nil {
+		return &tweet.CreateTweetCategoryResponse{}, err
+	}
+
+	return &tweet.CreateTweetCategoryResponse{
+		Status: true,
+	}, nil
+}
+
+func (h *TweetGRPCHandler) UpdateTweetCategory(ctx context.Context, req *tweet.UpdateTweetCategoryRequest) (*tweet.UpdateTweetCategoryResponse, error) {
+	err := h.tweetRepository.UpdateTweetCategory(ctx, int(req.CategoryId), req.CategoryName)
+	if err != nil {
+		return &tweet.UpdateTweetCategoryResponse{}, err
+	}
+
+	return &tweet.UpdateTweetCategoryResponse{
+		Status: true,
+	}, nil
+}
+
+func (h *TweetGRPCHandler) DeleteTweetCategory(ctx context.Context, req *tweet.DeleteTweetCategoryRequest) (*tweet.DeleteTweetCategoryResponse, error) {
+	err := h.tweetRepository.DeleteTweetCategory(ctx, int(req.CategoryId))
+	if err != nil {
+		return &tweet.DeleteTweetCategoryResponse{}, err
+	}
+
+	return &tweet.DeleteTweetCategoryResponse{
+		Status: true,
+	}, nil
+}
+
+func (h *TweetGRPCHandler) GetTweetCategory(ctx context.Context, req *tweet.GetTweetCategoryRequest) (*tweet.GetTweetCategoryResponse, error) {
+	cc, err := h.tweetRepository.GetAllTweetCategory(ctx)
+	if err != nil {
+		return &tweet.GetTweetCategoryResponse{}, err
+	}
+
+	resp := make([]*tweet.TweetCategory, 0)
+
+	for _, cat := range cc {
+		resp = append(resp, &tweet.TweetCategory{
+			CategoryId:   int64(cat.CategoryId),
+			CategoryName: cat.CategoryName,
+		})
+	}
+
+	return &tweet.GetTweetCategoryResponse{
+		Status:     true,
+		Categories: resp,
+	}, nil
+}

@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"errors"
 
 	"github.com/RyeT7/WEB-RU-242/community/internal/domain/entities"
 	"github.com/google/uuid"
@@ -186,4 +187,27 @@ func (r *CommunityRepository) GetCommunityByUserAndCommunity(ctx context.Context
 	}
 
 	return &c, nil
+}
+
+func (r *CommunityRepository) CreateCommunityCategory(ctx context.Context, category entities.CommunityCategory) error {
+	return r.Database.Create(&category).Error
+}
+
+func (r *CommunityRepository) UpdateCommunityCategory(ctx context.Context, categoryId int, categoryName string) error {
+	return r.Database.Where("category_id = ?", categoryId).Update("category_name = ?", categoryName).Error
+}
+
+func (r *CommunityRepository) DeleteCommunityCategory(ctx context.Context, categoryId int) error {
+	return r.Database.Where("category_id = ?", categoryId).Delete(&entities.CommunityCategory{}).Error
+}
+
+func (r *CommunityRepository) GetAllCategories(ctx context.Context) ([]entities.CommunityCategory, error) {
+	cc := make([]entities.CommunityCategory, 0)
+
+	err := r.Database.Find(&cc).Error
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, err
+	}
+
+	return cc, nil
 }

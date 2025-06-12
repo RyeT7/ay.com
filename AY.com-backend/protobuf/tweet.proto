@@ -11,6 +11,10 @@ service TweetService {
     rpc GetTweetByID(GetTweetByIDRequest) returns (GetTweetByIDResponse) {}
     rpc LikeTweet(TweetLikeTweetRequest) returns (TweetLikeTweetResponse) {}
     rpc BookmarkTweet(TweetBookmarkTweetRequest) returns (TweetBookmarkTweetResponse) {}
+    rpc CreateTweetCategory(CreateTweetCategoryRequest) returns (CreateTweetCategoryResponse) {};
+    rpc UpdateTweetCategory(UpdateTweetCategoryRequest) returns (UpdateTweetCategoryResponse) {};
+    rpc DeleteTweetCategory(DeleteTweetCategoryRequest) returns (DeleteTweetCategoryResponse) {};
+    rpc GetTweetCategory(GetTweetCategoryRequest) returns (GetTweetCategoryResponse) {};
 }
 
 message RetweetRequest {
@@ -169,4 +173,43 @@ message TweetBookmarkTweetRequest {
 
 message TweetBookmarkTweetResponse {
     bool status = 1;
+}
+
+message CreateTweetCategoryRequest {
+    string categoryName = 1;
+}
+
+message CreateTweetCategoryResponse {
+    bool status = 1;
+}
+
+message UpdateTweetCategoryRequest {
+    int64 categoryId = 1;
+    string categoryName = 2;
+}
+
+message UpdateTweetCategoryResponse {
+    bool status = 1;
+}
+
+message DeleteTweetCategoryRequest {
+    int64 categoryId = 1;
+}
+
+message DeleteTweetCategoryResponse {
+    bool status = 1;
+}
+
+message GetTweetCategoryRequest {
+    
+}
+
+message TweetCategory {
+    int64 categoryId = 1;
+    string categoryName = 2;
+}
+
+message GetTweetCategoryResponse {
+    bool status = 1;
+    repeated TweetCategory categories = 2;
 }
