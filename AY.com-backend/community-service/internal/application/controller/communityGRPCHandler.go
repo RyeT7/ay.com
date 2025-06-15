@@ -11,6 +11,7 @@ import (
 	"github.com/RyeT7/WEB-RU-242/community/pb/media"
 	"github.com/google/uuid"
 	"google.golang.org/grpc"
+	"google.golang.org/protobuf/types/known/timestamppb"
 	"gorm.io/gorm"
 )
 
@@ -85,7 +86,7 @@ func (h *CommunityGRPCHandler) CreateCommunity(ctx context.Context, req *communi
 }
 
 func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *community.GetCommunitiesRequest) (*community.GetCommunitiesResponse, error) {
-	c, err := h.communityRepository.GetCommunities(ctx, req.ByUser, req.UserId, req.ByCategories, req.Categories, req.ByTitle, req.Title, []string{"accepted"}, req.UserFilterType, int(req.Page), int(req.Limit))
+	c, err := h.communityRepository.GetCommunities(ctx, req.ByUser, req.UserId, req.ByCategories, req.Categories, req.ByTitle, req.Title, []string{"accepted"}, req.UserFilterType, int(req.Page), int(req.Limit), req.ByPage)
 	if err != nil {
 		return &community.GetCommunitiesResponse{}, err
 	}
@@ -93,7 +94,7 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 	communities := make([]*community.Community, 0)
 
 	for _, comm := range c {
-		m, err := h.communityRepository.GetAllCommunityMembers(ctx, comm.CommunityId.String(), []string{"member", "moderator", "owner"})
+		m, err := h.communityRepository.GetAllCommunityMembers(ctx, comm.CommunityId.String(), []string{"pending", "member", "moderator", "owner"})
 		if err != nil {
 			return &community.GetCommunitiesResponse{}, err
 		}
@@ -104,13 +105,18 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 		isModerator := false
 		for _, mem := range m {
 			if mem.MemberId.String() == req.UserId {
-				userJoined = true
 				if mem.Role == "moderator" {
 					isModerator = true
+					userJoined = true
 				} else if mem.Role == "owner" {
 					isOwner = true
+					userJoined = true
 				} else if mem.Role == "pending" {
 					pending = true
+				} else if mem.Role == "rejected" {
+					//
+				} else {
+					userJoined = true
 				}
 				break
 			}
@@ -128,6 +134,8 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 			Pending:       pending,
 			IsModerator:   isModerator,
 			IsOwner:       isOwner,
+			CreatedAt:     timestamppb.New(comm.CreatedAt),
+			Rules:         comm.Rules,
 		})
 	}
 
@@ -138,7 +146,7 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 }
 
 func (h *CommunityGRPCHandler) GetCommunityProposals(ctx context.Context, req *community.GetCommunityProposalsRequest) (*community.GetCommunityProposalsResponse, error) {
-	c, err := h.communityRepository.GetCommunities(ctx, false, "", false, make([]string, 0), false, "", []string{"pending"}, "", int(req.Page), int(req.Limit))
+	c, err := h.communityRepository.GetCommunities(ctx, false, "", false, make([]string, 0), false, "", []string{"pending"}, "", int(req.Page), int(req.Limit), true)
 	if err != nil {
 		return &community.GetCommunityProposalsResponse{}, err
 	}
@@ -154,9 +162,12 @@ func (h *CommunityGRPCHandler) GetCommunityProposals(ctx context.Context, req *c
 			Category:      comm.Categories,
 			Banner:        comm.Banner,
 			MemberCount:   comm.MemberCount,
+			Pending:       false,
 			Joined:        false,
 			IsModerator:   false,
 			IsOwner:       false,
+			CreatedAt:     timestamppb.New(comm.CreatedAt),
+			Rules:         comm.Rules,
 		})
 	}
 
@@ -172,25 +183,29 @@ func (h *CommunityGRPCHandler) GetCommunityById(ctx context.Context, req *commun
 		return &community.GetCommunityByIdResponse{}, err
 	}
 
-	m, err := h.communityRepository.GetAllCommunityMembers(ctx, req.CommunityId, []string{"member", "moderator", "owner"})
+	m, err := h.communityRepository.GetAllCommunityMembers(ctx, req.CommunityId, []string{"pending", "member", "moderator", "owner"})
 	if err != nil {
 		return &community.GetCommunityByIdResponse{}, err
 	}
 
 	userJoined := false
 	pending := false
-	isModerator := false
 	isOwner := false
-
+	isModerator := false
 	for _, mem := range m {
-		if req.UserId == mem.MemberId.String() {
-			userJoined = true
+		if mem.MemberId.String() == req.UserId {
 			if mem.Role == "moderator" {
 				isModerator = true
+				userJoined = true
 			} else if mem.Role == "owner" {
 				isOwner = true
+				userJoined = true
 			} else if mem.Role == "pending" {
 				pending = true
+			} else if mem.Role == "rejected" {
+				//
+			} else {
+				userJoined = true
 			}
 			break
 		}
@@ -210,6 +225,8 @@ func (h *CommunityGRPCHandler) GetCommunityById(ctx context.Context, req *commun
 			Pending:       pending,
 			IsModerator:   isModerator,
 			IsOwner:       isOwner,
+			CreatedAt:     timestamppb.New(c.CreatedAt),
+			Rules:         c.Rules,
 		},
 	}, nil
 }

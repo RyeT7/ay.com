@@ -112,7 +112,22 @@ func (c *UserGRPCHandler) GetUserProfile(ctx context.Context, req *user.GetUserP
 }
 
 func (c *UserGRPCHandler) GetAllUserProfiles(ctx context.Context, req *user.GetAllUserProfilesRequest) (*user.GetAllUserProfilesResponse, error) {
-	users, err := c.userRepository.GetUsers(make([]string, 0))
+	users, err := c.userRepository.GetUsers(
+		req.IncludeNotAllowedUserIds,
+		make([]string, 0),
+		req.BySearch,
+		req.Query,
+		req.ByProvidedIds,
+		req.UserIds,
+		req.HasLimit,
+		int(req.Limit),
+		req.ByPage,
+		int(req.Page),
+		req.OrderDescBy,
+		req.OrderAscBy,
+		req.IncludeUser,
+		req.UserId,
+	)
 	if err != nil {
 		return &user.GetAllUserProfilesResponse{}, err
 	}
@@ -120,16 +135,14 @@ func (c *UserGRPCHandler) GetAllUserProfiles(ctx context.Context, req *user.GetA
 	profiles := make([]*user.UserProfile, 0)
 
 	for _, u := range users {
-		if u.UserID.String() != req.UserId {
-			profiles = append(profiles, &user.UserProfile{
-				Name:           u.Name,
-				Username:       u.Username,
-				ProfilePicture: u.ProfilePicture,
-				IsVerified:     false,
-				IsBlocked:      false,
-				IsPrivate:      false,
-			})
-		}
+		profiles = append(profiles, &user.UserProfile{
+			Name:           u.Name,
+			Username:       u.Username,
+			ProfilePicture: u.ProfilePicture,
+			IsVerified:     false,
+			IsBlocked:      false,
+			IsPrivate:      false,
+		})
 	}
 
 	return &user.GetAllUserProfilesResponse{

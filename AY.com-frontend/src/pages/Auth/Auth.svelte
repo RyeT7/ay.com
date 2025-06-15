@@ -12,7 +12,7 @@
     onMount(async () => {
         const token = await getAccessToken();
         if(!token) {
-            navigate("/");
+            navigate("/login");
         } else {
             authenticated = true;
         }

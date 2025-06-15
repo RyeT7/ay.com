@@ -92,3 +92,14 @@ type TweetCategory struct {
 	UpdatedAt    time.Time
 	DeletedAt    gorm.DeletedAt
 }
+
+type RichText struct {
+	HashtagId  int    `gorm:"autoIncrement"`
+	Hashtag    string `gorm:"not null;unique"`
+	TweetCount int    `gorm:"default:1"`
+}
+
+type TweetHashtags struct {
+	TweetId   uuid.UUID `gorm:"primaryKey"`
+	HashtagId int       `gorm:"primaryKey"`
+}

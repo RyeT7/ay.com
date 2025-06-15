@@ -102,4 +102,22 @@ func Migrate(db *gorm.DB) {
 	if err != nil {
 		log.Fatal(err)
 	}
+
+	// err = db.Migrator().DropTable(entities.RichText{})
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
+	err = db.AutoMigrate(&entities.RichText{})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// err = db.Migrator().DropTable(entities.TweetHashtags{})
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
+	err = db.AutoMigrate(&entities.TweetHashtags{})
+	if err != nil {
+		log.Fatal(err)
+	}
 }

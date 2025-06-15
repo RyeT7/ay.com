@@ -201,7 +201,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, status.Error(codes.NotFound, "user not found")
 		}
 
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), &user.User.UserID, make([]string, 0), true)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), &user.User.UserID, req.TweetIds, true, req.OrderDescBy, req.OrderAscBy, req.UserIds)
 		if err != nil {
 			return nil, err
 		}
@@ -213,7 +213,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, status.Error(codes.NotFound, "user not found")
 		}
 
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), &user.User.UserID, make([]string, 0), false)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), &user.User.UserID, req.TweetIds, false, req.OrderDescBy, req.OrderAscBy, req.UserIds)
 		if err != nil {
 			return nil, err
 		}
@@ -225,7 +225,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, err
 		}
 
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, bookmarks.TweetIds, false)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, bookmarks.TweetIds, false, req.OrderDescBy, req.OrderAscBy, req.UserIds)
 		if err != nil {
 			return nil, err
 		}
@@ -237,12 +237,12 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			return nil, err
 		}
 
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, likes.TweetIds, false)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, likes.TweetIds, false, req.OrderDescBy, req.OrderAscBy, req.UserIds)
 		if err != nil {
 			return nil, err
 		}
 	} else {
-		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, make([]string, 0), false)
+		tweets, err = h.tweetRepository.GetTweets(ctx, req.Category, req.CommunityId, req.RepliesTo, cursor, int(req.Limit), nil, make([]string, 0), false, req.OrderDescBy, req.OrderAscBy, req.UserIds)
 	}
 	if err != nil {
 		return nil, err
@@ -707,6 +707,17 @@ func (h *TweetGRPCHandler) CreateTweet(ctx context.Context, req *tweet.CreateTwe
 		return nil, err
 	}
 
+	if len(req.Hashtags) > 0 {
+		seen := make(map[string]bool)
+
+		for _, ht := range req.Hashtags {
+			if _, exist := seen[ht]; !exist {
+				seen[ht] = true
+				h.tweetRepository.UpdateOrCreateHashtags(ctx, ht, tweetId)
+			}
+		}
+	}
+
 	return &tweet.CreateTweetResponse{
 		Status: true,
 	}, nil
@@ -1058,5 +1069,42 @@ func (h *TweetGRPCHandler) GetTweetCategory(ctx context.Context, req *tweet.GetT
 	return &tweet.GetTweetCategoryResponse{
 		Status:     true,
 		Categories: resp,
+	}, nil
+}
+
+func (h *TweetGRPCHandler) GetTweetByHashtag(ctx context.Context, req *tweet.GetTweetByHashtagRequest) (*tweet.GetTweetByHashtagResponse, error) {
+	ht, err := h.tweetRepository.GetTweetsByHashtag(ctx, req.Hashtag)
+	if err != nil {
+		return &tweet.GetTweetByHashtagResponse{}, err
+	}
+
+	hts := make([]string, 0)
+
+	for _, h := range ht {
+		hts = append(hts, h.TweetId.String())
+	}
+
+	return &tweet.GetTweetByHashtagResponse{
+		TweetIds: hts,
+	}, nil
+}
+
+func (h *TweetGRPCHandler) GetHashtags(ctx context.Context, req *tweet.GetHashtagsRequest) (*tweet.GetHashtagsResponse, error) {
+	ht, err := h.tweetRepository.GetHashtags(ctx, int(req.Limit), req.OrderDescBy)
+	if err != nil {
+		return &tweet.GetHashtagsResponse{}, err
+	}
+
+	hth := make([]*tweet.Hashtag, 0)
+
+	for _, h := range ht {
+		hth = append(hth, &tweet.Hashtag{
+			Hashtag:    h.Hashtag,
+			TweetCount: int64(h.TweetCount),
+		})
+	}
+
+	return &tweet.GetHashtagsResponse{
+		Hashtags: hth,
 	}, nil
 }

@@ -1977,6 +1977,16 @@ h1 {
   color: var(--blue);
 }
 
+.media-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+}
+.media-grid-item {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
 
 @media (prefers-color-scheme: light) {
   :root {

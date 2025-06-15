@@ -165,7 +165,19 @@ message UserProfile {
 }
 
 message GetAllUserProfilesRequest {
-    string userId = 1;
+    bool bySearch = 1;
+    string query = 2;
+    bool byProvidedIds = 3;
+    repeated string userIds = 4;
+    bool hasLimit = 5;
+    int64 limit = 6;
+    string orderDescBy = 7;
+    string orderAscBy = 8;
+    bool byPage = 9;
+    int64 page = 10;
+    bool includeUser = 11;
+    string userId = 12;
+    bool includeNotAllowedUserIds = 13;
 }
 
 message GetAllUserProfilesResponse {

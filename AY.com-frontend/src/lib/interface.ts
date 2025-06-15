@@ -145,11 +145,22 @@ export interface Community {
     banner: string;
     memberCount: number;
     joined: boolean;
+    pending: boolean;
     isModerator: boolean;
     isOwner: boolean;
+    rules: string[];
+    createdAt: {
+        seconds: number,
+        nanos: number,
+    };
 }
 
 export interface CommunityCategory {
     categoryId: number;
     categoryName: string;
+}
+
+export interface Member {
+    userProfile: UserProfile,
+    role: string,
 }

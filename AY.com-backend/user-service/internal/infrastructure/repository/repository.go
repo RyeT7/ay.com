@@ -14,6 +14,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 type UserRepository struct {
@@ -91,19 +92,67 @@ func (r *UserRepository) GetUserByEmail(email string) (*entities.User, error) {
 	return &user, nil
 }
 
-func (r *UserRepository) GetUsers(notAllowedUserIds []string) ([]entities.User, error) {
+func (r *UserRepository) GetUsers(
+	includeNotAllowedUserIds bool,
+	notAllowedUserIds []string,
+	bySearch bool,
+	query string,
+	byProvidedIds bool,
+	userIds []string,
+	hasLimit bool,
+	limit int,
+	byPage bool,
+	page int,
+	orderDescBy string,
+	orderAscBy string,
+	includeUser bool,
+	userId string,
+) ([]entities.User, error) {
 	var users []entities.User
 
-	if len(notAllowedUserIds) == 0 {
-		err := r.Database.Find(&users).Error
-		if err != nil {
-			return nil, err
-		}
+	tx := r.Database.Model(&entities.User{})
 
-		return users, nil
+	if includeNotAllowedUserIds && len(notAllowedUserIds) > 0 {
+		tx = tx.Where("user_id NOT in ?", notAllowedUserIds)
 	}
 
-	err := r.Database.Where("user_id NOT IN ?", notAllowedUserIds).Find(&users).Error
+	if bySearch {
+		tx = tx.Where(`EXISTS (SELECT 1 FROM REGEXP_SPLIT_TO_TABLE(LOWER(name), '\s+') AS token, REGEXP_SPLIT_TO_TABLE(LOWER(?), '\s+') AS token_title WHERE damerau_levenshtein(LOWER(token_title), token) < ?)`, query, 5)
+	}
+
+	if byProvidedIds && len(userIds) > 0 {
+		tx = tx.Where("user_id IN ?", userIds)
+	}
+
+	if byPage {
+		tx = tx.Offset(limit * (page - 1))
+	}
+
+	if hasLimit {
+		tx = tx.Limit(limit)
+	}
+
+	if !includeUser {
+		tx = tx.Where("user_id != ?", userId)
+	}
+
+	if orderDescBy != "" {
+		tx = tx.Order(clause.OrderByColumn{
+			Column: clause.Column{Name: orderDescBy},
+			Desc:   true,
+		})
+	}
+
+	if orderAscBy != "" {
+		tx = tx.Order(clause.OrderByColumn{
+			Column: clause.Column{Name: orderAscBy},
+			Desc:   false,
+		})
+	}
+
+	tx = tx.Order("created_at DESC")
+
+	err := tx.Find(&users).Error
 	if err != nil {
 		return nil, err
 	}

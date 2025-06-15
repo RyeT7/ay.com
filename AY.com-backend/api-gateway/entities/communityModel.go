@@ -20,6 +20,7 @@ type GetCommunitiesRequest struct {
 	UserFilterType string   `json:"userFilterType"`
 	Page           int      `json:"page"`
 	Limit          int      `json:"limit"`
+	ByPage         bool     `json:"byPage"`
 }
 
 type GetCommunityByIdRequest struct {
@@ -51,12 +52,16 @@ type GetCommunityMemberRequest struct {
 	CommunityId string `json:"communityId"`
 	Page        int    `json:"page"`
 	Limit       int    `json:"limit"`
+	BySearch    bool   `json:"bySearch"`
+	Query       string `json:"query"`
 }
 
 type GetCommunityModeratorRequest struct {
 	CommunityId string `json:"communityId"`
 	Page        int    `json:"page"`
 	Limit       int    `json:"limit"`
+	BySearch    bool   `json:"bySearch"`
+	Query       string `json:"query"`
 }
 
 type GetCommunityPendingRequest struct {

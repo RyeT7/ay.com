@@ -1,7 +1,9 @@
-<!-- eslint-disable @typescript-eslint/no-unused-vars  -->
 <script lang="ts">
     import { ChartBar, Image, Trash, X } from "@lucide/svelte";
     import { getAccessToken } from "../../lib/Middleware";
+  import type { Community } from "../../lib/interface";
+  import { fetchCommunities } from "../../lib/action";
+  import { onMount } from "svelte";
     let {closeModal, user, repliesTo} = $props();
 
     let content: string = $state("");
@@ -16,12 +18,23 @@
     let selectedCommunity: string = $state("");
     let showMedia: boolean = $state(true);
 
-    const communities = [
-        { id: 1, name: "Technology" },
-        { id: 2, name: "Design" },
-        { id: 3, name: "Marketing" },
-        { id: 4, name: "Gaming" }
-    ];
+    let userCommunities: Community[] = $state([]);
+
+    const getCommunities = async () => {
+        const data = await fetchCommunities(
+            true,
+            false,
+            [],
+            false,
+            "",
+            "accepted",
+            0,
+            0,
+            false,
+        );
+
+        userCommunities = data;
+    };
 
     const availableCategories = [
         "Technology", "Design", "Marketing", "Business", "Health", "Fitness", "Food", "Travel", "Gaming", "Music", "Art", "Science", "Education", "Politics"
@@ -38,7 +51,7 @@
             body: JSON.stringify({
                 "replied_to": repliesTo || "",
                 "category": [],
-                "community": "",
+                "community": selectedCommunity,
                 "message": {
                     "content": content,
                     "tweet_media": medias.map((media) => ({
@@ -161,6 +174,10 @@
 
         closeModal();
     };
+
+    onMount(async () => {
+        await getCommunities();
+    });
 </script>
 
 <div class="thread-modal">
@@ -229,9 +246,9 @@
                     <div class="tweet-modal-community-section">
                         <h3>Post to community</h3>
                         <select bind:value={selectedCommunity} class="tweet-modal-community-select">
-                            <option value="">Post to your profile</option>
-                            {#each communities as community (community)}
-                                <option value={community.id}>{community.name}</option>
+                            <option value="" selected disabled>Post to your profile</option>
+                            {#each userCommunities as community (community)}
+                                <option value={community.communityId}>{community.communityName}</option>
                             {/each}
                         </select>
                     </div>

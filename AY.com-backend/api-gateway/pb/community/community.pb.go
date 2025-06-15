@@ -9,7 +9,7 @@ package community
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	_ "google.golang.org/protobuf/types/known/timestamppb"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -185,6 +185,7 @@ type GetCommunitiesRequest struct {
 	UserFilterType string                 `protobuf:"bytes,7,opt,name=userFilterType,proto3" json:"userFilterType,omitempty"`
 	Page           int64                  `protobuf:"varint,8,opt,name=page,proto3" json:"page,omitempty"`
 	Limit          int64                  `protobuf:"varint,9,opt,name=limit,proto3" json:"limit,omitempty"`
+	ByPage         bool                   `protobuf:"varint,10,opt,name=byPage,proto3" json:"byPage,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -282,6 +283,13 @@ func (x *GetCommunitiesRequest) GetLimit() int64 {
 	return 0
 }
 
+func (x *GetCommunitiesRequest) GetByPage() bool {
+	if x != nil {
+		return x.ByPage
+	}
+	return false
+}
+
 type Member struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        string                 `protobuf:"bytes,1,opt,name=userId,proto3" json:"userId,omitempty"`
@@ -347,6 +355,8 @@ type Community struct {
 	Pending       bool                   `protobuf:"varint,10,opt,name=pending,proto3" json:"pending,omitempty"`
 	IsModerator   bool                   `protobuf:"varint,11,opt,name=isModerator,proto3" json:"isModerator,omitempty"`
 	IsOwner       bool                   `protobuf:"varint,12,opt,name=isOwner,proto3" json:"isOwner,omitempty"`
+	Rules         []string               `protobuf:"bytes,13,rep,name=rules,proto3" json:"rules,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -456,6 +466,20 @@ func (x *Community) GetIsOwner() bool {
 		return x.IsOwner
 	}
 	return false
+}
+
+func (x *Community) GetRules() []string {
+	if x != nil {
+		return x.Rules
+	}
+	return nil
+}
+
+func (x *Community) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
 }
 
 type GetCommunitiesResponse struct {
@@ -1908,7 +1932,7 @@ const file_community_proto_rawDesc = "" +
 	"\x05rules\x18\b \x03(\tR\x05rules\x12\x16\n" +
 	"\x06userId\x18\t \x01(\tR\x06userId\"1\n" +
 	"\x17CreateCommunityResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\"\x8d\x02\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"\xa5\x02\n" +
 	"\x15GetCommunitiesRequest\x12\x16\n" +
 	"\x06byUser\x18\x01 \x01(\bR\x06byUser\x12\x16\n" +
 	"\x06userId\x18\x02 \x01(\tR\x06userId\x12\"\n" +
@@ -1920,10 +1944,12 @@ const file_community_proto_rawDesc = "" +
 	"\x05title\x18\x06 \x01(\tR\x05title\x12&\n" +
 	"\x0euserFilterType\x18\a \x01(\tR\x0euserFilterType\x12\x12\n" +
 	"\x04page\x18\b \x01(\x03R\x04page\x12\x14\n" +
-	"\x05limit\x18\t \x01(\x03R\x05limit\"4\n" +
+	"\x05limit\x18\t \x01(\x03R\x05limit\x12\x16\n" +
+	"\x06byPage\x18\n" +
+	" \x01(\bR\x06byPage\"4\n" +
 	"\x06Member\x12\x16\n" +
 	"\x06userId\x18\x01 \x01(\tR\x06userId\x12\x12\n" +
-	"\x04role\x18\x02 \x01(\tR\x04role\"\xcd\x02\n" +
+	"\x04role\x18\x02 \x01(\tR\x04role\"\x9d\x03\n" +
 	"\tCommunity\x12 \n" +
 	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12$\n" +
 	"\rcommunityName\x18\x02 \x01(\tR\rcommunityName\x12 \n" +
@@ -1936,7 +1962,9 @@ const file_community_proto_rawDesc = "" +
 	"\apending\x18\n" +
 	" \x01(\bR\apending\x12 \n" +
 	"\visModerator\x18\v \x01(\bR\visModerator\x12\x18\n" +
-	"\aisOwner\x18\f \x01(\bR\aisOwner\"^\n" +
+	"\aisOwner\x18\f \x01(\bR\aisOwner\x12\x14\n" +
+	"\x05rules\x18\r \x03(\tR\x05rules\x128\n" +
+	"\tcreatedAt\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"^\n" +
 	"\x16GetCommunitiesResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12,\n" +
 	"\vcommunities\x18\x02 \x03(\v2\n" +
@@ -2095,50 +2123,52 @@ var file_community_proto_goTypes = []any{
 	(*GetCommunityCategoryRequest)(nil),     // 30: GetCommunityCategoryRequest
 	(*CommunityCategory)(nil),               // 31: CommunityCategory
 	(*GetCommunityCategoryResponse)(nil),    // 32: GetCommunityCategoryResponse
+	(*timestamppb.Timestamp)(nil),           // 33: google.protobuf.Timestamp
 }
 var file_community_proto_depIdxs = []int32{
-	4,  // 0: GetCommunitiesResponse.communities:type_name -> Community
-	4,  // 1: GetCommunityByIdResponse.community:type_name -> Community
-	3,  // 2: GetCommunityMemberResponse.members:type_name -> Member
-	3,  // 3: GetCommunityModeratorResponse.members:type_name -> Member
-	3,  // 4: GetCommunityPendingResponse.members:type_name -> Member
-	4,  // 5: GetCommunityProposalsResponse.communities:type_name -> Community
-	31, // 6: GetCommunityCategoryResponse.categories:type_name -> CommunityCategory
-	0,  // 7: CommunityService.CreateCommunity:input_type -> CreateCommunityRequest
-	2,  // 8: CommunityService.GetCommunities:input_type -> GetCommunitiesRequest
-	6,  // 9: CommunityService.GetCommunityById:input_type -> GetCommunityByIdRequest
-	8,  // 10: CommunityService.RequestJoinCommunity:input_type -> RequestJoinCommunityRequest
-	10, // 11: CommunityService.UpdateJoinRequest:input_type -> UpdateJoinRequestRequest
-	12, // 12: CommunityService.UpdateMemberRole:input_type -> UpdateMemberRoleRequest
-	14, // 13: CommunityService.HandleCommunityProposal:input_type -> HandleCommunityProposalRequest
-	16, // 14: CommunityService.GetCommunityMember:input_type -> GetCommunityMemberRequest
-	18, // 15: CommunityService.GetCommunityModerator:input_type -> GetCommunityModeratorRequest
-	20, // 16: CommunityService.GetCommunityPending:input_type -> GetCommunityPendingRequest
-	22, // 17: CommunityService.GetCommunityProposals:input_type -> GetCommunityProposalsRequest
-	24, // 18: CommunityService.CreateCommunityCategory:input_type -> CreateCommunityCategoryRequest
-	26, // 19: CommunityService.UpdateCommunityCategory:input_type -> UpdateCommunityCategoryRequest
-	28, // 20: CommunityService.DeleteCommunityCategory:input_type -> DeleteCommunityCategoryRequest
-	30, // 21: CommunityService.GetCommunityCategory:input_type -> GetCommunityCategoryRequest
-	1,  // 22: CommunityService.CreateCommunity:output_type -> CreateCommunityResponse
-	5,  // 23: CommunityService.GetCommunities:output_type -> GetCommunitiesResponse
-	7,  // 24: CommunityService.GetCommunityById:output_type -> GetCommunityByIdResponse
-	9,  // 25: CommunityService.RequestJoinCommunity:output_type -> RequestJoinCommunityResponse
-	11, // 26: CommunityService.UpdateJoinRequest:output_type -> UpdateJoinRequestResponse
-	13, // 27: CommunityService.UpdateMemberRole:output_type -> UpdateMemberRoleResponse
-	15, // 28: CommunityService.HandleCommunityProposal:output_type -> HandleCommunityProposalResponse
-	17, // 29: CommunityService.GetCommunityMember:output_type -> GetCommunityMemberResponse
-	19, // 30: CommunityService.GetCommunityModerator:output_type -> GetCommunityModeratorResponse
-	21, // 31: CommunityService.GetCommunityPending:output_type -> GetCommunityPendingResponse
-	23, // 32: CommunityService.GetCommunityProposals:output_type -> GetCommunityProposalsResponse
-	25, // 33: CommunityService.CreateCommunityCategory:output_type -> CreateCommunityCategoryResponse
-	27, // 34: CommunityService.UpdateCommunityCategory:output_type -> UpdateCommunityCategoryResponse
-	29, // 35: CommunityService.DeleteCommunityCategory:output_type -> DeleteCommunityCategoryResponse
-	32, // 36: CommunityService.GetCommunityCategory:output_type -> GetCommunityCategoryResponse
-	22, // [22:37] is the sub-list for method output_type
-	7,  // [7:22] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	33, // 0: Community.createdAt:type_name -> google.protobuf.Timestamp
+	4,  // 1: GetCommunitiesResponse.communities:type_name -> Community
+	4,  // 2: GetCommunityByIdResponse.community:type_name -> Community
+	3,  // 3: GetCommunityMemberResponse.members:type_name -> Member
+	3,  // 4: GetCommunityModeratorResponse.members:type_name -> Member
+	3,  // 5: GetCommunityPendingResponse.members:type_name -> Member
+	4,  // 6: GetCommunityProposalsResponse.communities:type_name -> Community
+	31, // 7: GetCommunityCategoryResponse.categories:type_name -> CommunityCategory
+	0,  // 8: CommunityService.CreateCommunity:input_type -> CreateCommunityRequest
+	2,  // 9: CommunityService.GetCommunities:input_type -> GetCommunitiesRequest
+	6,  // 10: CommunityService.GetCommunityById:input_type -> GetCommunityByIdRequest
+	8,  // 11: CommunityService.RequestJoinCommunity:input_type -> RequestJoinCommunityRequest
+	10, // 12: CommunityService.UpdateJoinRequest:input_type -> UpdateJoinRequestRequest
+	12, // 13: CommunityService.UpdateMemberRole:input_type -> UpdateMemberRoleRequest
+	14, // 14: CommunityService.HandleCommunityProposal:input_type -> HandleCommunityProposalRequest
+	16, // 15: CommunityService.GetCommunityMember:input_type -> GetCommunityMemberRequest
+	18, // 16: CommunityService.GetCommunityModerator:input_type -> GetCommunityModeratorRequest
+	20, // 17: CommunityService.GetCommunityPending:input_type -> GetCommunityPendingRequest
+	22, // 18: CommunityService.GetCommunityProposals:input_type -> GetCommunityProposalsRequest
+	24, // 19: CommunityService.CreateCommunityCategory:input_type -> CreateCommunityCategoryRequest
+	26, // 20: CommunityService.UpdateCommunityCategory:input_type -> UpdateCommunityCategoryRequest
+	28, // 21: CommunityService.DeleteCommunityCategory:input_type -> DeleteCommunityCategoryRequest
+	30, // 22: CommunityService.GetCommunityCategory:input_type -> GetCommunityCategoryRequest
+	1,  // 23: CommunityService.CreateCommunity:output_type -> CreateCommunityResponse
+	5,  // 24: CommunityService.GetCommunities:output_type -> GetCommunitiesResponse
+	7,  // 25: CommunityService.GetCommunityById:output_type -> GetCommunityByIdResponse
+	9,  // 26: CommunityService.RequestJoinCommunity:output_type -> RequestJoinCommunityResponse
+	11, // 27: CommunityService.UpdateJoinRequest:output_type -> UpdateJoinRequestResponse
+	13, // 28: CommunityService.UpdateMemberRole:output_type -> UpdateMemberRoleResponse
+	15, // 29: CommunityService.HandleCommunityProposal:output_type -> HandleCommunityProposalResponse
+	17, // 30: CommunityService.GetCommunityMember:output_type -> GetCommunityMemberResponse
+	19, // 31: CommunityService.GetCommunityModerator:output_type -> GetCommunityModeratorResponse
+	21, // 32: CommunityService.GetCommunityPending:output_type -> GetCommunityPendingResponse
+	23, // 33: CommunityService.GetCommunityProposals:output_type -> GetCommunityProposalsResponse
+	25, // 34: CommunityService.CreateCommunityCategory:output_type -> CreateCommunityCategoryResponse
+	27, // 35: CommunityService.UpdateCommunityCategory:output_type -> UpdateCommunityCategoryResponse
+	29, // 36: CommunityService.DeleteCommunityCategory:output_type -> DeleteCommunityCategoryResponse
+	32, // 37: CommunityService.GetCommunityCategory:output_type -> GetCommunityCategoryResponse
+	23, // [23:38] is the sub-list for method output_type
+	8,  // [8:23] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_community_proto_init() }

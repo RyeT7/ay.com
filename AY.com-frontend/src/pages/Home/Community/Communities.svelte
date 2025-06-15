@@ -2,10 +2,10 @@
     import { Search } from "lucide-svelte";
     import type { Community, CommunityCategory } from "../../../lib/interface";
     import { ArrowLeft } from "@lucide/svelte";
-    import { debounce } from "../../../lib/action";
+    import { debounce, fetchCommunities, requestJoin } from "../../../lib/action";
     import { getAccessToken } from "../../../lib/Middleware";
     import { onMount } from "svelte";
-  import { navigate } from "svelte-routing";
+    import { navigate } from "svelte-routing";
 
     let communities: Community[] = $state([]);
     let activeTab: string = $state("joined");
@@ -13,41 +13,41 @@
     let limit: number = $state(25);
     let searchQuery: string = $state("");
     let allCategories: CommunityCategory[] = $state([]);
+    let selectedCategory: string = $state("");
 
     const {back} = $props();
 
-    const getCommunities = async (byUser: boolean, byCategories: boolean, categories: string[], byTitle: boolean, title: string, userFilterType: string) => {
-        const token = await getAccessToken();
-        const resp = await fetch("http://localhost:7900/api/community/get-communities", {
-            method: "POST",
-            headers: {
-                "Content-type": "application/json",
-                "Authorization": `Bearer ${token}`,
-            },
-            credentials: "include",
-            body: JSON.stringify({
-                byUser: byUser,
-                byCategories: byCategories,
-                categories: categories,
-                byTitle: byTitle,
-                title: title,
-                page: page,
-                limit: limit,
-                userFilterType: userFilterType,
-            })
-        });
-
-        if(resp.ok) {
-            const data = await resp.json();
-            if(!data.data.communities || data.data.communities.length === 0) {
-                communities = [];
-                return false;
-            }
-            communities = data.data.communities;
-            return true;
+    const getCommunities = async (
+        byUser: boolean,
+        userFilterType: string
+    ) => {
+        let byCategories: boolean = false;
+        let categories: string[] = [];
+        if(selectedCategory){
+            byCategories = true;
+            categories = [selectedCategory];
         }
 
-        return false;
+        let byTitle: boolean = false;
+        let title: string = "";
+        if(searchQuery.trim()) {
+            byTitle = true;
+            title = searchQuery;
+        }
+
+        const data = await fetchCommunities(
+            byUser,
+            byCategories,
+            categories,
+            byTitle,
+            title,
+            userFilterType,
+            page,
+            limit,
+            true,
+        );
+
+        communities = data;
     };
 
     const search = debounce(async () => {
@@ -60,28 +60,16 @@
         if(activeTab === "joined") {
             await getCommunities(
                 true,
-                false,
-                [],
-                true,
-                searchQuery,
                 "accepted",
             );
         } else if(activeTab === "pending") {
             await getCommunities(
                 true,
-                false,
-                [],
-                true,
-                searchQuery,
                 "pending",
             );
         } else if(activeTab === "") {
             await getCommunities(
                 false,
-                false,
-                [],
-                true,
-                searchQuery,
                 "",
             );
         }
@@ -90,80 +78,42 @@
     const nextPage = async () => {
         page = page + 1;
 
-        let checkPage: boolean;
         if(activeTab === "joined") {
-            checkPage = await getCommunities(
+            await getCommunities(
                 true,
-                false,
-                [],
-                false,
-                "",
                 "accepted"
             );
         } else if(activeTab === "pending") {
-            checkPage = await getCommunities(
+            await getCommunities(
                 true,
-                false,
-                [],
-                false,
-                "",
                 "pending"
             );
         } else if(activeTab === "") {
-            checkPage = await getCommunities(
+            await getCommunities(
                 false,
-                false,
-                [],
-                false,
-                "",
                 "any"
             );
-        } else {
-            checkPage = false;
-        }
-
-        if(!checkPage) {
-            page = page - 1;
         }
     };
 
     const prevPage = async () => {
         page = page - 1;
 
-        let checkPage: boolean;
         if(activeTab === "joined") {
-            checkPage = await getCommunities(
+            await getCommunities(
                 true,
-                false,
-                [],
-                false,
-                "",
                 "accepted"
             );
         } else if(activeTab === "pending") {
-            checkPage = await getCommunities(
+            await getCommunities(
                 true,
-                false,
-                [],
-                false,
-                "",
                 "pending"
             );
         } else if(activeTab === "") {
-            checkPage = await getCommunities(
-                true,
+            await getCommunities(
                 false,
-                [],
-                false,
-                "",
                 "any"
             );
-        } else {
-            checkPage = false;
-        }
-
-        if(!checkPage) {
-            page = page + 1;
         }
     };
 
@@ -173,28 +123,16 @@
         if(activeTab === "joined") {
             await getCommunities(
                 true,
-                false,
-                [],
-                false,
-                "",
                 "accepted"
             );
         } else if(activeTab === "pending") {
             await getCommunities(
                 true,
-                false,
-                [],
-                false,
-                "",
                 "pending"
             );
         } else if(activeTab === "") {
             await getCommunities(
                 false,
-                false,
-                [],
-                false,
-                "",
                 "any"
             );
         }
@@ -217,32 +155,30 @@
         }
     };
 
+    const redirectToCommunity = (community: Community) => {
+        navigate(`/community/${community.communityId}`);
+    };
+
+    $effect(() => {
+        (async () => {
+            await refreshCommunities();
+        })();
+    });
+
     onMount(async () => {
         if(activeTab === "joined") {
             await getCommunities(
                 true,
-                false,
-                [],
-                false,
-                "",
                 "accepted"
             );
         } else if(activeTab === "pending") {
             await getCommunities(
                 true,
-                false,
-                [],
-                false,
-                "",
                 "pending"
             );
         } else if(activeTab === "") {
             await getCommunities(
                 false,
-                false,
-                [],
-                false,
-                "",
                 "any"
             );
         }
@@ -274,15 +210,13 @@
             }}>
         </div>
         <div class="community-select">
-            <select class="category-select">
-                <option value="Filter by Category" selected disabled>Filter by Category</option>
-            {#each allCategories as category (category)}
-                <option value={category}>{category.categoryName}</option>
-            {/each}
+            <select class="category-select" bind:value={selectedCategory}>
+                <option value="">Filter by Category</option>
+                {#each allCategories as category (category)}
+                    <option value={category.categoryName}>{category.categoryName}</option>
+                {/each}
             </select>
-            <select class="limit-select" bind:value={limit} oninput={() => {
-                refreshCommunities();
-            }}>
+            <select class="limit-select" bind:value={limit}>
                 <option value={25}>25</option>
                 <option value={30}>30</option>
                 <option value={35}>35</option>
@@ -338,8 +272,14 @@
     </div>
 
     <div class="communities">
+        <!-- svelte-ignore a11y_click_events_have_key_events -->
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
         {#each communities as community (community)}
-            <div class="community-card">
+            <!-- svelte-ignore a11y_click_events_have_key_events -->
+            <div class="community-card" onclick={(e: MouseEvent) => {
+                e.stopPropagation();
+                redirectToCommunity(community);
+            }}>
                 <div class="community-card-content">
                     <img
                         src={community.icon}
@@ -351,13 +291,20 @@
                             <h3 class="community-card-name">{community.communityName}</h3>
                             <div class="community-join-container">
                                 {#if community.joined}
-                                <span class="community-joined">
-                                    Joined
-                                </span>
+                                    <span class="community-joined">
+                                        Joined
+                                    </span>
+                                {:else if community.pending}
+                                    <span class="community-joined">
+                                        Pending
+                                    </span>
                                 {:else}
-                                <button type="button" class="community-join-btn">
-                                    Request to Join
-                                </button>
+                                    <button type="button" class="community-join-btn" onclick={(e: MouseEvent) => {
+                                        e.stopPropagation();
+                                        requestJoin(community.communityId);
+                                    }}>
+                                        Request to Join
+                                    </button>
                                 {/if}
                             </div>
                         </div>
@@ -388,16 +335,14 @@
         {/if}
     </div>
 
-    {#if communities.length > 0}
-        <div class="page-btn-container">
-            <button type="button" class="page-btn" disabled={page === 1} onclick={async (e: MouseEvent) => {
-                e.stopPropagation();
-                await prevPage();
-            }}>Previous</button>
-            <button type="button" class="page-btn" onclick={async (e: MouseEvent) => {
-                e.stopPropagation();
-                await nextPage();
-            }}>Next</button>
-        </div>
-    {/if}
+    <div class="page-btn-container">
+        <button type="button" class="page-btn" disabled={page === 1} onclick={async (e: MouseEvent) => {
+            e.stopPropagation();
+            await prevPage();
+        }}>Previous</button>
+        <button type="button" class="page-btn" onclick={async (e: MouseEvent) => {
+            e.stopPropagation();
+            await nextPage();
+        }}>Next</button>
+    </div>
 </main>

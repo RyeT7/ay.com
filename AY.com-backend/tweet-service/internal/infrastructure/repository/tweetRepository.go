@@ -13,6 +13,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 type TweetRepository struct {
@@ -25,7 +26,7 @@ func NewTweetRepository(db *gorm.DB) *TweetRepository {
 	}
 }
 
-func (r *TweetRepository) GetTweets(ctx context.Context, category []string, communityId string, repliedTo *string, cursor *time.Time, limit int, userId *string, tweetIds []string, mediaOnly bool) ([]entities.FullTweet, error) {
+func (r *TweetRepository) GetTweets(ctx context.Context, category []string, communityId string, repliedTo *string, cursor *time.Time, limit int, userId *string, tweetIds []string, mediaOnly bool, orderDescBy string, orderAscBy string, userIds []string) ([]entities.FullTweet, error) {
 	var tweets []entities.Tweet
 
 	tx := r.Database
@@ -56,12 +57,30 @@ func (r *TweetRepository) GetTweets(ctx context.Context, category []string, comm
 		tx = tx.Where("tweet_id IN ?", tweetIds)
 	}
 
+	if len(userIds) > 0 {
+		tx = tx.Where("user_id IN ?", userIds)
+	}
+
 	if userId != nil {
 		tx = tx.Where("user_id = ?", userId)
 	}
 
 	if mediaOnly {
 		tx = tx.Joins("JOIN tweet_messages ON tweets.tweet_id = tweet_messages.tweet_id").Where("tweet_type = 'message'").Where("tweet_messages.media IS NOT NULL").Where("array_length(tweet_messages.media, 1) > 0")
+	}
+
+	if orderDescBy != "" {
+		tx = tx.Order(clause.OrderByColumn{
+			Column: clause.Column{Name: orderDescBy},
+			Desc:   true,
+		})
+	}
+
+	if orderAscBy != "" {
+		tx = tx.Order(clause.OrderByColumn{
+			Column: clause.Column{Name: orderAscBy},
+			Desc:   false,
+		})
 	}
 
 	tx = tx.Order("created_at DESC").Limit(limit)
@@ -353,4 +372,93 @@ func (r *TweetRepository) GetAllTweetCategory(ctx context.Context) ([]entities.T
 	}
 
 	return cat, nil
+}
+
+func (r *TweetRepository) UpdateOrCreateHashtags(ctx context.Context, hashtag string, tweetId uuid.UUID) error {
+	var ht entities.RichText
+
+	err := r.Database.Where("hashtag = ?", hashtag).First(&ht).Error
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return err
+	}
+
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		tx := r.Database.WithContext(ctx).Begin()
+
+		err := tx.Create(&entities.RichText{
+			Hashtag: hashtag,
+		}).Error
+		if err != nil {
+			tx.Rollback()
+			return err
+		}
+
+		var tag entities.RichText
+		err = r.Database.Where("hashtag = ?", hashtag).First(&tag).Error
+		if err != nil {
+			return err
+		}
+
+		err = tx.Create(&entities.TweetHashtags{
+			TweetId:   tweetId,
+			HashtagId: tag.HashtagId,
+		}).Error
+		if err != nil {
+			tx.Rollback()
+			return err
+		}
+
+		return tx.Commit().Error
+	} else {
+		tx := r.Database.WithContext(ctx).Begin()
+
+		err := tx.Where("hashtag_id = ?", ht.HashtagId).Update("tweet_count", gorm.Expr("tweet_count + 1")).Error
+		if err != nil {
+			tx.Rollback()
+			return err
+		}
+
+		err = tx.Create(&entities.TweetHashtags{
+			TweetId:   tweetId,
+			HashtagId: ht.HashtagId,
+		}).Error
+		if err != nil {
+			tx.Rollback()
+			return err
+		}
+
+		return tx.Commit().Error
+	}
+}
+
+func (r *TweetRepository) GetHashtags(ctx context.Context, limit int, orderDescBy string) ([]entities.RichText, error) {
+	ht := make([]entities.RichText, 0)
+
+	if orderDescBy != "" {
+		err := r.Database.Limit(limit).Find(&ht).Order(clause.OrderByColumn{
+			Column: clause.Column{Name: orderDescBy},
+			Desc:   true,
+		}).Error
+		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, err
+		}
+	} else {
+		err := r.Database.Limit(limit).Find(&ht).Error
+		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, err
+		}
+	}
+
+	return ht, nil
+}
+
+func (r *TweetRepository) GetTweetsByHashtag(ctx context.Context, hashtag string) ([]entities.TweetHashtags, error) {
+	th := make([]entities.TweetHashtags, 0)
+
+	err := r.Database.Where("hashtag = ?", hashtag).Find(&th).Error
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, err
+	}
+
+	return th, nil
 }

@@ -16,7 +16,7 @@ type Community struct {
 	Banner      string         `gorm:"not null"`
 	Categories  pq.StringArray `gorm:"type:text[];default:array[]::text[]"`
 	Rules       pq.StringArray `gorm:"type:text[];default:array[]::text[]"`
-	MemberCount int64          `gorm:"not null;default:0"`
+	MemberCount int64          `gorm:"not null;default:1"`
 	Status      string         `gorm:"default:pending;check:status IN ('pending', 'rejected', 'accepted')"`
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
@@ -26,7 +26,7 @@ type Community struct {
 type CommunityDetail struct {
 	CommunityId uuid.UUID `gorm:"primaryKey"`
 	MemberId    uuid.UUID `gorm:"primaryKey"`
-	Role        string    `gorm:"default:pending;check:role IN ('pending', 'rejected',  'member', 'moderator', 'owner')"`
+	Role        string    `gorm:"default:pending;check:role IN ('pending', 'rejected', 'member', 'moderator', 'owner')"`
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
 	DeletedAt   gorm.DeletedAt

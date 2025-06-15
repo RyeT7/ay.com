@@ -214,11 +214,31 @@ func (h *UserHandler) GetAllUserProfiles(c *gin.Context) {
 		return
 	}
 
-	req := &user.GetAllUserProfilesRequest{
-		UserId: userId.(string),
+	var req entities.GetAllUserProfilesRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusBadRequest, gin.H{"message": "bad request"})
+		return
 	}
 
-	resp, err := h.client.GetAllUserProfiles(context.Background(), req)
+	reqP := &user.GetAllUserProfilesRequest{
+		BySearch:                 req.BySearch,
+		Query:                    req.Query,
+		ByProvidedIds:            req.ByProvidedIds,
+		UserIds:                  []string{},
+		HasLimit:                 req.HasLimit,
+		Limit:                    int64(req.Limit),
+		OrderDescBy:              req.OrderDescBy,
+		OrderAscBy:               req.OrderAscBy,
+		IncludeUser:              req.IncludeUser,
+		UserId:                   userId.(string),
+		ByPage:                   req.ByPage,
+		Page:                     int64(req.Page),
+		IncludeNotAllowedUserIds: req.IncludeNotAllowedUserIds,
+	}
+
+	resp, err := h.client.GetAllUserProfiles(context.Background(), reqP)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
 		return

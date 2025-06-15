@@ -1447,10 +1447,22 @@ func (x *UserProfile) GetIsPrivate() bool {
 }
 
 type GetAllUserProfilesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        string                 `protobuf:"bytes,1,opt,name=userId,proto3" json:"userId,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	BySearch                 bool                   `protobuf:"varint,1,opt,name=bySearch,proto3" json:"bySearch,omitempty"`
+	Query                    string                 `protobuf:"bytes,2,opt,name=query,proto3" json:"query,omitempty"`
+	ByProvidedIds            bool                   `protobuf:"varint,3,opt,name=byProvidedIds,proto3" json:"byProvidedIds,omitempty"`
+	UserIds                  []string               `protobuf:"bytes,4,rep,name=userIds,proto3" json:"userIds,omitempty"`
+	HasLimit                 bool                   `protobuf:"varint,5,opt,name=hasLimit,proto3" json:"hasLimit,omitempty"`
+	Limit                    int64                  `protobuf:"varint,6,opt,name=limit,proto3" json:"limit,omitempty"`
+	OrderDescBy              string                 `protobuf:"bytes,7,opt,name=orderDescBy,proto3" json:"orderDescBy,omitempty"`
+	OrderAscBy               string                 `protobuf:"bytes,8,opt,name=orderAscBy,proto3" json:"orderAscBy,omitempty"`
+	ByPage                   bool                   `protobuf:"varint,9,opt,name=byPage,proto3" json:"byPage,omitempty"`
+	Page                     int64                  `protobuf:"varint,10,opt,name=page,proto3" json:"page,omitempty"`
+	IncludeUser              bool                   `protobuf:"varint,11,opt,name=includeUser,proto3" json:"includeUser,omitempty"`
+	UserId                   string                 `protobuf:"bytes,12,opt,name=userId,proto3" json:"userId,omitempty"`
+	IncludeNotAllowedUserIds bool                   `protobuf:"varint,13,opt,name=includeNotAllowedUserIds,proto3" json:"includeNotAllowedUserIds,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *GetAllUserProfilesRequest) Reset() {
@@ -1483,11 +1495,95 @@ func (*GetAllUserProfilesRequest) Descriptor() ([]byte, []int) {
 	return file_users_proto_rawDescGZIP(), []int{22}
 }
 
+func (x *GetAllUserProfilesRequest) GetBySearch() bool {
+	if x != nil {
+		return x.BySearch
+	}
+	return false
+}
+
+func (x *GetAllUserProfilesRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+func (x *GetAllUserProfilesRequest) GetByProvidedIds() bool {
+	if x != nil {
+		return x.ByProvidedIds
+	}
+	return false
+}
+
+func (x *GetAllUserProfilesRequest) GetUserIds() []string {
+	if x != nil {
+		return x.UserIds
+	}
+	return nil
+}
+
+func (x *GetAllUserProfilesRequest) GetHasLimit() bool {
+	if x != nil {
+		return x.HasLimit
+	}
+	return false
+}
+
+func (x *GetAllUserProfilesRequest) GetLimit() int64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *GetAllUserProfilesRequest) GetOrderDescBy() string {
+	if x != nil {
+		return x.OrderDescBy
+	}
+	return ""
+}
+
+func (x *GetAllUserProfilesRequest) GetOrderAscBy() string {
+	if x != nil {
+		return x.OrderAscBy
+	}
+	return ""
+}
+
+func (x *GetAllUserProfilesRequest) GetByPage() bool {
+	if x != nil {
+		return x.ByPage
+	}
+	return false
+}
+
+func (x *GetAllUserProfilesRequest) GetPage() int64 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *GetAllUserProfilesRequest) GetIncludeUser() bool {
+	if x != nil {
+		return x.IncludeUser
+	}
+	return false
+}
+
 func (x *GetAllUserProfilesRequest) GetUserId() string {
 	if x != nil {
 		return x.UserId
 	}
 	return ""
+}
+
+func (x *GetAllUserProfilesRequest) GetIncludeNotAllowedUserIds() bool {
+	if x != nil {
+		return x.IncludeNotAllowedUserIds
+	}
+	return false
 }
 
 type GetAllUserProfilesResponse struct {
@@ -1869,9 +1965,24 @@ const file_users_proto_rawDesc = "" +
 	"isVerified\x18\x04 \x01(\bR\n" +
 	"isVerified\x12\x1c\n" +
 	"\tisBlocked\x18\x05 \x01(\bR\tisBlocked\x12\x1c\n" +
-	"\tisPrivate\x18\x06 \x01(\bR\tisPrivate\"3\n" +
-	"\x19GetAllUserProfilesRequest\x12\x16\n" +
-	"\x06userId\x18\x01 \x01(\tR\x06userId\"f\n" +
+	"\tisPrivate\x18\x06 \x01(\bR\tisPrivate\"\xa3\x03\n" +
+	"\x19GetAllUserProfilesRequest\x12\x1a\n" +
+	"\bbySearch\x18\x01 \x01(\bR\bbySearch\x12\x14\n" +
+	"\x05query\x18\x02 \x01(\tR\x05query\x12$\n" +
+	"\rbyProvidedIds\x18\x03 \x01(\bR\rbyProvidedIds\x12\x18\n" +
+	"\auserIds\x18\x04 \x03(\tR\auserIds\x12\x1a\n" +
+	"\bhasLimit\x18\x05 \x01(\bR\bhasLimit\x12\x14\n" +
+	"\x05limit\x18\x06 \x01(\x03R\x05limit\x12 \n" +
+	"\vorderDescBy\x18\a \x01(\tR\vorderDescBy\x12\x1e\n" +
+	"\n" +
+	"orderAscBy\x18\b \x01(\tR\n" +
+	"orderAscBy\x12\x16\n" +
+	"\x06byPage\x18\t \x01(\bR\x06byPage\x12\x12\n" +
+	"\x04page\x18\n" +
+	" \x01(\x03R\x04page\x12 \n" +
+	"\vincludeUser\x18\v \x01(\bR\vincludeUser\x12\x16\n" +
+	"\x06userId\x18\f \x01(\tR\x06userId\x12:\n" +
+	"\x18includeNotAllowedUserIds\x18\r \x01(\bR\x18includeNotAllowedUserIds\"f\n" +
 	"\x1aGetAllUserProfilesResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x120\n" +
 	"\fuserProfiles\x18\x02 \x03(\v2\f.UserProfileR\fuserProfiles\"6\n" +

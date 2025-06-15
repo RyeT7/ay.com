@@ -131,6 +131,9 @@ export const fetchTweetsWithConditions = async (
         nanos: number,
     },
     media_only: boolean,
+    orderDescBy: string,
+    orderAscBy: string,
+    byFollowing: boolean,
 ) => {
     const token = await getAccessToken();
     const response = await fetch("http://localhost:7900/api/tweet/get-tweets", {
@@ -149,10 +152,61 @@ export const fetchTweetsWithConditions = async (
             cursor: typecastTimestampbbToDate(cursor),
             limit: 10,
             media_only: media_only,
+            orderDescBy: orderDescBy,
+            orderAscBy: orderAscBy,
+            byFollowing: byFollowing,
         }),
     });
 
     return await response.json();
+};
+
+export const fetchCommunities = async (byUser: boolean, byCategories: boolean, categories: string[], byTitle: boolean, title: string, userFilterType: string, page: number, limit: number, byPage: boolean) => {
+    const token = await getAccessToken();
+    const resp = await fetch("http://localhost:7900/api/community/get-communities", {
+        method: "POST",
+        headers: {
+            "Content-type": "application/json",
+            "Authorization": `Bearer ${token}`,
+        },
+        credentials: "include",
+        body: JSON.stringify({
+            byUser: byUser,
+            byCategories: byCategories,
+            categories: categories,
+            byTitle: byTitle,
+            title: title,
+            page: page,
+            limit: limit,
+            userFilterType: userFilterType,
+            byPage: byPage,
+        })
+    });
+
+    if(resp.ok) {
+        const data = await resp.json();
+        if(!data.data.communities || data.data.communities.length === 0) {
+            return [];
+        }
+        return data.data.communities;
+    }
+
+    return [];
+};
+
+export const requestJoin = async (communityId: string) => {
+    const token = await getAccessToken();
+    await fetch("http://localhost:7900/api/community/request-join", {
+        method: "POST",
+        headers: {
+            "Content-type": "application/json",
+            "Authorization": `Bearer ${token}`,
+        },
+        credentials: "include",
+        body: JSON.stringify({
+            communityId: communityId,
+        })
+    });
 };
 
 export const formatNumber = (num: number) => {

@@ -15,6 +15,30 @@ service TweetService {
     rpc UpdateTweetCategory(UpdateTweetCategoryRequest) returns (UpdateTweetCategoryResponse) {};
     rpc DeleteTweetCategory(DeleteTweetCategoryRequest) returns (DeleteTweetCategoryResponse) {};
     rpc GetTweetCategory(GetTweetCategoryRequest) returns (GetTweetCategoryResponse) {};
+    rpc GetTweetByHashtag(GetTweetByHashtagRequest) returns (GetTweetByHashtagResponse) {};
+    rpc GetHashtags(GetHashtagsRequest) returns (GetHashtagsResponse) {};
+}
+
+message GetTweetByHashtagRequest {
+    string hashtag = 1;
+}
+
+message GetTweetByHashtagResponse {
+    repeated string tweetIds = 2;
+}
+
+message GetHashtagsRequest {
+    int64 limit = 1;
+    string orderDescBy = 2;
+}
+
+message Hashtag {
+    string hashtag = 1;
+    int64 tweetCount = 2;
+}
+
+message GetHashtagsResponse {
+    repeated Hashtag hashtags = 1;
 }
 
 message RetweetRequest {
@@ -38,6 +62,10 @@ message GetTweetsRequest {
     bool filterByBookmark = 8;
     bool filterByLike = 9;
     bool mediaOnly = 10;
+    string orderDescBy = 11;
+    string orderAscBy = 12;
+    repeated string userIds = 13;
+    repeated string tweetIds = 14;
 }
 
 message GetTweetsResponse {
@@ -57,6 +85,7 @@ message CreateTweetRequest {
         TweetPollRequest tweetPollRequest = 7;
         RetweetRequest retweetRequest = 8;
     }
+    repeated string hashtags = 9;
 }
 
 message CreateTweetResponse {

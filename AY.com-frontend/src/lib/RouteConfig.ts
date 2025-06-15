@@ -39,5 +39,10 @@ export const routes: RouteConfig[] = [
   { path: "/profile/:username/replies", component: HomePage, authRequired: true },
   { path: "/profile/:username/media", component: HomePage, authRequired: true },
   { path: "/communities", component: HomePage, authRequired: true },
-  { path: "/create-community", component: HomePage, authRequired: true }
+  { path: "/create-community", component: HomePage, authRequired: true },
+  { path: "/community/:communityId", component: HomePage, authRequired: true },
+  { path: "/community/:communityId/latest", component: HomePage, authRequired: true },
+  { path: "/community/:communityId/media", component: HomePage, authRequired: true },
+  { path: "/community/:communityId/about", component: HomePage, authRequired: true },
+  { path: "/community/:communityId/manage-members", component: HomePage, authRequired: true },
 ];

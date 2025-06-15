@@ -48,6 +48,7 @@ message GetCommunitiesRequest {
     string userFilterType = 7;
     int64 page = 8;
     int64 limit = 9;
+    bool byPage = 10;
 }
 
 message Member {
@@ -67,6 +68,8 @@ message Community {
     bool pending = 10;
     bool isModerator = 11;
     bool isOwner = 12;
+    repeated string rules = 13;
+    google.protobuf.Timestamp createdAt = 14;
 }
 
 message GetCommunitiesResponse {

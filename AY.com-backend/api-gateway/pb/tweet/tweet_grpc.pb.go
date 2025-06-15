@@ -29,6 +29,8 @@ const (
 	TweetService_UpdateTweetCategory_FullMethodName = "/TweetService/UpdateTweetCategory"
 	TweetService_DeleteTweetCategory_FullMethodName = "/TweetService/DeleteTweetCategory"
 	TweetService_GetTweetCategory_FullMethodName    = "/TweetService/GetTweetCategory"
+	TweetService_GetTweetByHashtag_FullMethodName   = "/TweetService/GetTweetByHashtag"
+	TweetService_GetHashtags_FullMethodName         = "/TweetService/GetHashtags"
 )
 
 // TweetServiceClient is the client API for TweetService service.
@@ -45,6 +47,8 @@ type TweetServiceClient interface {
 	UpdateTweetCategory(ctx context.Context, in *UpdateTweetCategoryRequest, opts ...grpc.CallOption) (*UpdateTweetCategoryResponse, error)
 	DeleteTweetCategory(ctx context.Context, in *DeleteTweetCategoryRequest, opts ...grpc.CallOption) (*DeleteTweetCategoryResponse, error)
 	GetTweetCategory(ctx context.Context, in *GetTweetCategoryRequest, opts ...grpc.CallOption) (*GetTweetCategoryResponse, error)
+	GetTweetByHashtag(ctx context.Context, in *GetTweetByHashtagRequest, opts ...grpc.CallOption) (*GetTweetByHashtagResponse, error)
+	GetHashtags(ctx context.Context, in *GetHashtagsRequest, opts ...grpc.CallOption) (*GetHashtagsResponse, error)
 }
 
 type tweetServiceClient struct {
@@ -155,6 +159,26 @@ func (c *tweetServiceClient) GetTweetCategory(ctx context.Context, in *GetTweetC
 	return out, nil
 }
 
+func (c *tweetServiceClient) GetTweetByHashtag(ctx context.Context, in *GetTweetByHashtagRequest, opts ...grpc.CallOption) (*GetTweetByHashtagResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTweetByHashtagResponse)
+	err := c.cc.Invoke(ctx, TweetService_GetTweetByHashtag_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *tweetServiceClient) GetHashtags(ctx context.Context, in *GetHashtagsRequest, opts ...grpc.CallOption) (*GetHashtagsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetHashtagsResponse)
+	err := c.cc.Invoke(ctx, TweetService_GetHashtags_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TweetServiceServer is the server API for TweetService service.
 // All implementations must embed UnimplementedTweetServiceServer
 // for forward compatibility.
@@ -169,6 +193,8 @@ type TweetServiceServer interface {
 	UpdateTweetCategory(context.Context, *UpdateTweetCategoryRequest) (*UpdateTweetCategoryResponse, error)
 	DeleteTweetCategory(context.Context, *DeleteTweetCategoryRequest) (*DeleteTweetCategoryResponse, error)
 	GetTweetCategory(context.Context, *GetTweetCategoryRequest) (*GetTweetCategoryResponse, error)
+	GetTweetByHashtag(context.Context, *GetTweetByHashtagRequest) (*GetTweetByHashtagResponse, error)
+	GetHashtags(context.Context, *GetHashtagsRequest) (*GetHashtagsResponse, error)
 	mustEmbedUnimplementedTweetServiceServer()
 }
 
@@ -208,6 +234,12 @@ func (UnimplementedTweetServiceServer) DeleteTweetCategory(context.Context, *Del
 }
 func (UnimplementedTweetServiceServer) GetTweetCategory(context.Context, *GetTweetCategoryRequest) (*GetTweetCategoryResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetTweetCategory not implemented")
+}
+func (UnimplementedTweetServiceServer) GetTweetByHashtag(context.Context, *GetTweetByHashtagRequest) (*GetTweetByHashtagResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetTweetByHashtag not implemented")
+}
+func (UnimplementedTweetServiceServer) GetHashtags(context.Context, *GetHashtagsRequest) (*GetHashtagsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetHashtags not implemented")
 }
 func (UnimplementedTweetServiceServer) mustEmbedUnimplementedTweetServiceServer() {}
 func (UnimplementedTweetServiceServer) testEmbeddedByValue()                      {}
@@ -410,6 +442,42 @@ func _TweetService_GetTweetCategory_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TweetService_GetTweetByHashtag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTweetByHashtagRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TweetServiceServer).GetTweetByHashtag(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TweetService_GetTweetByHashtag_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TweetServiceServer).GetTweetByHashtag(ctx, req.(*GetTweetByHashtagRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TweetService_GetHashtags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetHashtagsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TweetServiceServer).GetHashtags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TweetService_GetHashtags_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TweetServiceServer).GetHashtags(ctx, req.(*GetHashtagsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TweetService_ServiceDesc is the grpc.ServiceDesc for TweetService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -456,6 +524,14 @@ var TweetService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetTweetCategory",
 			Handler:    _TweetService_GetTweetCategory_Handler,
+		},
+		{
+			MethodName: "GetTweetByHashtag",
+			Handler:    _TweetService_GetTweetByHashtag_Handler,
+		},
+		{
+			MethodName: "GetHashtags",
+			Handler:    _TweetService_GetHashtags_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

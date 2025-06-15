@@ -85,6 +85,7 @@ func (h *CommunityHandler) GetCommunities(c *gin.Context) {
 		Page:           int64(req.Page),
 		Limit:          int64(req.Limit),
 		UserFilterType: req.UserFilterType,
+		ByPage:         req.ByPage,
 	}
 
 	resp, err := h.client.GetCommunities(context.Background(), reqP)
@@ -272,7 +273,71 @@ func (h *CommunityHandler) GetCommunityMember(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{"data": resp})
+	if len(resp.Members) <= 0 {
+		c.JSON(http.StatusOK, gin.H{"data": &user.GetAllUserProfilesResponse{
+			Status:       true,
+			UserProfiles: []*user.UserProfile{},
+		}})
+		return
+	}
+
+	memberIds := make([]string, 0)
+	for _, d := range resp.Members {
+		memberIds = append(memberIds, d.UserId)
+	}
+
+	reqU := &user.GetAllUserProfilesRequest{
+		BySearch:                 req.BySearch,
+		Query:                    req.Query,
+		ByProvidedIds:            true,
+		UserIds:                  memberIds,
+		HasLimit:                 false,
+		Limit:                    0,
+		OrderDescBy:              "",
+		OrderAscBy:               "",
+		ByPage:                   false,
+		Page:                     0,
+		IncludeUser:              true,
+		UserId:                   userId.(string),
+		IncludeNotAllowedUserIds: true,
+	}
+
+	respU, err := h.userClient.GetAllUserProfiles(context.Background(), reqU)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+		return
+	}
+
+	memberMap := make(map[string]string)
+	for _, d := range resp.Members {
+		memberMap[d.UserId] = d.Role
+	}
+
+	members := make([]entities.Member, 0)
+
+	for _, u := range respU.UserProfiles {
+		us, err := h.userClient.GetUserByUsername(context.Background(), &user.GetUserByUsernameRequest{
+			Username: u.Username,
+		})
+		if err != nil {
+			continue
+		}
+
+		members = append(members, entities.Member{
+			UserProfile: entities.UserProfile{
+				Name:           u.Name,
+				Username:       u.Username,
+				ProfilePicture: u.ProfilePicture,
+				IsVerified:     u.IsVerified,
+				IsBlocked:      u.IsBlocked,
+				IsPrivate:      u.IsPrivate,
+			},
+			Role: memberMap[us.User.UserID],
+		})
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": members})
 }
 
 func (h *CommunityHandler) GetCommunityModerator(c *gin.Context) {
@@ -303,7 +368,71 @@ func (h *CommunityHandler) GetCommunityModerator(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{"data": resp})
+	if len(resp.Members) <= 0 {
+		c.JSON(http.StatusOK, gin.H{"data": &user.GetAllUserProfilesResponse{
+			Status:       true,
+			UserProfiles: []*user.UserProfile{},
+		}})
+		return
+	}
+
+	memberIds := make([]string, 0)
+	for _, d := range resp.Members {
+		memberIds = append(memberIds, d.UserId)
+	}
+
+	reqU := &user.GetAllUserProfilesRequest{
+		BySearch:                 req.BySearch,
+		Query:                    req.Query,
+		ByProvidedIds:            true,
+		UserIds:                  memberIds,
+		HasLimit:                 false,
+		Limit:                    0,
+		OrderDescBy:              "",
+		OrderAscBy:               "",
+		ByPage:                   false,
+		Page:                     0,
+		IncludeUser:              true,
+		UserId:                   userId.(string),
+		IncludeNotAllowedUserIds: true,
+	}
+
+	respU, err := h.userClient.GetAllUserProfiles(context.Background(), reqU)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+		return
+	}
+
+	memberMap := make(map[string]string)
+	for _, d := range resp.Members {
+		memberMap[d.UserId] = d.Role
+	}
+
+	members := make([]entities.Member, 0)
+
+	for _, u := range respU.UserProfiles {
+		us, err := h.userClient.GetUserByUsername(context.Background(), &user.GetUserByUsernameRequest{
+			Username: u.Username,
+		})
+		if err != nil {
+			continue
+		}
+
+		members = append(members, entities.Member{
+			UserProfile: entities.UserProfile{
+				Name:           u.Name,
+				Username:       u.Username,
+				ProfilePicture: u.ProfilePicture,
+				IsVerified:     u.IsVerified,
+				IsBlocked:      u.IsBlocked,
+				IsPrivate:      u.IsPrivate,
+			},
+			Role: memberMap[us.User.UserID],
+		})
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": members})
 }
 
 func (h *CommunityHandler) GetCommunityPending(c *gin.Context) {
@@ -334,7 +463,71 @@ func (h *CommunityHandler) GetCommunityPending(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{"data": resp})
+	if len(resp.Members) <= 0 {
+		c.JSON(http.StatusOK, gin.H{"data": &user.GetAllUserProfilesResponse{
+			Status:       true,
+			UserProfiles: []*user.UserProfile{},
+		}})
+		return
+	}
+
+	memberIds := make([]string, 0)
+	for _, d := range resp.Members {
+		memberIds = append(memberIds, d.UserId)
+	}
+
+	reqU := &user.GetAllUserProfilesRequest{
+		BySearch:                 false,
+		Query:                    "",
+		ByProvidedIds:            true,
+		UserIds:                  memberIds,
+		HasLimit:                 true,
+		Limit:                    int64(req.Limit),
+		OrderDescBy:              "",
+		OrderAscBy:               "",
+		ByPage:                   true,
+		Page:                     int64(req.Page),
+		IncludeUser:              true,
+		UserId:                   userId.(string),
+		IncludeNotAllowedUserIds: false,
+	}
+
+	respU, err := h.userClient.GetAllUserProfiles(context.Background(), reqU)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+		return
+	}
+
+	memberMap := make(map[string]string)
+	for _, d := range resp.Members {
+		memberMap[d.UserId] = d.Role
+	}
+
+	members := make([]entities.Member, 0)
+
+	for _, u := range respU.UserProfiles {
+		us, err := h.userClient.GetUserByUsername(context.Background(), &user.GetUserByUsernameRequest{
+			Username: u.Username,
+		})
+		if err != nil {
+			continue
+		}
+
+		members = append(members, entities.Member{
+			UserProfile: entities.UserProfile{
+				Name:           u.Name,
+				Username:       u.Username,
+				ProfilePicture: u.ProfilePicture,
+				IsVerified:     u.IsVerified,
+				IsBlocked:      u.IsBlocked,
+				IsPrivate:      u.IsPrivate,
+			},
+			Role: memberMap[us.User.UserID],
+		})
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": members})
 }
 
 func (h *CommunityHandler) GetCommunityProposals(c *gin.Context) {

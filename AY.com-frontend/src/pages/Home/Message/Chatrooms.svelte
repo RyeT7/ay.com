@@ -72,12 +72,25 @@
     const fetchUsers = async () => {
         const token = await getAccessToken();
         const res = await fetch("http://localhost:7900/api/user/get-user-profiles", {
-            method: "GET",
+            method: "POST",
             headers: {
                 "Content-type": "application/json",
                 "Authorization": `Bearer ${token}`
             },
             credentials: "include",
+            body: JSON.stringify({
+                bySearch: false,
+                query: "",
+                byProvidedIds: false,
+                hasLimit: false,
+                limit: 0,
+                orderDescBy: "",
+                orderAscBy: "",
+                byPage: false,
+                page: 0,
+                includeUser: false,
+                includeNotAllowedUserIds: true,
+            }),
         });
 
         if(res.ok) {

@@ -92,3 +92,17 @@ type UserProfile struct {
 	IsBlocked      bool   `json:"isBlocked"`
 	IsPrivate      bool   `json:"isPrivate"`
 }
+
+type GetAllUserProfilesRequest struct {
+	BySearch                 bool   `json:"bySearch"`
+	Query                    string `json:"query"`
+	ByProvidedIds            bool   `json:"byProvidedIds"`
+	HasLimit                 bool   `json:"hasLimit"`
+	Limit                    int    `json:"limit"`
+	OrderDescBy              string `json:"orderDescBy"`
+	OrderAscBy               string `json:"orderAscBy"`
+	ByPage                   bool   `json:"byPage"`
+	Page                     int    `json:"page"`
+	IncludeUser              bool   `json:"includeUser"`
+	IncludeNotAllowedUserIds bool   `json:"includeNotAllowedUserIds"`
+}

@@ -70,6 +70,9 @@
             replies_to,
             cursor,
             media_only,
+            "",
+            "",
+            false,
         );
         if(!data.tweets || data.tweets.length <= 0) {
             hasMoreTweets = false;
@@ -271,14 +274,31 @@
 
     <div class="content-area">
       <div class="feed">
-        <div class="tweets-container">
-          {#each tweets as tweet (tweet)}
-            <TweetComponent {redirectToTweet} {tweet} />
-          {/each}
-          {#if isFetching}
-              <TweetSkeleton />
-          {/if}
+        {#if activeTab === "posts" || activeTab === "replies" || activeTab === "likes"}
+          <div class="tweets-container">
+            {#each tweets as tweet (tweet)}
+              <TweetComponent {redirectToTweet} {tweet} />
+            {/each}
+            {#if isFetching}
+                <TweetSkeleton />
+            {/if}
+          </div>
+        {:else if activeTab === "media"}
+          <div class="media-container">
+            {#each tweets as tweet (tweet)}
+              {#if tweet.TweetType.TweetMessage && tweet.TweetType.TweetMessage.media}
+                {#each tweet.TweetType.TweetMessage.media as media, idx (idx)}
+                <!-- svelte-ignore a11y_click_events_have_key_events -->
+                <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+                <img src={media} alt="" class="media-grid-item" onclick={(e: MouseEvent) => {
+                  e.stopPropagation();
+                  redirectToTweet(tweet.tweetId);
+                }}>
+                {/each}
+              {/if}
+            {/each}
+          </div>
+        {/if}
       </div>
     </div>
-  </div>
 </main>

@@ -12,8 +12,9 @@
     import MessagePage from "./Message/MessagePage.svelte";
     import Communities from "./Community/Communities.svelte";
     import CreateCommunity from "./Community/CreateCommunity.svelte";
+    import CommunityDetail from "./Community/CommunityDetail.svelte";
 
-    const currentMenu = "Home";
+    let currentMenu: string = $state("");
     let url: string = $state(window.location.pathname || "");
     let createTweet: boolean = $state(false);
     let currUser: User | null = $state(null);
@@ -36,6 +37,8 @@
         return "Communities";
       } else if(path() === "create-community"){
         return "Create Community";
+      } else if(path() === "community"){
+        return "Community";
       } else {
         return "Loading";
       }
@@ -79,6 +82,26 @@
       window.addEventListener("popstate", updateUrl);
 
       currUser = await fetchUser();
+
+      if(path() === "home") {
+        currentMenu = "Home";
+      } else if(path() === "tweet"){
+        currentMenu = "";
+      } else if(path() === "bookmarks") {
+        currentMenu = "Bookmarks";
+      } else if(path() === "profile") {
+        currentMenu = "Profile";
+      } else if(path() === "messages"){
+        currentMenu = "Messages";
+      } else if(path() === "communities"){
+        currentMenu = "Communities";
+      } else if(path() === "create-community"){
+        currentMenu = "Communities";
+      } else if(path() === "community"){
+        currentMenu = "Communities";
+      } else {
+        currentMenu = "";
+      }
     });
 </script>
 
@@ -111,6 +134,10 @@
       <Communities back={() => history.back()} />
     {:else if page() === "Create Community"}
       <CreateCommunity back={() => history.back()} />
+    {:else if page() === "Community"}
+      <CommunityDetail back={() => history.back()} communityId={url.split("/")[2] || ""} communityUrl={url} getTweetById={(tweetId: string) => {
+        window.location.href = `/tweet/${tweetId}`;
+      }} />
     {/if}
     {#if page() !== "Messages"}
       <div>help</div>
