@@ -50,7 +50,15 @@
                 {#if tweet.repliedTo?.username}
                     <div class="tweet-reply"><pre>Replied to </pre> <pre class="tag">@{tweet.repliedTo.username}</pre></div>
                 {/if}
-                <p class="tweet-text">{tweet.TweetType.Retweet.repostedTweetContent}</p>
+                <p class="tweet-text">
+                    {#each tweet.TweetType.Retweet.repostedTweetContent.split(/(\s+)/) as content, idx (idx)}
+                        {#if content.startsWith("#")}
+                            <b class="hashtag">{content}</b>
+                        {:else}
+                            {content}
+                        {/if}
+                    {/each}
+                </p>
                 {#if tweet.TweetType.Retweet.repostedTweetoption1}
                     <div class="poll-container">
                         <button type="button" class="poll-options">
@@ -126,7 +134,15 @@
                     <div class="tweet-reply"><pre>Replied to </pre> <pre class="tag">@{tweet.repliedTo.username}</pre></div>
                 {/if}
                 {#if tweet.TweetType.TweetMessage}
-                    <p class="tweet-text">{tweet.TweetType.TweetMessage?.content}</p>
+                    <p class="tweet-text">
+                        {#each tweet.TweetType.TweetMessage?.content.split(/(\s+)/) as content, idx (idx)}
+                            {#if content.startsWith("#")}
+                                <b class="hashtag">{content}</b>
+                            {:else}
+                                {content}
+                            {/if}
+                        {/each}
+                    </p>
                     {#if tweet.TweetType.TweetMessage && tweet.TweetType.TweetMessage.media && tweet.TweetType.TweetMessage.media.length > 0}
                         <div class="media-item-container" class:media-item-1={tweet.TweetType.TweetMessage.media.length === 1} class:media-item-2={tweet.TweetType.TweetMessage.media.length === 2} class:media-item-3={tweet.TweetType.TweetMessage.media.length === 3} class:media-item-4={tweet.TweetType.TweetMessage.media.length === 4}>
                             {#each tweet.TweetType.TweetMessage.media as media, index (index)}

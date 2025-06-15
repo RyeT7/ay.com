@@ -18,16 +18,16 @@ func NewInteractionRepository(db *gorm.DB) *InteractionRepository {
 }
 
 func (r *InteractionRepository) GetUserLikes(ctx context.Context, userID string) ([]string, error) {
-	var likes []string
-	if err := r.db.Model(&entities.Like{}).Where("liked_by = ?", userID).Pluck("tweet_id", &likes).Error; err != nil {
+	likes := make([]string, 0)
+	if err := r.db.Model(&entities.Like{}).Where("liked_by = ?", userID).Pluck("tweet_id", &likes).Error; err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, err
 	}
 	return likes, nil
 }
 
 func (r *InteractionRepository) GetUserBookmarks(ctx context.Context, userID string) ([]string, error) {
-	var bookmarks []string
-	if err := r.db.Model(&entities.Bookmark{}).Where("bookmarked_by = ?", userID).Pluck("tweet_id", &bookmarks).Error; err != nil {
+	bookmarks := make([]string, 0)
+	if err := r.db.Model(&entities.Bookmark{}).Where("bookmarked_by = ?", userID).Pluck("tweet_id", &bookmarks).Error; err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, err
 	}
 	return bookmarks, nil

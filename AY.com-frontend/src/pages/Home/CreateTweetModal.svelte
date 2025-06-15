@@ -20,6 +20,14 @@
 
     let userCommunities: Community[] = $state([]);
 
+    const extractHashtags = (text: string) => {
+        const matches = text.match(/#\w+/g);
+        if (!matches){
+            return [];
+        };
+        return [...new Set(matches)];
+    };
+
     const getCommunities = async () => {
         const data = await fetchCommunities(
             true,
@@ -59,6 +67,7 @@
                             "media_type": media.mediaType,
                     })),
                 },
+                "hashtags": extractHashtags(content),
             }),
             credentials: "include",
         });
@@ -84,6 +93,7 @@
                     "option3": pollOptions[2] || "",
                     "option4": pollOptions[3] || "",
                 },
+                "hashtags": extractHashtags(content),
             }),
             credentials: "include",
         });

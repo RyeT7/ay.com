@@ -171,6 +171,7 @@ func (h *TweetHandler) CreateTweet(c *gin.Context) {
 			Category:        tweetReq.Category,
 			Community:       tweetReq.Community,
 			IsAdvertisement: false,
+			Hashtags:        tweetReq.Hashtags,
 		}
 	} else if tweetReq.Poll != nil {
 		reqP = &tweet.CreateTweetRequest{
@@ -185,6 +186,7 @@ func (h *TweetHandler) CreateTweet(c *gin.Context) {
 					Option4:      tweetReq.Poll.Option4,
 				},
 			},
+			Hashtags: tweetReq.Hashtags,
 		}
 	} else if tweetReq.Retweet != nil {
 		reqP = &tweet.CreateTweetRequest{

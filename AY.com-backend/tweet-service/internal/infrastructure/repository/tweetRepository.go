@@ -394,7 +394,7 @@ func (r *TweetRepository) UpdateOrCreateHashtags(ctx context.Context, hashtag st
 		}
 
 		var tag entities.RichText
-		err = r.Database.Where("hashtag = ?", hashtag).First(&tag).Error
+		err = tx.Where("hashtag = ?", hashtag).First(&tag).Error
 		if err != nil {
 			return err
 		}
@@ -412,7 +412,7 @@ func (r *TweetRepository) UpdateOrCreateHashtags(ctx context.Context, hashtag st
 	} else {
 		tx := r.Database.WithContext(ctx).Begin()
 
-		err := tx.Where("hashtag_id = ?", ht.HashtagId).Update("tweet_count", gorm.Expr("tweet_count + 1")).Error
+		err := tx.Model(&entities.RichText{}).Where("hashtag_id = ?", ht.HashtagId).Update("tweet_count", gorm.Expr("tweet_count + 1")).Error
 		if err != nil {
 			tx.Rollback()
 			return err

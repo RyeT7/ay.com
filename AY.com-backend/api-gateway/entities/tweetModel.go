@@ -22,6 +22,7 @@ type CreateTweetRequest struct {
 	Message   *TweetMessageRequest `json:"message,omitempty"`
 	Poll      *TweetPollRequest    `json:"poll,omitempty"`
 	Retweet   *RetweetRequest      `json:"retweet,omitempty"`
+	Hashtags  []string             `json:"hashtags"`
 }
 
 type TweetMessageRequest struct {

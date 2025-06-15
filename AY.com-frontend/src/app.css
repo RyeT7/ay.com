@@ -1988,6 +1988,10 @@ h1 {
   object-fit: cover;
 }
 
+.hashtag {
+  color: var(--blue);
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;

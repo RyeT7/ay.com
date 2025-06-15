@@ -713,7 +713,10 @@ func (h *TweetGRPCHandler) CreateTweet(ctx context.Context, req *tweet.CreateTwe
 		for _, ht := range req.Hashtags {
 			if _, exist := seen[ht]; !exist {
 				seen[ht] = true
-				h.tweetRepository.UpdateOrCreateHashtags(ctx, ht, tweetId)
+				err := h.tweetRepository.UpdateOrCreateHashtags(ctx, ht, tweetId)
+				if err != nil {
+					return &tweet.CreateTweetResponse{}, err
+				}
 			}
 		}
 	}
