@@ -33,6 +33,7 @@ type User struct {
 	ProfilePicture string                 `protobuf:"bytes,7,opt,name=profilePicture,proto3" json:"profilePicture,omitempty"`
 	Banner         string                 `protobuf:"bytes,8,opt,name=banner,proto3" json:"banner,omitempty"`
 	Dob            *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=dob,proto3" json:"dob,omitempty"`
+	Role           string                 `protobuf:"bytes,10,opt,name=role,proto3" json:"role,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -128,6 +129,13 @@ func (x *User) GetDob() *timestamppb.Timestamp {
 		return x.Dob
 	}
 	return nil
+}
+
+func (x *User) GetRole() string {
+	if x != nil {
+		return x.Role
+	}
+	return ""
 }
 
 type GetUserRequest struct {
@@ -1738,7 +1746,7 @@ var File_users_proto protoreflect.FileDescriptor
 
 const file_users_proto_rawDesc = "" +
 	"\n" +
-	"\vusers.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x86\x02\n" +
+	"\vusers.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9a\x02\n" +
 	"\x04User\x12\x16\n" +
 	"\x06userID\x18\x01 \x01(\tR\x06userID\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
@@ -1748,7 +1756,9 @@ const file_users_proto_rawDesc = "" +
 	"\x06gender\x18\x06 \x01(\tR\x06gender\x12&\n" +
 	"\x0eprofilePicture\x18\a \x01(\tR\x0eprofilePicture\x12\x16\n" +
 	"\x06banner\x18\b \x01(\tR\x06banner\x12,\n" +
-	"\x03dob\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x03dob\"(\n" +
+	"\x03dob\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x03dob\x12\x12\n" +
+	"\x04role\x18\n" +
+	" \x01(\tR\x04role\"(\n" +
 	"\x0eGetUserRequest\x12\x16\n" +
 	"\x06userID\x18\x01 \x01(\tR\x06userID\"D\n" +
 	"\x0fGetUserResponse\x12\x16\n" +

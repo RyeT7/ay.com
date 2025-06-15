@@ -25,14 +25,51 @@ func (r *Router) UserAuthorized(ctx context.Context) gin.HandlerFunc {
 			return
 		}
 
-		reqAcc := &auth.AccessTokenToUserIdRequest{
+		reqAcc := &auth.AccessTokenToUserRequest{
 			AccessToken: parts[1],
 		}
 
-		respAcc, err := r.authHandler.AccessTokenToUserId(context.Background(), reqAcc)
+		respAcc, err := r.authHandler.AccessTokenToUser(context.Background(), reqAcc)
 		if err != nil {
 			log.Panic(err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+			return
+		}
+
+		c.Set(entities.CTX_USER_KEY, respAcc.UserId)
+
+		c.Next()
+	}
+}
+
+func (r *Router) AdminAuthorized(ctx context.Context) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		authHeader := c.GetHeader("Authorization")
+		if authHeader == "" {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
+			return
+		}
+		parts := strings.SplitN(authHeader, " ", 2)
+		if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
+			log.Print(authHeader)
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
+			return
+		}
+
+		reqAcc := &auth.AccessTokenToUserRequest{
+			AccessToken: parts[1],
+		}
+
+		respAcc, err := r.authHandler.AccessTokenToUser(context.Background(), reqAcc)
+		if err != nil {
+			log.Panic(err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+			return
+		}
+
+		if respAcc.UserRole != "admin" {
+			log.Print(authHeader)
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
 			return
 		}
 

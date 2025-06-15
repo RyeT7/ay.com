@@ -5,12 +5,10 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/RyeT7/WEB-RU-242/clients"
 	"github.com/RyeT7/WEB-RU-242/entities"
-	"github.com/RyeT7/WEB-RU-242/pb/auth"
 	"github.com/RyeT7/WEB-RU-242/pb/user"
 	"github.com/gin-gonic/gin"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -61,31 +59,14 @@ func (h *UserHandler) CreateUser(c *gin.Context) {
 }
 
 func (h *UserHandler) GetUser(c *gin.Context) {
-	authHeader := c.GetHeader("Authorization")
-	if authHeader == "" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
-		return
-	}
-	parts := strings.SplitN(authHeader, " ", 2)
-	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
-		log.Print(authHeader)
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
-		return
-	}
-
-	reqAcc := &auth.AccessTokenToUserIdRequest{
-		AccessToken: parts[1],
-	}
-
-	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
-	if err != nil {
-		log.Panic(err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
 	}
 
 	reqP := &user.GetUserRequest{
-		UserID: respAcc.UserId,
+		UserID: userId.(string),
 	}
 
 	resp, err := h.client.GetUser(context.Background(), reqP)
@@ -203,32 +184,15 @@ func (h *UserHandler) UpdateGoogleUser(c *gin.Context) {
 }
 
 func (h *UserHandler) GetUserProfile(c *gin.Context) {
-	authHeader := c.GetHeader("Authorization")
-	if authHeader == "" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
-		return
-	}
-	parts := strings.SplitN(authHeader, " ", 2)
-	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
-		log.Print(authHeader)
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
-		return
-	}
-
-	reqAcc := &auth.AccessTokenToUserIdRequest{
-		AccessToken: parts[1],
-	}
-
-	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
-	if err != nil {
-		log.Panic(err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
 	}
 
 	reqP := &user.GetUserProfileRequest{
 		Username:   c.Param("username"),
-		CurrUserId: respAcc.UserId,
+		CurrUserId: userId.(string),
 	}
 
 	resp, err := h.client.GetUserProfile(context.Background(), reqP)
@@ -266,39 +230,22 @@ func (h *UserHandler) GetAllUserProfiles(c *gin.Context) {
 }
 
 func (h *UserHandler) FollowUser(c *gin.Context) {
-	authHeader := c.GetHeader("Authorization")
-	if authHeader == "" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
-		return
-	}
-	parts := strings.SplitN(authHeader, " ", 2)
-	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
-		log.Print(authHeader)
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
-		return
-	}
-
-	reqAcc := &auth.AccessTokenToUserIdRequest{
-		AccessToken: parts[1],
-	}
-
-	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
-	if err != nil {
-		log.Panic(err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
 	}
 
 	var req entities.FollowUserRequest
 
-	err = c.ShouldBindJSON(&req)
+	err := c.ShouldBindJSON(&req)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
 		return
 	}
 
 	reqP := &user.UserFollowUserRequest{
-		UserID:            respAcc.UserId,
+		UserID:            userId.(string),
 		FollowingUsername: req.FollowingUsername,
 	}
 

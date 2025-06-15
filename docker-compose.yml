@@ -15,8 +15,9 @@ services:
       - AUTH_SERVICE_ADDR=auth-service:50050
       - TWEET_SERVICE_ADDR=tweet-service:50054
       - CHAT_SERVICE_ADDR=chat-service:50056
-      - CHAT_SERVICE_ADDR=community-service:50057
+      - COMMUNITY_SERVICE_ADDR=community-service:50057
       - CTX_USER_KEY=user
+      - CTX_ROLE_KEY=role
     restart: unless-stopped
     networks:
       - aycom
@@ -218,6 +219,18 @@ services:
     restart: unless-stopped
     networks:
       - aycom
+
+  # ai-service:
+  #   build:
+  #     context: ./AY.com-backend/ai-service
+  #     dockerfile: ./Dockerfile
+  #   ports:
+  #     - 7800:7800
+  #   environment:
+  #     - PORT=7800
+  #   restart: unless-stopped
+  #   networks:
+  #     - aycom
 
   user-db:
     image: postgres

@@ -15,6 +15,7 @@ var (
 )
 
 type JWTClaims struct {
-	UserID string
+	UserID   string
+	UserRole string
 	jwt.RegisteredClaims
 }

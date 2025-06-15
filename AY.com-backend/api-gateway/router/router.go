@@ -8,11 +8,12 @@ import (
 )
 
 type Router struct {
-	route        *gin.Engine
-	authHandler  *handler.AuthHandler
-	userHandler  *handler.UserHandler
-	tweetHandler *handler.TweetHandler
-	chatHandler  *handler.ChatHandler
+	route            *gin.Engine
+	authHandler      *handler.AuthHandler
+	userHandler      *handler.UserHandler
+	tweetHandler     *handler.TweetHandler
+	chatHandler      *handler.ChatHandler
+	communityHandler *handler.CommunityHandler
 }
 
 func NewRouter(
@@ -21,13 +22,15 @@ func NewRouter(
 	authHandler *handler.AuthHandler,
 	tweetHandler *handler.TweetHandler,
 	chatHandler *handler.ChatHandler,
+	communityHandler *handler.CommunityHandler,
 ) *Router {
 	return &Router{
-		route:        r,
-		authHandler:  authHandler,
-		userHandler:  userHandler,
-		tweetHandler: tweetHandler,
-		chatHandler:  chatHandler,
+		route:            r,
+		authHandler:      authHandler,
+		userHandler:      userHandler,
+		tweetHandler:     tweetHandler,
+		chatHandler:      chatHandler,
+		communityHandler: communityHandler,
 	}
 }
 
@@ -53,6 +56,7 @@ func (r *Router) InitRouter() {
 			auth.POST("/google/login", r.authHandler.GoogleSignIn)
 			auth.POST("/refresh", r.authHandler.Refresh)
 			auth.POST("/logout", r.authHandler.Logout)
+			auth.GET("/get-user-role", r.authHandler.AccessTokenToRole)
 		}
 		tweet := api.Group("/tweet")
 		{
@@ -70,6 +74,21 @@ func (r *Router) InitRouter() {
 			chat.POST("/create-chatroom/group", r.UserAuthorized(context.Background()), r.chatHandler.CreateChatroomGroup)
 			chat.GET("/get-chatroom-history/:chatroomId", r.UserAuthorized(context.Background()), r.chatHandler.GetChatroomHistory)
 			chat.POST("/send-message", r.UserAuthorized(context.Background()), r.chatHandler.SendMessage)
+		}
+		community := api.Group("/community")
+		{
+			community.POST("/get-communities", r.UserAuthorized(context.Background()), r.communityHandler.GetCommunities)
+			community.POST("/get-community-by-id", r.UserAuthorized(context.Background()), r.communityHandler.GetCommunityById)
+			community.POST("/create-community", r.UserAuthorized(context.Background()), r.communityHandler.CreateCommunity)
+			community.POST("/request-join", r.UserAuthorized(context.Background()), r.communityHandler.RequestJoinCommunity)
+			community.PATCH("/update-join", r.UserAuthorized(context.Background()), r.communityHandler.UpdateJoinRequest)
+			community.PATCH("/update-role", r.UserAuthorized(context.Background()), r.communityHandler.UpdateMemberRole)
+			community.PATCH("/handle-community-proposal", r.UserAuthorized(context.Background()), r.communityHandler.HandleCommunityProposal)
+			community.POST("/get-community-members", r.UserAuthorized(context.Background()), r.communityHandler.GetCommunityMember)
+			community.POST("/get-community-moderator", r.UserAuthorized(context.Background()), r.communityHandler.GetCommunityModerator)
+			community.POST("/get-community-pending", r.UserAuthorized(context.Background()), r.communityHandler.GetCommunityPending)
+			community.POST("/get-community-proposals", r.UserAuthorized(context.Background()), r.communityHandler.GetCommunityProposals)
+			community.GET("/get-community-categories", r.UserAuthorized(context.Background()), r.communityHandler.GetCommunityCategories)
 		}
 	}
 }

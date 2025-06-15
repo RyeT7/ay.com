@@ -61,6 +61,6 @@ func (c *AuthServiceClient) Logout(ctx context.Context, req *auth.LogoutRequest)
 	return c.client.Logout(ctx, req)
 }
 
-func (c *AuthServiceClient) AccessTokenToUserId(ctx context.Context, req *auth.AccessTokenToUserIdRequest) (*auth.AccessTokenToUserIdResponse, error) {
-	return c.client.AccessTokenToUserId(ctx, req)
+func (c *AuthServiceClient) AccessTokenToUser(ctx context.Context, req *auth.AccessTokenToUserRequest) (*auth.AccessTokenToUserResponse, error) {
+	return c.client.AccessTokenToUser(ctx, req)
 }

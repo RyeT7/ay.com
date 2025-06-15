@@ -5,7 +5,6 @@ import (
 	"crypto/rand"
 	"errors"
 	"fmt"
-	"log"
 	"math/big"
 	"strings"
 
@@ -138,20 +137,20 @@ func (c *AuthGRPCHandler) LoginUser(ctx context.Context, req *auth.LoginUserRequ
 		return nil, errorhandler.ErrInvalidCredentials
 	}
 
-	accessToken, err := CreateAccessToken(uresp.User.UserID)
+	accessToken, err := CreateAccessToken(uresp.User.UserID, uresp.User.Role)
 	if err != nil {
 		return nil, err
 	}
 
-	refreshToken, err := CreateRefreshToken(uresp.User.UserID)
+	refreshToken, err := CreateRefreshToken(uresp.User.UserID, uresp.User.Role)
 	if err != nil {
 		return nil, err
 	}
 
-	err = c.repository.SaveRefreshToken(ctx, uresp.User.UserID, refreshToken)
-	if err != nil {
-		return nil, err
-	}
+	// err = c.repository.SaveRefreshToken(ctx, uresp.User.UserID, refreshToken)
+	// if err != nil {
+	// 	return nil, err
+	// }
 
 	return &auth.LoginUserResponse{
 		Status:       uresp.Status,
@@ -211,20 +210,20 @@ func (c *AuthGRPCHandler) GoogleSignIn(ctx context.Context, req *auth.GoogleSign
 
 	gidresp, err := c.userClient.GetUserByGoogleID(ctx, getUserbyGoogleIdReq)
 	if err == nil && (gidresp.User.Username != "") {
-		accessToken, err := CreateAccessToken(gidresp.User.UserID)
+		accessToken, err := CreateAccessToken(gidresp.User.UserID, gidresp.User.Role)
 		if err != nil {
 			return nil, err
 		}
 
-		refreshToken, err := CreateRefreshToken(gidresp.User.UserID)
+		refreshToken, err := CreateRefreshToken(gidresp.User.UserID, gidresp.User.UserID)
 		if err != nil {
 			return nil, err
 		}
 
-		err = c.repository.SaveRefreshToken(ctx, gidresp.User.UserID, refreshToken)
-		if err != nil {
-			return nil, err
-		}
+		// err = c.repository.SaveRefreshToken(ctx, gidresp.User.UserID, refreshToken)
+		// if err != nil {
+		// 	return nil, err
+		// }
 
 		return &auth.GoogleSignInResponse{
 			Status:       true,
@@ -286,32 +285,32 @@ func (c *AuthGRPCHandler) Refresh(ctx context.Context, req *auth.RefreshRequest)
 		return &auth.RefreshResponse{}, err
 	}
 
-	storedRefreshToken, err := c.repository.GetRefreshToken(ctx, claims.UserID)
-	log.Print(claims.UserID)
-	log.Printf("stored refresh token: %v", *storedRefreshToken)
-	log.Printf("requested refresh token: %v", req.RefreshToken)
+	// storedRefreshToken, err := c.repository.GetRefreshToken(ctx, claims.UserID)
+	// log.Print(claims.UserID)
+	// log.Printf("stored refresh token: %v", *storedRefreshToken)
+	// log.Printf("requested refresh token: %v", req.RefreshToken)
+	// if err != nil {
+	// 	return &auth.RefreshResponse{}, err
+	// }
+
+	// if storedRefreshToken == nil || *storedRefreshToken != req.RefreshToken {
+	// 	return nil, status.Error(codes.PermissionDenied, "stored refresh token and provided token are different")
+	// }
+
+	newAccessToken, err := CreateAccessToken(claims.UserID, claims.UserRole)
 	if err != nil {
 		return &auth.RefreshResponse{}, err
 	}
 
-	if storedRefreshToken == nil || *storedRefreshToken != req.RefreshToken {
-		return nil, status.Error(codes.PermissionDenied, "stored refresh token and provided token are different")
-	}
-
-	newAccessToken, err := CreateAccessToken(claims.UserID)
+	newRefreshToken, err := CreateRefreshToken(claims.UserID, claims.UserRole)
 	if err != nil {
 		return &auth.RefreshResponse{}, err
 	}
 
-	newRefreshToken, err := CreateRefreshToken(claims.UserID)
-	if err != nil {
-		return &auth.RefreshResponse{}, err
-	}
-
-	err = c.repository.SaveRefreshToken(ctx, claims.UserID, newRefreshToken)
-	if err != nil {
-		return &auth.RefreshResponse{}, err
-	}
+	// err = c.repository.SaveRefreshToken(ctx, claims.UserID, newRefreshToken)
+	// if err != nil {
+	// 	return &auth.RefreshResponse{}, err
+	// }
 
 	return &auth.RefreshResponse{
 		Status:       true,
@@ -332,22 +331,22 @@ func (c *AuthGRPCHandler) Logout(ctx context.Context, req *auth.LogoutRequest) (
 		return &auth.LogoutResponse{}, err
 	}
 
-	claims, ok := token.Claims.(*jwtutil.JWTClaims)
+	_, ok := token.Claims.(*jwtutil.JWTClaims)
 	if !ok || !token.Valid {
 		return &auth.LogoutResponse{}, status.Error(codes.PermissionDenied, "token is not valid")
 	}
 
-	err = c.repository.DeleteRefreshToken(ctx, claims.UserID)
-	if err != nil {
-		return &auth.LogoutResponse{}, err
-	}
+	// err = c.repository.DeleteRefreshToken(ctx, claims.UserID)
+	// if err != nil {
+	// 	return &auth.LogoutResponse{}, err
+	// }
 
 	return &auth.LogoutResponse{
 		Status: true,
 	}, nil
 }
 
-func (c *AuthGRPCHandler) AccessTokenToUserId(ctx context.Context, req *auth.AccessTokenToUserIdRequest) (*auth.AccessTokenToUserIdResponse, error) {
+func (c *AuthGRPCHandler) AccessTokenToUser(ctx context.Context, req *auth.AccessTokenToUserRequest) (*auth.AccessTokenToUserResponse, error) {
 	token, err := jwt.ParseWithClaims(req.AccessToken, &jwtutil.JWTClaims{}, func(token *jwt.Token) (interface{}, error) {
 		_, ok := token.Method.(*jwt.SigningMethodHMAC)
 		if !ok {
@@ -364,8 +363,9 @@ func (c *AuthGRPCHandler) AccessTokenToUserId(ctx context.Context, req *auth.Acc
 		return nil, status.Error(codes.PermissionDenied, "invalid access token")
 	}
 
-	return &auth.AccessTokenToUserIdResponse{
-		Status: true,
-		UserId: claims.UserID,
+	return &auth.AccessTokenToUserResponse{
+		Status:   true,
+		UserId:   claims.UserID,
+		UserRole: claims.UserRole,
 	}, nil
 }

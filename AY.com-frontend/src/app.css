@@ -16,6 +16,8 @@
 
   --blue: #1d9bf0;
   --blue-hover: #1a8cd8;
+
+  --red: red;
 }
 
 a {
@@ -258,7 +260,7 @@ h1 {
 
 .security-select {
   padding: 12px;
-  border: 1px solid #dadce0;
+  border: 1px solid var(--contrast-color);
   border-radius: 4px;
   font-size: 16px;
   background-color: var(--primary-color);
@@ -1604,6 +1606,377 @@ h1 {
   align-items: center;
   justify-content: center;
 }
+
+.communities-page {
+  overflow-y: scroll;
+  min-height: 100vh;
+  background-color: var(--primary-color);
+}
+.community-select {
+  display: flex;
+  gap: 10px;
+}
+.category-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--secondary-color);
+  border-radius: 50px;
+  font-size: 16px;
+  background-color: var(--primary-color);
+  color: var(--contrast-color);
+  cursor: pointer;
+}
+.limit-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--secondary-color);
+  border-radius: 50px;
+  font-size: 16px;
+  background-color: var(--primary-color);
+  color: var(--contrast-color);
+  cursor: pointer;
+}
+.community-tabs-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.community-tab-btn {
+  flex: 1;
+  padding: 16px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--contrast-color);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.community-tab-btn:hover {
+  background-color: var(--blue-hover);
+}
+.community-tab-btn.active {
+  border-bottom: 1px solid var(--blue);
+}
+.communities {
+  gap: 5px;
+}
+.community-card {
+  background-color: var(--primary-color);
+  border: 1px solid var(--secondary-color);
+  color: var(--contrast-color);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: background-color 0.2s;
+}
+.community-card:hover {
+  background-color: var(--secondary-color);
+}
+.community-card-content {
+  padding: 16px;
+}
+.community-card-icon {
+  width: 100px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.community-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.community-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.community-card-name {
+  font-weight: bold;
+  font-size: 32px;
+}
+.community-joined {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--tertiary-color);
+  color: var(--contrast-color);
+}
+.community-join-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  background-color: var(--blue);
+  color: white;
+}
+.community-join-btn:hover {
+  background-color: var(--blue-hover);
+}
+.community-description {
+  color: var(--tertiary-color);
+}
+.community-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.community-category-container {
+  display: flex;
+  gap: 5px;
+}
+.community-category-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--tertiary-color);
+  color: var(--contrast-color);
+}
+.no-community-container {
+  text-align: center;
+}
+.no-community-text {
+  font-weight: bold;
+}
+.create-community-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  background-color: var(--blue);
+  color: white;
+}
+.create-community-btn:hover {
+  background-color: var(--blue-hover);
+}
+.page-btn-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  background-color: transparent;
+  color: var(--contrast-color);
+  border: 1px solid var(--contrast-color);
+}
+.page-btn:disabled {
+  background-color: var(--secondary-color);
+  color: var(--tertiary-color);
+  border-color: var(--secondary-color);
+  cursor: not-allowed;
+}
+
+.create-community-container {
+  padding: 20px;
+}
+.create-community-header h2 {
+  font-weight: bold;
+}
+.create-community-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.create-community-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--contrast-color);
+}
+.required::after {
+  content: "*";
+  color: var(--red);
+}
+.create-community-input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--primary-color);
+  color: var(--contrast-color);
+  border: 1px solid var(--contrast-color);
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.create-community-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--contrast-color);
+  background-color: var(--primary-color);
+  color: var(--contrast-color);
+  border-radius: 8px;
+  font-size: 16px;
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+  outline: none;
+}
+.create-community-icon-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.create-community-icon-preview {
+  width: 100px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.create-community-icon-placeholder {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: var(--secondary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.create-community-icon-upload-btn {
+  color: var(--blue);
+  font-size: 14px;
+  cursor: pointer;
+}
+.create-community-banner-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.create-community-banner-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  height: 20%;
+  aspect-ratio: 24/9;
+  object-fit: cover;
+  border-radius: 10px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--contrast-color);
+  overflow: hidden;
+}
+.create-community-banner-placeholder {  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  height: 20%;
+  aspect-ratio: 24/9;
+  border-radius: 10px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--contrast-color);
+  background-color: var(--secondary-color);
+  overflow: hidden;
+}
+.create-community-banner-upload-btn {
+  color: var(--blue);
+  font-size: 14px;
+  cursor: pointer;
+}
+.create-community-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--contrast-color);
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: var(--primary-color);
+  color: var(--contrast-color);
+  cursor: pointer;
+}
+.selected-category-container {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.selected-category {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 1000px;
+  font-size: 16px;
+  font-weight: 500;
+  background-color: var(--blue);
+}
+.selected-category-btn {
+  background-color: transparent;
+  color: white;
+  border: none;
+  outline: none;
+}
+.rule-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+.rule {
+  display: flex;
+  gap: 10px;
+}
+.rule-btn {
+  background-color: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  transition: background-color 0.2s;
+}
+.rule-btn:hover {
+  background-color: var(--secondary-color);
+}
+.add-rule-btn {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  border-radius: 100px;
+  transition: background-color 0.2s;
+  color: var(--blue);
+}
+
 
 @media (prefers-color-scheme: light) {
   :root {

@@ -12,13 +12,14 @@ type CreateCommunityRequest struct {
 }
 
 type GetCommunitiesRequest struct {
-	ByUser       bool     `json:"byUser"`
-	ByCategories bool     `json:"byCategories"`
-	Categories   []string `json:"categories"`
-	ByTitle      bool     `json:"byTitle"`
-	Title        string   `json:"title"`
-	Page         int      `json:"page"`
-	Limit        int      `json:"limit"`
+	ByUser         bool     `json:"byUser"`
+	ByCategories   bool     `json:"byCategories"`
+	Categories     []string `json:"categories"`
+	ByTitle        bool     `json:"byTitle"`
+	Title          string   `json:"title"`
+	UserFilterType string   `json:"userFilterType"`
+	Page           int      `json:"page"`
+	Limit          int      `json:"limit"`
 }
 
 type GetCommunityByIdRequest struct {

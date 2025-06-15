@@ -84,4 +84,14 @@ func Migrate(db *gorm.DB) {
 	if err != nil {
 		log.Fatal(err)
 	}
+	categories := []entities.CommunityCategory{
+		{CategoryName: "Technology"},
+		{CategoryName: "Gaming"},
+		{CategoryName: "Education"},
+		{CategoryName: "Music"},
+		{CategoryName: "Videograhy"},
+	}
+	for _, category := range categories {
+		db.FirstOrCreate(&category, entities.CommunityCategory{CategoryName: category.CategoryName})
+	}
 }

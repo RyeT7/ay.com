@@ -85,7 +85,7 @@ func (h *CommunityGRPCHandler) CreateCommunity(ctx context.Context, req *communi
 }
 
 func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *community.GetCommunitiesRequest) (*community.GetCommunitiesResponse, error) {
-	c, err := h.communityRepository.GetCommunities(ctx, req.ByUser, req.UserId, req.ByCategories, req.Categories, req.ByTitle, req.Title, []string{"accepted"}, int(req.Page), int(req.Limit))
+	c, err := h.communityRepository.GetCommunities(ctx, req.ByUser, req.UserId, req.ByCategories, req.Categories, req.ByTitle, req.Title, []string{"accepted"}, req.UserFilterType, int(req.Page), int(req.Limit))
 	if err != nil {
 		return &community.GetCommunitiesResponse{}, err
 	}
@@ -99,6 +99,7 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 		}
 
 		userJoined := false
+		pending := false
 		isOwner := false
 		isModerator := false
 		for _, mem := range m {
@@ -108,6 +109,8 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 					isModerator = true
 				} else if mem.Role == "owner" {
 					isOwner = true
+				} else if mem.Role == "pending" {
+					pending = true
 				}
 				break
 			}
@@ -122,6 +125,7 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 			Banner:        comm.Banner,
 			MemberCount:   comm.MemberCount,
 			Joined:        userJoined,
+			Pending:       pending,
 			IsModerator:   isModerator,
 			IsOwner:       isOwner,
 		})
@@ -134,7 +138,7 @@ func (h *CommunityGRPCHandler) GetCommunities(ctx context.Context, req *communit
 }
 
 func (h *CommunityGRPCHandler) GetCommunityProposals(ctx context.Context, req *community.GetCommunityProposalsRequest) (*community.GetCommunityProposalsResponse, error) {
-	c, err := h.communityRepository.GetCommunities(ctx, false, "", false, make([]string, 0), false, "", []string{"pending"}, int(req.Page), int(req.Limit))
+	c, err := h.communityRepository.GetCommunities(ctx, false, "", false, make([]string, 0), false, "", []string{"pending"}, "", int(req.Page), int(req.Limit))
 	if err != nil {
 		return &community.GetCommunityProposalsResponse{}, err
 	}
@@ -174,6 +178,7 @@ func (h *CommunityGRPCHandler) GetCommunityById(ctx context.Context, req *commun
 	}
 
 	userJoined := false
+	pending := false
 	isModerator := false
 	isOwner := false
 
@@ -184,6 +189,8 @@ func (h *CommunityGRPCHandler) GetCommunityById(ctx context.Context, req *commun
 				isModerator = true
 			} else if mem.Role == "owner" {
 				isOwner = true
+			} else if mem.Role == "pending" {
+				pending = true
 			}
 			break
 		}
@@ -200,6 +207,7 @@ func (h *CommunityGRPCHandler) GetCommunityById(ctx context.Context, req *commun
 			Banner:        c.Banner,
 			MemberCount:   c.MemberCount,
 			Joined:        userJoined,
+			Pending:       pending,
 			IsModerator:   isModerator,
 			IsOwner:       isOwner,
 		},

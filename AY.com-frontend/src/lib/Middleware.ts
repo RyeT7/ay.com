@@ -2,7 +2,6 @@ import { get } from "svelte/store";
 import { accessToken } from "./Memory";
 
 export const refresh = async () => {
-
     const res = await fetch("http://localhost:7900/api/auth/refresh",{
         method: "POST",
         credentials: "include",
@@ -37,5 +36,23 @@ const isTokenExpired = (token: string) => {
         return payload.exp * 1000 < Date.now();
     } catch {
         return true;
+    }
+};
+
+export const getUserRole = async () => {
+    const token = await getAccessToken();
+
+    const resp = await fetch("http://localhost:7900/api/auth/get-user-role", {
+        method: "POST",
+        headers: {
+            "Content-type": "application/json",
+            "Authorization": `Bearer ${token}`,
+        },
+        credentials: "include",
+    });
+
+    if(resp.ok) {
+        const data = await resp.json();
+        return data.data;
     }
 };

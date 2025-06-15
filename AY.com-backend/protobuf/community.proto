@@ -45,8 +45,9 @@ message GetCommunitiesRequest {
     repeated string categories = 4;
     bool byTitle = 5;
     string title = 6;
-    int64 page = 7;
-    int64 limit = 8;
+    string userFilterType = 7;
+    int64 page = 8;
+    int64 limit = 9;
 }
 
 message Member {
@@ -63,8 +64,9 @@ message Community {
     string banner = 7;
     int64 memberCount = 8;
     bool joined = 9;
-    bool isModerator = 10;
-    bool isOwner = 11;
+    bool pending = 10;
+    bool isModerator = 11;
+    bool isOwner = 12;
 }
 
 message GetCommunitiesResponse {

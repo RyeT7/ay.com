@@ -80,3 +80,7 @@ func (c *CommunityServiceClient) GetCommunityPending(ctx context.Context, req *c
 func (c *CommunityServiceClient) GetCommunityProposals(ctx context.Context, req *community.GetCommunityProposalsRequest) (*community.GetCommunityProposalsResponse, error) {
 	return c.client.GetCommunityProposals(ctx, req)
 }
+
+func (c *CommunityServiceClient) GetCommunityCategory(ctx context.Context, req *community.GetCommunityCategoryRequest) (*community.GetCommunityCategoryResponse, error) {
+	return c.client.GetCommunityCategory(ctx, req)
+}

@@ -135,3 +135,21 @@ export interface ChatroomHistory {
     type: string;
     messages: Message[]
 }
+
+export interface Community {
+    communityId: string;
+    communityName: string;
+    description: string;
+    icon: string;
+    category: string[];
+    banner: string;
+    memberCount: number;
+    joined: boolean;
+    isModerator: boolean;
+    isOwner: boolean;
+}
+
+export interface CommunityCategory {
+    categoryId: number;
+    categoryName: string;
+}

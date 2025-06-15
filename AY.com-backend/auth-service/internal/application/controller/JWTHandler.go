@@ -7,9 +7,10 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-func CreateAccessToken(userID string) (string, error) {
+func CreateAccessToken(userID string, userRole string) (string, error) {
 	claims := &jwtutil.JWTClaims{
-		UserID: userID,
+		UserID:   userID,
+		UserRole: userRole,
 		RegisteredClaims: jwt.RegisteredClaims{
 			IssuedAt:  jwt.NewNumericDate(time.Now()),
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(jwtutil.AccessTokenExpireDuration)),
@@ -20,9 +21,10 @@ func CreateAccessToken(userID string) (string, error) {
 	return token.SignedString(jwtutil.AccessTokenSecret)
 }
 
-func CreateRefreshToken(userID string) (string, error) {
+func CreateRefreshToken(userID string, userRole string) (string, error) {
 	claims := &jwtutil.JWTClaims{
-		UserID: userID,
+		UserID:   userID,
+		UserRole: userRole,
 		RegisteredClaims: jwt.RegisteredClaims{
 			IssuedAt:  jwt.NewNumericDate(time.Now()),
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(jwtutil.RefreshTokenExpireDuration)),

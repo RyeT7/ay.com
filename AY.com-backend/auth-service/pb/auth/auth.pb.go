@@ -22,27 +22,27 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type AccessTokenToUserIdRequest struct {
+type AccessTokenToUserRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccessToken   string                 `protobuf:"bytes,1,opt,name=accessToken,proto3" json:"accessToken,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AccessTokenToUserIdRequest) Reset() {
-	*x = AccessTokenToUserIdRequest{}
+func (x *AccessTokenToUserRequest) Reset() {
+	*x = AccessTokenToUserRequest{}
 	mi := &file_auth_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AccessTokenToUserIdRequest) String() string {
+func (x *AccessTokenToUserRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AccessTokenToUserIdRequest) ProtoMessage() {}
+func (*AccessTokenToUserRequest) ProtoMessage() {}
 
-func (x *AccessTokenToUserIdRequest) ProtoReflect() protoreflect.Message {
+func (x *AccessTokenToUserRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_auth_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -54,40 +54,41 @@ func (x *AccessTokenToUserIdRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AccessTokenToUserIdRequest.ProtoReflect.Descriptor instead.
-func (*AccessTokenToUserIdRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use AccessTokenToUserRequest.ProtoReflect.Descriptor instead.
+func (*AccessTokenToUserRequest) Descriptor() ([]byte, []int) {
 	return file_auth_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *AccessTokenToUserIdRequest) GetAccessToken() string {
+func (x *AccessTokenToUserRequest) GetAccessToken() string {
 	if x != nil {
 		return x.AccessToken
 	}
 	return ""
 }
 
-type AccessTokenToUserIdResponse struct {
+type AccessTokenToUserResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
 	UserId        string                 `protobuf:"bytes,2,opt,name=userId,proto3" json:"userId,omitempty"`
+	UserRole      string                 `protobuf:"bytes,3,opt,name=userRole,proto3" json:"userRole,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AccessTokenToUserIdResponse) Reset() {
-	*x = AccessTokenToUserIdResponse{}
+func (x *AccessTokenToUserResponse) Reset() {
+	*x = AccessTokenToUserResponse{}
 	mi := &file_auth_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AccessTokenToUserIdResponse) String() string {
+func (x *AccessTokenToUserResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AccessTokenToUserIdResponse) ProtoMessage() {}
+func (*AccessTokenToUserResponse) ProtoMessage() {}
 
-func (x *AccessTokenToUserIdResponse) ProtoReflect() protoreflect.Message {
+func (x *AccessTokenToUserResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_auth_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -99,21 +100,28 @@ func (x *AccessTokenToUserIdResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AccessTokenToUserIdResponse.ProtoReflect.Descriptor instead.
-func (*AccessTokenToUserIdResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use AccessTokenToUserResponse.ProtoReflect.Descriptor instead.
+func (*AccessTokenToUserResponse) Descriptor() ([]byte, []int) {
 	return file_auth_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *AccessTokenToUserIdResponse) GetStatus() bool {
+func (x *AccessTokenToUserResponse) GetStatus() bool {
 	if x != nil {
 		return x.Status
 	}
 	return false
 }
 
-func (x *AccessTokenToUserIdResponse) GetUserId() string {
+func (x *AccessTokenToUserResponse) GetUserId() string {
 	if x != nil {
 		return x.UserId
+	}
+	return ""
+}
+
+func (x *AccessTokenToUserResponse) GetUserRole() string {
+	if x != nil {
+		return x.UserRole
 	}
 	return ""
 }
@@ -935,12 +943,13 @@ var File_auth_proto protoreflect.FileDescriptor
 const file_auth_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"auth.proto\x1a\x1fgoogle/protobuf/timestamp.proto\">\n" +
-	"\x1aAccessTokenToUserIdRequest\x12 \n" +
-	"\vaccessToken\x18\x01 \x01(\tR\vaccessToken\"M\n" +
-	"\x1bAccessTokenToUserIdResponse\x12\x16\n" +
+	"auth.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"<\n" +
+	"\x18AccessTokenToUserRequest\x12 \n" +
+	"\vaccessToken\x18\x01 \x01(\tR\vaccessToken\"g\n" +
+	"\x19AccessTokenToUserResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x16\n" +
-	"\x06userId\x18\x02 \x01(\tR\x06userId\")\n" +
+	"\x06userId\x18\x02 \x01(\tR\x06userId\x12\x1a\n" +
+	"\buserRole\x18\x03 \x01(\tR\buserRole\")\n" +
 	"\x13GoogleSignInRequest\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\"\xb2\x01\n" +
 	"\x14GoogleSignInResponse\x12\x16\n" +
@@ -1002,15 +1011,15 @@ const file_auth_proto_rawDesc = "" +
 	"\rLogoutRequest\x12\"\n" +
 	"\frefreshToken\x18\x01 \x01(\tR\frefreshToken\"(\n" +
 	"\x0eLogoutResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status2\xa2\x03\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status2\x9c\x03\n" +
 	"\vAuthService\x12=\n" +
 	"\fRegisterUser\x12\x14.RegisterUserRequest\x1a\x15.RegisterUserResponse\"\x00\x124\n" +
 	"\tLoginUser\x12\x11.LoginUserRequest\x1a\x12.LoginUserResponse\"\x00\x12.\n" +
 	"\aSendOTP\x12\x0f.SendOTPRequest\x1a\x10.SendOTPResponse\"\x00\x12=\n" +
 	"\fGoogleSignIn\x12\x14.GoogleSignInRequest\x1a\x15.GoogleSignInResponse\"\x00\x12.\n" +
 	"\aRefresh\x12\x0f.RefreshRequest\x1a\x10.RefreshResponse\"\x00\x12+\n" +
-	"\x06Logout\x12\x0e.LogoutRequest\x1a\x0f.LogoutResponse\"\x00\x12R\n" +
-	"\x13AccessTokenToUserId\x12\x1b.AccessTokenToUserIdRequest\x1a\x1c.AccessTokenToUserIdResponse\"\x00B\aZ\x05/authb\x06proto3"
+	"\x06Logout\x12\x0e.LogoutRequest\x1a\x0f.LogoutResponse\"\x00\x12L\n" +
+	"\x11AccessTokenToUser\x12\x19.AccessTokenToUserRequest\x1a\x1a.AccessTokenToUserResponse\"\x00B\aZ\x05/authb\x06proto3"
 
 var (
 	file_auth_proto_rawDescOnce sync.Once
@@ -1026,22 +1035,22 @@ func file_auth_proto_rawDescGZIP() []byte {
 
 var file_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_auth_proto_goTypes = []any{
-	(*AccessTokenToUserIdRequest)(nil),  // 0: AccessTokenToUserIdRequest
-	(*AccessTokenToUserIdResponse)(nil), // 1: AccessTokenToUserIdResponse
-	(*GoogleSignInRequest)(nil),         // 2: GoogleSignInRequest
-	(*GoogleSignInResponse)(nil),        // 3: GoogleSignInResponse
-	(*SendOTPRequest)(nil),              // 4: SendOTPRequest
-	(*SendOTPResponse)(nil),             // 5: SendOTPResponse
-	(*RegisterUserRequest)(nil),         // 6: RegisterUserRequest
-	(*RegisterUserResponse)(nil),        // 7: RegisterUserResponse
-	(*LoginUserRequest)(nil),            // 8: LoginUserRequest
-	(*LoginUserResponse)(nil),           // 9: LoginUserResponse
-	(*AuthUser)(nil),                    // 10: AuthUser
-	(*RefreshRequest)(nil),              // 11: RefreshRequest
-	(*RefreshResponse)(nil),             // 12: RefreshResponse
-	(*LogoutRequest)(nil),               // 13: LogoutRequest
-	(*LogoutResponse)(nil),              // 14: LogoutResponse
-	(*timestamppb.Timestamp)(nil),       // 15: google.protobuf.Timestamp
+	(*AccessTokenToUserRequest)(nil),  // 0: AccessTokenToUserRequest
+	(*AccessTokenToUserResponse)(nil), // 1: AccessTokenToUserResponse
+	(*GoogleSignInRequest)(nil),       // 2: GoogleSignInRequest
+	(*GoogleSignInResponse)(nil),      // 3: GoogleSignInResponse
+	(*SendOTPRequest)(nil),            // 4: SendOTPRequest
+	(*SendOTPResponse)(nil),           // 5: SendOTPResponse
+	(*RegisterUserRequest)(nil),       // 6: RegisterUserRequest
+	(*RegisterUserResponse)(nil),      // 7: RegisterUserResponse
+	(*LoginUserRequest)(nil),          // 8: LoginUserRequest
+	(*LoginUserResponse)(nil),         // 9: LoginUserResponse
+	(*AuthUser)(nil),                  // 10: AuthUser
+	(*RefreshRequest)(nil),            // 11: RefreshRequest
+	(*RefreshResponse)(nil),           // 12: RefreshResponse
+	(*LogoutRequest)(nil),             // 13: LogoutRequest
+	(*LogoutResponse)(nil),            // 14: LogoutResponse
+	(*timestamppb.Timestamp)(nil),     // 15: google.protobuf.Timestamp
 }
 var file_auth_proto_depIdxs = []int32{
 	15, // 0: SendOTPResponse.time:type_name -> google.protobuf.Timestamp
@@ -1053,14 +1062,14 @@ var file_auth_proto_depIdxs = []int32{
 	2,  // 6: AuthService.GoogleSignIn:input_type -> GoogleSignInRequest
 	11, // 7: AuthService.Refresh:input_type -> RefreshRequest
 	13, // 8: AuthService.Logout:input_type -> LogoutRequest
-	0,  // 9: AuthService.AccessTokenToUserId:input_type -> AccessTokenToUserIdRequest
+	0,  // 9: AuthService.AccessTokenToUser:input_type -> AccessTokenToUserRequest
 	7,  // 10: AuthService.RegisterUser:output_type -> RegisterUserResponse
 	9,  // 11: AuthService.LoginUser:output_type -> LoginUserResponse
 	5,  // 12: AuthService.SendOTP:output_type -> SendOTPResponse
 	3,  // 13: AuthService.GoogleSignIn:output_type -> GoogleSignInResponse
 	12, // 14: AuthService.Refresh:output_type -> RefreshResponse
 	14, // 15: AuthService.Logout:output_type -> LogoutResponse
-	1,  // 16: AuthService.AccessTokenToUserId:output_type -> AccessTokenToUserIdResponse
+	1,  // 16: AuthService.AccessTokenToUser:output_type -> AccessTokenToUserResponse
 	10, // [10:17] is the sub-list for method output_type
 	3,  // [3:10] is the sub-list for method input_type
 	3,  // [3:3] is the sub-list for extension type_name

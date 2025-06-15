@@ -20,6 +20,8 @@
       navigate(`/profile/${user.username}`);
     } else if(tab === "Settings"){
       navigate("/settings");
+    } else if(tab === "Communities"){
+      navigate("/communities");
     } else {
       navigate("/home");
     }
@@ -53,7 +55,7 @@
         <Bookmark />
         Bookmarks
       </button>
-      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Community");}} class="left-menu" class:active={activeMenu==="Community"}>
+      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Communities");}} class="left-menu" class:active={activeMenu==="Communities"}>
         <Scroll />
         Community
       </button>

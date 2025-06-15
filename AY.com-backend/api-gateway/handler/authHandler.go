@@ -4,6 +4,7 @@ import (
 	"context"
 	"log"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/RyeT7/WEB-RU-242/clients"
@@ -197,6 +198,33 @@ func (h *AuthHandler) Logout(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": resp})
 }
 
-func (h *AuthHandler) AccessTokenToUserId(ctx context.Context, req *auth.AccessTokenToUserIdRequest) (*auth.AccessTokenToUserIdResponse, error) {
-	return h.client.AccessTokenToUserId(ctx, req)
+func (h *AuthHandler) AccessTokenToUser(ctx context.Context, req *auth.AccessTokenToUserRequest) (*auth.AccessTokenToUserResponse, error) {
+	return h.client.AccessTokenToUser(ctx, req)
+}
+
+func (h *AuthHandler) AccessTokenToRole(c *gin.Context) {
+	authHeader := c.GetHeader("Authorization")
+	if authHeader == "" {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
+		return
+	}
+	parts := strings.SplitN(authHeader, " ", 2)
+	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
+		log.Print(authHeader)
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
+		return
+	}
+
+	reqAcc := &auth.AccessTokenToUserRequest{
+		AccessToken: parts[1],
+	}
+
+	respAcc, err := h.AccessTokenToUser(context.Background(), reqAcc)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": respAcc.UserRole})
 }

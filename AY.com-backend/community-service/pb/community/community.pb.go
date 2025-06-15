@@ -175,17 +175,18 @@ func (x *CreateCommunityResponse) GetStatus() bool {
 }
 
 type GetCommunitiesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ByUser        bool                   `protobuf:"varint,1,opt,name=byUser,proto3" json:"byUser,omitempty"`
-	UserId        string                 `protobuf:"bytes,2,opt,name=userId,proto3" json:"userId,omitempty"`
-	ByCategories  bool                   `protobuf:"varint,3,opt,name=byCategories,proto3" json:"byCategories,omitempty"`
-	Categories    []string               `protobuf:"bytes,4,rep,name=categories,proto3" json:"categories,omitempty"`
-	ByTitle       bool                   `protobuf:"varint,5,opt,name=byTitle,proto3" json:"byTitle,omitempty"`
-	Title         string                 `protobuf:"bytes,6,opt,name=title,proto3" json:"title,omitempty"`
-	Page          int64                  `protobuf:"varint,7,opt,name=page,proto3" json:"page,omitempty"`
-	Limit         int64                  `protobuf:"varint,8,opt,name=limit,proto3" json:"limit,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ByUser         bool                   `protobuf:"varint,1,opt,name=byUser,proto3" json:"byUser,omitempty"`
+	UserId         string                 `protobuf:"bytes,2,opt,name=userId,proto3" json:"userId,omitempty"`
+	ByCategories   bool                   `protobuf:"varint,3,opt,name=byCategories,proto3" json:"byCategories,omitempty"`
+	Categories     []string               `protobuf:"bytes,4,rep,name=categories,proto3" json:"categories,omitempty"`
+	ByTitle        bool                   `protobuf:"varint,5,opt,name=byTitle,proto3" json:"byTitle,omitempty"`
+	Title          string                 `protobuf:"bytes,6,opt,name=title,proto3" json:"title,omitempty"`
+	UserFilterType string                 `protobuf:"bytes,7,opt,name=userFilterType,proto3" json:"userFilterType,omitempty"`
+	Page           int64                  `protobuf:"varint,8,opt,name=page,proto3" json:"page,omitempty"`
+	Limit          int64                  `protobuf:"varint,9,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetCommunitiesRequest) Reset() {
@@ -256,6 +257,13 @@ func (x *GetCommunitiesRequest) GetByTitle() bool {
 func (x *GetCommunitiesRequest) GetTitle() string {
 	if x != nil {
 		return x.Title
+	}
+	return ""
+}
+
+func (x *GetCommunitiesRequest) GetUserFilterType() string {
+	if x != nil {
+		return x.UserFilterType
 	}
 	return ""
 }
@@ -336,8 +344,9 @@ type Community struct {
 	Banner        string                 `protobuf:"bytes,7,opt,name=banner,proto3" json:"banner,omitempty"`
 	MemberCount   int64                  `protobuf:"varint,8,opt,name=memberCount,proto3" json:"memberCount,omitempty"`
 	Joined        bool                   `protobuf:"varint,9,opt,name=joined,proto3" json:"joined,omitempty"`
-	IsModerator   bool                   `protobuf:"varint,10,opt,name=isModerator,proto3" json:"isModerator,omitempty"`
-	IsOwner       bool                   `protobuf:"varint,11,opt,name=isOwner,proto3" json:"isOwner,omitempty"`
+	Pending       bool                   `protobuf:"varint,10,opt,name=pending,proto3" json:"pending,omitempty"`
+	IsModerator   bool                   `protobuf:"varint,11,opt,name=isModerator,proto3" json:"isModerator,omitempty"`
+	IsOwner       bool                   `protobuf:"varint,12,opt,name=isOwner,proto3" json:"isOwner,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -424,6 +433,13 @@ func (x *Community) GetMemberCount() int64 {
 func (x *Community) GetJoined() bool {
 	if x != nil {
 		return x.Joined
+	}
+	return false
+}
+
+func (x *Community) GetPending() bool {
+	if x != nil {
+		return x.Pending
 	}
 	return false
 }
@@ -1892,7 +1908,7 @@ const file_community_proto_rawDesc = "" +
 	"\x05rules\x18\b \x03(\tR\x05rules\x12\x16\n" +
 	"\x06userId\x18\t \x01(\tR\x06userId\"1\n" +
 	"\x17CreateCommunityResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\"\xe5\x01\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"\x8d\x02\n" +
 	"\x15GetCommunitiesRequest\x12\x16\n" +
 	"\x06byUser\x18\x01 \x01(\bR\x06byUser\x12\x16\n" +
 	"\x06userId\x18\x02 \x01(\tR\x06userId\x12\"\n" +
@@ -1901,12 +1917,13 @@ const file_community_proto_rawDesc = "" +
 	"categories\x18\x04 \x03(\tR\n" +
 	"categories\x12\x18\n" +
 	"\abyTitle\x18\x05 \x01(\bR\abyTitle\x12\x14\n" +
-	"\x05title\x18\x06 \x01(\tR\x05title\x12\x12\n" +
-	"\x04page\x18\a \x01(\x03R\x04page\x12\x14\n" +
-	"\x05limit\x18\b \x01(\x03R\x05limit\"4\n" +
+	"\x05title\x18\x06 \x01(\tR\x05title\x12&\n" +
+	"\x0euserFilterType\x18\a \x01(\tR\x0euserFilterType\x12\x12\n" +
+	"\x04page\x18\b \x01(\x03R\x04page\x12\x14\n" +
+	"\x05limit\x18\t \x01(\x03R\x05limit\"4\n" +
 	"\x06Member\x12\x16\n" +
 	"\x06userId\x18\x01 \x01(\tR\x06userId\x12\x12\n" +
-	"\x04role\x18\x02 \x01(\tR\x04role\"\xb3\x02\n" +
+	"\x04role\x18\x02 \x01(\tR\x04role\"\xcd\x02\n" +
 	"\tCommunity\x12 \n" +
 	"\vcommunityId\x18\x01 \x01(\tR\vcommunityId\x12$\n" +
 	"\rcommunityName\x18\x02 \x01(\tR\rcommunityName\x12 \n" +
@@ -1915,10 +1932,11 @@ const file_community_proto_rawDesc = "" +
 	"\bcategory\x18\x05 \x03(\tR\bcategory\x12\x16\n" +
 	"\x06banner\x18\a \x01(\tR\x06banner\x12 \n" +
 	"\vmemberCount\x18\b \x01(\x03R\vmemberCount\x12\x16\n" +
-	"\x06joined\x18\t \x01(\bR\x06joined\x12 \n" +
-	"\visModerator\x18\n" +
-	" \x01(\bR\visModerator\x12\x18\n" +
-	"\aisOwner\x18\v \x01(\bR\aisOwner\"^\n" +
+	"\x06joined\x18\t \x01(\bR\x06joined\x12\x18\n" +
+	"\apending\x18\n" +
+	" \x01(\bR\apending\x12 \n" +
+	"\visModerator\x18\v \x01(\bR\visModerator\x12\x18\n" +
+	"\aisOwner\x18\f \x01(\bR\aisOwner\"^\n" +
 	"\x16GetCommunitiesResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12,\n" +
 	"\vcommunities\x18\x02 \x03(\v2\n" +

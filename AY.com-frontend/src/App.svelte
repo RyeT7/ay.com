@@ -1,18 +1,21 @@
 <script>
   import {Router, Route} from "svelte-routing";
-  import Landing from "./pages/Landing.svelte";
-  import GoogleLogin from "./pages/Login/GoogleLogin.svelte";
-  import Login from "./pages/Login/Login.svelte";
-  import RegisterPartOne from "./pages/Register/RegisterPartOne.svelte";
-  import RegisterPartTwo from "./pages/Register/RegisterPartTwo.svelte";
-  import RegisterPartThree from "./pages/Register/RegisterPartThree.svelte";
-  import RegisterPartFour from "./pages/Register/RegisterPartFour.svelte";
-  import HomePage from "./pages/Home/HomePage.svelte";
-  import Logout from "./pages/Logout.svelte";
+  import { routes } from "./lib/RouteConfig";
+  import Auth from "./pages/Auth/Auth.svelte";
 </script>
 
 <Router>
-  <Route path="/"><Landing /></Route>
+  {#each routes as route (route)}
+    <Route path={route.path}>
+      {#if route.authRequired}
+        <Auth RouteComponent={route.component} />
+      {:else}
+          <route.component />
+      {/if}
+    </Route>
+  {/each}
+
+  <!-- <Route path="/"><Landing /></Route>
   <Route path="/register"><RegisterPartOne /></Route>
   <Route path="/register/section-2"><RegisterPartTwo /></Route>
   <Route path="/register/section-3"><RegisterPartThree /></Route>
@@ -33,6 +36,8 @@
   <Route path="/profile/:username/likes"><HomePage /></Route>
   <Route path="/profile/:username/replies"><HomePage /></Route>
   <Route path="/profile/:username/media"><HomePage /></Route>
+  <Route path="/communities"><HomePage /></Route>
+  <Route path="/create-community"><HomePage /></Route>
 
-  <Route path="/logout"><Logout /></Route>
+  <Route path="/logout"><Logout /></Route> -->
 </Router>

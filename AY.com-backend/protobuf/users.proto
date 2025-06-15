@@ -30,6 +30,7 @@ message User {
     string profilePicture = 7;
     string banner = 8;
     google.protobuf.Timestamp dob = 9;
+    string role = 10;
 }
 
 message GetUserRequest {

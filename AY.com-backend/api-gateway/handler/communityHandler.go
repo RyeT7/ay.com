@@ -76,14 +76,15 @@ func (h *CommunityHandler) GetCommunities(c *gin.Context) {
 	}
 
 	reqP := &community.GetCommunitiesRequest{
-		ByUser:       req.ByUser,
-		UserId:       userId.(string),
-		ByCategories: req.ByCategories,
-		Categories:   req.Categories,
-		ByTitle:      req.ByTitle,
-		Title:        req.Title,
-		Page:         int64(req.Page),
-		Limit:        int64(req.Limit),
+		ByUser:         req.ByUser,
+		UserId:         userId.(string),
+		ByCategories:   req.ByCategories,
+		Categories:     req.Categories,
+		ByTitle:        req.ByTitle,
+		Title:          req.Title,
+		Page:           int64(req.Page),
+		Limit:          int64(req.Limit),
+		UserFilterType: req.UserFilterType,
 	}
 
 	resp, err := h.client.GetCommunities(context.Background(), reqP)
@@ -350,6 +351,17 @@ func (h *CommunityHandler) GetCommunityProposals(c *gin.Context) {
 	}
 
 	resp, err := h.client.GetCommunityProposals(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
+}
+
+func (h *CommunityHandler) GetCommunityCategories(c *gin.Context) {
+	resp, err := h.client.GetCommunityCategory(context.Background(), &community.GetCommunityCategoryRequest{})
 	if err != nil {
 		log.Panic(err)
 		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("community service failure: %v", err)})

@@ -4,6 +4,7 @@ import (
 	"log"
 
 	"github.com/RyeT7/WEB-RU-242/internal/domain/entities"
+	"github.com/google/uuid"
 	"gorm.io/gorm"
 )
 
@@ -66,6 +67,15 @@ func Migrate(db *gorm.DB) {
 	if err != nil {
 		log.Fatal(err)
 	}
+	db.FirstOrCreate(&entities.User{
+		UserID:   uuid.New(),
+		Name:     "Admin",
+		Username: "admin",
+		Email:    "admin@gmail.com",
+		Password: "adminadmin123@",
+		Gender:   "male",
+		Role:     "admin",
+	}, entities.User{Email: "admin@gmail.com"})
 
 	// err = db.Migrator().DropTable(entities.SecurityQuestions{})
 	// if err != nil {

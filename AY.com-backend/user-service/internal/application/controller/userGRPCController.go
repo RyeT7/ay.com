@@ -80,6 +80,7 @@ func (c *UserGRPCHandler) GetUser(ctx context.Context, req *user.GetUserRequest)
 			ProfilePicture: u.ProfilePicture,
 			Banner:         u.Banner,
 			Dob:            timestamppb.New(u.Dob),
+			Role:           u.Role,
 		},
 	}, nil
 }
@@ -222,6 +223,7 @@ func (c *UserGRPCHandler) GetUserByEmail(ctx context.Context, req *user.GetUserB
 			ProfilePicture: u.ProfilePicture,
 			Banner:         u.Banner,
 			Dob:            timestamppb.New(u.Dob),
+			Role:           u.Role,
 		},
 	}, nil
 }
@@ -244,6 +246,7 @@ func (c *UserGRPCHandler) GetUserByGoogleID(ctx context.Context, req *user.GetUs
 			ProfilePicture: u.ProfilePicture,
 			Banner:         u.Banner,
 			Dob:            &timestamppb.Timestamp{},
+			Role:           u.Role,
 		},
 	}, nil
 }

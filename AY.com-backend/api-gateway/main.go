@@ -29,6 +29,10 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	communityClient, err := clients.NewCommunityServiceClient()
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	port, err := util.Getenv("HTTP_PORT")
 	if err != nil {
@@ -39,6 +43,7 @@ func main() {
 	authHandler := handler.NewAuthHandler(authClient)
 	tweetHandler := handler.NewTweetHandler(tweetClient, authClient)
 	chatHandler := handler.NewChatHandler(chatClient, userClient)
+	communityHandler := handler.NewCommunityHandler(communityClient, userClient)
 
 	r := gin.Default()
 
@@ -49,7 +54,7 @@ func main() {
 		AllowCredentials: true,
 	}))
 
-	route := router.NewRouter(r, &userHandler, &authHandler, &tweetHandler, &chatHandler)
+	route := router.NewRouter(r, &userHandler, &authHandler, &tweetHandler, &chatHandler, &communityHandler)
 
 	route.InitRouter()
 

@@ -10,6 +10,8 @@
     import Bookmarks from "./Bookmarks.svelte";
     import ProfilePage from "./ProfilePage.svelte";
     import MessagePage from "./Message/MessagePage.svelte";
+    import Communities from "./Community/Communities.svelte";
+    import CreateCommunity from "./Community/CreateCommunity.svelte";
 
     const currentMenu = "Home";
     let url: string = $state(window.location.pathname || "");
@@ -30,6 +32,10 @@
         return "Profile";
       } else if(path() === "messages"){
         return "Messages";
+      } else if(path() === "communities"){
+        return "Communities";
+      } else if(path() === "create-community"){
+        return "Create Community";
       } else {
         return "Loading";
       }
@@ -101,6 +107,10 @@
       }} />
     {:else if page() === "Messages"}
       <MessagePage chatroomId={currChatroom} />
+    {:else if page() === "Communities"}
+      <Communities back={() => history.back()} />
+    {:else if page() === "Create Community"}
+      <CreateCommunity back={() => history.back()} />
     {/if}
     {#if page() !== "Messages"}
       <div>help</div>

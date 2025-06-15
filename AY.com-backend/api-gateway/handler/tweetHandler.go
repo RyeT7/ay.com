@@ -4,12 +4,10 @@ import (
 	"context"
 	"log"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/RyeT7/WEB-RU-242/clients"
 	"github.com/RyeT7/WEB-RU-242/entities"
-	"github.com/RyeT7/WEB-RU-242/pb/auth"
 	"github.com/RyeT7/WEB-RU-242/pb/tweet"
 	"github.com/gin-gonic/gin"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -28,31 +26,15 @@ func NewTweetHandler(client *clients.TweetServiceClient, authClient *clients.Aut
 }
 
 func (h *TweetHandler) Retweet(c *gin.Context) {
-	authHeader := c.GetHeader("Authorization")
-	if authHeader == "" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
-		return
-	}
-	parts := strings.SplitN(authHeader, " ", 2)
-	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
-		return
-	}
-
-	reqAcc := &auth.AccessTokenToUserIdRequest{
-		AccessToken: parts[1],
-	}
-
-	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
-	if err != nil {
-		log.Panic(err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
 	}
 
 	var req entities.RetweetRequest
 
-	err = c.ShouldBindJSON(&req)
+	err := c.ShouldBindJSON(&req)
 	if err != nil {
 		log.Panic(err)
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request"})
@@ -61,7 +43,7 @@ func (h *TweetHandler) Retweet(c *gin.Context) {
 
 	reqP := &tweet.RetweetRequest{
 		TweetId: req.TweetId,
-		UserId:  respAcc.UserId,
+		UserId:  userId.(string),
 	}
 
 	resp, err := h.client.Retweet(context.Background(), reqP)
@@ -75,31 +57,15 @@ func (h *TweetHandler) Retweet(c *gin.Context) {
 }
 
 func (h *TweetHandler) GetTweets(c *gin.Context) {
-	authHeader := c.GetHeader("Authorization")
-	if authHeader == "" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
-		return
-	}
-	parts := strings.SplitN(authHeader, " ", 2)
-	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
-		return
-	}
-
-	reqAcc := &auth.AccessTokenToUserIdRequest{
-		AccessToken: parts[1],
-	}
-
-	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
-	if err != nil {
-		log.Panic(err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
 	}
 
 	var tweetReq entities.GetTweetsRequest
 
-	err = c.ShouldBindJSON(&tweetReq)
+	err := c.ShouldBindJSON(&tweetReq)
 	if err != nil {
 		log.Panic(err)
 		c.JSON(http.StatusBadRequest, gin.H{"error": "data incomplete"})
@@ -137,7 +103,7 @@ func (h *TweetHandler) GetTweets(c *gin.Context) {
 		RepliesTo:        &repliesTo,
 		Cursor:           cursor,
 		Limit:            limit,
-		UserId:           respAcc.UserId,
+		UserId:           userId.(string),
 		FilterByUser:     tweetReq.FilterByUser,
 		FilterByBookmark: tweetReq.FilterByBookmark,
 		FilterByLike:     tweetReq.FilterByLike,
@@ -159,32 +125,15 @@ func (h *TweetHandler) GetTweets(c *gin.Context) {
 }
 
 func (h *TweetHandler) CreateTweet(c *gin.Context) {
-	authHeader := c.GetHeader("Authorization")
-	if authHeader == "" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
-		return
-	}
-	parts := strings.SplitN(authHeader, " ", 2)
-	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
-		log.Print(authHeader)
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
-		return
-	}
-
-	reqAcc := &auth.AccessTokenToUserIdRequest{
-		AccessToken: parts[1],
-	}
-
-	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
-	if err != nil {
-		log.Panic(err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
 	}
 
 	var tweetReq entities.CreateTweetRequest
 
-	err = c.ShouldBindJSON(&tweetReq)
+	err := c.ShouldBindJSON(&tweetReq)
 	if err != nil {
 		log.Panic(err)
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid data"})
@@ -209,7 +158,7 @@ func (h *TweetHandler) CreateTweet(c *gin.Context) {
 		}
 
 		reqP = &tweet.CreateTweetRequest{
-			UserId: respAcc.UserId,
+			UserId: userId.(string),
 			TweetType: &tweet.CreateTweetRequest_TweetMessageRequest{
 				TweetMessageRequest: &tweet.TweetMessageRequest{
 					Content: tweetReq.Message.Content,
@@ -223,7 +172,7 @@ func (h *TweetHandler) CreateTweet(c *gin.Context) {
 		}
 	} else if tweetReq.Poll != nil {
 		reqP = &tweet.CreateTweetRequest{
-			UserId: respAcc.UserId,
+			UserId: userId.(string),
 			TweetType: &tweet.CreateTweetRequest_TweetPollRequest{
 				TweetPollRequest: &tweet.TweetPollRequest{
 					Content:      tweetReq.Poll.Content,
@@ -237,7 +186,7 @@ func (h *TweetHandler) CreateTweet(c *gin.Context) {
 		}
 	} else if tweetReq.Retweet != nil {
 		reqP = &tweet.CreateTweetRequest{
-			UserId: respAcc.UserId,
+			UserId: userId.(string),
 			TweetType: &tweet.CreateTweetRequest_RetweetRequest{
 				RetweetRequest: &tweet.RetweetRequest{
 					TweetId: tweetReq.Retweet.TweetId,
@@ -293,31 +242,15 @@ func (h *TweetHandler) LikeTweet(c *gin.Context) {
 		return
 	}
 
-	authHeader := c.GetHeader("Authorization")
-	if authHeader == "" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
-		return
-	}
-	parts := strings.SplitN(authHeader, " ", 2)
-	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
-		return
-	}
-
-	reqAcc := &auth.AccessTokenToUserIdRequest{
-		AccessToken: parts[1],
-	}
-
-	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
-	if err != nil {
-		log.Panic(err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
 	}
 
 	reqP := &tweet.TweetLikeTweetRequest{
 		TweetId: tweetReq.TweetID,
-		UserId:  respAcc.UserId,
+		UserId:  userId.(string),
 	}
 
 	resp, err := h.client.LikeTweet(context.Background(), reqP)
@@ -343,31 +276,15 @@ func (h *TweetHandler) BookmarkTweet(c *gin.Context) {
 		return
 	}
 
-	authHeader := c.GetHeader("Authorization")
-	if authHeader == "" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
-		return
-	}
-	parts := strings.SplitN(authHeader, " ", 2)
-	if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
-		return
-	}
-
-	reqAcc := &auth.AccessTokenToUserIdRequest{
-		AccessToken: parts[1],
-	}
-
-	respAcc, err := h.authClient.AccessTokenToUserId(context.Background(), reqAcc)
-	if err != nil {
-		log.Panic(err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
 		return
 	}
 
 	reqP := &tweet.TweetBookmarkTweetRequest{
 		TweetId: tweetReq.TweetID,
-		UserId:  respAcc.UserId,
+		UserId:  userId.(string),
 	}
 
 	resp, err := h.client.BookmarkTweet(context.Background(), reqP)

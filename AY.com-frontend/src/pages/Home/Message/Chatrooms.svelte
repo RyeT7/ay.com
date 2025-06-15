@@ -285,12 +285,12 @@
                         </div>
 
                         <div class="group-name-container">
-                        <input
-                            type="text"
-                            bind:value={groupName}
-                            placeholder="Group name (required)"
-                            class="group-name-input"
-                        />
+                            <input
+                                type="text"
+                                bind:value={groupName}
+                                placeholder="Group name (required)"
+                                class="group-name-input"
+                            />
                         </div>
 
                         <div class="group-members">
