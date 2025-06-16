@@ -162,3 +162,22 @@ type RejectPremiumRequestResponse struct {
 	Status  bool   `json:"status"`
 	Message string `json:"message"`
 }
+
+type GetSecurityQuestionRequest struct {
+	Email string `json:"email" binding:"required"`
+}
+
+type GetSecurityQuestionResponse struct {
+	Status           bool   `json:"status"`
+	SecurityQuestion string `json:"securityQuestion"`
+	SecurityAnswer   string `json:"securityAnswer"`
+}
+
+type UpdatePasswordByEmailRequest struct {
+	Email       string `json:"email" binding:"required"`
+	NewPassword string `json:"newPassword" binding:"required"`
+}
+
+type UpdatePasswordByEmailResponse struct {
+	Status bool `json:"status"`
+}

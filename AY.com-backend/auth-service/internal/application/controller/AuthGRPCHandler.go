@@ -120,6 +120,16 @@ func (h *AuthGRPCHandler) RegisterUser(ctx context.Context, req *auth.RegisterUs
 		Status: uresp.Status,
 	}
 
+	sendMessageReq := &email.SendEmailRequest{
+		Subject:   "AY.com Registration Successful",
+		Content:   "Congratulations! You have successfully registered on AY.com.",
+		Recipient: req.Email,
+	}
+	_, err = h.emailClient.SendMessage(ctx, sendMessageReq)
+	if err != nil {
+		return &auth.RegisterUserResponse{}, err
+	}
+
 	return resp, nil
 }
 
@@ -362,7 +372,6 @@ func (c *AuthGRPCHandler) AccessTokenToUser(ctx context.Context, req *auth.Acces
 	if !ok || !token.Valid {
 		return nil, status.Error(codes.PermissionDenied, "invalid access token")
 	}
-
 	return &auth.AccessTokenToUserResponse{
 		Status:   true,
 		UserId:   claims.UserID,

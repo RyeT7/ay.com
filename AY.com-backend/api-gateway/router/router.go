@@ -45,6 +45,8 @@ func (r *Router) InitRouter() {
 			user.POST("/check-email", r.userHandler.CheckEmail)
 			user.POST("/check-username", r.userHandler.CheckUsername)
 			user.GET("/security-questions", r.userHandler.GetSecurityQuestions)
+			user.POST("/get-security-question", r.userHandler.GetSecurityQuestionByEmail)
+			user.POST("/update-password", r.userHandler.UpdatePasswordByEmail)
 			user.POST("/google-login", r.userHandler.UpdateGoogleUser)
 			user.GET("/get-user-profile/:username", r.UserAuthorized((context.Background())), r.userHandler.GetUserProfile)
 			user.POST("/follow-user", r.UserAuthorized(context.Background()), r.userHandler.FollowUser)

@@ -1,32 +1,24 @@
 <script lang="ts">
-    let currentStep: number = 1;
-    let email: string = "";
-    let securityQuestion: string = "";
-    let securityAnswer: string = "";
-    let newPassword: string = "";    let confirmPassword: string = "";
+    let currentStep: number = $state(1);
+    let email: string = $state("");
+    let securityQuestion: string = $state("");
+    let correctSecurityAnswer: string = $state("");
+    let securityAnswer: string = $state("");
+    let newPassword: string = $state("");
+    let confirmPassword: string = $state("");
 
-    const mockSecurityQuestions = {
-        "user@example.com": "What was the name of your first pet?",
-        "test@test.com": "What city were you born in?",
-        "demo@demo.com": "What was your mother's maiden name?"
-    };
+    let emailError: string = $state("");
+    let securityAnswerError: string = $state("");
+    let passwordError: string = $state("");
+    let confirmPasswordError: string = $state("");
 
-    const mockSecurityAnswers = {
-        "user@example.com": "fluffy",
-        "test@test.com": "jakarta",
-        "demo@demo.com": "smith"
-    };    const mockOldPassword = "oldpassword123";
-
-    let emailError: string = "";
-    let securityAnswerError: string = "";
-    let passwordError: string = "";
-    let confirmPasswordError: string = "";    let isLoading: boolean = false;
+    let isLoading: boolean = $state(false);
 
     function validateEmail(email: string): boolean {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(email);    }
-
-    const handleEmailSubmit = async () => {
+        return emailRegex.test(email);
+    }    const handleEmailSubmit = async (e: SubmitEvent) => {
+        e.preventDefault();
         emailError = "";
 
         if (!email.trim()) {
@@ -36,28 +28,40 @@
 
         if (!validateEmail(email)) {
             emailError = "Please enter a valid email address";
-            return;        }
-
-        const registeredEmails = Object.keys(mockSecurityQuestions);
-        if (!registeredEmails.includes(email)) {
-            emailError = "This email is not registered or has been banned";
-            return;        }
+            return;
+        }
 
         isLoading = true;
 
-        setTimeout(() => {
-            securityQuestion = mockSecurityQuestions[email as keyof typeof mockSecurityQuestions];
-            currentStep = 2;
-            isLoading = false;
-        }, 1000);    };
+        const response = await fetch("http://localhost:7900/api/user/get-security-question", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email }),
+        });
 
-    const handleSecurityAnswerSubmit = async () => {
+        const data = await response.json();
+
+        if (response.ok && data && data.status) {
+            securityQuestion = data.securityQuestion;
+            correctSecurityAnswer = data.securityAnswer;
+            currentStep = 2;
+        } else {
+            emailError = "This email is not registered or has been banned";
+        }
+
+        isLoading = false;
+    };    const handleSecurityAnswerSubmit = async (e: SubmitEvent) => {
+        e.preventDefault();
         securityAnswerError = "";
 
         if (!securityAnswer.trim()) {
             securityAnswerError = "Security answer is required";
-            return;        }        const correctAnswer = mockSecurityAnswers[email as keyof typeof mockSecurityAnswers];
-        if (securityAnswer.toLowerCase().trim() !== correctAnswer.toLowerCase()) {
+            return;
+        }
+
+        if (securityAnswer.toLowerCase().trim() !== correctSecurityAnswer.toLowerCase()) {
             securityAnswerError = "Incorrect answer. Please try again.";
             return;
         }
@@ -68,9 +72,8 @@
             currentStep = 3;
             isLoading = false;
         }, 1000);
-    };
-
-    const handlePasswordSubmit = async () => {
+    };    const handlePasswordSubmit = async (e: SubmitEvent) => {
+        e.preventDefault();
         passwordError = "";
         confirmPasswordError = "";
 
@@ -79,13 +82,8 @@
             return;
         }
 
-        if (newPassword.length < 8) {
-            passwordError = "Password must be at least 8 characters long";
-            return;
-        }
-
-        if (newPassword === mockOldPassword) {
-            passwordError = "New password cannot be the same as your old password";
+        if (!/^(?=.*[A-Za-z])(?=.*\d)(?=.*[.,@!_])[A-Za-z\d.,@!_]{8,20}$/.test(newPassword)) {
+            passwordError = "Password must be 8-20 characters long, alphanumeric, and must contain one of these symbols .,@!_";
             return;
         }
 
@@ -97,17 +95,34 @@
         if (newPassword !== confirmPassword) {
             confirmPasswordError = "Passwords do not match";
             return;
-        }        isLoading = true;
+        }
 
-        setTimeout(() => {
+        isLoading = true;
+
+        const response = await fetch("http://localhost:7900/api/user/update-password", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                email,
+                newPassword
+            }),        });
+
+        const data = await response.json();
+        isLoading = false;
+
+        if (response.ok && data && data.status) {
             currentStep = 4;
-            isLoading = false;
-        }, 1000);    };
-
+        } else {
+            passwordError = "Failed to update password. Please try again.";
+        }
+    };
     const handleStartOver = () => {
         currentStep = 1;
         email = "";
         securityQuestion = "";
+        correctSecurityAnswer = "";
         securityAnswer = "";
         newPassword = "";
         confirmPassword = "";
@@ -144,7 +159,7 @@
             <div class="register-progress {currentStep >= 2 ? "active" : ""}"></div>
             <div class="register-progress {currentStep >= 3 ? "active" : ""}"></div>
             <div class="register-progress {currentStep >= 4 ? "active" : ""}"></div>        </div>        {#if currentStep === 1}
-            <form onsubmit={(e) => { e.preventDefault(); handleEmailSubmit(); }} class="register-form">
+            <form onsubmit={handleEmailSubmit} class="register-form">
                 <h2>Reset your password</h2>
                 <div class="register-input">
                     <label for="email" class="register-label">
@@ -175,7 +190,7 @@
             </form>
         {/if}
         {#if currentStep === 2}
-            <form onsubmit={(e) => { e.preventDefault(); handleSecurityAnswerSubmit(); }} class="register-form">
+            <form onsubmit={handleSecurityAnswerSubmit} class="register-form">
                 <h2>Security Question</h2>
                 <div class="register-input">
                     <div class="register-label">Security Question:</div>
@@ -209,14 +224,13 @@
                         Continue
                     {/if}
                 </button>
-
                 <button type="button" class="login-link" onclick={handleStartOver} disabled={isLoading}>
                     Use different email
                 </button>
             </form>
         {/if}
         {#if currentStep === 3}
-            <form onsubmit={(e) => { e.preventDefault(); handlePasswordSubmit(); }} class="register-form">
+            <form onsubmit={handlePasswordSubmit} class="register-form">
                 <h2>Create new password</h2>
                 <div class="register-input">
                     <label for="new-password" class="register-label">
@@ -259,8 +273,7 @@
                         Updating password...
                     {:else}
                         Reset password
-                    {/if}
-                </button>
+                    {/if}                </button>
                 <button type="button" class="login-link" onclick={handleStartOver} disabled={isLoading}>
                     Start over
                 </button>

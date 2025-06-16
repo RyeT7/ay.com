@@ -101,7 +101,8 @@
     <div class="section-header">
       <TrendingUp size={20} />
       <h3>What's happening</h3>
-    </div>    <div class="trending-content">
+    </div>
+    <div class="trending-content">
       {#if isLoading}
         <div class="trending-item-skeleton"></div>
         <div class="trending-item-skeleton"></div>
@@ -125,6 +126,33 @@
           <p>No trending topics available</p>
         </div>
       {/if}
+    </div>
+  </div>
+  <div class="sidebar-section premium-section">
+    <div class="premium-header">      <div class="premium-icon">
+        <Verified fill="var(--blue)" size={24} />
+      </div>
+      <h3>Get Premium</h3>
+    </div>
+    <div class="premium-content">
+      <p class="premium-description">Unlock exclusive features and get verified!</p>
+      <div class="premium-features">
+        <div class="feature-item">
+          <Verified fill="var(--blue)" size={16} />
+          <span>Blue checkmark verification</span>
+        </div>
+        <div class="feature-item">
+          <TrendingUp size={16} />
+          <span>Priority in conversations</span>
+        </div>
+        <div class="feature-item">
+          <Users size={16} />
+          <span>Exclusive content access</span>
+        </div>
+      </div>      <button type="button" class="premium-btn" onclick={() => navigate("/premium")}>
+        <Verified fill="var(--contrast-color)" size={18} />
+        Join Premium
+      </button>
     </div>
   </div>
 
@@ -399,5 +427,137 @@
 
   .right-sidebar::-webkit-scrollbar-thumb:hover {
     background: var(--contrast-color);
+  }
+  .premium-section {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-hover) 100%);
+    border: 1px solid var(--blue);
+    position: relative;
+    overflow: hidden;
+    animation: premiumGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes premiumGlow {
+    0% {
+      box-shadow: 0 0 5px rgba(29, 155, 240, 0.3);
+    }
+    100% {
+      box-shadow: 0 0 20px rgba(29, 155, 240, 0.6), 0 0 30px rgba(29, 155, 240, 0.3);
+    }
+  }
+
+  .premium-section:hover {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
+  }
+
+  .premium-header {
+    padding: 20px 20px 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+  }
+  .premium-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    opacity: 0.8;
+  }
+  .premium-header h3 {
+    color: var(--contrast-color);
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  .premium-content {
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .premium-description {
+    color: var(--contrast-color);
+    opacity: 0.9;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 16px 0;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  .premium-features {
+    margin-bottom: 20px;
+  }
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--contrast-color);
+    opacity: 0.9;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .feature-item:last-child {
+    margin-bottom: 0;
+  }  .feature-item :global(svg) {
+    color: var(--contrast-color);
+    opacity: 0.8;
+    flex-shrink: 0;
+  }
+  .premium-btn {
+    width: 100%;
+    background: var(--secondary-color);
+    border: 2px solid var(--tertiary-color);
+    color: var(--contrast-color);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 12px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    opacity: 0.9;
+  }
+  .premium-btn:hover {
+    background: var(--tertiary-color);
+    border-color: var(--contrast-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    opacity: 1;
+  }
+  .premium-btn:active {
+    transform: translateY(0);
+  }
+
+  /* Premium section entrance animation */
+  .premium-section {
+    animation: premiumGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes premiumGlow {
+    0% {
+      box-shadow: 0 0 5px rgba(29, 155, 240, 0.3);
+    }
+    100% {
+      box-shadow: 0 0 20px rgba(29, 155, 240, 0.6), 0 0 30px rgba(29, 155, 240, 0.3);
+    }
+  }
+
+  /* Hover effect for the entire premium section */
+  .premium-section:hover {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
   }
 </style>

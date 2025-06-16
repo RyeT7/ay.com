@@ -1,9 +1,9 @@
 <script lang="ts">
     import { ChartBar, Image, Trash, X } from "@lucide/svelte";
     import { getAccessToken } from "../../lib/Middleware";
-  import type { Community } from "../../lib/interface";
-  import { fetchCommunities } from "../../lib/action";
-  import { onMount } from "svelte";
+    import type { Community } from "../../lib/interface";
+    import { fetchCommunities } from "../../lib/action";
+    import { onMount } from "svelte";
     let {closeModal, user, repliesTo} = $props();
 
     let content: string = $state("");
@@ -223,8 +223,8 @@
                         <div class="tweet-modal-poll-container">
                             <h3>Create a poll</h3>
                             {#each pollOptions as option, index (index)}
-                                <div class="tweet-modal-poll-option">
-                                    <input type="text" placeholder={`Option ${index + 1}`} class="tweet-modal-poll-input" value={option} />
+                                <div class="tweet-modal-poll-option" aria-label={option}>
+                                    <input type="text" placeholder={`Option ${index + 1}`} class="tweet-modal-poll-input" bind:value={pollOptions[index]} />
                                     {#if index > 1 && pollOptions.length > 2}
                                         <button type="button" class="remove-option" onclick={() => removePollOption(index)}>
                                             <Trash />

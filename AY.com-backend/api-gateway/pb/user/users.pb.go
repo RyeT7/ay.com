@@ -2454,6 +2454,206 @@ func (x *GetUserPremiumStatusResponse) GetPendingVerification() bool {
 	return false
 }
 
+type UpdateUserPasswordByEmailRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	NewPassword   string                 `protobuf:"bytes,2,opt,name=newPassword,proto3" json:"newPassword,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateUserPasswordByEmailRequest) Reset() {
+	*x = UpdateUserPasswordByEmailRequest{}
+	mi := &file_users_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateUserPasswordByEmailRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateUserPasswordByEmailRequest) ProtoMessage() {}
+
+func (x *UpdateUserPasswordByEmailRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateUserPasswordByEmailRequest.ProtoReflect.Descriptor instead.
+func (*UpdateUserPasswordByEmailRequest) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *UpdateUserPasswordByEmailRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *UpdateUserPasswordByEmailRequest) GetNewPassword() string {
+	if x != nil {
+		return x.NewPassword
+	}
+	return ""
+}
+
+type UpdateUserPasswordByEmailResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateUserPasswordByEmailResponse) Reset() {
+	*x = UpdateUserPasswordByEmailResponse{}
+	mi := &file_users_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateUserPasswordByEmailResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateUserPasswordByEmailResponse) ProtoMessage() {}
+
+func (x *UpdateUserPasswordByEmailResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateUserPasswordByEmailResponse.ProtoReflect.Descriptor instead.
+func (*UpdateUserPasswordByEmailResponse) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *UpdateUserPasswordByEmailResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+type GetUserSecurityQuestionByEmailRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserSecurityQuestionByEmailRequest) Reset() {
+	*x = GetUserSecurityQuestionByEmailRequest{}
+	mi := &file_users_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserSecurityQuestionByEmailRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserSecurityQuestionByEmailRequest) ProtoMessage() {}
+
+func (x *GetUserSecurityQuestionByEmailRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserSecurityQuestionByEmailRequest.ProtoReflect.Descriptor instead.
+func (*GetUserSecurityQuestionByEmailRequest) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *GetUserSecurityQuestionByEmailRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+type GetUserSecurityQuestionByEmailResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Status           bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	SecurityQuestion string                 `protobuf:"bytes,2,opt,name=securityQuestion,proto3" json:"securityQuestion,omitempty"`
+	SecurityAnswer   string                 `protobuf:"bytes,3,opt,name=securityAnswer,proto3" json:"securityAnswer,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *GetUserSecurityQuestionByEmailResponse) Reset() {
+	*x = GetUserSecurityQuestionByEmailResponse{}
+	mi := &file_users_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserSecurityQuestionByEmailResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserSecurityQuestionByEmailResponse) ProtoMessage() {}
+
+func (x *GetUserSecurityQuestionByEmailResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_users_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserSecurityQuestionByEmailResponse.ProtoReflect.Descriptor instead.
+func (*GetUserSecurityQuestionByEmailResponse) Descriptor() ([]byte, []int) {
+	return file_users_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *GetUserSecurityQuestionByEmailResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *GetUserSecurityQuestionByEmailResponse) GetSecurityQuestion() string {
+	if x != nil {
+		return x.SecurityQuestion
+	}
+	return ""
+}
+
+func (x *GetUserSecurityQuestionByEmailResponse) GetSecurityAnswer() string {
+	if x != nil {
+		return x.SecurityAnswer
+	}
+	return ""
+}
+
 var File_users_proto protoreflect.FileDescriptor
 
 const file_users_proto_rawDesc = "" +
@@ -2657,8 +2857,18 @@ const file_users_proto_rawDesc = "" +
 	"\x1cGetUserPremiumStatusResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1c\n" +
 	"\tisPremium\x18\x02 \x01(\bR\tisPremium\x120\n" +
-	"\x13pendingVerification\x18\x03 \x01(\bR\x13pendingVerification2\xb0\n" +
-	"\n" +
+	"\x13pendingVerification\x18\x03 \x01(\bR\x13pendingVerification\"Z\n" +
+	" UpdateUserPasswordByEmailRequest\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\x12 \n" +
+	"\vnewPassword\x18\x02 \x01(\tR\vnewPassword\";\n" +
+	"!UpdateUserPasswordByEmailResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"=\n" +
+	"%GetUserSecurityQuestionByEmailRequest\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\"\x94\x01\n" +
+	"&GetUserSecurityQuestionByEmailResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12*\n" +
+	"\x10securityQuestion\x18\x02 \x01(\tR\x10securityQuestion\x12&\n" +
+	"\x0esecurityAnswer\x18\x03 \x01(\tR\x0esecurityAnswer2\x8b\f\n" +
 	"\vUserService\x12.\n" +
 	"\aGetUser\x12\x0f.GetUserRequest\x1a\x10.GetUserResponse\"\x00\x127\n" +
 	"\n" +
@@ -2680,7 +2890,9 @@ const file_users_proto_rawDesc = "" +
 	"\x1cGetAllPendingPremiumRequests\x12\x06.Empty\x1a%.GetAllPendingPremiumRequestsResponse\"\x00\x12X\n" +
 	"\x15ApprovePremiumRequest\x12\x1d.ApprovePremiumRequestRequest\x1a\x1e.ApprovePremiumRequestResponse\"\x00\x12U\n" +
 	"\x14RejectPremiumRequest\x12\x1c.RejectPremiumRequestRequest\x1a\x1d.RejectPremiumRequestResponse\"\x00\x12U\n" +
-	"\x14GetUserPremiumStatus\x12\x1c.GetUserPremiumStatusRequest\x1a\x1d.GetUserPremiumStatusResponse\"\x00B\aZ\x05/userb\x06proto3"
+	"\x14GetUserPremiumStatus\x12\x1c.GetUserPremiumStatusRequest\x1a\x1d.GetUserPremiumStatusResponse\"\x00\x12d\n" +
+	"\x19UpdateUserPasswordByEmail\x12!.UpdateUserPasswordByEmailRequest\x1a\".UpdateUserPasswordByEmailResponse\"\x00\x12s\n" +
+	"\x1eGetUserSecurityQuestionByEmail\x12&.GetUserSecurityQuestionByEmailRequest\x1a'.GetUserSecurityQuestionByEmailResponse\"\x00B\aZ\x05/userb\x06proto3"
 
 var (
 	file_users_proto_rawDescOnce sync.Once
@@ -2694,60 +2906,64 @@ func file_users_proto_rawDescGZIP() []byte {
 	return file_users_proto_rawDescData
 }
 
-var file_users_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
+var file_users_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
 var file_users_proto_goTypes = []any{
-	(*User)(nil),                                 // 0: User
-	(*GetUserRequest)(nil),                       // 1: GetUserRequest
-	(*GetUserResponse)(nil),                      // 2: GetUserResponse
-	(*CreateUserRequest)(nil),                    // 3: CreateUserRequest
-	(*CreateUserResponse)(nil),                   // 4: CreateUserResponse
-	(*GetUserByEmailRequest)(nil),                // 5: GetUserByEmailRequest
-	(*GetUserByEmailResponse)(nil),               // 6: GetUserByEmailResponse
-	(*CreateGoogleUserRequest)(nil),              // 7: CreateGoogleUserRequest
-	(*CreateGoogleUserResponse)(nil),             // 8: CreateGoogleUserResponse
-	(*GetUserByGoogleIDRequest)(nil),             // 9: GetUserByGoogleIDRequest
-	(*GetUserByGoogleIDResponse)(nil),            // 10: GetUserByGoogleIDResponse
-	(*CheckEmailRequest)(nil),                    // 11: CheckEmailRequest
-	(*CheckEmailResponse)(nil),                   // 12: CheckEmailResponse
-	(*CheckUsernameRequest)(nil),                 // 13: CheckUsernameRequest
-	(*CheckUsernameResponse)(nil),                // 14: CheckUsernameResponse
-	(*Empty)(nil),                                // 15: Empty
-	(*GetSecurityQuestionsResponse)(nil),         // 16: GetSecurityQuestionsResponse
-	(*UpdateUserGoogleRequest)(nil),              // 17: UpdateUserGoogleRequest
-	(*UpdateUserGoogleResponse)(nil),             // 18: UpdateUserGoogleResponse
-	(*GetUserProfileRequest)(nil),                // 19: GetUserProfileRequest
-	(*GetUserProfileResponse)(nil),               // 20: GetUserProfileResponse
-	(*UserProfile)(nil),                          // 21: UserProfile
-	(*GetAllUserProfilesRequest)(nil),            // 22: GetAllUserProfilesRequest
-	(*GetAllUserProfilesResponse)(nil),           // 23: GetAllUserProfilesResponse
-	(*GetUserByUsernameRequest)(nil),             // 24: GetUserByUsernameRequest
-	(*GetUserByUsernameResponse)(nil),            // 25: GetUserByUsernameResponse
-	(*UserFollowUserRequest)(nil),                // 26: UserFollowUserRequest
-	(*UserFollowUserResponse)(nil),               // 27: UserFollowUserResponse
-	(*PremiumRequest)(nil),                       // 28: PremiumRequest
-	(*CreatePremiumRequestRequest)(nil),          // 29: CreatePremiumRequestRequest
-	(*CreatePremiumRequestResponse)(nil),         // 30: CreatePremiumRequestResponse
-	(*GetAllPendingPremiumRequestsResponse)(nil), // 31: GetAllPendingPremiumRequestsResponse
-	(*ApprovePremiumRequestRequest)(nil),         // 32: ApprovePremiumRequestRequest
-	(*ApprovePremiumRequestResponse)(nil),        // 33: ApprovePremiumRequestResponse
-	(*RejectPremiumRequestRequest)(nil),          // 34: RejectPremiumRequestRequest
-	(*RejectPremiumRequestResponse)(nil),         // 35: RejectPremiumRequestResponse
-	(*GetUserPremiumStatusRequest)(nil),          // 36: GetUserPremiumStatusRequest
-	(*GetUserPremiumStatusResponse)(nil),         // 37: GetUserPremiumStatusResponse
-	(*timestamppb.Timestamp)(nil),                // 38: google.protobuf.Timestamp
+	(*User)(nil),                                   // 0: User
+	(*GetUserRequest)(nil),                         // 1: GetUserRequest
+	(*GetUserResponse)(nil),                        // 2: GetUserResponse
+	(*CreateUserRequest)(nil),                      // 3: CreateUserRequest
+	(*CreateUserResponse)(nil),                     // 4: CreateUserResponse
+	(*GetUserByEmailRequest)(nil),                  // 5: GetUserByEmailRequest
+	(*GetUserByEmailResponse)(nil),                 // 6: GetUserByEmailResponse
+	(*CreateGoogleUserRequest)(nil),                // 7: CreateGoogleUserRequest
+	(*CreateGoogleUserResponse)(nil),               // 8: CreateGoogleUserResponse
+	(*GetUserByGoogleIDRequest)(nil),               // 9: GetUserByGoogleIDRequest
+	(*GetUserByGoogleIDResponse)(nil),              // 10: GetUserByGoogleIDResponse
+	(*CheckEmailRequest)(nil),                      // 11: CheckEmailRequest
+	(*CheckEmailResponse)(nil),                     // 12: CheckEmailResponse
+	(*CheckUsernameRequest)(nil),                   // 13: CheckUsernameRequest
+	(*CheckUsernameResponse)(nil),                  // 14: CheckUsernameResponse
+	(*Empty)(nil),                                  // 15: Empty
+	(*GetSecurityQuestionsResponse)(nil),           // 16: GetSecurityQuestionsResponse
+	(*UpdateUserGoogleRequest)(nil),                // 17: UpdateUserGoogleRequest
+	(*UpdateUserGoogleResponse)(nil),               // 18: UpdateUserGoogleResponse
+	(*GetUserProfileRequest)(nil),                  // 19: GetUserProfileRequest
+	(*GetUserProfileResponse)(nil),                 // 20: GetUserProfileResponse
+	(*UserProfile)(nil),                            // 21: UserProfile
+	(*GetAllUserProfilesRequest)(nil),              // 22: GetAllUserProfilesRequest
+	(*GetAllUserProfilesResponse)(nil),             // 23: GetAllUserProfilesResponse
+	(*GetUserByUsernameRequest)(nil),               // 24: GetUserByUsernameRequest
+	(*GetUserByUsernameResponse)(nil),              // 25: GetUserByUsernameResponse
+	(*UserFollowUserRequest)(nil),                  // 26: UserFollowUserRequest
+	(*UserFollowUserResponse)(nil),                 // 27: UserFollowUserResponse
+	(*PremiumRequest)(nil),                         // 28: PremiumRequest
+	(*CreatePremiumRequestRequest)(nil),            // 29: CreatePremiumRequestRequest
+	(*CreatePremiumRequestResponse)(nil),           // 30: CreatePremiumRequestResponse
+	(*GetAllPendingPremiumRequestsResponse)(nil),   // 31: GetAllPendingPremiumRequestsResponse
+	(*ApprovePremiumRequestRequest)(nil),           // 32: ApprovePremiumRequestRequest
+	(*ApprovePremiumRequestResponse)(nil),          // 33: ApprovePremiumRequestResponse
+	(*RejectPremiumRequestRequest)(nil),            // 34: RejectPremiumRequestRequest
+	(*RejectPremiumRequestResponse)(nil),           // 35: RejectPremiumRequestResponse
+	(*GetUserPremiumStatusRequest)(nil),            // 36: GetUserPremiumStatusRequest
+	(*GetUserPremiumStatusResponse)(nil),           // 37: GetUserPremiumStatusResponse
+	(*UpdateUserPasswordByEmailRequest)(nil),       // 38: UpdateUserPasswordByEmailRequest
+	(*UpdateUserPasswordByEmailResponse)(nil),      // 39: UpdateUserPasswordByEmailResponse
+	(*GetUserSecurityQuestionByEmailRequest)(nil),  // 40: GetUserSecurityQuestionByEmailRequest
+	(*GetUserSecurityQuestionByEmailResponse)(nil), // 41: GetUserSecurityQuestionByEmailResponse
+	(*timestamppb.Timestamp)(nil),                  // 42: google.protobuf.Timestamp
 }
 var file_users_proto_depIdxs = []int32{
-	38, // 0: User.dob:type_name -> google.protobuf.Timestamp
+	42, // 0: User.dob:type_name -> google.protobuf.Timestamp
 	0,  // 1: GetUserResponse.user:type_name -> User
-	38, // 2: CreateUserRequest.dob:type_name -> google.protobuf.Timestamp
+	42, // 2: CreateUserRequest.dob:type_name -> google.protobuf.Timestamp
 	0,  // 3: GetUserByEmailResponse.user:type_name -> User
 	0,  // 4: GetUserByGoogleIDResponse.user:type_name -> User
-	38, // 5: UpdateUserGoogleRequest.dob:type_name -> google.protobuf.Timestamp
-	38, // 6: GetUserProfileResponse.joinedWhen:type_name -> google.protobuf.Timestamp
+	42, // 5: UpdateUserGoogleRequest.dob:type_name -> google.protobuf.Timestamp
+	42, // 6: GetUserProfileResponse.joinedWhen:type_name -> google.protobuf.Timestamp
 	21, // 7: GetAllUserProfilesResponse.userProfiles:type_name -> UserProfile
 	0,  // 8: GetUserByUsernameResponse.user:type_name -> User
-	38, // 9: PremiumRequest.createdAt:type_name -> google.protobuf.Timestamp
-	38, // 10: PremiumRequest.updatedAt:type_name -> google.protobuf.Timestamp
+	42, // 9: PremiumRequest.createdAt:type_name -> google.protobuf.Timestamp
+	42, // 10: PremiumRequest.updatedAt:type_name -> google.protobuf.Timestamp
 	28, // 11: GetAllPendingPremiumRequestsResponse.requests:type_name -> PremiumRequest
 	1,  // 12: UserService.GetUser:input_type -> GetUserRequest
 	3,  // 13: UserService.CreateUser:input_type -> CreateUserRequest
@@ -2767,26 +2983,30 @@ var file_users_proto_depIdxs = []int32{
 	32, // 27: UserService.ApprovePremiumRequest:input_type -> ApprovePremiumRequestRequest
 	34, // 28: UserService.RejectPremiumRequest:input_type -> RejectPremiumRequestRequest
 	36, // 29: UserService.GetUserPremiumStatus:input_type -> GetUserPremiumStatusRequest
-	2,  // 30: UserService.GetUser:output_type -> GetUserResponse
-	4,  // 31: UserService.CreateUser:output_type -> CreateUserResponse
-	6,  // 32: UserService.GetUserByEmail:output_type -> GetUserByEmailResponse
-	8,  // 33: UserService.CreateGoogleUser:output_type -> CreateGoogleUserResponse
-	10, // 34: UserService.GetUserByGoogleID:output_type -> GetUserByGoogleIDResponse
-	12, // 35: UserService.CheckEmail:output_type -> CheckEmailResponse
-	14, // 36: UserService.CheckUsername:output_type -> CheckUsernameResponse
-	16, // 37: UserService.GetSecurityQuestions:output_type -> GetSecurityQuestionsResponse
-	18, // 38: UserService.UpdateUserGoogle:output_type -> UpdateUserGoogleResponse
-	20, // 39: UserService.GetUserProfile:output_type -> GetUserProfileResponse
-	23, // 40: UserService.GetAllUserProfiles:output_type -> GetAllUserProfilesResponse
-	25, // 41: UserService.GetUserByUsername:output_type -> GetUserByUsernameResponse
-	27, // 42: UserService.FollowUser:output_type -> UserFollowUserResponse
-	30, // 43: UserService.CreatePremiumRequest:output_type -> CreatePremiumRequestResponse
-	31, // 44: UserService.GetAllPendingPremiumRequests:output_type -> GetAllPendingPremiumRequestsResponse
-	33, // 45: UserService.ApprovePremiumRequest:output_type -> ApprovePremiumRequestResponse
-	35, // 46: UserService.RejectPremiumRequest:output_type -> RejectPremiumRequestResponse
-	37, // 47: UserService.GetUserPremiumStatus:output_type -> GetUserPremiumStatusResponse
-	30, // [30:48] is the sub-list for method output_type
-	12, // [12:30] is the sub-list for method input_type
+	38, // 30: UserService.UpdateUserPasswordByEmail:input_type -> UpdateUserPasswordByEmailRequest
+	40, // 31: UserService.GetUserSecurityQuestionByEmail:input_type -> GetUserSecurityQuestionByEmailRequest
+	2,  // 32: UserService.GetUser:output_type -> GetUserResponse
+	4,  // 33: UserService.CreateUser:output_type -> CreateUserResponse
+	6,  // 34: UserService.GetUserByEmail:output_type -> GetUserByEmailResponse
+	8,  // 35: UserService.CreateGoogleUser:output_type -> CreateGoogleUserResponse
+	10, // 36: UserService.GetUserByGoogleID:output_type -> GetUserByGoogleIDResponse
+	12, // 37: UserService.CheckEmail:output_type -> CheckEmailResponse
+	14, // 38: UserService.CheckUsername:output_type -> CheckUsernameResponse
+	16, // 39: UserService.GetSecurityQuestions:output_type -> GetSecurityQuestionsResponse
+	18, // 40: UserService.UpdateUserGoogle:output_type -> UpdateUserGoogleResponse
+	20, // 41: UserService.GetUserProfile:output_type -> GetUserProfileResponse
+	23, // 42: UserService.GetAllUserProfiles:output_type -> GetAllUserProfilesResponse
+	25, // 43: UserService.GetUserByUsername:output_type -> GetUserByUsernameResponse
+	27, // 44: UserService.FollowUser:output_type -> UserFollowUserResponse
+	30, // 45: UserService.CreatePremiumRequest:output_type -> CreatePremiumRequestResponse
+	31, // 46: UserService.GetAllPendingPremiumRequests:output_type -> GetAllPendingPremiumRequestsResponse
+	33, // 47: UserService.ApprovePremiumRequest:output_type -> ApprovePremiumRequestResponse
+	35, // 48: UserService.RejectPremiumRequest:output_type -> RejectPremiumRequestResponse
+	37, // 49: UserService.GetUserPremiumStatus:output_type -> GetUserPremiumStatusResponse
+	39, // 50: UserService.UpdateUserPasswordByEmail:output_type -> UpdateUserPasswordByEmailResponse
+	41, // 51: UserService.GetUserSecurityQuestionByEmail:output_type -> GetUserSecurityQuestionByEmailResponse
+	32, // [32:52] is the sub-list for method output_type
+	12, // [12:32] is the sub-list for method input_type
 	12, // [12:12] is the sub-list for extension type_name
 	12, // [12:12] is the sub-list for extension extendee
 	0,  // [0:12] is the sub-list for field type_name
@@ -2805,7 +3025,7 @@ func file_users_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_users_proto_rawDesc), len(file_users_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   38,
+			NumMessages:   42,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

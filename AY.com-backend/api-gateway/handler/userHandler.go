@@ -416,3 +416,54 @@ func (h *UserHandler) RejectPremiumRequest(c *gin.Context) {
 		"message": resp.Message,
 	})
 }
+
+func (h *UserHandler) GetSecurityQuestionByEmail(c *gin.Context) {
+	var req entities.GetSecurityQuestionRequest
+
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
+		return
+	}
+
+	reqP := &user.GetUserSecurityQuestionByEmailRequest{
+		Email: req.Email,
+	}
+
+	resp, err := h.client.GetUserSecurityQuestionByEmail(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"status":           resp.Status,
+		"securityQuestion": resp.SecurityQuestion,
+		"securityAnswer":   resp.SecurityAnswer,
+	})
+}
+
+func (h *UserHandler) UpdatePasswordByEmail(c *gin.Context) {
+	var req entities.UpdatePasswordByEmailRequest
+
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
+		return
+	}
+
+	reqP := &user.UpdateUserPasswordByEmailRequest{
+		Email:       req.Email,
+		NewPassword: req.NewPassword,
+	}
+
+	resp, err := h.client.UpdateUserPasswordByEmail(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"status": resp.Status,
+	})
+}

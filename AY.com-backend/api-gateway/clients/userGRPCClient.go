@@ -96,3 +96,11 @@ func (c *UserServiceClient) ApprovePremiumRequest(ctx context.Context, req *user
 func (c *UserServiceClient) RejectPremiumRequest(ctx context.Context, req *user.RejectPremiumRequestRequest) (*user.RejectPremiumRequestResponse, error) {
 	return c.client.RejectPremiumRequest(ctx, req)
 }
+
+func (c *UserServiceClient) GetUserSecurityQuestionByEmail(ctx context.Context, req *user.GetUserSecurityQuestionByEmailRequest) (*user.GetUserSecurityQuestionByEmailResponse, error) {
+	return c.client.GetUserSecurityQuestionByEmail(ctx, req)
+}
+
+func (c *UserServiceClient) UpdateUserPasswordByEmail(ctx context.Context, req *user.UpdateUserPasswordByEmailRequest) (*user.UpdateUserPasswordByEmailResponse, error) {
+	return c.client.UpdateUserPasswordByEmail(ctx, req)
+}

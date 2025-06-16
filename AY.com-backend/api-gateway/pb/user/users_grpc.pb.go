@@ -19,24 +19,26 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UserService_GetUser_FullMethodName                      = "/UserService/GetUser"
-	UserService_CreateUser_FullMethodName                   = "/UserService/CreateUser"
-	UserService_GetUserByEmail_FullMethodName               = "/UserService/GetUserByEmail"
-	UserService_CreateGoogleUser_FullMethodName             = "/UserService/CreateGoogleUser"
-	UserService_GetUserByGoogleID_FullMethodName            = "/UserService/GetUserByGoogleID"
-	UserService_CheckEmail_FullMethodName                   = "/UserService/CheckEmail"
-	UserService_CheckUsername_FullMethodName                = "/UserService/CheckUsername"
-	UserService_GetSecurityQuestions_FullMethodName         = "/UserService/GetSecurityQuestions"
-	UserService_UpdateUserGoogle_FullMethodName             = "/UserService/UpdateUserGoogle"
-	UserService_GetUserProfile_FullMethodName               = "/UserService/GetUserProfile"
-	UserService_GetAllUserProfiles_FullMethodName           = "/UserService/GetAllUserProfiles"
-	UserService_GetUserByUsername_FullMethodName            = "/UserService/GetUserByUsername"
-	UserService_FollowUser_FullMethodName                   = "/UserService/FollowUser"
-	UserService_CreatePremiumRequest_FullMethodName         = "/UserService/CreatePremiumRequest"
-	UserService_GetAllPendingPremiumRequests_FullMethodName = "/UserService/GetAllPendingPremiumRequests"
-	UserService_ApprovePremiumRequest_FullMethodName        = "/UserService/ApprovePremiumRequest"
-	UserService_RejectPremiumRequest_FullMethodName         = "/UserService/RejectPremiumRequest"
-	UserService_GetUserPremiumStatus_FullMethodName         = "/UserService/GetUserPremiumStatus"
+	UserService_GetUser_FullMethodName                        = "/UserService/GetUser"
+	UserService_CreateUser_FullMethodName                     = "/UserService/CreateUser"
+	UserService_GetUserByEmail_FullMethodName                 = "/UserService/GetUserByEmail"
+	UserService_CreateGoogleUser_FullMethodName               = "/UserService/CreateGoogleUser"
+	UserService_GetUserByGoogleID_FullMethodName              = "/UserService/GetUserByGoogleID"
+	UserService_CheckEmail_FullMethodName                     = "/UserService/CheckEmail"
+	UserService_CheckUsername_FullMethodName                  = "/UserService/CheckUsername"
+	UserService_GetSecurityQuestions_FullMethodName           = "/UserService/GetSecurityQuestions"
+	UserService_UpdateUserGoogle_FullMethodName               = "/UserService/UpdateUserGoogle"
+	UserService_GetUserProfile_FullMethodName                 = "/UserService/GetUserProfile"
+	UserService_GetAllUserProfiles_FullMethodName             = "/UserService/GetAllUserProfiles"
+	UserService_GetUserByUsername_FullMethodName              = "/UserService/GetUserByUsername"
+	UserService_FollowUser_FullMethodName                     = "/UserService/FollowUser"
+	UserService_CreatePremiumRequest_FullMethodName           = "/UserService/CreatePremiumRequest"
+	UserService_GetAllPendingPremiumRequests_FullMethodName   = "/UserService/GetAllPendingPremiumRequests"
+	UserService_ApprovePremiumRequest_FullMethodName          = "/UserService/ApprovePremiumRequest"
+	UserService_RejectPremiumRequest_FullMethodName           = "/UserService/RejectPremiumRequest"
+	UserService_GetUserPremiumStatus_FullMethodName           = "/UserService/GetUserPremiumStatus"
+	UserService_UpdateUserPasswordByEmail_FullMethodName      = "/UserService/UpdateUserPasswordByEmail"
+	UserService_GetUserSecurityQuestionByEmail_FullMethodName = "/UserService/GetUserSecurityQuestionByEmail"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -61,6 +63,8 @@ type UserServiceClient interface {
 	ApprovePremiumRequest(ctx context.Context, in *ApprovePremiumRequestRequest, opts ...grpc.CallOption) (*ApprovePremiumRequestResponse, error)
 	RejectPremiumRequest(ctx context.Context, in *RejectPremiumRequestRequest, opts ...grpc.CallOption) (*RejectPremiumRequestResponse, error)
 	GetUserPremiumStatus(ctx context.Context, in *GetUserPremiumStatusRequest, opts ...grpc.CallOption) (*GetUserPremiumStatusResponse, error)
+	UpdateUserPasswordByEmail(ctx context.Context, in *UpdateUserPasswordByEmailRequest, opts ...grpc.CallOption) (*UpdateUserPasswordByEmailResponse, error)
+	GetUserSecurityQuestionByEmail(ctx context.Context, in *GetUserSecurityQuestionByEmailRequest, opts ...grpc.CallOption) (*GetUserSecurityQuestionByEmailResponse, error)
 }
 
 type userServiceClient struct {
@@ -251,6 +255,26 @@ func (c *userServiceClient) GetUserPremiumStatus(ctx context.Context, in *GetUse
 	return out, nil
 }
 
+func (c *userServiceClient) UpdateUserPasswordByEmail(ctx context.Context, in *UpdateUserPasswordByEmailRequest, opts ...grpc.CallOption) (*UpdateUserPasswordByEmailResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateUserPasswordByEmailResponse)
+	err := c.cc.Invoke(ctx, UserService_UpdateUserPasswordByEmail_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) GetUserSecurityQuestionByEmail(ctx context.Context, in *GetUserSecurityQuestionByEmailRequest, opts ...grpc.CallOption) (*GetUserSecurityQuestionByEmailResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserSecurityQuestionByEmailResponse)
+	err := c.cc.Invoke(ctx, UserService_GetUserSecurityQuestionByEmail_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServiceServer is the server API for UserService service.
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
@@ -273,6 +297,8 @@ type UserServiceServer interface {
 	ApprovePremiumRequest(context.Context, *ApprovePremiumRequestRequest) (*ApprovePremiumRequestResponse, error)
 	RejectPremiumRequest(context.Context, *RejectPremiumRequestRequest) (*RejectPremiumRequestResponse, error)
 	GetUserPremiumStatus(context.Context, *GetUserPremiumStatusRequest) (*GetUserPremiumStatusResponse, error)
+	UpdateUserPasswordByEmail(context.Context, *UpdateUserPasswordByEmailRequest) (*UpdateUserPasswordByEmailResponse, error)
+	GetUserSecurityQuestionByEmail(context.Context, *GetUserSecurityQuestionByEmailRequest) (*GetUserSecurityQuestionByEmailResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -336,6 +362,12 @@ func (UnimplementedUserServiceServer) RejectPremiumRequest(context.Context, *Rej
 }
 func (UnimplementedUserServiceServer) GetUserPremiumStatus(context.Context, *GetUserPremiumStatusRequest) (*GetUserPremiumStatusResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserPremiumStatus not implemented")
+}
+func (UnimplementedUserServiceServer) UpdateUserPasswordByEmail(context.Context, *UpdateUserPasswordByEmailRequest) (*UpdateUserPasswordByEmailResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateUserPasswordByEmail not implemented")
+}
+func (UnimplementedUserServiceServer) GetUserSecurityQuestionByEmail(context.Context, *GetUserSecurityQuestionByEmailRequest) (*GetUserSecurityQuestionByEmailResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserSecurityQuestionByEmail not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -682,6 +714,42 @@ func _UserService_GetUserPremiumStatus_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_UpdateUserPasswordByEmail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateUserPasswordByEmailRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).UpdateUserPasswordByEmail(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_UpdateUserPasswordByEmail_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).UpdateUserPasswordByEmail(ctx, req.(*UpdateUserPasswordByEmailRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_GetUserSecurityQuestionByEmail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserSecurityQuestionByEmailRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetUserSecurityQuestionByEmail(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetUserSecurityQuestionByEmail_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetUserSecurityQuestionByEmail(ctx, req.(*GetUserSecurityQuestionByEmailRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UserService_ServiceDesc is the grpc.ServiceDesc for UserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -760,6 +828,14 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetUserPremiumStatus",
 			Handler:    _UserService_GetUserPremiumStatus_Handler,
+		},
+		{
+			MethodName: "UpdateUserPasswordByEmail",
+			Handler:    _UserService_UpdateUserPasswordByEmail_Handler,
+		},
+		{
+			MethodName: "GetUserSecurityQuestionByEmail",
+			Handler:    _UserService_GetUserSecurityQuestionByEmail_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

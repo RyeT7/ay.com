@@ -658,3 +658,47 @@ func (c *UserGRPCHandler) GetUserPremiumStatus(ctx context.Context, req *user.Ge
 		PendingVerification: hasPendingRequest,
 	}, nil
 }
+
+func (c *UserGRPCHandler) GetUserSecurityQuestionByEmail(ctx context.Context, req *user.GetUserSecurityQuestionByEmailRequest) (*user.GetUserSecurityQuestionByEmailResponse, error) {
+	userSecurity, securityQuestion, err := c.userRepository.GetUserSecurityByEmail(req.Email)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return &user.GetUserSecurityQuestionByEmailResponse{
+				Status: false,
+			}, errors.New("user not found or no security question set")
+		}
+		return &user.GetUserSecurityQuestionByEmailResponse{
+			Status: false,
+		}, err
+	}
+	return &user.GetUserSecurityQuestionByEmailResponse{
+		Status:           true,
+		SecurityQuestion: securityQuestion.QuestionContent,
+		SecurityAnswer:   userSecurity.Answer,
+	}, nil
+}
+
+func (c *UserGRPCHandler) UpdateUserPasswordByEmail(ctx context.Context, req *user.UpdateUserPasswordByEmailRequest) (*user.UpdateUserPasswordByEmailResponse, error) {
+	userData, err := c.userRepository.GetUserByEmail(req.Email)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return &user.UpdateUserPasswordByEmailResponse{
+				Status: false,
+			}, errors.New("user not found")
+		}
+		return &user.UpdateUserPasswordByEmailResponse{
+			Status: false,
+		}, err
+	}
+	userData.Password = req.NewPassword
+	err = c.userRepository.UpdateUser(userData.UserID, *userData)
+	if err != nil {
+		return &user.UpdateUserPasswordByEmailResponse{
+			Status: false,
+		}, err
+	}
+
+	return &user.UpdateUserPasswordByEmailResponse{
+		Status: true,
+	}, nil
+}

@@ -23,6 +23,8 @@ service UserService {
     rpc ApprovePremiumRequest(ApprovePremiumRequestRequest) returns (ApprovePremiumRequestResponse) {}
     rpc RejectPremiumRequest(RejectPremiumRequestRequest) returns (RejectPremiumRequestResponse) {}
     rpc GetUserPremiumStatus(GetUserPremiumStatusRequest) returns (GetUserPremiumStatusResponse) {}
+    rpc UpdateUserPasswordByEmail(UpdateUserPasswordByEmailRequest) returns (UpdateUserPasswordByEmailResponse) {}
+    rpc GetUserSecurityQuestionByEmail(GetUserSecurityQuestionByEmailRequest) returns (GetUserSecurityQuestionByEmailResponse) {}
 }
 
 message User {
@@ -271,4 +273,23 @@ message GetUserPremiumStatusResponse {
     bool status = 1;
     bool isPremium = 2;
     bool pendingVerification = 3;
+}
+
+message UpdateUserPasswordByEmailRequest {
+    string email = 1;
+    string newPassword = 2;
+}
+
+message UpdateUserPasswordByEmailResponse {
+    bool status = 1;
+}
+
+message GetUserSecurityQuestionByEmailRequest {
+    string email = 1;
+}
+
+message GetUserSecurityQuestionByEmailResponse {
+    bool status = 1;
+    string securityQuestion = 2;
+    string securityAnswer = 3;
 }

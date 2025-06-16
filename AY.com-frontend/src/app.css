@@ -157,6 +157,8 @@ h1 {
   /* width: 100%; */
   width: 600px;
   padding: 16px;
+  overflow: scroll;
+  max-height: 100vh;
 }
 .login-link {
   display: flex;

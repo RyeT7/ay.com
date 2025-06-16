@@ -419,6 +419,25 @@ func (r *UserRepository) GetUserPremiumStatus(userId uuid.UUID) (bool, bool, err
 	return isPremium, hasPendingRequest, nil
 }
 
+func (r *UserRepository) GetUserSecurityByUserID(userId uuid.UUID) (*entities.UserSecurity, *entities.SecurityQuestions, error) {
+	var userSecurity entities.UserSecurity
+	var securityQuestion entities.SecurityQuestions
+
+	// First get the user security record
+	result := r.Database.Where("user_id = ?", userId).First(&userSecurity)
+	if result.Error != nil {
+		return nil, nil, result.Error
+	}
+
+	// Then get the security question
+	result = r.Database.Where("question_id = ?", userSecurity.QuestionID).First(&securityQuestion)
+	if result.Error != nil {
+		return nil, nil, result.Error
+	}
+
+	return &userSecurity, &securityQuestion, nil
+}
+
 func (r *UserRepository) IsUserVerified(userId uuid.UUID) (bool, error) {
 	var verifiedUser entities.VerifiedUser
 	result := r.Database.Where("user_id = ?", userId).First(&verifiedUser)
@@ -430,4 +449,31 @@ func (r *UserRepository) IsUserVerified(userId uuid.UUID) (bool, error) {
 	}
 
 	return false, result.Error
+}
+
+// Get user security question and answer by email
+func (r *UserRepository) GetUserSecurityByEmail(email string) (*entities.UserSecurity, *entities.SecurityQuestions, error) {
+	var user entities.User
+	var userSecurity entities.UserSecurity
+	var securityQuestion entities.SecurityQuestions
+
+	// First get the user by email
+	result := r.Database.Where("email = ?", email).First(&user)
+	if result.Error != nil {
+		return nil, nil, result.Error
+	}
+
+	// Then get the user security record
+	result = r.Database.Where("user_id = ?", user.UserID).First(&userSecurity)
+	if result.Error != nil {
+		return nil, nil, result.Error
+	}
+
+	// Finally get the security question
+	result = r.Database.Where("question_id = ?", userSecurity.QuestionID).First(&securityQuestion)
+	if result.Error != nil {
+		return nil, nil, result.Error
+	}
+
+	return &userSecurity, &securityQuestion, nil
 }
