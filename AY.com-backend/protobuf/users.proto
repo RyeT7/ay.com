@@ -214,12 +214,16 @@ message UserFollowUserResponse {
 message PremiumRequest {
     string requestId = 1;
     string userID = 2;
-    string encryptedNICN = 3;
-    string reason = 4;
-    string faceVerificationPicURL = 5;
-    string status = 6;
-    google.protobuf.Timestamp createdAt = 7;
-    google.protobuf.Timestamp updatedAt = 8;
+    string userName = 3;
+    string userUsername = 4;
+    string userProfilePicture = 5;
+    string encryptedNICN = 6;
+    string decryptedNICN = 7;
+    string reason = 8;
+    string faceVerificationPicURL = 9;
+    string status = 10;
+    google.protobuf.Timestamp createdAt = 11;
+    google.protobuf.Timestamp updatedAt = 12;
 }
 
 message CreatePremiumRequestRequest {

@@ -8,6 +8,7 @@ import Login from "../pages/Login/Login.svelte";
 import GoogleLogin from "../pages/Login/GoogleLogin.svelte";
 import Logout from "../pages/Logout.svelte";
 import HomePage from "../pages/Home/HomePage.svelte";
+import AdminMain from "../pages/Admin/AdminMain.svelte";
 
 interface RouteConfig {
   path: string;
@@ -45,7 +46,11 @@ export const routes: RouteConfig[] = [
   { path: "/community/:communityId/latest", component: HomePage, authRequired: true },
   { path: "/community/:communityId/media", component: HomePage, authRequired: true },
   { path: "/community/:communityId/about", component: HomePage, authRequired: true },
-  { path: "/community/:communityId/manage-members", component: HomePage, authRequired: true },
-  { path: "/explore", component: HomePage, authRequired: true },
+  { path: "/community/:communityId/manage-members", component: HomePage, authRequired: true },  { path: "/explore", component: HomePage, authRequired: true },
   { path: "/premium", component: HomePage, authRequired: true },
+
+  { path: "/admin", component: AdminMain, authRequired: true },
+  { path: "/admin/users", component: AdminMain, authRequired: true },
+  { path: "/admin/analytics", component: AdminMain, authRequired: true },
+  { path: "/admin/settings", component: AdminMain, authRequired: true },
 ];

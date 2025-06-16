@@ -516,12 +516,39 @@ func (c *UserGRPCHandler) GetAllPendingPremiumRequests(ctx context.Context, req 
 		}, err
 	}
 
+	encryptionKey := "ENCRYPTION_KEY_REMOVED"
+
 	var premiumRequests []*user.PremiumRequest
 	for _, req := range *requests {
+		// Decrypt the NICN
+		decryptedNICN, err := util.DecryptData(req.EncryptedNICN, encryptionKey)
+		if err != nil {
+			log.Printf("Error decrypting NICN for request %s: %v", req.RequestId.String(), err)
+			decryptedNICN = "****-****-****" // Fallback if decryption fails
+		}
+
+		// Get user details
+		userEntity, err := c.userRepository.GetUserById(req.UserID)
+		var userName, userUsername, userProfilePicture string
+		if err != nil {
+			log.Printf("Error getting user details for user %s: %v", req.UserID.String(), err)
+			userName = "Unknown User"
+			userUsername = "unknown"
+			userProfilePicture = "/default.jpg"
+		} else {
+			userName = userEntity.Name
+			userUsername = userEntity.Username
+			userProfilePicture = userEntity.ProfilePicture
+		}
+
 		premiumRequests = append(premiumRequests, &user.PremiumRequest{
 			RequestId:              req.RequestId.String(),
 			UserID:                 req.UserID.String(),
+			UserName:               userName,
+			UserUsername:           userUsername,
+			UserProfilePicture:     userProfilePicture,
 			EncryptedNICN:          req.EncryptedNICN,
+			DecryptedNICN:          decryptedNICN,
 			Reason:                 req.Reason,
 			FaceVerificationPicURL: req.FaceVerificationPicURL,
 			Status:                 req.Status,

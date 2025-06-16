@@ -128,7 +128,11 @@ type GetUserPremiumStatusResponse struct {
 type PremiumRequestItem struct {
 	RequestId              string `json:"requestId"`
 	UserID                 string `json:"userID"`
+	UserName               string `json:"userName"`
+	UserUsername           string `json:"userUsername"`
+	UserProfilePicture     string `json:"userProfilePicture"`
 	EncryptedNICN          string `json:"encryptedNICN"`
+	DecryptedNICN          string `json:"decryptedNICN"`
 	Reason                 string `json:"reason"`
 	FaceVerificationPicURL string `json:"faceVerificationPicURL"`
 	Status                 string `json:"status"`

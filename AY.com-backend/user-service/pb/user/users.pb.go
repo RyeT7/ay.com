@@ -1842,12 +1842,16 @@ type PremiumRequest struct {
 	state                  protoimpl.MessageState `protogen:"open.v1"`
 	RequestId              string                 `protobuf:"bytes,1,opt,name=requestId,proto3" json:"requestId,omitempty"`
 	UserID                 string                 `protobuf:"bytes,2,opt,name=userID,proto3" json:"userID,omitempty"`
-	EncryptedNICN          string                 `protobuf:"bytes,3,opt,name=encryptedNICN,proto3" json:"encryptedNICN,omitempty"`
-	Reason                 string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
-	FaceVerificationPicURL string                 `protobuf:"bytes,5,opt,name=faceVerificationPicURL,proto3" json:"faceVerificationPicURL,omitempty"`
-	Status                 string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
-	CreatedAt              *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
-	UpdatedAt              *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
+	UserName               string                 `protobuf:"bytes,3,opt,name=userName,proto3" json:"userName,omitempty"`
+	UserUsername           string                 `protobuf:"bytes,4,opt,name=userUsername,proto3" json:"userUsername,omitempty"`
+	UserProfilePicture     string                 `protobuf:"bytes,5,opt,name=userProfilePicture,proto3" json:"userProfilePicture,omitempty"`
+	EncryptedNICN          string                 `protobuf:"bytes,6,opt,name=encryptedNICN,proto3" json:"encryptedNICN,omitempty"`
+	DecryptedNICN          string                 `protobuf:"bytes,7,opt,name=decryptedNICN,proto3" json:"decryptedNICN,omitempty"`
+	Reason                 string                 `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`
+	FaceVerificationPicURL string                 `protobuf:"bytes,9,opt,name=faceVerificationPicURL,proto3" json:"faceVerificationPicURL,omitempty"`
+	Status                 string                 `protobuf:"bytes,10,opt,name=status,proto3" json:"status,omitempty"`
+	CreatedAt              *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	UpdatedAt              *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -1896,9 +1900,37 @@ func (x *PremiumRequest) GetUserID() string {
 	return ""
 }
 
+func (x *PremiumRequest) GetUserName() string {
+	if x != nil {
+		return x.UserName
+	}
+	return ""
+}
+
+func (x *PremiumRequest) GetUserUsername() string {
+	if x != nil {
+		return x.UserUsername
+	}
+	return ""
+}
+
+func (x *PremiumRequest) GetUserProfilePicture() string {
+	if x != nil {
+		return x.UserProfilePicture
+	}
+	return ""
+}
+
 func (x *PremiumRequest) GetEncryptedNICN() string {
 	if x != nil {
 		return x.EncryptedNICN
+	}
+	return ""
+}
+
+func (x *PremiumRequest) GetDecryptedNICN() string {
+	if x != nil {
+		return x.DecryptedNICN
 	}
 	return ""
 }
@@ -2572,16 +2604,21 @@ const file_users_proto_rawDesc = "" +
 	"\x11followingUsername\x18\x02 \x01(\tR\x11followingUsername\"h\n" +
 	"\x16UserFollowUserResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x126\n" +
-	"\x16followingFollowerCount\x18\x02 \x01(\x03R\x16followingFollowerCount\"\xc8\x02\n" +
+	"\x16followingFollowerCount\x18\x02 \x01(\x03R\x16followingFollowerCount\"\xde\x03\n" +
 	"\x0ePremiumRequest\x12\x1c\n" +
 	"\trequestId\x18\x01 \x01(\tR\trequestId\x12\x16\n" +
-	"\x06userID\x18\x02 \x01(\tR\x06userID\x12$\n" +
-	"\rencryptedNICN\x18\x03 \x01(\tR\rencryptedNICN\x12\x16\n" +
-	"\x06reason\x18\x04 \x01(\tR\x06reason\x126\n" +
-	"\x16faceVerificationPicURL\x18\x05 \x01(\tR\x16faceVerificationPicURL\x12\x16\n" +
-	"\x06status\x18\x06 \x01(\tR\x06status\x128\n" +
-	"\tcreatedAt\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x128\n" +
-	"\tupdatedAt\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xd9\x01\n" +
+	"\x06userID\x18\x02 \x01(\tR\x06userID\x12\x1a\n" +
+	"\buserName\x18\x03 \x01(\tR\buserName\x12\"\n" +
+	"\fuserUsername\x18\x04 \x01(\tR\fuserUsername\x12.\n" +
+	"\x12userProfilePicture\x18\x05 \x01(\tR\x12userProfilePicture\x12$\n" +
+	"\rencryptedNICN\x18\x06 \x01(\tR\rencryptedNICN\x12$\n" +
+	"\rdecryptedNICN\x18\a \x01(\tR\rdecryptedNICN\x12\x16\n" +
+	"\x06reason\x18\b \x01(\tR\x06reason\x126\n" +
+	"\x16faceVerificationPicURL\x18\t \x01(\tR\x16faceVerificationPicURL\x12\x16\n" +
+	"\x06status\x18\n" +
+	" \x01(\tR\x06status\x128\n" +
+	"\tcreatedAt\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x128\n" +
+	"\tupdatedAt\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xd9\x01\n" +
 	"\x1bCreatePremiumRequestRequest\x12\x16\n" +
 	"\x06userID\x18\x01 \x01(\tR\x06userID\x12.\n" +
 	"\x12identityCardNumber\x18\x02 \x01(\tR\x12identityCardNumber\x12.\n" +

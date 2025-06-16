@@ -16,12 +16,14 @@ func (r *Router) UserAuthorized(ctx context.Context) gin.HandlerFunc {
 		authHeader := c.GetHeader("Authorization")
 		if authHeader == "" {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
+			c.Abort()
 			return
 		}
 		parts := strings.SplitN(authHeader, " ", 2)
 		if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
 			log.Print(authHeader)
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
+			c.Abort()
 			return
 		}
 
@@ -31,8 +33,9 @@ func (r *Router) UserAuthorized(ctx context.Context) gin.HandlerFunc {
 
 		respAcc, err := r.authHandler.AccessTokenToUser(context.Background(), reqAcc)
 		if err != nil {
-			log.Panic(err)
+			log.Printf("Error getting user from token: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+			c.Abort()
 			return
 		}
 
@@ -47,12 +50,14 @@ func (r *Router) AdminAuthorized(ctx context.Context) gin.HandlerFunc {
 		authHeader := c.GetHeader("Authorization")
 		if authHeader == "" {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "missing authorization header"})
+			c.Abort()
 			return
 		}
 		parts := strings.SplitN(authHeader, " ", 2)
 		if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
 			log.Print(authHeader)
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
+			c.Abort()
 			return
 		}
 
@@ -62,14 +67,19 @@ func (r *Router) AdminAuthorized(ctx context.Context) gin.HandlerFunc {
 
 		respAcc, err := r.authHandler.AccessTokenToUser(context.Background(), reqAcc)
 		if err != nil {
-			log.Panic(err)
+			log.Printf("Error getting user from token: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "user id not retrieved"})
+			c.Abort()
 			return
 		}
 
+		// Debug logging
+		log.Printf("AdminAuthorized - UserID: %s, UserRole: %s", respAcc.UserId, respAcc.UserRole)
+
 		if respAcc.UserRole != "admin" {
-			log.Print(authHeader)
+			log.Printf("Access denied - UserRole: %s, Expected: admin", respAcc.UserRole)
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized request"})
+			c.Abort()
 			return
 		}
 

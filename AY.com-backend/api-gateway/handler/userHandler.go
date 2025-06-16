@@ -22,8 +22,7 @@ type UserHandler struct {
 func NewUserHandler(client *clients.UserServiceClient, authClient *clients.AuthServiceClient) UserHandler {
 	return UserHandler{
 		client:     client,
-		authClient: authClient,
-	}
+		authClient: authClient}
 }
 
 func (h *UserHandler) CreateUser(c *gin.Context) {
@@ -346,13 +345,16 @@ func (h *UserHandler) GetAllPendingPremiumRequests(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service error"})
 		return
 	}
-
 	var requests []entities.PremiumRequestItem
 	for _, req := range resp.Requests {
 		requests = append(requests, entities.PremiumRequestItem{
 			RequestId:              req.RequestId,
 			UserID:                 req.UserID,
+			UserName:               req.UserName,
+			UserUsername:           req.UserUsername,
+			UserProfilePicture:     req.UserProfilePicture,
 			EncryptedNICN:          req.EncryptedNICN,
+			DecryptedNICN:          req.DecryptedNICN,
 			Reason:                 req.Reason,
 			FaceVerificationPicURL: req.FaceVerificationPicURL,
 			Status:                 req.Status,
