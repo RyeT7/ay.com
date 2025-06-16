@@ -1,4 +1,176 @@
+basePath: /
+definitions:
+  entities.GetHashtags:
+    properties:
+      limit:
+        type: integer
+      orderDescBy:
+        type: string
+    type: object
+  entities.RequestJoinCommunityRequest:
+    properties:
+      communityId:
+        type: string
+    type: object
+  entities.UpdateJoinRequestRequest:
+    properties:
+      accepted:
+        type: boolean
+      communityId:
+        type: string
+      username:
+        type: string
+    type: object
+host: localhost:7900
 info:
   contact: {}
-paths: {}
+  description: RU Web TPA
+  title: RU Web TPA APIs
+  version: "1.0"
+paths:
+  /api/chat/get-chatrooms:
+    get:
+      description: Retrieve all chatrooms for the authenticated user, including private
+        and group chats
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success response with chatrooms data
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized - user id not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error - chat or user service failure
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get user's chatrooms
+      tags:
+      - chat
+  /api/community/request-join:
+    post:
+      consumes:
+      - application/json
+      description: Send a request to join a specific community
+      parameters:
+      - description: Request join community data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/entities.RequestJoinCommunityRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success response with join request data
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad request - invalid data
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized - user id not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error - community service failure
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Request to join a community
+      tags:
+      - community
+  /api/community/update-join:
+    patch:
+      consumes:
+      - application/json
+      description: Accept or reject a user's request to join a community
+      parameters:
+      - description: Update join request data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/entities.UpdateJoinRequestRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success response with updated request data
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad request - invalid data
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error - user or community service failure
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update a join request status
+      tags:
+      - community
+  /api/tweet/get-hashtags:
+    post:
+      consumes:
+      - application/json
+      description: Get a list of trending hashtags with optional ordering and limit
+      parameters:
+      - description: Get hashtags request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/entities.GetHashtags'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success response with hashtags data
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad request - data incomplete
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error - tweet service failure
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get trending hashtags
+      tags:
+      - tweet
+schemes:
+- http
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
 swagger: "2.0"

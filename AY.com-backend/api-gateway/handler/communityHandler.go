@@ -127,6 +127,19 @@ func (h *CommunityHandler) GetCommunityById(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": resp})
 }
 
+// RequestJoinCommunity godoc
+// @Summary Request to join a community
+// @Description Send a request to join a specific community
+// @Tags community
+// @Accept json
+// @Produce json
+// @Param request body entities.RequestJoinCommunityRequest true "Request join community data"
+// @Success 200 {object} map[string]interface{} "Success response with join request data"
+// @Failure 400 {object} map[string]interface{} "Bad request - invalid data"
+// @Failure 401 {object} map[string]interface{} "Unauthorized - user id not found"
+// @Failure 500 {object} map[string]interface{} "Internal server error - community service failure"
+// @Security BearerAuth
+// @Router /api/community/request-join [post]
 func (h *CommunityHandler) RequestJoinCommunity(c *gin.Context) {
 	userId, exists := c.Get(entities.CTX_USER_KEY)
 	if !exists {
@@ -156,6 +169,18 @@ func (h *CommunityHandler) RequestJoinCommunity(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": resp})
 }
 
+// UpdateJoinRequest godoc
+// @Summary Update a join request status
+// @Description Accept or reject a user's request to join a community
+// @Tags community
+// @Accept json
+// @Produce json
+// @Param request body entities.UpdateJoinRequestRequest true "Update join request data"
+// @Success 200 {object} map[string]interface{} "Success response with updated request data"
+// @Failure 400 {object} map[string]interface{} "Bad request - invalid data"
+// @Failure 500 {object} map[string]interface{} "Internal server error - user or community service failure"
+// @Security BearerAuth
+// @Router /api/community/update-join [patch]
 func (h *CommunityHandler) UpdateJoinRequest(c *gin.Context) {
 	var req entities.UpdateJoinRequestRequest
 	err := c.ShouldBindJSON(&req)

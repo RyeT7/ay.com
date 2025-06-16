@@ -5,6 +5,7 @@ import (
 	"log"
 
 	"github.com/RyeT7/WEB-RU-242/clients"
+	_ "github.com/RyeT7/WEB-RU-242/docs"
 	"github.com/RyeT7/WEB-RU-242/handler"
 	"github.com/RyeT7/WEB-RU-242/router"
 	"github.com/RyeT7/WEB-RU-242/util"
@@ -18,6 +19,10 @@ import (
 // @host localhost:7900
 // @BasePath /
 // @schemes http
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description Type "Bearer" followed by a space and JWT token.
 func main() {
 	userClient, err := clients.NewUserServiceClient()
 	if err != nil {

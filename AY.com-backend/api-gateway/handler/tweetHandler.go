@@ -306,6 +306,18 @@ func (h *TweetHandler) BookmarkTweet(c *gin.Context) {
 	})
 }
 
+// GetHashtags godoc
+// @Summary Get trending hashtags
+// @Description Get a list of trending hashtags with optional ordering and limit
+// @Tags tweet
+// @Accept json
+// @Produce json
+// @Param request body entities.GetHashtags true "Get hashtags request"
+// @Success 200 {object} map[string]interface{} "Success response with hashtags data"
+// @Failure 400 {object} map[string]interface{} "Bad request - data incomplete"
+// @Failure 500 {object} map[string]interface{} "Internal server error - tweet service failure"
+// @Security BearerAuth
+// @Router /api/tweet/get-hashtags [post]
 func (h *TweetHandler) GetHashtags(c *gin.Context) {
 	var req entities.GetHashtags
 

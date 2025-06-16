@@ -24,6 +24,16 @@ func NewChatHandler(client *clients.ChatServiceClient, userClient *clients.UserS
 	}
 }
 
+// GetChatroomsByUser godoc
+// @Summary Get user's chatrooms
+// @Description Retrieve all chatrooms for the authenticated user, including private and group chats
+// @Tags chat
+// @Produce json
+// @Success 200 {object} map[string]interface{} "Success response with chatrooms data"
+// @Failure 401 {object} map[string]interface{} "Unauthorized - user id not found"
+// @Failure 500 {object} map[string]interface{} "Internal server error - chat or user service failure"
+// @Security BearerAuth
+// @Router /api/chat/get-chatrooms [get]
 func (h *ChatHandler) GetChatroomsByUser(c *gin.Context) {
 	userId, exists := c.Get(entities.CTX_USER_KEY)
 	if !exists {

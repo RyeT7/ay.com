@@ -5,7 +5,6 @@ import (
 	"os"
 
 	"github.com/RyeT7/WEB-RU-242/media-service/internal/errorhandler"
-	"github.com/joho/godotenv"
 )
 
 func Getenv(value string) (string, error) {
@@ -27,14 +26,4 @@ func Getenverr(value string) string {
 		log.Fatal(errorhandler.ErrValueNotFoundInEnv)
 		return val
 	}
-}
-
-func CheckEnvFile() error {
-	dr := "../.env"
-
-	err := godotenv.Load(dr)
-	if err != nil {
-		return errorhandler.ErrEnvNotFound
-	}
-	return nil
 }
