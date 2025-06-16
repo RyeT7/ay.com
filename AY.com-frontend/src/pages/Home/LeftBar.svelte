@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { Bell, Bookmark, Home, MessageCircleMore, MoreHorizontal, PersonStanding, Scroll, Search } from "@lucide/svelte";
+  import { Bell, Bookmark, Home, MessageCircleMore, MoreHorizontal, PersonStanding, Scroll, Search, Sun, Moon, LogOut } from "@lucide/svelte";
   import { Settings } from "lucide-svelte";
   import { navigate } from "svelte-routing";
+  import { theme, toggleTheme } from "../../lib/themeStore";
 
   const {activeMenu, showModal, user} = $props();
 
@@ -25,6 +26,9 @@
     } else {
       navigate("/home");
     }
+  };
+  const handleLogout = () => {
+    // Non-functional logout button as requested
   };
 </script>
 
@@ -71,9 +75,7 @@
 
     <button type="button" class="left-post-btn" onclick={() => showModal()}>
       Post
-    </button>
-
-    <div class="left-user-profile">
+    </button>    <div class="left-user-profile">
       <div class="left-user-profile-content">
         <div class="left-user-profile-picture">
           <img src={user.profilePicture} alt="Profile" />
@@ -85,5 +87,20 @@
       </div>
       <MoreHorizontal />
     </div>
+
+    <button type="button" class="theme-toggle" onclick={toggleTheme}>
+      {#if $theme === "dark"}
+        <Sun size={20} />
+        Light Mode
+      {:else}
+        <Moon size={20} />
+        Dark Mode
+      {/if}
+    </button>
+
+    <button type="button" class="logout-btn" onclick={handleLogout}>
+      <LogOut size={20} />
+      Logout
+    </button>
   </div>
 </aside>

@@ -2,6 +2,14 @@
   import {Router, Route} from "svelte-routing";
   import { routes } from "./lib/RouteConfig";
   import Auth from "./pages/Auth/Auth.svelte";
+  import { theme } from "./lib/themeStore";
+  import { onMount } from "svelte";
+  // Initialize theme on app load
+  onMount(() => {
+    // Subscribe to theme to ensure it's applied on mount
+    const unsubscribe = theme.subscribe(() => {});
+    return unsubscribe;
+  });
 </script>
 
 <Router>
