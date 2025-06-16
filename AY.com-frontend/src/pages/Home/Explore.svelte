@@ -8,7 +8,7 @@
 	import { AudioLines, Search } from "@lucide/svelte";
 	import { getAccessToken } from "../../lib/Middleware";
   	import { startStreaming, stopStreaming } from "../../lib/audio";
-  import { navigate } from "svelte-routing";
+  	import { navigate } from "svelte-routing";
 
   	const {back, getTweetById} = $props();
 
@@ -28,6 +28,9 @@
 
 	let commPage: number = $state(1);
 	let commLimit: number = $state(25);
+
+	let userPage: number = $state(1);
+ 	let userLimit: number = $state(25);
 
 	let communities: Community[] = $state([]);
 
@@ -95,6 +98,38 @@
             topUser = data.data.userProfiles || [];
         } else {
 			topUser = [];
+		}
+	};
+
+	const getUsers = async () => {
+		const token = await getAccessToken();
+        const res = await fetch("http://localhost:7900/api/user/get-user-profiles", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                bySearch: true,
+                query: searchQuery,
+                byProvidedIds: false,
+                hasLimit: true,
+                limit: userLimit,
+                orderDescBy: "",
+                orderAscBy: "",
+                byPage: true,
+                page: userPage,
+                includeUser: false,
+                includeNotAllowedUserIds: true,
+            }),
+        });
+
+        if(res.ok) {
+            const data = await res.json();
+            users = data.data.userProfiles || [];
+        } else {
+			users = [];
 		}
 	};
 
@@ -204,6 +239,9 @@
 		}
 		if(activeTab === "communities") {
 			await getCommunities();
+		}
+		if(activeTab === "people") {
+			await getUsers();
 		}
 
 		isSearching = false;
@@ -456,9 +494,6 @@
 				<TweetSkeleton />
 			{:else}
 				{#if activeTab === "latest"}
-				<div class="hashtag-header">
-					<h3>Latest Tweets</h3>
-				</div>
 				<div class="tweets-container">
 					{#each tweets as tweet (tweet)}
 					<TweetComponent {redirectToTweet} {tweet} />
@@ -488,21 +523,22 @@
 								<div class="chatroom-modal-user-name">{user.name}</div>
 								<div class="chatroom-modal-user-username">@{user.username}</div>
 							</div>
-							<span>{user.followersCount || 0}</span>
 						</div>
 					{/each}
 				{/if}
-				<div class="hashtag-header">
-					<h3>Top Tweets</h3>
-				</div>
-				<div class="tweets-container">
-					{#each tweets as tweet (tweet)}
-					<TweetComponent {redirectToTweet} {tweet} />
-					{/each}
-					{#if isFetching}
-						<TweetSkeleton />
-					{/if}
-				</div>
+				{#if tweets.length > 0}
+					<div class="hashtag-header">
+						<h3>Top Tweets</h3>
+					</div>
+					<div class="tweets-container">
+						{#each tweets as tweet (tweet)}
+						<TweetComponent {redirectToTweet} {tweet} />
+						{/each}
+						{#if isFetching}
+							<TweetSkeleton />
+						{/if}
+					</div>
+				{/if}
 				{:else if activeTab === "media"}
 				<div class="media-container">
 					{#each tweets as tweet (tweet)}
@@ -588,6 +624,50 @@
 						e.stopPropagation();
 						commPage++;
 						await getCommunities();
+					}}>Next</button>
+				</div>
+				{:else if activeTab === "people"}
+				<div class="community-select">
+					<select class="limit-select" bind:value={userLimit} onchange={async () => {
+						await getUsers();
+					}}>
+						<option value={25}>25</option>
+						<option value={30}>30</option>
+						<option value={35}>35</option>
+					</select>
+				</div>
+				<div class="communities">
+					<!-- svelte-ignore a11y_no_static_element_interactions -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					{#each users as user (user)}
+						<!-- svelte-ignore a11y_click_events_have_key_events -->
+						<!-- svelte-ignore a11y_no_static_element_interactions -->
+						<div
+							class="chatroom-modal-user-item"
+							onclick={() => {
+								redirectToProfile(user.username);
+							}}
+						>
+							<div class="chatroom-modal-user-picture-container">
+								<img src={user.profilePicture} alt="" class="chatroom-modal-user-picture" />
+							</div>
+							<div class="chatroom-modal-user-info">
+								<div class="chatroom-modal-user-name">{user.name}</div>
+								<div class="chatroom-modal-user-username">@{user.username}</div>
+							</div>
+						</div>
+					{/each}
+				</div>
+				<div class="page-btn-container">
+					<button type="button" class="page-btn" disabled={userPage === 1} onclick={async (e: MouseEvent) => {
+						e.stopPropagation();
+						userPage--;
+						await getUsers();
+					}}>Previous</button>
+					<button type="button" class="page-btn" onclick={async (e: MouseEvent) => {
+						e.stopPropagation();
+						userPage++;
+						await getUsers();
 					}}>Next</button>
 				</div>
 				{/if}
