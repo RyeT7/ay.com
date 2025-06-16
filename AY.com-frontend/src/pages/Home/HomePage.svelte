@@ -13,7 +13,8 @@
     import Communities from "./Community/Communities.svelte";
     import CreateCommunity from "./Community/CreateCommunity.svelte";
     import CommunityDetail from "./Community/CommunityDetail.svelte";
-  import Explore from "./Explore.svelte";
+    import Explore from "./Explore.svelte";
+    import RightSideBar from "./RightSideBar.svelte";
 
     let currentMenu: string = $state("");
     let url: string = $state(window.location.pathname || "");
@@ -146,10 +147,9 @@
     {:else if page() === "Explore"}
       <Explore back={() => history.back()} getTweetById={(tweetId: string) => {
         window.location.href = `/tweet/${tweetId}`;
-      }} />
-    {/if}
+      }} />    {/if}
     {#if page() !== "Messages"}
-      <div>help</div>
+      <RightSideBar />
     {/if}
     {#if createTweet && currUser}
       <CreateTweetModal closeModal={() => createTweet = false} user={currUser} repliesTo={currTweet} />

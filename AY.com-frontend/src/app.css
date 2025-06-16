@@ -13,7 +13,6 @@
   --red: red;
 }
 
-/* Dark theme (default) */
 :root,
 :root[data-theme="dark"] {
   --primary-color: black;
@@ -22,7 +21,6 @@
   --contrast-color: white;
 }
 
-/* Light theme */
 :root[data-theme="light"] {
   --primary-color: white;
   --secondary-color: rgb(247, 249, 249);
@@ -48,6 +46,7 @@ body {
   min-height: 100vh;
   background-color: var(--primary-color);
   color: var(--contrast-color);
+  overflow: hidden;
 }
 
 h1 {
