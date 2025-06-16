@@ -4,6 +4,7 @@
   import Auth from "./pages/Auth/Auth.svelte";
   import { theme } from "./lib/themeStore";
   import { onMount } from "svelte";
+  import AdminAuth from "./pages/Auth/AdminAuth.svelte";
   // Initialize theme on app load
   onMount(() => {
     // Subscribe to theme to ensure it's applied on mount
@@ -17,6 +18,8 @@
     <Route path={route.path}>
       {#if route.authRequired}
         <Auth RouteComponent={route.component} />
+      {:else if route.adminOnly}
+        <AdminAuth RouteComponent={route.component} />
       {:else}
           <route.component />
       {/if}

@@ -14,6 +14,7 @@ interface RouteConfig {
   path: string;
   component: Component;
   authRequired?: boolean;
+  adminOnly?: boolean;
   exact?: boolean;
 }
 
@@ -49,8 +50,8 @@ export const routes: RouteConfig[] = [
   { path: "/community/:communityId/manage-members", component: HomePage, authRequired: true },  { path: "/explore", component: HomePage, authRequired: true },
   { path: "/premium", component: HomePage, authRequired: true },
 
-  { path: "/admin", component: AdminMain, authRequired: true },
-  { path: "/admin/users", component: AdminMain, authRequired: true },
-  { path: "/admin/analytics", component: AdminMain, authRequired: true },
-  { path: "/admin/settings", component: AdminMain, authRequired: true },
+  { path: "/admin", component: AdminMain, adminOnly: true },
+  { path: "/admin/users", component: AdminMain, adminOnly: true },
+  { path: "/admin/analytics", component: AdminMain, adminOnly: true },
+  { path: "/admin/settings", component: AdminMain, adminOnly: true },
 ];
