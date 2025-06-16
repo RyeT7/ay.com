@@ -27,8 +27,8 @@
       navigate("/home");
     }
   };
-  const handleLogout = () => {
-    // Non-functional logout button as requested
+  const handleLogout = async () => {
+    navigate("/logout");
   };
 </script>
 
@@ -98,7 +98,7 @@
       {/if}
     </button>
 
-    <button type="button" class="logout-btn" onclick={handleLogout}>
+    <button type="button" class="logout-btn" onclick={async () => {await handleLogout();}}>
       <LogOut size={20} />
       Logout
     </button>
