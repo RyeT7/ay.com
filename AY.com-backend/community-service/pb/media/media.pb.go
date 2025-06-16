@@ -829,6 +829,118 @@ func (x *UploadCommunityBannerResponse) GetPictureURL() string {
 	return ""
 }
 
+type UploadPremiumPictureRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserID        string                 `protobuf:"bytes,1,opt,name=userID,proto3" json:"userID,omitempty"`
+	Picture       []byte                 `protobuf:"bytes,2,opt,name=picture,proto3" json:"picture,omitempty"`
+	ContentType   string                 `protobuf:"bytes,3,opt,name=contentType,proto3" json:"contentType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadPremiumPictureRequest) Reset() {
+	*x = UploadPremiumPictureRequest{}
+	mi := &file_media_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadPremiumPictureRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadPremiumPictureRequest) ProtoMessage() {}
+
+func (x *UploadPremiumPictureRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_media_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadPremiumPictureRequest.ProtoReflect.Descriptor instead.
+func (*UploadPremiumPictureRequest) Descriptor() ([]byte, []int) {
+	return file_media_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *UploadPremiumPictureRequest) GetUserID() string {
+	if x != nil {
+		return x.UserID
+	}
+	return ""
+}
+
+func (x *UploadPremiumPictureRequest) GetPicture() []byte {
+	if x != nil {
+		return x.Picture
+	}
+	return nil
+}
+
+func (x *UploadPremiumPictureRequest) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+type UploadPremiumPictureResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	PictureURL    string                 `protobuf:"bytes,2,opt,name=pictureURL,proto3" json:"pictureURL,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadPremiumPictureResponse) Reset() {
+	*x = UploadPremiumPictureResponse{}
+	mi := &file_media_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadPremiumPictureResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadPremiumPictureResponse) ProtoMessage() {}
+
+func (x *UploadPremiumPictureResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_media_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadPremiumPictureResponse.ProtoReflect.Descriptor instead.
+func (*UploadPremiumPictureResponse) Descriptor() ([]byte, []int) {
+	return file_media_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *UploadPremiumPictureResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *UploadPremiumPictureResponse) GetPictureURL() string {
+	if x != nil {
+		return x.PictureURL
+	}
+	return ""
+}
+
 var File_media_proto protoreflect.FileDescriptor
 
 const file_media_proto_rawDesc = "" +
@@ -893,7 +1005,16 @@ const file_media_proto_rawDesc = "" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1e\n" +
 	"\n" +
 	"pictureURL\x18\x02 \x01(\tR\n" +
-	"pictureURL2\xdd\x04\n" +
+	"pictureURL\"q\n" +
+	"\x1bUploadPremiumPictureRequest\x12\x16\n" +
+	"\x06userID\x18\x01 \x01(\tR\x06userID\x12\x18\n" +
+	"\apicture\x18\x02 \x01(\fR\apicture\x12 \n" +
+	"\vcontentType\x18\x03 \x01(\tR\vcontentType\"V\n" +
+	"\x1cUploadPremiumPictureResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x1e\n" +
+	"\n" +
+	"pictureURL\x18\x02 \x01(\tR\n" +
+	"pictureURL2\xb4\x05\n" +
 	"\fMediaService\x12U\n" +
 	"\x14UploadProfilePicture\x12\x1c.UploadProfilePictureRequest\x1a\x1d.UploadProfilePictureResponse\"\x00\x12=\n" +
 	"\fUploadBanner\x12\x14.UploadBannerRequest\x1a\x15.UploadBannerResponse\"\x00\x12I\n" +
@@ -901,7 +1022,8 @@ const file_media_proto_rawDesc = "" +
 	"\x15UploadChatroomPicture\x12\x1d.UploadChatroomPictureRequest\x1a\x1e.UploadChatroomPictureResponse\"\x00\x12[\n" +
 	"\x16UploadChatMessageMedia\x12\x1e.UploadChatMessageMediaRequest\x1a\x1f.UploadChatMessageMediaResponse\"\x00\x12[\n" +
 	"\x16UploadCommunityPicture\x12\x1e.UploadCommunityPictureRequest\x1a\x1f.UploadCommunityPictureResponse\"\x00\x12X\n" +
-	"\x15UploadCommunityBanner\x12\x1d.UploadCommunityBannerRequest\x1a\x1e.UploadCommunityBannerResponse\"\x00B\bZ\x06/mediab\x06proto3"
+	"\x15UploadCommunityBanner\x12\x1d.UploadCommunityBannerRequest\x1a\x1e.UploadCommunityBannerResponse\"\x00\x12U\n" +
+	"\x14UploadPremiumPicture\x12\x1c.UploadPremiumPictureRequest\x1a\x1d.UploadPremiumPictureResponse\"\x00B\bZ\x06/mediab\x06proto3"
 
 var (
 	file_media_proto_rawDescOnce sync.Once
@@ -915,7 +1037,7 @@ func file_media_proto_rawDescGZIP() []byte {
 	return file_media_proto_rawDescData
 }
 
-var file_media_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_media_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_media_proto_goTypes = []any{
 	(*UploadProfilePictureRequest)(nil),    // 0: UploadProfilePictureRequest
 	(*UploadProfilePictureResponse)(nil),   // 1: UploadProfilePictureResponse
@@ -931,6 +1053,8 @@ var file_media_proto_goTypes = []any{
 	(*UploadCommunityPictureResponse)(nil), // 11: UploadCommunityPictureResponse
 	(*UploadCommunityBannerRequest)(nil),   // 12: UploadCommunityBannerRequest
 	(*UploadCommunityBannerResponse)(nil),  // 13: UploadCommunityBannerResponse
+	(*UploadPremiumPictureRequest)(nil),    // 14: UploadPremiumPictureRequest
+	(*UploadPremiumPictureResponse)(nil),   // 15: UploadPremiumPictureResponse
 }
 var file_media_proto_depIdxs = []int32{
 	0,  // 0: MediaService.UploadProfilePicture:input_type -> UploadProfilePictureRequest
@@ -940,15 +1064,17 @@ var file_media_proto_depIdxs = []int32{
 	8,  // 4: MediaService.UploadChatMessageMedia:input_type -> UploadChatMessageMediaRequest
 	10, // 5: MediaService.UploadCommunityPicture:input_type -> UploadCommunityPictureRequest
 	12, // 6: MediaService.UploadCommunityBanner:input_type -> UploadCommunityBannerRequest
-	1,  // 7: MediaService.UploadProfilePicture:output_type -> UploadProfilePictureResponse
-	3,  // 8: MediaService.UploadBanner:output_type -> UploadBannerResponse
-	5,  // 9: MediaService.UploadTweetMedia:output_type -> UploadTweetMediaResponse
-	7,  // 10: MediaService.UploadChatroomPicture:output_type -> UploadChatroomPictureResponse
-	9,  // 11: MediaService.UploadChatMessageMedia:output_type -> UploadChatMessageMediaResponse
-	11, // 12: MediaService.UploadCommunityPicture:output_type -> UploadCommunityPictureResponse
-	13, // 13: MediaService.UploadCommunityBanner:output_type -> UploadCommunityBannerResponse
-	7,  // [7:14] is the sub-list for method output_type
-	0,  // [0:7] is the sub-list for method input_type
+	14, // 7: MediaService.UploadPremiumPicture:input_type -> UploadPremiumPictureRequest
+	1,  // 8: MediaService.UploadProfilePicture:output_type -> UploadProfilePictureResponse
+	3,  // 9: MediaService.UploadBanner:output_type -> UploadBannerResponse
+	5,  // 10: MediaService.UploadTweetMedia:output_type -> UploadTweetMediaResponse
+	7,  // 11: MediaService.UploadChatroomPicture:output_type -> UploadChatroomPictureResponse
+	9,  // 12: MediaService.UploadChatMessageMedia:output_type -> UploadChatMessageMediaResponse
+	11, // 13: MediaService.UploadCommunityPicture:output_type -> UploadCommunityPictureResponse
+	13, // 14: MediaService.UploadCommunityBanner:output_type -> UploadCommunityBannerResponse
+	15, // 15: MediaService.UploadPremiumPicture:output_type -> UploadPremiumPictureResponse
+	8,  // [8:16] is the sub-list for method output_type
+	0,  // [0:8] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -965,7 +1091,7 @@ func file_media_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_media_proto_rawDesc), len(file_media_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

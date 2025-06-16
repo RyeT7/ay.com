@@ -278,3 +278,139 @@ func (h *UserHandler) FollowUser(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"data": resp})
 }
+
+func (h *UserHandler) CreatePremiumRequest(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.CreatePremiumRequestRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
+		return
+	}
+
+	reqP := &user.CreatePremiumRequestRequest{
+		UserID:             userId.(string),
+		IdentityCardNumber: req.IdentityCardNumber,
+		VerificationReason: req.VerificationReason,
+		FacePhoto:          req.FacePhoto,
+		FacePhotoType:      req.FacePhotoType,
+	}
+
+	resp, err := h.client.CreatePremiumRequest(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"status":  resp.Status,
+		"message": resp.Message,
+	})
+}
+
+func (h *UserHandler) GetUserPremiumStatus(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	reqP := &user.GetUserPremiumStatusRequest{
+		UserID: userId.(string),
+	}
+
+	resp, err := h.client.GetUserPremiumStatus(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"status":              resp.Status,
+		"isPremium":           resp.IsPremium,
+		"pendingVerification": resp.PendingVerification,
+	})
+}
+
+func (h *UserHandler) GetAllPendingPremiumRequests(c *gin.Context) {
+	reqP := &user.Empty{}
+
+	resp, err := h.client.GetAllPendingPremiumRequests(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service error"})
+		return
+	}
+
+	var requests []entities.PremiumRequestItem
+	for _, req := range resp.Requests {
+		requests = append(requests, entities.PremiumRequestItem{
+			RequestId:              req.RequestId,
+			UserID:                 req.UserID,
+			EncryptedNICN:          req.EncryptedNICN,
+			Reason:                 req.Reason,
+			FaceVerificationPicURL: req.FaceVerificationPicURL,
+			Status:                 req.Status,
+			CreatedAt:              req.CreatedAt.AsTime().Format(time.RFC3339),
+			UpdatedAt:              req.UpdatedAt.AsTime().Format(time.RFC3339),
+		})
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"status":   resp.Status,
+		"requests": requests,
+	})
+}
+
+func (h *UserHandler) ApprovePremiumRequest(c *gin.Context) {
+	var req entities.ApprovePremiumRequestRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
+		return
+	}
+
+	reqP := &user.ApprovePremiumRequestRequest{
+		RequestId: req.RequestId,
+	}
+
+	resp, err := h.client.ApprovePremiumRequest(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"status":  resp.Status,
+		"message": resp.Message,
+	})
+}
+
+func (h *UserHandler) RejectPremiumRequest(c *gin.Context) {
+	var req entities.RejectPremiumRequestRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "request invalid"})
+		return
+	}
+
+	reqP := &user.RejectPremiumRequestRequest{
+		RequestId: req.RequestId,
+	}
+
+	resp, err := h.client.RejectPremiumRequest(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "user service error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"status":  resp.Status,
+		"message": resp.Message,
+	})
+}

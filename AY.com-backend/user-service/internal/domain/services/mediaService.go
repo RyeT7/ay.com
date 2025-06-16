@@ -44,3 +44,7 @@ func (c *MediaServiceClient) UploadProfilePicture(ctx context.Context, req *medi
 func (c *MediaServiceClient) UploadBanner(ctx context.Context, req *media.UploadBannerRequest) (*media.UploadBannerResponse, error) {
 	return c.client.UploadBanner(ctx, req)
 }
+
+func (c *MediaServiceClient) UploadPremiumPicture(ctx context.Context, req *media.UploadPremiumPictureRequest) (*media.UploadPremiumPictureResponse, error) {
+	return c.client.UploadPremiumPicture(ctx, req)
+}

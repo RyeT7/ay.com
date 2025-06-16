@@ -59,3 +59,14 @@ type UserSettings struct {
 	Newsletter bool      `gorm:"default:false"`
 	Private    bool      `gorm:"default:false"`
 }
+
+type PremiumRequest struct {
+	RequestId              uuid.UUID `gorm:"primaryKey"`
+	UserID                 uuid.UUID `gorm:"not null"`
+	EncryptedNICN          string    `gorm:"not null"`
+	Reason                 string    `gorm:"not null"`
+	FaceVerificationPicURL string    `gorm:"not null"`
+	Status                 string    `gorm:"default:pending;check:status IN ('pending', 'approved', 'rejected')"`
+	CreatedAt              time.Time
+	UpdatedAt              time.Time
+}

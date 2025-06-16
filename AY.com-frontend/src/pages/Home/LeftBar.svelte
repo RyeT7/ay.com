@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Bell, Bookmark, Home, MessageCircleMore, MoreHorizontal, PersonStanding, Scroll, Search, Sun, Moon, LogOut } from "@lucide/svelte";
-  import { Settings } from "lucide-svelte";
+  import { Settings, Verified } from "lucide-svelte";
   import { navigate } from "svelte-routing";
   import { theme, toggleTheme } from "../../lib/themeStore";
 
@@ -23,6 +23,8 @@
       navigate("/settings");
     } else if(tab === "Communities"){
       navigate("/communities");
+    } else if(tab === "Premium"){
+      navigate("/premium");
     } else {
       navigate("/home");
     }
@@ -66,6 +68,10 @@
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Profile");}} class="left-menu" class:active={activeMenu==="Profile"}>
         <PersonStanding />
         Profile
+      </button>
+      <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Premium");}} class="left-menu" class:active={activeMenu==="Premium"}>
+        <Verified />
+        Premium
       </button>
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Settings");}} class="left-menu" class:active={activeMenu==="More"}>
         <Settings />

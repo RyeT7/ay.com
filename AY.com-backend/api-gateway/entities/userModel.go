@@ -106,3 +106,55 @@ type GetAllUserProfilesRequest struct {
 	IncludeUser              bool   `json:"includeUser"`
 	IncludeNotAllowedUserIds bool   `json:"includeNotAllowedUserIds"`
 }
+
+type CreatePremiumRequestRequest struct {
+	IdentityCardNumber string `json:"identityCardNumber" binding:"required"`
+	VerificationReason string `json:"verificationReason" binding:"required"`
+	FacePhoto          []byte `json:"facePhoto" binding:"required"`
+	FacePhotoType      string `json:"facePhotoType" binding:"required"`
+}
+
+type CreatePremiumRequestResponse struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}
+
+type GetUserPremiumStatusResponse struct {
+	Status              bool `json:"status"`
+	IsPremium           bool `json:"isPremium"`
+	PendingVerification bool `json:"pendingVerification"`
+}
+
+type PremiumRequestItem struct {
+	RequestId              string `json:"requestId"`
+	UserID                 string `json:"userID"`
+	EncryptedNICN          string `json:"encryptedNICN"`
+	Reason                 string `json:"reason"`
+	FaceVerificationPicURL string `json:"faceVerificationPicURL"`
+	Status                 string `json:"status"`
+	CreatedAt              string `json:"createdAt"`
+	UpdatedAt              string `json:"updatedAt"`
+}
+
+type GetAllPendingPremiumRequestsResponse struct {
+	Status   bool                 `json:"status"`
+	Requests []PremiumRequestItem `json:"requests"`
+}
+
+type ApprovePremiumRequestRequest struct {
+	RequestId string `json:"requestId" binding:"required"`
+}
+
+type ApprovePremiumRequestResponse struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}
+
+type RejectPremiumRequestRequest struct {
+	RequestId string `json:"requestId" binding:"required"`
+}
+
+type RejectPremiumRequestResponse struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}

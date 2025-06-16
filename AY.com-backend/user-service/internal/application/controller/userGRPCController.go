@@ -8,6 +8,7 @@ import (
 	"github.com/RyeT7/WEB-RU-242/internal/domain/entities"
 	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
 	"github.com/RyeT7/WEB-RU-242/internal/infrastructure/repository"
+	"github.com/RyeT7/WEB-RU-242/internal/util"
 	"github.com/RyeT7/WEB-RU-242/pb/interaction"
 	"github.com/RyeT7/WEB-RU-242/pb/media"
 	"github.com/RyeT7/WEB-RU-242/pb/user"
@@ -451,5 +452,154 @@ func (c *UserGRPCHandler) FollowUser(ctx context.Context, req *user.UserFollowUs
 	return &user.UserFollowUserResponse{
 		Status:                 resp.Status,
 		FollowingFollowerCount: int64(updatedFollowingUser.FollowersCount),
+	}, nil
+}
+
+func (c *UserGRPCHandler) CreatePremiumRequest(ctx context.Context, req *user.CreatePremiumRequestRequest) (*user.CreatePremiumRequestResponse, error) {
+	userId, err := uuid.Parse(req.UserID)
+	if err != nil {
+		return &user.CreatePremiumRequestResponse{
+			Status:  false,
+			Message: "Invalid user ID",
+		}, err
+	}
+
+	encryptionKey := "ENCRYPTION_KEY_REMOVED"
+
+	encryptedNICN, err := util.EncryptData(req.IdentityCardNumber, encryptionKey)
+	if err != nil {
+		return &user.CreatePremiumRequestResponse{
+			Status:  false,
+			Message: "Failed to process request",
+		}, err
+	}
+	mediaResp, err := c.mediaClient.UploadPremiumPicture(ctx, &media.UploadPremiumPictureRequest{
+		UserID:      req.UserID,
+		Picture:     req.FacePhoto,
+		ContentType: req.FacePhotoType,
+	})
+	if err != nil {
+		return &user.CreatePremiumRequestResponse{
+			Status:  false,
+			Message: "Failed to upload verification photo",
+		}, err
+	}
+
+	premiumRequest := entities.PremiumRequest{
+		RequestId:              uuid.New(),
+		UserID:                 userId,
+		EncryptedNICN:          encryptedNICN,
+		Reason:                 req.VerificationReason,
+		FaceVerificationPicURL: mediaResp.PictureURL,
+		Status:                 "pending",
+	}
+
+	err = c.userRepository.CreatePremiumRequest(premiumRequest)
+	if err != nil {
+		return &user.CreatePremiumRequestResponse{
+			Status:  false,
+			Message: "Failed to create premium request",
+		}, err
+	}
+
+	return &user.CreatePremiumRequestResponse{
+		Status:  true,
+		Message: "Premium request submitted successfully",
+	}, nil
+}
+
+func (c *UserGRPCHandler) GetAllPendingPremiumRequests(ctx context.Context, req *user.Empty) (*user.GetAllPendingPremiumRequestsResponse, error) {
+	requests, err := c.userRepository.GetAllPendingPremiumRequests()
+	if err != nil {
+		return &user.GetAllPendingPremiumRequestsResponse{
+			Status: false,
+		}, err
+	}
+
+	var premiumRequests []*user.PremiumRequest
+	for _, req := range *requests {
+		premiumRequests = append(premiumRequests, &user.PremiumRequest{
+			RequestId:              req.RequestId.String(),
+			UserID:                 req.UserID.String(),
+			EncryptedNICN:          req.EncryptedNICN,
+			Reason:                 req.Reason,
+			FaceVerificationPicURL: req.FaceVerificationPicURL,
+			Status:                 req.Status,
+			CreatedAt:              timestamppb.New(req.CreatedAt),
+			UpdatedAt:              timestamppb.New(req.UpdatedAt),
+		})
+	}
+
+	return &user.GetAllPendingPremiumRequestsResponse{
+		Status:   true,
+		Requests: premiumRequests,
+	}, nil
+}
+
+func (c *UserGRPCHandler) ApprovePremiumRequest(ctx context.Context, req *user.ApprovePremiumRequestRequest) (*user.ApprovePremiumRequestResponse, error) {
+	requestId, err := uuid.Parse(req.RequestId)
+	if err != nil {
+		return &user.ApprovePremiumRequestResponse{
+			Status:  false,
+			Message: "Invalid request ID",
+		}, err
+	}
+
+	err = c.userRepository.ApprovePremiumRequest(requestId)
+	if err != nil {
+		return &user.ApprovePremiumRequestResponse{
+			Status:  false,
+			Message: "Failed to approve premium request",
+		}, err
+	}
+
+	return &user.ApprovePremiumRequestResponse{
+		Status:  true,
+		Message: "Premium request approved successfully",
+	}, nil
+}
+
+func (c *UserGRPCHandler) RejectPremiumRequest(ctx context.Context, req *user.RejectPremiumRequestRequest) (*user.RejectPremiumRequestResponse, error) {
+	requestId, err := uuid.Parse(req.RequestId)
+	if err != nil {
+		return &user.RejectPremiumRequestResponse{
+			Status:  false,
+			Message: "Invalid request ID",
+		}, err
+	}
+
+	err = c.userRepository.RejectPremiumRequest(requestId)
+	if err != nil {
+		return &user.RejectPremiumRequestResponse{
+			Status:  false,
+			Message: "Failed to reject premium request",
+		}, err
+	}
+
+	return &user.RejectPremiumRequestResponse{
+		Status:  true,
+		Message: "Premium request rejected successfully",
+	}, nil
+}
+
+func (c *UserGRPCHandler) GetUserPremiumStatus(ctx context.Context, req *user.GetUserPremiumStatusRequest) (*user.GetUserPremiumStatusResponse, error) {
+	userId, err := uuid.Parse(req.UserID)
+	if err != nil {
+		return &user.GetUserPremiumStatusResponse{
+			Status: false,
+		}, err
+	}
+
+	isPremium, hasPendingRequest, err := c.userRepository.GetUserPremiumStatus(userId)
+	if err != nil {
+		return &user.GetUserPremiumStatusResponse{
+			Status: false,
+		}, err
+	}
+
+	return &user.GetUserPremiumStatusResponse{
+		Status:              true,
+		IsPremium:           isPremium,
+		PendingVerification: hasPendingRequest,
 	}, nil
 }

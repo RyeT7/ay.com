@@ -328,3 +328,93 @@ func (r *UserRepository) UnfollowUser(userId string, followingId string) error {
 
 	return nil
 }
+
+// Premium Request Functions
+
+func (r *UserRepository) CreatePremiumRequest(request entities.PremiumRequest) error {
+	result := r.Database.Create(&request)
+	if result.Error != nil {
+		return result.Error
+	}
+	return nil
+}
+
+func (r *UserRepository) GetAllPendingPremiumRequests() (*[]entities.PremiumRequest, error) {
+	var requests []entities.PremiumRequest
+	result := r.Database.Where("status = ?", "pending").Find(&requests)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+	return &requests, nil
+}
+
+func (r *UserRepository) GetPremiumRequestById(requestId uuid.UUID) (*entities.PremiumRequest, error) {
+	var request entities.PremiumRequest
+	result := r.Database.Where("request_id = ?", requestId).First(&request)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+	return &request, nil
+}
+
+func (r *UserRepository) ApprovePremiumRequest(requestId uuid.UUID) error {
+	result := r.Database.Model(&entities.PremiumRequest{}).Where("request_id = ?", requestId).Update("status", "approved")
+	if result.Error != nil {
+		return result.Error
+	}
+
+	// Get the request to find the user ID
+	var request entities.PremiumRequest
+	result = r.Database.Where("request_id = ?", requestId).First(&request)
+	if result.Error != nil {
+		return result.Error
+	}
+
+	// Add user to VerifiedUser table
+	verifiedUser := entities.VerifiedUser{
+		UserID:    request.UserID,
+		CreatedAt: time.Now(),
+	}
+	result = r.Database.Create(&verifiedUser)
+	if result.Error != nil {
+		return result.Error
+	}
+
+	// Update user cache if exists
+	err := r.UpdateUserJson(request.UserID.String())
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (r *UserRepository) RejectPremiumRequest(requestId uuid.UUID) error {
+	result := r.Database.Model(&entities.PremiumRequest{}).Where("request_id = ?", requestId).Update("status", "rejected")
+	if result.Error != nil {
+		return result.Error
+	}
+	return nil
+}
+
+func (r *UserRepository) GetUserPremiumStatus(userId uuid.UUID) (bool, bool, error) {
+	var verifiedUser entities.VerifiedUser
+	result := r.Database.Where("user_id = ?", userId).First(&verifiedUser)
+	isPremium := false
+	if result.Error == nil {
+		isPremium = true
+	} else if result.Error != gorm.ErrRecordNotFound {
+		return false, false, result.Error
+	}
+
+	var pendingRequest entities.PremiumRequest
+	result = r.Database.Where("user_id = ? AND status = ?", userId, "pending").First(&pendingRequest)
+	hasPendingRequest := false
+	if result.Error == nil {
+		hasPendingRequest = true
+	} else if result.Error != gorm.ErrRecordNotFound {
+		return false, false, result.Error
+	}
+
+	return isPremium, hasPendingRequest, nil
+}

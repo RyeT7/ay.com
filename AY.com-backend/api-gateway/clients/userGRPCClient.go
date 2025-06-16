@@ -76,3 +76,23 @@ func (c *UserServiceClient) FollowUser(ctx context.Context, req *user.UserFollow
 func (c *UserServiceClient) GetUserByUsername(ctx context.Context, req *user.GetUserByUsernameRequest) (*user.GetUserByUsernameResponse, error) {
 	return c.client.GetUserByUsername(ctx, req)
 }
+
+func (c *UserServiceClient) CreatePremiumRequest(ctx context.Context, req *user.CreatePremiumRequestRequest) (*user.CreatePremiumRequestResponse, error) {
+	return c.client.CreatePremiumRequest(ctx, req)
+}
+
+func (c *UserServiceClient) GetUserPremiumStatus(ctx context.Context, req *user.GetUserPremiumStatusRequest) (*user.GetUserPremiumStatusResponse, error) {
+	return c.client.GetUserPremiumStatus(ctx, req)
+}
+
+func (c *UserServiceClient) GetAllPendingPremiumRequests(ctx context.Context, req *user.Empty) (*user.GetAllPendingPremiumRequestsResponse, error) {
+	return c.client.GetAllPendingPremiumRequests(ctx, req)
+}
+
+func (c *UserServiceClient) ApprovePremiumRequest(ctx context.Context, req *user.ApprovePremiumRequestRequest) (*user.ApprovePremiumRequestResponse, error) {
+	return c.client.ApprovePremiumRequest(ctx, req)
+}
+
+func (c *UserServiceClient) RejectPremiumRequest(ctx context.Context, req *user.RejectPremiumRequestRequest) (*user.RejectPremiumRequestResponse, error) {
+	return c.client.RejectPremiumRequest(ctx, req)
+}

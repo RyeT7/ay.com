@@ -507,3 +507,61 @@ func (h *MediaGRPCHandler) UploadCommunityBanner(ctx context.Context, req *media
 
 	return response, nil
 }
+
+func (h *MediaGRPCHandler) UploadPremiumPicture(ctx context.Context, req *media.UploadPremiumPictureRequest) (*media.UploadPremiumPictureResponse, error) {
+	logger.LogGRPCRequest("UploadPremiumPicture", req.UserID,
+		zap.String("content_type", req.ContentType),
+		zap.Int("picture_size", len(req.Picture)))
+
+	if len(req.Picture) == 0 {
+		logger.Warn("Empty picture received for premium picture upload",
+			zap.String("user_id", req.UserID))
+
+		response := &media.UploadPremiumPictureResponse{
+			Status:     false,
+			PictureURL: "",
+		}
+
+		logger.LogGRPCResponse("UploadPremiumPicture", req.UserID, false,
+			zap.String("reason", "empty_picture"))
+
+		return response, nil
+	}
+
+	extension := GetFileExtension(req.ContentType)
+	file := fmt.Sprintf("premium/%s/verification_%s.%s", req.UserID, req.UserID, extension)
+
+	logger.Debug("Uploading premium verification picture",
+		zap.String("user_id", req.UserID),
+		zap.String("file_path", file),
+		zap.String("extension", extension))
+
+	url, err := h.repository.UploadFile(file, req.Picture, req.ContentType)
+
+	if err != nil {
+		logger.LogGRPCError("UploadPremiumPicture", req.UserID, err,
+			zap.String("file_path", file),
+			zap.String("content_type", req.ContentType))
+
+		response := &media.UploadPremiumPictureResponse{
+			Status:     false,
+			PictureURL: "",
+		}
+
+		logger.LogGRPCResponse("UploadPremiumPicture", req.UserID, false,
+			zap.String("reason", "upload_failed"))
+
+		return response, nil
+	}
+
+	response := &media.UploadPremiumPictureResponse{
+		Status:     true,
+		PictureURL: url,
+	}
+
+	logger.LogGRPCResponse("UploadPremiumPicture", req.UserID, true,
+		zap.String("picture_url", url),
+		zap.String("file_path", file))
+
+	return response, nil
+}

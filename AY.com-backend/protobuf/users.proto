@@ -18,6 +18,11 @@ service UserService {
     rpc GetAllUserProfiles(GetAllUserProfilesRequest) returns (GetAllUserProfilesResponse) {}
     rpc GetUserByUsername(GetUserByUsernameRequest) returns (GetUserByUsernameResponse) {}
     rpc FollowUser(UserFollowUserRequest) returns (UserFollowUserResponse) {}
+    rpc CreatePremiumRequest(CreatePremiumRequestRequest) returns (CreatePremiumRequestResponse) {}
+    rpc GetAllPendingPremiumRequests(Empty) returns (GetAllPendingPremiumRequestsResponse) {}
+    rpc ApprovePremiumRequest(ApprovePremiumRequestRequest) returns (ApprovePremiumRequestResponse) {}
+    rpc RejectPremiumRequest(RejectPremiumRequestRequest) returns (RejectPremiumRequestResponse) {}
+    rpc GetUserPremiumStatus(GetUserPremiumStatusRequest) returns (GetUserPremiumStatusResponse) {}
 }
 
 message User {
@@ -202,4 +207,63 @@ message UserFollowUserRequest {
 message UserFollowUserResponse {
     bool status = 1;
     int64 followingFollowerCount = 2;
+}
+
+// Premium Request Messages
+
+message PremiumRequest {
+    string requestId = 1;
+    string userID = 2;
+    string encryptedNICN = 3;
+    string reason = 4;
+    string faceVerificationPicURL = 5;
+    string status = 6;
+    google.protobuf.Timestamp createdAt = 7;
+    google.protobuf.Timestamp updatedAt = 8;
+}
+
+message CreatePremiumRequestRequest {
+    string userID = 1;
+    string identityCardNumber = 2;
+    string verificationReason = 3;
+    bytes facePhoto = 4;
+    string facePhotoType = 5;
+}
+
+message CreatePremiumRequestResponse {
+    bool status = 1;
+    string message = 2;
+}
+
+message GetAllPendingPremiumRequestsResponse {
+    bool status = 1;
+    repeated PremiumRequest requests = 2;
+}
+
+message ApprovePremiumRequestRequest {
+    string requestId = 1;
+}
+
+message ApprovePremiumRequestResponse {
+    bool status = 1;
+    string message = 2;
+}
+
+message RejectPremiumRequestRequest {
+    string requestId = 1;
+}
+
+message RejectPremiumRequestResponse {
+    bool status = 1;
+    string message = 2;
+}
+
+message GetUserPremiumStatusRequest {
+    string userID = 1;
+}
+
+message GetUserPremiumStatusResponse {
+    bool status = 1;
+    bool isPremium = 2;
+    bool pendingVerification = 3;
 }

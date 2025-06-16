@@ -10,6 +10,7 @@ service MediaService {
     rpc UploadChatMessageMedia(UploadChatMessageMediaRequest) returns (UploadChatMessageMediaResponse) {}
     rpc UploadCommunityPicture(UploadCommunityPictureRequest) returns (UploadCommunityPictureResponse) {}
     rpc UploadCommunityBanner(UploadCommunityBannerRequest) returns (UploadCommunityBannerResponse) {}
+    rpc UploadPremiumPicture(UploadPremiumPictureRequest) returns (UploadPremiumPictureResponse) {}
 }
 
 message UploadProfilePictureRequest {
@@ -88,6 +89,17 @@ message UploadCommunityBannerRequest {
 }
 
 message UploadCommunityBannerResponse {
+    bool status = 1;
+    string pictureURL = 2;
+}
+
+message UploadPremiumPictureRequest {
+    string userID = 1;
+    bytes picture = 2;
+    string contentType = 3;
+}
+
+message UploadPremiumPictureResponse {
     bool status = 1;
     string pictureURL = 2;
 }

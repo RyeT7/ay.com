@@ -26,6 +26,7 @@ const (
 	MediaService_UploadChatMessageMedia_FullMethodName = "/MediaService/UploadChatMessageMedia"
 	MediaService_UploadCommunityPicture_FullMethodName = "/MediaService/UploadCommunityPicture"
 	MediaService_UploadCommunityBanner_FullMethodName  = "/MediaService/UploadCommunityBanner"
+	MediaService_UploadPremiumPicture_FullMethodName   = "/MediaService/UploadPremiumPicture"
 )
 
 // MediaServiceClient is the client API for MediaService service.
@@ -39,6 +40,7 @@ type MediaServiceClient interface {
 	UploadChatMessageMedia(ctx context.Context, in *UploadChatMessageMediaRequest, opts ...grpc.CallOption) (*UploadChatMessageMediaResponse, error)
 	UploadCommunityPicture(ctx context.Context, in *UploadCommunityPictureRequest, opts ...grpc.CallOption) (*UploadCommunityPictureResponse, error)
 	UploadCommunityBanner(ctx context.Context, in *UploadCommunityBannerRequest, opts ...grpc.CallOption) (*UploadCommunityBannerResponse, error)
+	UploadPremiumPicture(ctx context.Context, in *UploadPremiumPictureRequest, opts ...grpc.CallOption) (*UploadPremiumPictureResponse, error)
 }
 
 type mediaServiceClient struct {
@@ -119,6 +121,16 @@ func (c *mediaServiceClient) UploadCommunityBanner(ctx context.Context, in *Uplo
 	return out, nil
 }
 
+func (c *mediaServiceClient) UploadPremiumPicture(ctx context.Context, in *UploadPremiumPictureRequest, opts ...grpc.CallOption) (*UploadPremiumPictureResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UploadPremiumPictureResponse)
+	err := c.cc.Invoke(ctx, MediaService_UploadPremiumPicture_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MediaServiceServer is the server API for MediaService service.
 // All implementations must embed UnimplementedMediaServiceServer
 // for forward compatibility.
@@ -130,6 +142,7 @@ type MediaServiceServer interface {
 	UploadChatMessageMedia(context.Context, *UploadChatMessageMediaRequest) (*UploadChatMessageMediaResponse, error)
 	UploadCommunityPicture(context.Context, *UploadCommunityPictureRequest) (*UploadCommunityPictureResponse, error)
 	UploadCommunityBanner(context.Context, *UploadCommunityBannerRequest) (*UploadCommunityBannerResponse, error)
+	UploadPremiumPicture(context.Context, *UploadPremiumPictureRequest) (*UploadPremiumPictureResponse, error)
 	mustEmbedUnimplementedMediaServiceServer()
 }
 
@@ -160,6 +173,9 @@ func (UnimplementedMediaServiceServer) UploadCommunityPicture(context.Context, *
 }
 func (UnimplementedMediaServiceServer) UploadCommunityBanner(context.Context, *UploadCommunityBannerRequest) (*UploadCommunityBannerResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UploadCommunityBanner not implemented")
+}
+func (UnimplementedMediaServiceServer) UploadPremiumPicture(context.Context, *UploadPremiumPictureRequest) (*UploadPremiumPictureResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UploadPremiumPicture not implemented")
 }
 func (UnimplementedMediaServiceServer) mustEmbedUnimplementedMediaServiceServer() {}
 func (UnimplementedMediaServiceServer) testEmbeddedByValue()                      {}
@@ -308,6 +324,24 @@ func _MediaService_UploadCommunityBanner_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MediaService_UploadPremiumPicture_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UploadPremiumPictureRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MediaServiceServer).UploadPremiumPicture(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MediaService_UploadPremiumPicture_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MediaServiceServer).UploadPremiumPicture(ctx, req.(*UploadPremiumPictureRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MediaService_ServiceDesc is the grpc.ServiceDesc for MediaService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -342,6 +376,10 @@ var MediaService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UploadCommunityBanner",
 			Handler:    _MediaService_UploadCommunityBanner_Handler,
+		},
+		{
+			MethodName: "UploadPremiumPicture",
+			Handler:    _MediaService_UploadPremiumPicture_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

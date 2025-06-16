@@ -15,6 +15,7 @@
     import CommunityDetail from "./Community/CommunityDetail.svelte";
     import Explore from "./Explore.svelte";
     import RightSideBar from "./RightSideBar.svelte";
+  import Premium from "./Premium.svelte";
 
     let currentMenu: string = $state("");
     let url: string = $state(window.location.pathname || "");
@@ -43,6 +44,8 @@
         return "Community";
       } else if(path() === "explore"){
         return "Explore";
+      } else if(path() === "premium"){
+        return "Premium";
       } else {
         return "Loading";
       }
@@ -105,6 +108,8 @@
         currentMenu = "Communities";
       } else if(path() === "explore"){
         return "Explore";
+      } else if(path() === "premium"){
+        return "Premium";
       } else {
         currentMenu = "";
       }
@@ -147,7 +152,10 @@
     {:else if page() === "Explore"}
       <Explore back={() => history.back()} getTweetById={(tweetId: string) => {
         window.location.href = `/tweet/${tweetId}`;
-      }} />    {/if}
+      }} />
+    {:else if page() === "Premium"}
+      <Premium back={() => history.back()} />
+    {/if}
     {#if page() !== "Messages"}
       <RightSideBar />
     {/if}

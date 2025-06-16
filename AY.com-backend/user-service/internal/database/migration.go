@@ -99,8 +99,27 @@ func Migrate(db *gorm.DB) {
 	// err = db.Migrator().DropTable(entities.UserSecurity{})
 	// if err != nil {
 	// 	log.Fatal(err)
-	// }
-	err = db.AutoMigrate(&entities.UserSecurity{})
+	// }	err = db.AutoMigrate(&entities.UserSecurity{})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	err = db.AutoMigrate(&entities.VerifiedUser{})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	err = db.AutoMigrate(&entities.PremiumRequest{})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	err = db.AutoMigrate(&entities.BannedUser{})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	err = db.AutoMigrate(&entities.UserSettings{})
 	if err != nil {
 		log.Fatal(err)
 	}

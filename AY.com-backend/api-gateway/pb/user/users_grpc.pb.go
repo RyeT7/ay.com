@@ -19,19 +19,24 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UserService_GetUser_FullMethodName              = "/UserService/GetUser"
-	UserService_CreateUser_FullMethodName           = "/UserService/CreateUser"
-	UserService_GetUserByEmail_FullMethodName       = "/UserService/GetUserByEmail"
-	UserService_CreateGoogleUser_FullMethodName     = "/UserService/CreateGoogleUser"
-	UserService_GetUserByGoogleID_FullMethodName    = "/UserService/GetUserByGoogleID"
-	UserService_CheckEmail_FullMethodName           = "/UserService/CheckEmail"
-	UserService_CheckUsername_FullMethodName        = "/UserService/CheckUsername"
-	UserService_GetSecurityQuestions_FullMethodName = "/UserService/GetSecurityQuestions"
-	UserService_UpdateUserGoogle_FullMethodName     = "/UserService/UpdateUserGoogle"
-	UserService_GetUserProfile_FullMethodName       = "/UserService/GetUserProfile"
-	UserService_GetAllUserProfiles_FullMethodName   = "/UserService/GetAllUserProfiles"
-	UserService_GetUserByUsername_FullMethodName    = "/UserService/GetUserByUsername"
-	UserService_FollowUser_FullMethodName           = "/UserService/FollowUser"
+	UserService_GetUser_FullMethodName                      = "/UserService/GetUser"
+	UserService_CreateUser_FullMethodName                   = "/UserService/CreateUser"
+	UserService_GetUserByEmail_FullMethodName               = "/UserService/GetUserByEmail"
+	UserService_CreateGoogleUser_FullMethodName             = "/UserService/CreateGoogleUser"
+	UserService_GetUserByGoogleID_FullMethodName            = "/UserService/GetUserByGoogleID"
+	UserService_CheckEmail_FullMethodName                   = "/UserService/CheckEmail"
+	UserService_CheckUsername_FullMethodName                = "/UserService/CheckUsername"
+	UserService_GetSecurityQuestions_FullMethodName         = "/UserService/GetSecurityQuestions"
+	UserService_UpdateUserGoogle_FullMethodName             = "/UserService/UpdateUserGoogle"
+	UserService_GetUserProfile_FullMethodName               = "/UserService/GetUserProfile"
+	UserService_GetAllUserProfiles_FullMethodName           = "/UserService/GetAllUserProfiles"
+	UserService_GetUserByUsername_FullMethodName            = "/UserService/GetUserByUsername"
+	UserService_FollowUser_FullMethodName                   = "/UserService/FollowUser"
+	UserService_CreatePremiumRequest_FullMethodName         = "/UserService/CreatePremiumRequest"
+	UserService_GetAllPendingPremiumRequests_FullMethodName = "/UserService/GetAllPendingPremiumRequests"
+	UserService_ApprovePremiumRequest_FullMethodName        = "/UserService/ApprovePremiumRequest"
+	UserService_RejectPremiumRequest_FullMethodName         = "/UserService/RejectPremiumRequest"
+	UserService_GetUserPremiumStatus_FullMethodName         = "/UserService/GetUserPremiumStatus"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -51,6 +56,11 @@ type UserServiceClient interface {
 	GetAllUserProfiles(ctx context.Context, in *GetAllUserProfilesRequest, opts ...grpc.CallOption) (*GetAllUserProfilesResponse, error)
 	GetUserByUsername(ctx context.Context, in *GetUserByUsernameRequest, opts ...grpc.CallOption) (*GetUserByUsernameResponse, error)
 	FollowUser(ctx context.Context, in *UserFollowUserRequest, opts ...grpc.CallOption) (*UserFollowUserResponse, error)
+	CreatePremiumRequest(ctx context.Context, in *CreatePremiumRequestRequest, opts ...grpc.CallOption) (*CreatePremiumRequestResponse, error)
+	GetAllPendingPremiumRequests(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*GetAllPendingPremiumRequestsResponse, error)
+	ApprovePremiumRequest(ctx context.Context, in *ApprovePremiumRequestRequest, opts ...grpc.CallOption) (*ApprovePremiumRequestResponse, error)
+	RejectPremiumRequest(ctx context.Context, in *RejectPremiumRequestRequest, opts ...grpc.CallOption) (*RejectPremiumRequestResponse, error)
+	GetUserPremiumStatus(ctx context.Context, in *GetUserPremiumStatusRequest, opts ...grpc.CallOption) (*GetUserPremiumStatusResponse, error)
 }
 
 type userServiceClient struct {
@@ -191,6 +201,56 @@ func (c *userServiceClient) FollowUser(ctx context.Context, in *UserFollowUserRe
 	return out, nil
 }
 
+func (c *userServiceClient) CreatePremiumRequest(ctx context.Context, in *CreatePremiumRequestRequest, opts ...grpc.CallOption) (*CreatePremiumRequestResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreatePremiumRequestResponse)
+	err := c.cc.Invoke(ctx, UserService_CreatePremiumRequest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) GetAllPendingPremiumRequests(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*GetAllPendingPremiumRequestsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetAllPendingPremiumRequestsResponse)
+	err := c.cc.Invoke(ctx, UserService_GetAllPendingPremiumRequests_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) ApprovePremiumRequest(ctx context.Context, in *ApprovePremiumRequestRequest, opts ...grpc.CallOption) (*ApprovePremiumRequestResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovePremiumRequestResponse)
+	err := c.cc.Invoke(ctx, UserService_ApprovePremiumRequest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) RejectPremiumRequest(ctx context.Context, in *RejectPremiumRequestRequest, opts ...grpc.CallOption) (*RejectPremiumRequestResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RejectPremiumRequestResponse)
+	err := c.cc.Invoke(ctx, UserService_RejectPremiumRequest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) GetUserPremiumStatus(ctx context.Context, in *GetUserPremiumStatusRequest, opts ...grpc.CallOption) (*GetUserPremiumStatusResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserPremiumStatusResponse)
+	err := c.cc.Invoke(ctx, UserService_GetUserPremiumStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServiceServer is the server API for UserService service.
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
@@ -208,6 +268,11 @@ type UserServiceServer interface {
 	GetAllUserProfiles(context.Context, *GetAllUserProfilesRequest) (*GetAllUserProfilesResponse, error)
 	GetUserByUsername(context.Context, *GetUserByUsernameRequest) (*GetUserByUsernameResponse, error)
 	FollowUser(context.Context, *UserFollowUserRequest) (*UserFollowUserResponse, error)
+	CreatePremiumRequest(context.Context, *CreatePremiumRequestRequest) (*CreatePremiumRequestResponse, error)
+	GetAllPendingPremiumRequests(context.Context, *Empty) (*GetAllPendingPremiumRequestsResponse, error)
+	ApprovePremiumRequest(context.Context, *ApprovePremiumRequestRequest) (*ApprovePremiumRequestResponse, error)
+	RejectPremiumRequest(context.Context, *RejectPremiumRequestRequest) (*RejectPremiumRequestResponse, error)
+	GetUserPremiumStatus(context.Context, *GetUserPremiumStatusRequest) (*GetUserPremiumStatusResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -256,6 +321,21 @@ func (UnimplementedUserServiceServer) GetUserByUsername(context.Context, *GetUse
 }
 func (UnimplementedUserServiceServer) FollowUser(context.Context, *UserFollowUserRequest) (*UserFollowUserResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FollowUser not implemented")
+}
+func (UnimplementedUserServiceServer) CreatePremiumRequest(context.Context, *CreatePremiumRequestRequest) (*CreatePremiumRequestResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreatePremiumRequest not implemented")
+}
+func (UnimplementedUserServiceServer) GetAllPendingPremiumRequests(context.Context, *Empty) (*GetAllPendingPremiumRequestsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAllPendingPremiumRequests not implemented")
+}
+func (UnimplementedUserServiceServer) ApprovePremiumRequest(context.Context, *ApprovePremiumRequestRequest) (*ApprovePremiumRequestResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ApprovePremiumRequest not implemented")
+}
+func (UnimplementedUserServiceServer) RejectPremiumRequest(context.Context, *RejectPremiumRequestRequest) (*RejectPremiumRequestResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RejectPremiumRequest not implemented")
+}
+func (UnimplementedUserServiceServer) GetUserPremiumStatus(context.Context, *GetUserPremiumStatusRequest) (*GetUserPremiumStatusResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserPremiumStatus not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -512,6 +592,96 @@ func _UserService_FollowUser_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_CreatePremiumRequest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreatePremiumRequestRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).CreatePremiumRequest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_CreatePremiumRequest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).CreatePremiumRequest(ctx, req.(*CreatePremiumRequestRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_GetAllPendingPremiumRequests_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetAllPendingPremiumRequests(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetAllPendingPremiumRequests_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetAllPendingPremiumRequests(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_ApprovePremiumRequest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApprovePremiumRequestRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).ApprovePremiumRequest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_ApprovePremiumRequest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).ApprovePremiumRequest(ctx, req.(*ApprovePremiumRequestRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_RejectPremiumRequest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RejectPremiumRequestRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).RejectPremiumRequest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_RejectPremiumRequest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).RejectPremiumRequest(ctx, req.(*RejectPremiumRequestRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_GetUserPremiumStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserPremiumStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetUserPremiumStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetUserPremiumStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetUserPremiumStatus(ctx, req.(*GetUserPremiumStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UserService_ServiceDesc is the grpc.ServiceDesc for UserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -570,6 +740,26 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "FollowUser",
 			Handler:    _UserService_FollowUser_Handler,
+		},
+		{
+			MethodName: "CreatePremiumRequest",
+			Handler:    _UserService_CreatePremiumRequest_Handler,
+		},
+		{
+			MethodName: "GetAllPendingPremiumRequests",
+			Handler:    _UserService_GetAllPendingPremiumRequests_Handler,
+		},
+		{
+			MethodName: "ApprovePremiumRequest",
+			Handler:    _UserService_ApprovePremiumRequest_Handler,
+		},
+		{
+			MethodName: "RejectPremiumRequest",
+			Handler:    _UserService_RejectPremiumRequest_Handler,
+		},
+		{
+			MethodName: "GetUserPremiumStatus",
+			Handler:    _UserService_GetUserPremiumStatus_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

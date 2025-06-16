@@ -47,4 +47,5 @@ export const routes: RouteConfig[] = [
   { path: "/community/:communityId/about", component: HomePage, authRequired: true },
   { path: "/community/:communityId/manage-members", component: HomePage, authRequired: true },
   { path: "/explore", component: HomePage, authRequired: true },
+  { path: "/premium", component: HomePage, authRequired: true },
 ];

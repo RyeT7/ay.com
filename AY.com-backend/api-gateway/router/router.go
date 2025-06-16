@@ -49,6 +49,11 @@ func (r *Router) InitRouter() {
 			user.GET("/get-user-profile/:username", r.UserAuthorized((context.Background())), r.userHandler.GetUserProfile)
 			user.POST("/follow-user", r.UserAuthorized(context.Background()), r.userHandler.FollowUser)
 			user.POST("/get-user-profiles", r.UserAuthorized(context.Background()), r.userHandler.GetAllUserProfiles)
+			user.POST("/request-premium", r.UserAuthorized(context.Background()), r.userHandler.CreatePremiumRequest)
+			user.GET("/premium-status", r.UserAuthorized(context.Background()), r.userHandler.GetUserPremiumStatus)
+			user.GET("/premium-requests", r.AdminAuthorized(context.Background()), r.userHandler.GetAllPendingPremiumRequests)
+			user.POST("/approve-premium", r.AdminAuthorized(context.Background()), r.userHandler.ApprovePremiumRequest)
+			user.POST("/reject-premium", r.AdminAuthorized(context.Background()), r.userHandler.RejectPremiumRequest)
 		}
 		auth := api.Group("/auth")
 		{
