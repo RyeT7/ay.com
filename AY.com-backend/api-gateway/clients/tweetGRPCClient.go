@@ -60,3 +60,7 @@ func (c *TweetServiceClient) LikeTweet(ctx context.Context, req *tweet.TweetLike
 func (c *TweetServiceClient) BookmarkTweet(ctx context.Context, req *tweet.TweetBookmarkTweetRequest) (*tweet.TweetBookmarkTweetResponse, error) {
 	return c.client.BookmarkTweet(ctx, req)
 }
+
+func (c *TweetServiceClient) GetHashtags(ctx context.Context, req *tweet.GetHashtagsRequest) (*tweet.GetHashtagsResponse, error) {
+	return c.client.GetHashtags(ctx, req)
+}

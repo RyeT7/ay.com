@@ -5,6 +5,8 @@ import (
 
 	"github.com/RyeT7/WEB-RU-242/handler"
 	"github.com/gin-gonic/gin"
+	sf "github.com/swaggo/files"
+	ginswag "github.com/swaggo/gin-swagger"
 )
 
 type Router struct {
@@ -66,6 +68,7 @@ func (r *Router) InitRouter() {
 			tweet.POST("/view-tweet", r.tweetHandler.GetTweetByID)
 			tweet.POST("/like-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.LikeTweet)
 			tweet.POST("/bookmark-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.BookmarkTweet)
+			tweet.POST("/get-hashtags", r.UserAuthorized(context.Background()), r.tweetHandler.GetHashtags)
 		}
 		chat := api.Group("/chat")
 		{
@@ -89,6 +92,10 @@ func (r *Router) InitRouter() {
 			community.POST("/get-community-pending", r.UserAuthorized(context.Background()), r.communityHandler.GetCommunityPending)
 			community.POST("/get-community-proposals", r.UserAuthorized(context.Background()), r.communityHandler.GetCommunityProposals)
 			community.GET("/get-community-categories", r.UserAuthorized(context.Background()), r.communityHandler.GetCommunityCategories)
+		}
+		swagger := api.Group("/swagger")
+		{
+			swagger.GET("/*any", ginswag.WrapHandler(sf.Handler))
 		}
 	}
 }

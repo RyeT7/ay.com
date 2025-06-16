@@ -164,3 +164,8 @@ export interface Member {
     userProfile: UserProfile,
     role: string,
 }
+
+export interface Hashtag {
+    hashtag: string,
+    tweetCount: number,
+}

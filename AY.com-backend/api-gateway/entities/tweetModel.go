@@ -13,6 +13,8 @@ type GetTweetsRequest struct {
 	OrderDescBy      string   `json:"orderDescBy"`
 	OrderAscBy       string   `json:"orderAscBy"`
 	ByFollowing      bool     `json:"byFollowing"`
+	BySearch         bool     `json:"bySearch"`
+	Query            string   `json:"query"`
 }
 
 type CreateTweetRequest struct {
@@ -50,4 +52,9 @@ type RetweetRequest struct {
 
 type GetTweetByIDRequest struct {
 	TweetId string `json:"tweet_id" binding:"required"`
+}
+
+type GetHashtags struct {
+	Limit       int    `json:"limit"`
+	OrderDescBy string `json:"orderDescBy"`
 }

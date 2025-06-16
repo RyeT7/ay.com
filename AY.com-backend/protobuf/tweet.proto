@@ -66,6 +66,8 @@ message GetTweetsRequest {
     string orderAscBy = 12;
     repeated string userIds = 13;
     repeated string tweetIds = 14;
+    bool bySearch = 15;
+    string query = 16;
 }
 
 message GetTweetsResponse {

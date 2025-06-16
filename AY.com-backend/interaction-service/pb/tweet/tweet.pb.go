@@ -378,6 +378,8 @@ type GetTweetsRequest struct {
 	OrderAscBy       string                 `protobuf:"bytes,12,opt,name=orderAscBy,proto3" json:"orderAscBy,omitempty"`
 	UserIds          []string               `protobuf:"bytes,13,rep,name=userIds,proto3" json:"userIds,omitempty"`
 	TweetIds         []string               `protobuf:"bytes,14,rep,name=tweetIds,proto3" json:"tweetIds,omitempty"`
+	BySearch         bool                   `protobuf:"varint,15,opt,name=bySearch,proto3" json:"bySearch,omitempty"`
+	Query            string                 `protobuf:"bytes,16,opt,name=query,proto3" json:"query,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -508,6 +510,20 @@ func (x *GetTweetsRequest) GetTweetIds() []string {
 		return x.TweetIds
 	}
 	return nil
+}
+
+func (x *GetTweetsRequest) GetBySearch() bool {
+	if x != nil {
+		return x.BySearch
+	}
+	return false
+}
+
+func (x *GetTweetsRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
 }
 
 type GetTweetsResponse struct {
@@ -2270,7 +2286,7 @@ const file_tweet_proto_rawDesc = "" +
 	"\x06userId\x18\x02 \x01(\tR\x06userId\"K\n" +
 	"\x0fRetweetResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12 \n" +
-	"\aogtweet\x18\x02 \x01(\v2\x06.TweetR\aogtweet\"\xfd\x03\n" +
+	"\aogtweet\x18\x02 \x01(\v2\x06.TweetR\aogtweet\"\xaf\x04\n" +
 	"\x10GetTweetsRequest\x12\x1a\n" +
 	"\bcategory\x18\x01 \x03(\tR\bcategory\x12 \n" +
 	"\vcommunityId\x18\x02 \x01(\tR\vcommunityId\x12!\n" +
@@ -2288,7 +2304,9 @@ const file_tweet_proto_rawDesc = "" +
 	"orderAscBy\x18\f \x01(\tR\n" +
 	"orderAscBy\x12\x18\n" +
 	"\auserIds\x18\r \x03(\tR\auserIds\x12\x1a\n" +
-	"\btweetIds\x18\x0e \x03(\tR\btweetIdsB\f\n" +
+	"\btweetIds\x18\x0e \x03(\tR\btweetIds\x12\x1a\n" +
+	"\bbySearch\x18\x0f \x01(\bR\bbySearch\x12\x14\n" +
+	"\x05query\x18\x10 \x01(\tR\x05queryB\f\n" +
 	"\n" +
 	"_repliesToB\t\n" +
 	"\a_cursor\"\x9b\x01\n" +

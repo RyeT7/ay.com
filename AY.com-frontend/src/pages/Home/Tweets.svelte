@@ -5,7 +5,7 @@
     import { fetchTweetsWithConditions } from "../../lib/action";
     import TweetComponent from "./TweetComponent.svelte";
 
-    let {showModal, user, getTweetById} = $props();
+    let {showModal, user, getTweetById, url} = $props();
 
     let tweets: Tweet[] = $state([]);
     let cursor: {
@@ -17,6 +17,20 @@
     });
     let hasMoreTweets: boolean = $state(true);
     let isFetching: boolean = $state(false);
+
+    let activeTab: string = $state("for-you");
+
+    const setActiveTab = (tab: string) => {
+        if(tab === activeTab) {
+            return;
+        }
+
+        if(tab === "for-you") {
+            window.location.href = "/home";
+        } else {
+            window.location.href = `/home/${tab}`;
+        }
+    };
 
     const fetchTweets = async () => {
         const data = await fetchTweetsWithConditions(
@@ -30,7 +44,7 @@
             false,
             "",
             "",
-            false,
+            activeTab === "following",
         );
         if(!data.tweets || data.tweets.length <= 0) {
             hasMoreTweets = false;
@@ -49,6 +63,21 @@
     let mainContainer: HTMLElement;
 
     onMount(async () => {
+        if(url && url.trim() !== "") {
+            const urlParts = url.split("/")[2];
+
+            switch (urlParts) {
+                case "for-you":
+                    activeTab = "for-you";
+                    break;
+                case "following":
+                    activeTab = "following";
+                    break;
+                default:
+                    activeTab = "for-you";
+            }
+        }
+
         await fetchTweets();
 
         if(mainContainer){
@@ -71,8 +100,12 @@
         </div>
 
         <div class="tabs">
-            <button type="button" class="tab active">For you</button>
-            <button type="button" class="tab">Following</button>
+            <button type="button" class="tab" class:active={activeTab === "" || activeTab === "for-you"} onclick={() => {
+                setActiveTab("for-you");
+            }}>For you</button>
+            <button type="button" class="tab" class:active={activeTab === "following"} onclick={() => {
+                setActiveTab("following");
+            }}>Following</button>
         </div>
     </header>
 

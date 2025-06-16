@@ -27,6 +27,7 @@ export const routes: RouteConfig[] = [
   { path: "/logout", component: Logout },
 
   { path: "/home", component: HomePage, authRequired: true },
+  { path: "/home/following", component: HomePage, authRequired: true },
   { path: "/tweet/:tweetId", component: HomePage, authRequired: true },
   { path: "/bookmarks", component: HomePage, authRequired: true },
   { path: "/messages", component: HomePage, authRequired: true },
@@ -45,4 +46,5 @@ export const routes: RouteConfig[] = [
   { path: "/community/:communityId/media", component: HomePage, authRequired: true },
   { path: "/community/:communityId/about", component: HomePage, authRequired: true },
   { path: "/community/:communityId/manage-members", component: HomePage, authRequired: true },
+  { path: "/explore", component: HomePage, authRequired: true },
 ];

@@ -13,6 +13,7 @@
     import Communities from "./Community/Communities.svelte";
     import CreateCommunity from "./Community/CreateCommunity.svelte";
     import CommunityDetail from "./Community/CommunityDetail.svelte";
+  import Explore from "./Explore.svelte";
 
     let currentMenu: string = $state("");
     let url: string = $state(window.location.pathname || "");
@@ -39,6 +40,8 @@
         return "Create Community";
       } else if(path() === "community"){
         return "Community";
+      } else if(path() === "explore"){
+        return "Explore";
       } else {
         return "Loading";
       }
@@ -99,6 +102,8 @@
         currentMenu = "Communities";
       } else if(path() === "community"){
         currentMenu = "Communities";
+      } else if(path() === "explore"){
+        return "Explore";
       } else {
         currentMenu = "";
       }
@@ -113,7 +118,7 @@
 <div class="home-container" class:chat-page={page() === "Messages"}>
     <LeftBar activeMenu={currentMenu} showModal={() => createTweet = true} user={currUser} />
     {#if page() === "Home"}
-      <Tweets showModal={() => createTweet = true} user={currUser} getTweetById={(tweetId: string) => {
+      <Tweets showModal={() => createTweet = true} user={currUser} {url} getTweetById={(tweetId: string) => {
         window.location.href = `/tweet/${tweetId}`;
       }} />
     {:else if page() === "Bookmarks"}
@@ -136,6 +141,10 @@
       <CreateCommunity back={() => history.back()} />
     {:else if page() === "Community"}
       <CommunityDetail back={() => history.back()} communityId={url.split("/")[2] || ""} communityUrl={url} getTweetById={(tweetId: string) => {
+        window.location.href = `/tweet/${tweetId}`;
+      }} />
+    {:else if page() === "Explore"}
+      <Explore back={() => history.back()} getTweetById={(tweetId: string) => {
         window.location.href = `/tweet/${tweetId}`;
       }} />
     {/if}

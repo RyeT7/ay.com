@@ -12,6 +12,12 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// @title RU Web TPA APIs
+// @version 1.0
+// @description RU Web TPA
+// @host localhost:7900
+// @BasePath /
+// @schemes http
 func main() {
 	userClient, err := clients.NewUserServiceClient()
 	if err != nil {

@@ -26,7 +26,7 @@ func NewTweetRepository(db *gorm.DB) *TweetRepository {
 	}
 }
 
-func (r *TweetRepository) GetTweets(ctx context.Context, category []string, communityId string, repliedTo *string, cursor *time.Time, limit int, userId *string, tweetIds []string, mediaOnly bool, orderDescBy string, orderAscBy string, userIds []string) ([]entities.FullTweet, error) {
+func (r *TweetRepository) GetTweets(ctx context.Context, category []string, communityId string, repliedTo *string, cursor *time.Time, limit int, userId *string, tweetIds []string, mediaOnly bool, orderDescBy string, orderAscBy string, userIds []string, bySearch bool, query string) ([]entities.FullTweet, error) {
 	var tweets []entities.Tweet
 
 	tx := r.Database
@@ -67,6 +67,20 @@ func (r *TweetRepository) GetTweets(ctx context.Context, category []string, comm
 
 	if mediaOnly {
 		tx = tx.Joins("JOIN tweet_messages ON tweets.tweet_id = tweet_messages.tweet_id").Where("tweet_type = 'message'").Where("tweet_messages.media IS NOT NULL").Where("array_length(tweet_messages.media, 1) > 0")
+	}
+
+	if bySearch {
+		if bySearch {
+			tx = tx.
+				Joins("LEFT JOIN tweet_messages ON tweets.tweet_id = tweet_messages.tweet_id").
+				Joins("LEFT JOIN tweet_polls ON tweets.tweet_id = tweet_polls.tweet_id").
+				Where(`EXISTS (
+						SELECT 1
+						FROM REGEXP_SPLIT_TO_TABLE(LOWER(COALESCE(tweet_messages.content, tweet_polls.content)), '\s+') AS token,
+							REGEXP_SPLIT_TO_TABLE(LOWER(?), '\s+') AS token_title
+						WHERE damerau_levenshtein(LOWER(token_title), token) < ?
+					)`, query, 3)
+		}
 	}
 
 	if orderDescBy != "" {
@@ -435,10 +449,10 @@ func (r *TweetRepository) GetHashtags(ctx context.Context, limit int, orderDescB
 	ht := make([]entities.RichText, 0)
 
 	if orderDescBy != "" {
-		err := r.Database.Limit(limit).Find(&ht).Order(clause.OrderByColumn{
+		err := r.Database.Limit(limit).Order(clause.OrderByColumn{
 			Column: clause.Column{Name: orderDescBy},
 			Desc:   true,
-		}).Error
+		}).Find(&ht).Error
 		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, err
 		}

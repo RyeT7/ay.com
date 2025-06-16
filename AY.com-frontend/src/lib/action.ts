@@ -134,6 +134,8 @@ export const fetchTweetsWithConditions = async (
     orderDescBy: string,
     orderAscBy: string,
     byFollowing: boolean,
+    bySearch: boolean = false,
+    query: string = "",
 ) => {
     const token = await getAccessToken();
     const response = await fetch("http://localhost:7900/api/tweet/get-tweets", {
@@ -155,6 +157,8 @@ export const fetchTweetsWithConditions = async (
             orderDescBy: orderDescBy,
             orderAscBy: orderAscBy,
             byFollowing: byFollowing,
+            bySearch: bySearch,
+            query: query,
         }),
     });
 
@@ -224,4 +228,25 @@ export const debounce = <T extends (...args: unknown[]) => unknown>(func: T, del
         clearTimeout(timeoutId);
         timeoutId = setTimeout(() => func(...args), delay);
     };
+};
+
+export const getHashtag = async (limit: number, orderDescBy: string) => {
+    const token = await getAccessToken();
+    const resp = await fetch("http://localhost:7900/api/tweet/get-hashtags", {
+        method: "POST",
+        headers: {
+            "Content-type": "application/json",
+            "Authorization": `Bearer ${token}`,
+        },
+        credentials: "include",
+        body: JSON.stringify({
+            limit: limit,
+            orderDescBy: orderDescBy,
+        })
+    });
+
+    if(resp.ok) {
+        const data = await resp.json();
+        return data.data.hashtags;
+    }
 };

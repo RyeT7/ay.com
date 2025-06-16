@@ -110,6 +110,8 @@ func (h *TweetHandler) GetTweets(c *gin.Context) {
 		MediaOnly:        tweetReq.MediaOnly,
 		OrderDescBy:      tweetReq.OrderDescBy,
 		OrderAscBy:       tweetReq.OrderAscBy,
+		BySearch:         tweetReq.BySearch,
+		Query:            tweetReq.Query,
 	}
 
 	resp, err := h.client.GetTweets(context.Background(), reqP)
@@ -302,4 +304,29 @@ func (h *TweetHandler) BookmarkTweet(c *gin.Context) {
 		"status": resp.Status,
 		"data":   resp,
 	})
+}
+
+func (h *TweetHandler) GetHashtags(c *gin.Context) {
+	var req entities.GetHashtags
+
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "data incomplete"})
+		return
+	}
+
+	reqP := &tweet.GetHashtagsRequest{
+		Limit:       int64(req.Limit),
+		OrderDescBy: req.OrderDescBy,
+	}
+
+	resp, err := h.client.GetHashtags(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "tweet service failure"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": resp})
 }
