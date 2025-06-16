@@ -24,6 +24,10 @@ const (
 	ChatService_SendMessage_FullMethodName           = "/ChatService/SendMessage"
 	ChatService_CreateChatroomPrivate_FullMethodName = "/ChatService/CreateChatroomPrivate"
 	ChatService_CreateChatroomGroup_FullMethodName   = "/ChatService/CreateChatroomGroup"
+	ChatService_AddMemberToGroup_FullMethodName      = "/ChatService/AddMemberToGroup"
+	ChatService_RemoveMemberFromGroup_FullMethodName = "/ChatService/RemoveMemberFromGroup"
+	ChatService_UnsendMessage_FullMethodName         = "/ChatService/UnsendMessage"
+	ChatService_GetChatroomMembers_FullMethodName    = "/ChatService/GetChatroomMembers"
 )
 
 // ChatServiceClient is the client API for ChatService service.
@@ -35,6 +39,10 @@ type ChatServiceClient interface {
 	SendMessage(ctx context.Context, in *SendMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
 	CreateChatroomPrivate(ctx context.Context, in *CreateChatroomPrivateRequest, opts ...grpc.CallOption) (*CreateChatroomPrivateResponse, error)
 	CreateChatroomGroup(ctx context.Context, in *CreateChatroomGroupRequest, opts ...grpc.CallOption) (*CreateChatroomGroupResponse, error)
+	AddMemberToGroup(ctx context.Context, in *AddMemberToGroupRequest, opts ...grpc.CallOption) (*AddMemberToGroupResponse, error)
+	RemoveMemberFromGroup(ctx context.Context, in *RemoveMemberFromGroupRequest, opts ...grpc.CallOption) (*RemoveMemberFromGroupResponse, error)
+	UnsendMessage(ctx context.Context, in *UnsendMessageRequest, opts ...grpc.CallOption) (*UnsendMessageResponse, error)
+	GetChatroomMembers(ctx context.Context, in *GetChatroomMembersRequest, opts ...grpc.CallOption) (*GetChatroomMembersResponse, error)
 }
 
 type chatServiceClient struct {
@@ -95,6 +103,46 @@ func (c *chatServiceClient) CreateChatroomGroup(ctx context.Context, in *CreateC
 	return out, nil
 }
 
+func (c *chatServiceClient) AddMemberToGroup(ctx context.Context, in *AddMemberToGroupRequest, opts ...grpc.CallOption) (*AddMemberToGroupResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AddMemberToGroupResponse)
+	err := c.cc.Invoke(ctx, ChatService_AddMemberToGroup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *chatServiceClient) RemoveMemberFromGroup(ctx context.Context, in *RemoveMemberFromGroupRequest, opts ...grpc.CallOption) (*RemoveMemberFromGroupResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemoveMemberFromGroupResponse)
+	err := c.cc.Invoke(ctx, ChatService_RemoveMemberFromGroup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *chatServiceClient) UnsendMessage(ctx context.Context, in *UnsendMessageRequest, opts ...grpc.CallOption) (*UnsendMessageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UnsendMessageResponse)
+	err := c.cc.Invoke(ctx, ChatService_UnsendMessage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *chatServiceClient) GetChatroomMembers(ctx context.Context, in *GetChatroomMembersRequest, opts ...grpc.CallOption) (*GetChatroomMembersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetChatroomMembersResponse)
+	err := c.cc.Invoke(ctx, ChatService_GetChatroomMembers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ChatServiceServer is the server API for ChatService service.
 // All implementations must embed UnimplementedChatServiceServer
 // for forward compatibility.
@@ -104,6 +152,10 @@ type ChatServiceServer interface {
 	SendMessage(context.Context, *SendMessageRequest) (*SendMessageResponse, error)
 	CreateChatroomPrivate(context.Context, *CreateChatroomPrivateRequest) (*CreateChatroomPrivateResponse, error)
 	CreateChatroomGroup(context.Context, *CreateChatroomGroupRequest) (*CreateChatroomGroupResponse, error)
+	AddMemberToGroup(context.Context, *AddMemberToGroupRequest) (*AddMemberToGroupResponse, error)
+	RemoveMemberFromGroup(context.Context, *RemoveMemberFromGroupRequest) (*RemoveMemberFromGroupResponse, error)
+	UnsendMessage(context.Context, *UnsendMessageRequest) (*UnsendMessageResponse, error)
+	GetChatroomMembers(context.Context, *GetChatroomMembersRequest) (*GetChatroomMembersResponse, error)
 	mustEmbedUnimplementedChatServiceServer()
 }
 
@@ -128,6 +180,18 @@ func (UnimplementedChatServiceServer) CreateChatroomPrivate(context.Context, *Cr
 }
 func (UnimplementedChatServiceServer) CreateChatroomGroup(context.Context, *CreateChatroomGroupRequest) (*CreateChatroomGroupResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateChatroomGroup not implemented")
+}
+func (UnimplementedChatServiceServer) AddMemberToGroup(context.Context, *AddMemberToGroupRequest) (*AddMemberToGroupResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddMemberToGroup not implemented")
+}
+func (UnimplementedChatServiceServer) RemoveMemberFromGroup(context.Context, *RemoveMemberFromGroupRequest) (*RemoveMemberFromGroupResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveMemberFromGroup not implemented")
+}
+func (UnimplementedChatServiceServer) UnsendMessage(context.Context, *UnsendMessageRequest) (*UnsendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UnsendMessage not implemented")
+}
+func (UnimplementedChatServiceServer) GetChatroomMembers(context.Context, *GetChatroomMembersRequest) (*GetChatroomMembersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetChatroomMembers not implemented")
 }
 func (UnimplementedChatServiceServer) mustEmbedUnimplementedChatServiceServer() {}
 func (UnimplementedChatServiceServer) testEmbeddedByValue()                     {}
@@ -240,6 +304,78 @@ func _ChatService_CreateChatroomGroup_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ChatService_AddMemberToGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddMemberToGroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ChatServiceServer).AddMemberToGroup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ChatService_AddMemberToGroup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ChatServiceServer).AddMemberToGroup(ctx, req.(*AddMemberToGroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ChatService_RemoveMemberFromGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveMemberFromGroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ChatServiceServer).RemoveMemberFromGroup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ChatService_RemoveMemberFromGroup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ChatServiceServer).RemoveMemberFromGroup(ctx, req.(*RemoveMemberFromGroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ChatService_UnsendMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnsendMessageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ChatServiceServer).UnsendMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ChatService_UnsendMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ChatServiceServer).UnsendMessage(ctx, req.(*UnsendMessageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ChatService_GetChatroomMembers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetChatroomMembersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ChatServiceServer).GetChatroomMembers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ChatService_GetChatroomMembers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ChatServiceServer).GetChatroomMembers(ctx, req.(*GetChatroomMembersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ChatService_ServiceDesc is the grpc.ServiceDesc for ChatService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -266,6 +402,22 @@ var ChatService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateChatroomGroup",
 			Handler:    _ChatService_CreateChatroomGroup_Handler,
+		},
+		{
+			MethodName: "AddMemberToGroup",
+			Handler:    _ChatService_AddMemberToGroup_Handler,
+		},
+		{
+			MethodName: "RemoveMemberFromGroup",
+			Handler:    _ChatService_RemoveMemberFromGroup_Handler,
+		},
+		{
+			MethodName: "UnsendMessage",
+			Handler:    _ChatService_UnsendMessage_Handler,
+		},
+		{
+			MethodName: "GetChatroomMembers",
+			Handler:    _ChatService_GetChatroomMembers_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

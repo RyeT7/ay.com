@@ -16,6 +16,9 @@
     import Explore from "./Explore.svelte";
     import RightSideBar from "./RightSideBar.svelte";
   import Premium from "./Premium.svelte";    let currentMenu: string = $state("");
+  import { PlusIcon } from "lucide-svelte";
+  import Settings from "./Settings.svelte";
+  import Notification from "./Notification.svelte";
     let url: string = $state(window.location.pathname || "");
     let createTweet: boolean = $state(false);
     let currUser: User | null = $state(null);
@@ -45,6 +48,10 @@
         return "Explore";
       } else if(path() === "premium"){
         return "Premium";
+      } else if(path() === "settings"){
+        return "Settings";
+      } else if(path() === "notification"){
+        return "Notifications";
       } else {
         return "Loading";
       }
@@ -112,9 +119,13 @@
       } else if(path() === "community"){
         currentMenu = "Communities";
       } else if(path() === "explore"){
-        return "Explore";
+        currentMenu = "Explore";
       } else if(path() === "premium"){
-        return "Premium";
+        currentMenu = "Premium";
+      } else if(path() === "settings"){
+        currentMenu = "Settings";
+      } else if(path() === "notification"){
+        currentMenu = "Notifications";
       } else {
         currentMenu = "";
       }
@@ -159,17 +170,20 @@
         window.location.href = `/tweet/${tweetId}`;
       }} />
     {:else if page() === "Premium"}
-      <Premium back={() => history.back()} />    {/if}
-    {#if page() !== "Messages" && isDesktop}
+      <Premium back={() => history.back()} />
+    {:else if page() === "Settings"}
+      <Settings />
+    {:else if page() === "Notifications"}
+      <Notification />
+    {/if}
+    {#if (page() !== "Messages" && page() !== "Settings") && isDesktop}
       <RightSideBar />
-    {/if}{#if createTweet && currUser}
+    {/if}
+    {#if createTweet && currUser}
       <CreateTweetModal closeModal={() => createTweet = false} user={currUser} repliesTo={currTweet} />
     {/if}
     <button type="button" class="mobile-fab" onclick={() => createTweet = true} aria-label="Create new tweet">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8.5 12H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M12 8.5V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
+      <PlusIcon />
     </button>
   </div>
 {/if}

@@ -794,6 +794,430 @@ func (x *CreateChatroomGroupResponse) GetStatus() bool {
 	return false
 }
 
+type AddMemberToGroupRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ChatroomId    string                 `protobuf:"bytes,1,opt,name=chatroomId,proto3" json:"chatroomId,omitempty"`
+	UserIds       []string               `protobuf:"bytes,2,rep,name=userIds,proto3" json:"userIds,omitempty"`
+	RequesterId   string                 `protobuf:"bytes,3,opt,name=requesterId,proto3" json:"requesterId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddMemberToGroupRequest) Reset() {
+	*x = AddMemberToGroupRequest{}
+	mi := &file_chat_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddMemberToGroupRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddMemberToGroupRequest) ProtoMessage() {}
+
+func (x *AddMemberToGroupRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddMemberToGroupRequest.ProtoReflect.Descriptor instead.
+func (*AddMemberToGroupRequest) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *AddMemberToGroupRequest) GetChatroomId() string {
+	if x != nil {
+		return x.ChatroomId
+	}
+	return ""
+}
+
+func (x *AddMemberToGroupRequest) GetUserIds() []string {
+	if x != nil {
+		return x.UserIds
+	}
+	return nil
+}
+
+func (x *AddMemberToGroupRequest) GetRequesterId() string {
+	if x != nil {
+		return x.RequesterId
+	}
+	return ""
+}
+
+type AddMemberToGroupResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddMemberToGroupResponse) Reset() {
+	*x = AddMemberToGroupResponse{}
+	mi := &file_chat_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddMemberToGroupResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddMemberToGroupResponse) ProtoMessage() {}
+
+func (x *AddMemberToGroupResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddMemberToGroupResponse.ProtoReflect.Descriptor instead.
+func (*AddMemberToGroupResponse) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *AddMemberToGroupResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *AddMemberToGroupResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+type RemoveMemberFromGroupRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ChatroomId    string                 `protobuf:"bytes,1,opt,name=chatroomId,proto3" json:"chatroomId,omitempty"`
+	UserIds       []string               `protobuf:"bytes,2,rep,name=userIds,proto3" json:"userIds,omitempty"`
+	RequesterId   string                 `protobuf:"bytes,3,opt,name=requesterId,proto3" json:"requesterId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveMemberFromGroupRequest) Reset() {
+	*x = RemoveMemberFromGroupRequest{}
+	mi := &file_chat_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveMemberFromGroupRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveMemberFromGroupRequest) ProtoMessage() {}
+
+func (x *RemoveMemberFromGroupRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveMemberFromGroupRequest.ProtoReflect.Descriptor instead.
+func (*RemoveMemberFromGroupRequest) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *RemoveMemberFromGroupRequest) GetChatroomId() string {
+	if x != nil {
+		return x.ChatroomId
+	}
+	return ""
+}
+
+func (x *RemoveMemberFromGroupRequest) GetUserIds() []string {
+	if x != nil {
+		return x.UserIds
+	}
+	return nil
+}
+
+func (x *RemoveMemberFromGroupRequest) GetRequesterId() string {
+	if x != nil {
+		return x.RequesterId
+	}
+	return ""
+}
+
+type RemoveMemberFromGroupResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveMemberFromGroupResponse) Reset() {
+	*x = RemoveMemberFromGroupResponse{}
+	mi := &file_chat_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveMemberFromGroupResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveMemberFromGroupResponse) ProtoMessage() {}
+
+func (x *RemoveMemberFromGroupResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveMemberFromGroupResponse.ProtoReflect.Descriptor instead.
+func (*RemoveMemberFromGroupResponse) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *RemoveMemberFromGroupResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *RemoveMemberFromGroupResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+type UnsendMessageRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MessageId     string                 `protobuf:"bytes,1,opt,name=messageId,proto3" json:"messageId,omitempty"`
+	SenderId      string                 `protobuf:"bytes,2,opt,name=senderId,proto3" json:"senderId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UnsendMessageRequest) Reset() {
+	*x = UnsendMessageRequest{}
+	mi := &file_chat_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnsendMessageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnsendMessageRequest) ProtoMessage() {}
+
+func (x *UnsendMessageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnsendMessageRequest.ProtoReflect.Descriptor instead.
+func (*UnsendMessageRequest) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *UnsendMessageRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *UnsendMessageRequest) GetSenderId() string {
+	if x != nil {
+		return x.SenderId
+	}
+	return ""
+}
+
+type UnsendMessageResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UnsendMessageResponse) Reset() {
+	*x = UnsendMessageResponse{}
+	mi := &file_chat_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnsendMessageResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnsendMessageResponse) ProtoMessage() {}
+
+func (x *UnsendMessageResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnsendMessageResponse.ProtoReflect.Descriptor instead.
+func (*UnsendMessageResponse) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *UnsendMessageResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *UnsendMessageResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+type GetChatroomMembersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ChatroomId    string                 `protobuf:"bytes,1,opt,name=chatroomId,proto3" json:"chatroomId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetChatroomMembersRequest) Reset() {
+	*x = GetChatroomMembersRequest{}
+	mi := &file_chat_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetChatroomMembersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetChatroomMembersRequest) ProtoMessage() {}
+
+func (x *GetChatroomMembersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetChatroomMembersRequest.ProtoReflect.Descriptor instead.
+func (*GetChatroomMembersRequest) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *GetChatroomMembersRequest) GetChatroomId() string {
+	if x != nil {
+		return x.ChatroomId
+	}
+	return ""
+}
+
+type GetChatroomMembersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	UserIds       []string               `protobuf:"bytes,2,rep,name=userIds,proto3" json:"userIds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetChatroomMembersResponse) Reset() {
+	*x = GetChatroomMembersResponse{}
+	mi := &file_chat_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetChatroomMembersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetChatroomMembersResponse) ProtoMessage() {}
+
+func (x *GetChatroomMembersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetChatroomMembersResponse.ProtoReflect.Descriptor instead.
+func (*GetChatroomMembersResponse) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *GetChatroomMembersResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *GetChatroomMembersResponse) GetUserIds() []string {
+	if x != nil {
+		return x.UserIds
+	}
+	return nil
+}
+
 var File_chat_proto protoreflect.FileDescriptor
 
 const file_chat_proto_rawDesc = "" +
@@ -862,13 +1286,48 @@ const file_chat_proto_rawDesc = "" +
 	"\fgroupPicture\x18\x03 \x01(\fR\fgroupPicture\x12*\n" +
 	"\x10groupPictureType\x18\x04 \x01(\tR\x10groupPictureType\"5\n" +
 	"\x1bCreateChatroomGroupResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status2\x99\x03\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"u\n" +
+	"\x17AddMemberToGroupRequest\x12\x1e\n" +
+	"\n" +
+	"chatroomId\x18\x01 \x01(\tR\n" +
+	"chatroomId\x12\x18\n" +
+	"\auserIds\x18\x02 \x03(\tR\auserIds\x12 \n" +
+	"\vrequesterId\x18\x03 \x01(\tR\vrequesterId\"L\n" +
+	"\x18AddMemberToGroupResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"z\n" +
+	"\x1cRemoveMemberFromGroupRequest\x12\x1e\n" +
+	"\n" +
+	"chatroomId\x18\x01 \x01(\tR\n" +
+	"chatroomId\x12\x18\n" +
+	"\auserIds\x18\x02 \x03(\tR\auserIds\x12 \n" +
+	"\vrequesterId\x18\x03 \x01(\tR\vrequesterId\"Q\n" +
+	"\x1dRemoveMemberFromGroupResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"P\n" +
+	"\x14UnsendMessageRequest\x12\x1c\n" +
+	"\tmessageId\x18\x01 \x01(\tR\tmessageId\x12\x1a\n" +
+	"\bsenderId\x18\x02 \x01(\tR\bsenderId\"I\n" +
+	"\x15UnsendMessageResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\";\n" +
+	"\x19GetChatroomMembersRequest\x12\x1e\n" +
+	"\n" +
+	"chatroomId\x18\x01 \x01(\tR\n" +
+	"chatroomId\"N\n" +
+	"\x1aGetChatroomMembersResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x18\n" +
+	"\auserIds\x18\x02 \x03(\tR\auserIds2\xd1\x05\n" +
 	"\vChatService\x12O\n" +
 	"\x12GetChatroomsByUser\x12\x1a.GetChatroomsByUserRequest\x1a\x1b.GetChatroomsByUserResponse\"\x00\x12O\n" +
 	"\x12GetChatroomHistory\x12\x1a.GetChatroomHistoryRequest\x1a\x1b.GetChatroomHistoryResponse\"\x00\x12:\n" +
 	"\vSendMessage\x12\x13.SendMessageRequest\x1a\x14.SendMessageResponse\"\x00\x12X\n" +
 	"\x15CreateChatroomPrivate\x12\x1d.CreateChatroomPrivateRequest\x1a\x1e.CreateChatroomPrivateResponse\"\x00\x12R\n" +
-	"\x13CreateChatroomGroup\x12\x1b.CreateChatroomGroupRequest\x1a\x1c.CreateChatroomGroupResponse\"\x00B\aZ\x05/chatb\x06proto3"
+	"\x13CreateChatroomGroup\x12\x1b.CreateChatroomGroupRequest\x1a\x1c.CreateChatroomGroupResponse\"\x00\x12I\n" +
+	"\x10AddMemberToGroup\x12\x18.AddMemberToGroupRequest\x1a\x19.AddMemberToGroupResponse\"\x00\x12X\n" +
+	"\x15RemoveMemberFromGroup\x12\x1d.RemoveMemberFromGroupRequest\x1a\x1e.RemoveMemberFromGroupResponse\"\x00\x12@\n" +
+	"\rUnsendMessage\x12\x15.UnsendMessageRequest\x1a\x16.UnsendMessageResponse\"\x00\x12O\n" +
+	"\x12GetChatroomMembers\x12\x1a.GetChatroomMembersRequest\x1a\x1b.GetChatroomMembersResponse\"\x00B\aZ\x05/chatb\x06proto3"
 
 var (
 	file_chat_proto_rawDescOnce sync.Once
@@ -882,7 +1341,7 @@ func file_chat_proto_rawDescGZIP() []byte {
 	return file_chat_proto_rawDescData
 }
 
-var file_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_chat_proto_goTypes = []any{
 	(*Message)(nil),                       // 0: Message
 	(*Chatroom)(nil),                      // 1: Chatroom
@@ -897,11 +1356,19 @@ var file_chat_proto_goTypes = []any{
 	(*CreateChatroomPrivateResponse)(nil), // 10: CreateChatroomPrivateResponse
 	(*CreateChatroomGroupRequest)(nil),    // 11: CreateChatroomGroupRequest
 	(*CreateChatroomGroupResponse)(nil),   // 12: CreateChatroomGroupResponse
-	(*timestamppb.Timestamp)(nil),         // 13: google.protobuf.Timestamp
+	(*AddMemberToGroupRequest)(nil),       // 13: AddMemberToGroupRequest
+	(*AddMemberToGroupResponse)(nil),      // 14: AddMemberToGroupResponse
+	(*RemoveMemberFromGroupRequest)(nil),  // 15: RemoveMemberFromGroupRequest
+	(*RemoveMemberFromGroupResponse)(nil), // 16: RemoveMemberFromGroupResponse
+	(*UnsendMessageRequest)(nil),          // 17: UnsendMessageRequest
+	(*UnsendMessageResponse)(nil),         // 18: UnsendMessageResponse
+	(*GetChatroomMembersRequest)(nil),     // 19: GetChatroomMembersRequest
+	(*GetChatroomMembersResponse)(nil),    // 20: GetChatroomMembersResponse
+	(*timestamppb.Timestamp)(nil),         // 21: google.protobuf.Timestamp
 }
 var file_chat_proto_depIdxs = []int32{
-	13, // 0: Message.createdAt:type_name -> google.protobuf.Timestamp
-	13, // 1: Chatroom.lastMessageTime:type_name -> google.protobuf.Timestamp
+	21, // 0: Message.createdAt:type_name -> google.protobuf.Timestamp
+	21, // 1: Chatroom.lastMessageTime:type_name -> google.protobuf.Timestamp
 	1,  // 2: GetChatroomsByUserResponse.chatrooms:type_name -> Chatroom
 	0,  // 3: GetChatroomHistoryResponse.messages:type_name -> Message
 	6,  // 4: SendMessageRequest.media:type_name -> ChatMedia
@@ -910,13 +1377,21 @@ var file_chat_proto_depIdxs = []int32{
 	7,  // 7: ChatService.SendMessage:input_type -> SendMessageRequest
 	9,  // 8: ChatService.CreateChatroomPrivate:input_type -> CreateChatroomPrivateRequest
 	11, // 9: ChatService.CreateChatroomGroup:input_type -> CreateChatroomGroupRequest
-	3,  // 10: ChatService.GetChatroomsByUser:output_type -> GetChatroomsByUserResponse
-	5,  // 11: ChatService.GetChatroomHistory:output_type -> GetChatroomHistoryResponse
-	8,  // 12: ChatService.SendMessage:output_type -> SendMessageResponse
-	10, // 13: ChatService.CreateChatroomPrivate:output_type -> CreateChatroomPrivateResponse
-	12, // 14: ChatService.CreateChatroomGroup:output_type -> CreateChatroomGroupResponse
-	10, // [10:15] is the sub-list for method output_type
-	5,  // [5:10] is the sub-list for method input_type
+	13, // 10: ChatService.AddMemberToGroup:input_type -> AddMemberToGroupRequest
+	15, // 11: ChatService.RemoveMemberFromGroup:input_type -> RemoveMemberFromGroupRequest
+	17, // 12: ChatService.UnsendMessage:input_type -> UnsendMessageRequest
+	19, // 13: ChatService.GetChatroomMembers:input_type -> GetChatroomMembersRequest
+	3,  // 14: ChatService.GetChatroomsByUser:output_type -> GetChatroomsByUserResponse
+	5,  // 15: ChatService.GetChatroomHistory:output_type -> GetChatroomHistoryResponse
+	8,  // 16: ChatService.SendMessage:output_type -> SendMessageResponse
+	10, // 17: ChatService.CreateChatroomPrivate:output_type -> CreateChatroomPrivateResponse
+	12, // 18: ChatService.CreateChatroomGroup:output_type -> CreateChatroomGroupResponse
+	14, // 19: ChatService.AddMemberToGroup:output_type -> AddMemberToGroupResponse
+	16, // 20: ChatService.RemoveMemberFromGroup:output_type -> RemoveMemberFromGroupResponse
+	18, // 21: ChatService.UnsendMessage:output_type -> UnsendMessageResponse
+	20, // 22: ChatService.GetChatroomMembers:output_type -> GetChatroomMembersResponse
+	14, // [14:23] is the sub-list for method output_type
+	5,  // [5:14] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -934,7 +1409,7 @@ func file_chat_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_chat_proto_rawDesc), len(file_chat_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

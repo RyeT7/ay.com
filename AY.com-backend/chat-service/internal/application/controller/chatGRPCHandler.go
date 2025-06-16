@@ -3,6 +3,7 @@ package controller
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/RyeT7/WEB-RU-242/chat-service/internal/domain/entities"
 	"github.com/RyeT7/WEB-RU-242/chat-service/internal/domain/services"
@@ -333,5 +334,138 @@ func (h *ChatGRPCHandler) SendMessage(ctx context.Context, req *chat.SendMessage
 
 	return &chat.SendMessageResponse{
 		Status: true,
+	}, nil
+}
+
+func (h *ChatGRPCHandler) AddMemberToGroup(ctx context.Context, req *chat.AddMemberToGroupRequest) (*chat.AddMemberToGroupResponse, error) {
+	chatroom, err := h.chatRepository.GetChatroom(ctx, req.ChatroomId)
+	if err != nil {
+		return &chat.AddMemberToGroupResponse{
+			Status:  false,
+			Message: "Chatroom not found",
+		}, nil
+	}
+
+	if chatroom.Type != "group" {
+		return &chat.AddMemberToGroupResponse{
+			Status:  false,
+			Message: "Can only add members to group chats",
+		}, nil
+	}
+
+	isInChatroom, err := h.chatRepository.IsUserInChatroom(ctx, req.ChatroomId, req.RequesterId)
+	if err != nil {
+		return &chat.AddMemberToGroupResponse{}, err
+	}
+
+	if !isInChatroom {
+		return &chat.AddMemberToGroupResponse{
+			Status:  false,
+			Message: "You are not authorized to add members to this group",
+		}, nil
+	}
+
+	err = h.chatRepository.AddMembersToGroup(ctx, req.ChatroomId, req.UserIds)
+	if err != nil {
+		return &chat.AddMemberToGroupResponse{
+			Status:  false,
+			Message: "Failed to add members to group",
+		}, nil
+	}
+
+	return &chat.AddMemberToGroupResponse{
+		Status:  true,
+		Message: "Members added successfully",
+	}, nil
+}
+
+func (h *ChatGRPCHandler) RemoveMemberFromGroup(ctx context.Context, req *chat.RemoveMemberFromGroupRequest) (*chat.RemoveMemberFromGroupResponse, error) {
+	chatroom, err := h.chatRepository.GetChatroom(ctx, req.ChatroomId)
+	if err != nil {
+		return &chat.RemoveMemberFromGroupResponse{
+			Status:  false,
+			Message: "Chatroom not found",
+		}, nil
+	}
+
+	if chatroom.Type != "group" {
+		return &chat.RemoveMemberFromGroupResponse{
+			Status:  false,
+			Message: "Can only remove members from group chats",
+		}, nil
+	}
+
+	isInChatroom, err := h.chatRepository.IsUserInChatroom(ctx, req.ChatroomId, req.RequesterId)
+	if err != nil {
+		return &chat.RemoveMemberFromGroupResponse{}, err
+	}
+
+	if !isInChatroom {
+		return &chat.RemoveMemberFromGroupResponse{
+			Status:  false,
+			Message: "You are not authorized to remove members from this group",
+		}, nil
+	}
+
+	err = h.chatRepository.RemoveMembersFromGroup(ctx, req.ChatroomId, req.UserIds)
+	if err != nil {
+		return &chat.RemoveMemberFromGroupResponse{
+			Status:  false,
+			Message: "Failed to remove members from group",
+		}, nil
+	}
+
+	return &chat.RemoveMemberFromGroupResponse{
+		Status:  true,
+		Message: "Members removed successfully",
+	}, nil
+}
+
+func (h *ChatGRPCHandler) UnsendMessage(ctx context.Context, req *chat.UnsendMessageRequest) (*chat.UnsendMessageResponse, error) {
+	message, err := h.chatRepository.GetMessageById(ctx, req.MessageId)
+	if err != nil {
+		return &chat.UnsendMessageResponse{
+			Status:  false,
+			Message: "Message not found",
+		}, nil
+	}
+
+	if message.SenderID.String() != req.SenderId {
+		return &chat.UnsendMessageResponse{
+			Status:  false,
+			Message: "You can only unsend your own messages",
+		}, nil
+	}
+
+	now := time.Now()
+	timeDiff := now.Sub(message.CreatedAt)
+	if timeDiff.Minutes() > 1 {
+		return &chat.UnsendMessageResponse{
+			Status:  false,
+			Message: "Messages can only be unsent within 1 minute of sending",
+		}, nil
+	}
+
+	err = h.chatRepository.UnsendMessage(ctx, req.MessageId)
+	if err != nil {
+		return &chat.UnsendMessageResponse{
+			Status:  false,
+			Message: "Failed to unsend message",
+		}, nil
+	}
+	return &chat.UnsendMessageResponse{
+		Status:  true,
+		Message: "Message unsent successfully",
+	}, nil
+}
+
+func (h *ChatGRPCHandler) GetChatroomMembers(ctx context.Context, req *chat.GetChatroomMembersRequest) (*chat.GetChatroomMembersResponse, error) {
+	userIds, err := h.chatRepository.GetChatroomMembers(ctx, req.ChatroomId)
+	if err != nil {
+		return nil, status.Error(codes.Internal, "Failed to get chatroom members")
+	}
+
+	return &chat.GetChatroomMembersResponse{
+		UserIds: userIds,
 	}, nil
 }

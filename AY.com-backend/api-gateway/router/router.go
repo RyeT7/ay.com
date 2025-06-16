@@ -83,6 +83,11 @@ func (r *Router) InitRouter() {
 			chat.POST("/create-chatroom/group", r.UserAuthorized(context.Background()), r.chatHandler.CreateChatroomGroup)
 			chat.GET("/get-chatroom-history/:chatroomId", r.UserAuthorized(context.Background()), r.chatHandler.GetChatroomHistory)
 			chat.POST("/send-message", r.UserAuthorized(context.Background()), r.chatHandler.SendMessage)
+			chat.POST("/add-member", r.UserAuthorized(context.Background()), r.chatHandler.AddMemberToGroup)
+			chat.POST("/remove-member", r.UserAuthorized(context.Background()), r.chatHandler.RemoveMemberFromGroup)
+			chat.POST("/unsend-message", r.UserAuthorized(context.Background()), r.chatHandler.UnsendMessage)
+			chat.GET("/get-chatroom-members/:chatroomId", r.UserAuthorized(context.Background()), r.chatHandler.GetChatroomMembers)
+			chat.GET("/get-available-users/:chatroomId", r.UserAuthorized(context.Background()), r.chatHandler.GetAvailableUsers)
 		}
 		community := api.Group("/community")
 		{

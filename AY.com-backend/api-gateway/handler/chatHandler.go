@@ -301,3 +301,264 @@ func (h *ChatHandler) SendMessage(c *gin.Context) {
 		"message": resp,
 	})
 }
+
+// AddMemberToGroup godoc
+// @Summary Add members to a group chat
+// @Description Add one or more users to an existing group chat. Only existing group members can add new members.
+// @Tags chat
+// @Accept json
+// @Produce json
+// @Param request body entities.AddMemberToGroupRequest true "Add member request"
+// @Success 200 {object} map[string]interface{} "Success response"
+// @Failure 400 {object} map[string]interface{} "Bad request - invalid input or user not found"
+// @Failure 401 {object} map[string]interface{} "Unauthorized - user id not found"
+// @Failure 403 {object} map[string]interface{} "Forbidden - not authorized to add members"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Security BearerAuth
+// @Router /api/chat/add-member [post]
+func (h *ChatHandler) AddMemberToGroup(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.AddMemberToGroupRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "invalid request"})
+		return
+	}
+
+	userIds := make([]string, 0)
+	for _, username := range req.Usernames {
+		userResp, err := h.userClient.GetUserByUsername(context.Background(), &user.GetUserByUsernameRequest{
+			Username: username,
+		})
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"message": fmt.Sprintf("user '%s' does not exist", username)})
+			return
+		}
+		userIds = append(userIds, userResp.User.UserID)
+	}
+
+	reqP := &chat.AddMemberToGroupRequest{
+		ChatroomId:  req.ChatroomId,
+		UserIds:     userIds,
+		RequesterId: userId.(string),
+	}
+
+	resp, err := h.client.AddMemberToGroup(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("chat service failure: %v", err)})
+		return
+	}
+
+	if !resp.Status {
+		c.JSON(http.StatusForbidden, gin.H{"message": resp.Message})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": resp.Message,
+		"status":  resp.Status,
+	})
+}
+
+// RemoveMemberFromGroup godoc
+// @Summary Remove members from a group chat
+// @Description Remove one or more users from an existing group chat. Only existing group members can remove members.
+// @Tags chat
+// @Accept json
+// @Produce json
+// @Param request body entities.RemoveMemberFromGroupRequest true "Remove member request"
+// @Success 200 {object} map[string]interface{} "Success response"
+// @Failure 400 {object} map[string]interface{} "Bad request - invalid input or user not found"
+// @Failure 401 {object} map[string]interface{} "Unauthorized - user id not found"
+// @Failure 403 {object} map[string]interface{} "Forbidden - not authorized to remove members"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Security BearerAuth
+// @Router /api/chat/remove-member [post]
+func (h *ChatHandler) RemoveMemberFromGroup(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.RemoveMemberFromGroupRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "invalid request"})
+		return
+	}
+
+	userIds := make([]string, 0)
+	for _, username := range req.Usernames {
+		userResp, err := h.userClient.GetUserByUsername(context.Background(), &user.GetUserByUsernameRequest{
+			Username: username,
+		})
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"message": fmt.Sprintf("user '%s' does not exist", username)})
+			return
+		}
+		userIds = append(userIds, userResp.User.UserID)
+	}
+
+	reqP := &chat.RemoveMemberFromGroupRequest{
+		ChatroomId:  req.ChatroomId,
+		UserIds:     userIds,
+		RequesterId: userId.(string),
+	}
+
+	resp, err := h.client.RemoveMemberFromGroup(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("chat service failure: %v", err)})
+		return
+	}
+
+	if !resp.Status {
+		c.JSON(http.StatusForbidden, gin.H{"message": resp.Message})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": resp.Message,
+		"status":  resp.Status,
+	})
+}
+
+// UnsendMessage godoc
+// @Summary Unsend a message
+// @Description Unsend a message within 1 minute of sending it. Only the sender can unsend their own messages.
+// @Tags chat
+// @Accept json
+// @Produce json
+// @Param request body entities.UnsendMessageRequest true "Unsend message request"
+// @Success 200 {object} map[string]interface{} "Success response"
+// @Failure 400 {object} map[string]interface{} "Bad request - invalid input"
+// @Failure 401 {object} map[string]interface{} "Unauthorized - user id not found"
+// @Failure 403 {object} map[string]interface{} "Forbidden - not authorized to unsend or time limit exceeded"
+// @Failure 404 {object} map[string]interface{} "Message not found"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Security BearerAuth
+// @Router /api/chat/unsend-message [post]
+func (h *ChatHandler) UnsendMessage(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.UnsendMessageRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "invalid request"})
+		return
+	}
+
+	reqP := &chat.UnsendMessageRequest{
+		MessageId: req.MessageId,
+		SenderId:  userId.(string),
+	}
+
+	resp, err := h.client.UnsendMessage(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("chat service failure: %v", err)})
+		return
+	}
+
+	if !resp.Status {
+		if resp.Message == "Message not found" {
+			c.JSON(http.StatusNotFound, gin.H{"message": resp.Message})
+			return
+		}
+		c.JSON(http.StatusForbidden, gin.H{"message": resp.Message})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"message": resp.Message,
+		"status":  resp.Status,
+	})
+}
+
+func (h *ChatHandler) GetChatroomMembers(c *gin.Context) {
+	chatroomId := c.Param("chatroomId")
+
+	req := &chat.GetChatroomMembersRequest{
+		ChatroomId: chatroomId,
+	}
+
+	resp, err := h.client.GetChatroomMembers(context.Background(), req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("chat service failure: %v", err)})
+		return
+	}
+
+	userReq := &user.GetAllUserProfilesRequest{
+		ByProvidedIds: true,
+		UserIds:       resp.UserIds,
+	}
+
+	userResp, err := h.userClient.GetAllUserProfiles(context.Background(), userReq)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"message": "success",
+		"data": gin.H{
+			"members": userResp.UserProfiles,
+		},
+	})
+}
+
+func (h *ChatHandler) GetAvailableUsers(c *gin.Context) {
+	chatroomId := c.Param("chatroomId")
+
+	req := &chat.GetChatroomMembersRequest{
+		ChatroomId: chatroomId,
+	}
+
+	resp, err := h.client.GetChatroomMembers(context.Background(), req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("chat service failure: %v", err)})
+		return
+	}
+	memberUserReq := &user.GetAllUserProfilesRequest{
+		ByProvidedIds: true,
+		UserIds:       resp.UserIds,
+	}
+
+	memberUsersResp, err := h.userClient.GetAllUserProfiles(context.Background(), memberUserReq)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+		return
+	}
+
+	userReq := &user.GetAllUserProfilesRequest{}
+
+	allUsersResp, err := h.userClient.GetAllUserProfiles(context.Background(), userReq)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("user service failure: %v", err)})
+		return
+	}
+	memberNameSet := make(map[string]bool)
+	for _, memberProfile := range memberUsersResp.UserProfiles {
+		memberNameSet[memberProfile.Username] = true
+	}
+
+	var availableUsers []*user.UserProfile
+	for _, userProfile := range allUsersResp.UserProfiles {
+		if !memberNameSet[userProfile.Username] {
+			availableUsers = append(availableUsers, userProfile)
+		}
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "success",
+		"data": gin.H{
+			"availableUsers": availableUsers,
+		},
+	})
+}

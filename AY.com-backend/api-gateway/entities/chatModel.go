@@ -68,3 +68,17 @@ type CreateChatroomGroupRequest struct {
 	GroupPicture     []byte   `json:"groupPicture"`
 	GroupPictureType string   `json:"groupPictureType"`
 }
+
+type AddMemberToGroupRequest struct {
+	ChatroomId string   `json:"chatroomId" binding:"required"`
+	Usernames  []string `json:"usernames" binding:"required"`
+}
+
+type RemoveMemberFromGroupRequest struct {
+	ChatroomId string   `json:"chatroomId" binding:"required"`
+	Usernames  []string `json:"usernames" binding:"required"`
+}
+
+type UnsendMessageRequest struct {
+	MessageId string `json:"messageId" binding:"required"`
+}

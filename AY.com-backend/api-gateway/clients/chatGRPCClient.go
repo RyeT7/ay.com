@@ -56,3 +56,19 @@ func (c *ChatServiceClient) GetChatroomHistory(ctx context.Context, req *chat.Ge
 func (c *ChatServiceClient) SendMessage(ctx context.Context, req *chat.SendMessageRequest) (*chat.SendMessageResponse, error) {
 	return c.client.SendMessage(ctx, req)
 }
+
+func (c *ChatServiceClient) AddMemberToGroup(ctx context.Context, req *chat.AddMemberToGroupRequest) (*chat.AddMemberToGroupResponse, error) {
+	return c.client.AddMemberToGroup(ctx, req)
+}
+
+func (c *ChatServiceClient) RemoveMemberFromGroup(ctx context.Context, req *chat.RemoveMemberFromGroupRequest) (*chat.RemoveMemberFromGroupResponse, error) {
+	return c.client.RemoveMemberFromGroup(ctx, req)
+}
+
+func (c *ChatServiceClient) UnsendMessage(ctx context.Context, req *chat.UnsendMessageRequest) (*chat.UnsendMessageResponse, error) {
+	return c.client.UnsendMessage(ctx, req)
+}
+
+func (c *ChatServiceClient) GetChatroomMembers(ctx context.Context, req *chat.GetChatroomMembersRequest) (*chat.GetChatroomMembersResponse, error) {
+	return c.client.GetChatroomMembers(ctx, req)
+}

@@ -67,6 +67,9 @@
             <div class="register-link">
                 <p>Don't have an account? <a href="/register">Register</a></p>
             </div>
+            <div class="register-link">
+                <p>Forgot your password? <a href="/forgot-password">Reset password</a></p>
+            </div>
         </div>
     </div>
 </div>

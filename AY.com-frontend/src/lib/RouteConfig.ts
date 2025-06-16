@@ -6,6 +6,7 @@ import RegisterPartThree from "../pages/Register/RegisterPartThree.svelte";
 import RegisterPartFour from "../pages/Register/RegisterPartFour.svelte";
 import Login from "../pages/Login/Login.svelte";
 import GoogleLogin from "../pages/Login/GoogleLogin.svelte";
+import ForgottenPassword from "../pages/Home/ForgottenPassword.svelte";
 import Logout from "../pages/Logout.svelte";
 import HomePage from "../pages/Home/HomePage.svelte";
 import AdminMain from "../pages/Admin/AdminMain.svelte";
@@ -15,16 +16,18 @@ interface RouteConfig {
   component: Component;
   authRequired?: boolean;
   adminOnly?: boolean;
+  guestOnly?: boolean;
   exact?: boolean;
 }
 
 export const routes: RouteConfig[] = [
   { path: "/", component: Landing, exact: true },
-  { path: "/register", component: RegisterPartOne },
-  { path: "/register/section-2", component: RegisterPartTwo },
-  { path: "/register/section-3", component: RegisterPartThree },
-  { path: "/register/section-4", component: RegisterPartFour },
-  { path: "/login", component: Login },
+  { path: "/register", component: RegisterPartOne, guestOnly: true },
+  { path: "/register/section-2", component: RegisterPartTwo, guestOnly: true },
+  { path: "/register/section-3", component: RegisterPartThree, guestOnly: true },
+  { path: "/register/section-4", component: RegisterPartFour, guestOnly: true },
+  { path: "/login", component: Login, guestOnly: true },
+  { path: "/forgot-password", component: ForgottenPassword, guestOnly: true },
   { path: "/auth/callback", component: GoogleLogin },
   { path: "/logout", component: Logout },
 

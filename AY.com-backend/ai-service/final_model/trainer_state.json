@@ -1,0 +1,115 @@
+{
+  "best_metric": 33.51278600269179,
+  "best_model_checkpoint": "./whisper-tiny-fine-tuned-minds14\\checkpoint-300",
+  "epoch": 10.526315789473685,
+  "global_step": 300,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 0.88,
+      "learning_rate": 1.25e-06,
+      "loss": 3.3121,
+      "step": 25
+    },
+    {
+      "epoch": 1.75,
+      "learning_rate": 2.5e-06,
+      "loss": 2.8305,
+      "step": 50
+    },
+    {
+      "epoch": 2.63,
+      "learning_rate": 3.7500000000000005e-06,
+      "loss": 2.1881,
+      "step": 75
+    },
+    {
+      "epoch": 3.51,
+      "learning_rate": 5e-06,
+      "loss": 1.5525,
+      "step": 100
+    },
+    {
+      "epoch": 3.51,
+      "eval_loss": 1.7201824188232422,
+      "eval_runtime": 331.6748,
+      "eval_samples_per_second": 0.341,
+      "eval_steps_per_second": 0.087,
+      "eval_wer": 37.81965006729475,
+      "step": 100
+    },
+    {
+      "epoch": 4.39,
+      "learning_rate": 4.809698831278217e-06,
+      "loss": 1.3299,
+      "step": 125
+    },
+    {
+      "epoch": 5.26,
+      "learning_rate": 4.267766952966369e-06,
+      "loss": 1.1942,
+      "step": 150
+    },
+    {
+      "epoch": 6.14,
+      "learning_rate": 3.4567085809127247e-06,
+      "loss": 1.0612,
+      "step": 175
+    },
+    {
+      "epoch": 7.02,
+      "learning_rate": 2.5e-06,
+      "loss": 0.978,
+      "step": 200
+    },
+    {
+      "epoch": 7.02,
+      "eval_loss": 1.3831511735916138,
+      "eval_runtime": 197.4599,
+      "eval_samples_per_second": 0.572,
+      "eval_steps_per_second": 0.147,
+      "eval_wer": 33.78196500672948,
+      "step": 200
+    },
+    {
+      "epoch": 7.89,
+      "learning_rate": 1.5432914190872757e-06,
+      "loss": 0.8838,
+      "step": 225
+    },
+    {
+      "epoch": 8.77,
+      "learning_rate": 7.322330470336314e-07,
+      "loss": 0.8766,
+      "step": 250
+    },
+    {
+      "epoch": 9.65,
+      "learning_rate": 1.9030116872178317e-07,
+      "loss": 0.8057,
+      "step": 275
+    },
+    {
+      "epoch": 10.53,
+      "learning_rate": 0.0,
+      "loss": 0.8589,
+      "step": 300
+    },
+    {
+      "epoch": 10.53,
+      "eval_loss": 1.322587013244629,
+      "eval_runtime": 204.6015,
+      "eval_samples_per_second": 0.552,
+      "eval_steps_per_second": 0.142,
+      "eval_wer": 33.51278600269179,
+      "step": 300
+    }
+  ],
+  "max_steps": 300,
+  "num_train_epochs": 11,
+  "total_flos": 1.166935154688e+17,
+  "trial_name": null,
+  "trial_params": null
+}

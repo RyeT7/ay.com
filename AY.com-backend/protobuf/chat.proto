@@ -10,6 +10,10 @@ service ChatService {
     rpc SendMessage(SendMessageRequest) returns (SendMessageResponse) {}
     rpc CreateChatroomPrivate(CreateChatroomPrivateRequest) returns (CreateChatroomPrivateResponse) {}
     rpc CreateChatroomGroup(CreateChatroomGroupRequest) returns (CreateChatroomGroupResponse) {}
+    rpc AddMemberToGroup(AddMemberToGroupRequest) returns (AddMemberToGroupResponse) {}
+    rpc RemoveMemberFromGroup(RemoveMemberFromGroupRequest) returns (RemoveMemberFromGroupResponse) {}
+    rpc UnsendMessage(UnsendMessageRequest) returns (UnsendMessageResponse) {}
+    rpc GetChatroomMembers(GetChatroomMembersRequest) returns (GetChatroomMembersResponse) {}
 }
 
 message Message {
@@ -87,4 +91,45 @@ message CreateChatroomGroupRequest {
 
 message CreateChatroomGroupResponse {
     bool status = 1;
+}
+
+message AddMemberToGroupRequest {
+    string chatroomId = 1;
+    repeated string userIds = 2;
+    string requesterId = 3;
+}
+
+message AddMemberToGroupResponse {
+    bool status = 1;
+    string message = 2;
+}
+
+message RemoveMemberFromGroupRequest {
+    string chatroomId = 1;
+    repeated string userIds = 2;
+    string requesterId = 3;
+}
+
+message RemoveMemberFromGroupResponse {
+    bool status = 1;
+    string message = 2;
+}
+
+message UnsendMessageRequest {
+    string messageId = 1;
+    string senderId = 2;
+}
+
+message UnsendMessageResponse {
+    bool status = 1;
+    string message = 2;
+}
+
+message GetChatroomMembersRequest {
+    string chatroomId = 1;
+}
+
+message GetChatroomMembersResponse {
+    bool status = 1;
+    repeated string userIds = 2;
 }
