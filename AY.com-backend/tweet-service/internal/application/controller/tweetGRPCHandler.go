@@ -66,7 +66,6 @@ func (h *TweetGRPCHandler) Retweet(ctx context.Context, req *tweet.RetweetReques
 	if err != nil {
 		return nil, err
 	}
-
 	var repliedToTweetResp tweet.Tweet
 	if retweeted.Tweet.RepliedTo != nil {
 		repliedToTweet, err := h.tweetRepository.GetTweetById(ctx, *retweeted.Tweet.RepliedTo)
@@ -87,7 +86,7 @@ func (h *TweetGRPCHandler) Retweet(ctx context.Context, req *tweet.RetweetReques
 			Usernickname:       u.User.Name,
 			Username:           u.User.Username,
 			UserProfilePicture: u.User.ProfilePicture,
-			IsVerified:         false,
+			IsVerified:         u.User.IsVerified,
 			RepliedTo:          &tweet.Tweet{},
 			Replies:            make([]*tweet.Tweet, 0),
 			IsAdvertisement:    false,
@@ -133,13 +132,12 @@ func (h *TweetGRPCHandler) Retweet(ctx context.Context, req *tweet.RetweetReques
 			}
 		}
 	}
-
 	retweetedTweet := tweet.Tweet{
 		TweetId:            retweeted.Tweet.TweetID.String(),
 		Usernickname:       u.User.Name,
 		Username:           u.User.Username,
 		UserProfilePicture: u.User.ProfilePicture,
-		IsVerified:         false,
+		IsVerified:         u.User.IsVerified,
 		RepliedTo:          &repliedToTweetResp,
 		Replies:            make([]*tweet.Tweet, 0),
 		IsAdvertisement:    false,
@@ -257,7 +255,6 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 			if err != nil {
 				return nil, err
 			}
-
 			userRepliedReq := &user.GetUserRequest{
 				UserID: repliedToTweet.Tweet.UserID.String(),
 			}
@@ -271,7 +268,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 				Usernickname:       u.User.Name,
 				Username:           u.User.Username,
 				UserProfilePicture: u.User.ProfilePicture,
-				IsVerified:         false,
+				IsVerified:         u.User.IsVerified,
 				RepliedTo:          &tweet.Tweet{},
 				Replies:            make([]*tweet.Tweet, 0),
 				IsAdvertisement:    false,
@@ -335,7 +332,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 				Usernickname:       u.User.Name,
 				Username:           u.User.Username,
 				UserProfilePicture: u.User.ProfilePicture,
-				IsVerified:         false,
+				IsVerified:         u.User.IsVerified,
 				RepliedTo:          &repliedToTweetResp,
 				TweetType: &tweet.Tweet_TweetMessage{
 					TweetMessage: &tweet.TweetMessage{
@@ -356,7 +353,6 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 				val := int64(*t.TweetPoll.Option3Count)
 				option3Count = &val
 			}
-
 			var option4Count *int64
 			if t.TweetPoll.Option4Count != nil {
 				val := int64(*t.TweetPoll.Option4Count)
@@ -368,7 +364,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 				Usernickname:       u.User.Name,
 				Username:           u.User.Username,
 				UserProfilePicture: u.User.ProfilePicture,
-				IsVerified:         false,
+				IsVerified:         u.User.IsVerified,
 				RepliedTo:          &repliedToTweetResp,
 				TweetType: &tweet.Tweet_TweetPoll{
 					TweetPoll: &tweet.TweetPoll{
@@ -436,13 +432,12 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 				if err != nil {
 					return nil, err
 				}
-
 				retweetRepliedTo = tweet.Tweet{
 					TweetId:            retweetRepliedToEntity.Tweet.TweetID.String(),
 					Usernickname:       userRetweetReply.User.Name,
 					Username:           userRetweetReply.User.Username,
 					UserProfilePicture: userRetweetReply.User.ProfilePicture,
-					IsVerified:         false,
+					IsVerified:         userRetweetReply.User.IsVerified,
 					RepliedTo:          &tweet.Tweet{},
 					Replies:            make([]*tweet.Tweet, 0),
 					IsAdvertisement:    false,
@@ -497,7 +492,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 					Usernickname:       u.User.Name,
 					Username:           u.User.Username,
 					UserProfilePicture: u.User.ProfilePicture,
-					IsVerified:         false,
+					IsVerified:         u.User.IsVerified,
 					RepliedTo:          &retweetRepliedTo,
 					TweetType: &tweet.Tweet_Retweet{
 						Retweet: &tweet.Retweet{
@@ -505,7 +500,7 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 							RepostedTweetUsernickname:    userRepost.User.Username,
 							RepostedTweetUsername:        userRepost.User.Username,
 							RepostedTweetProfilePicture:  userRepost.User.ProfilePicture,
-							RepostedTweetIsVerified:      false,
+							RepostedTweetIsVerified:      userRepost.User.IsVerified,
 							RepostedTweetIsAdvertisement: repost.Tweet.IsAdvertisement,
 							RepostedTweetType:            "message",
 							RepliedTo:                    &tweet.Tweet{},
@@ -544,19 +539,18 @@ func (h *TweetGRPCHandler) GetTweets(ctx context.Context, req *tweet.GetTweetsRe
 				}
 
 				res = &tweet.Tweet{
-					TweetId:            t.Tweet.TweetID.String(),
-					Usernickname:       u.User.Name,
-					Username:           u.User.Username,
-					UserProfilePicture: u.User.ProfilePicture,
-					IsVerified:         false,
-					RepliedTo:          &repliedToTweetResp,
+					TweetId:      t.Tweet.TweetID.String(),
+					Usernickname: u.User.Name,
+					Username:     u.User.Username, UserProfilePicture: u.User.ProfilePicture,
+					IsVerified: u.User.IsVerified,
+					RepliedTo:  &repliedToTweetResp,
 					TweetType: &tweet.Tweet_Retweet{
 						Retweet: &tweet.Retweet{
 							RepostedTweetId:              t.Retweet.RepostedTweet.String(),
 							RepostedTweetUsernickname:    userRepost.User.Username,
 							RepostedTweetUsername:        userRepost.User.Username,
 							RepostedTweetProfilePicture:  userRepost.User.ProfilePicture,
-							RepostedTweetIsVerified:      false,
+							RepostedTweetIsVerified:      userRepost.User.IsVerified,
 							RepostedTweetIsAdvertisement: repost.Tweet.IsAdvertisement,
 							RepostedTweetType:            "poll",
 							RepostedTweetContent:         retweetContent,
@@ -766,7 +760,7 @@ func (h *TweetGRPCHandler) GetTweetByID(ctx context.Context, req *tweet.GetTweet
 			Usernickname:       u.User.Name,
 			Username:           u.User.Username,
 			UserProfilePicture: u.User.ProfilePicture,
-			IsVerified:         false,
+			IsVerified:         u.User.IsVerified,
 			RepliedTo:          &tweet.Tweet{},
 			Replies:            make([]*tweet.Tweet, 0),
 			IsAdvertisement:    false,
@@ -820,7 +814,7 @@ func (h *TweetGRPCHandler) GetTweetByID(ctx context.Context, req *tweet.GetTweet
 			Usernickname:       u.User.Name,
 			Username:           u.User.Username,
 			UserProfilePicture: u.User.ProfilePicture,
-			IsVerified:         false,
+			IsVerified:         u.User.IsVerified,
 			RepliedTo:          &repliedToTweetResp,
 			TweetType: &tweet.Tweet_TweetMessage{
 				TweetMessage: &tweet.TweetMessage{
@@ -853,7 +847,7 @@ func (h *TweetGRPCHandler) GetTweetByID(ctx context.Context, req *tweet.GetTweet
 			Usernickname:       u.User.Name,
 			Username:           u.User.Username,
 			UserProfilePicture: u.User.ProfilePicture,
-			IsVerified:         false,
+			IsVerified:         u.User.IsVerified,
 			RepliedTo:          &repliedToTweetResp,
 			TweetType: &tweet.Tweet_TweetPoll{
 				TweetPoll: &tweet.TweetPoll{
@@ -896,7 +890,7 @@ func (h *TweetGRPCHandler) GetTweetByID(ctx context.Context, req *tweet.GetTweet
 				Usernickname:       userRepost.User.Name,
 				Username:           userRepost.User.Username,
 				UserProfilePicture: userRepost.User.ProfilePicture,
-				IsVerified:         false,
+				IsVerified:         userRepost.User.IsVerified,
 				RepliedTo:          &repliedToTweetResp,
 				TweetType: &tweet.Tweet_TweetMessage{
 					TweetMessage: &tweet.TweetMessage{
@@ -929,7 +923,7 @@ func (h *TweetGRPCHandler) GetTweetByID(ctx context.Context, req *tweet.GetTweet
 				Usernickname:       userRepost.User.Name,
 				Username:           userRepost.User.Username,
 				UserProfilePicture: userRepost.User.ProfilePicture,
-				IsVerified:         false,
+				IsVerified:         userRepost.User.IsVerified,
 				RepliedTo:          &repliedToTweetResp,
 				TweetType: &tweet.Tweet_TweetPoll{
 					TweetPoll: &tweet.TweetPoll{

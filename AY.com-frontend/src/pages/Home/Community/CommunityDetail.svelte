@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { ArrowLeft } from "lucide-svelte";
+    import { ArrowLeft, Verified } from "lucide-svelte";
     import type { Community, Member, Tweet } from "../../../lib/interface";
     import TweetComponent from "../TweetComponent.svelte";
     import TweetSkeleton from "../TweetSkeleton.svelte";
@@ -447,7 +447,12 @@
 					<img src={owner?.userProfile.profilePicture} alt="" class="chatroom-modal-user-picture" />
 				</div>
 				<div class="chatroom-modal-user-info">
-					<div class="chatroom-modal-user-name">{owner?.userProfile.name}</div>
+					<div class="chatroom-modal-user-name">
+						{owner?.userProfile.name}
+						{#if owner?.userProfile.isVerified}
+							<Verified fill="#1d9bf0" />
+						{/if}
+					</div>
 					<div class="chatroom-modal-user-username">@{owner?.userProfile.username}</div>
 				</div>
 			</div>
@@ -469,8 +474,7 @@
 				<option value={30}>30</option>
 				<option value={35}>35</option>
 			</select>
-			<div class="chatroom-modal-users-list">
-				{#each moderators as user (user)}
+			<div class="chatroom-modal-users-list">				{#each moderators as user (user)}
 					<!-- svelte-ignore a11y_no_static_element_interactions -->
 					<!-- svelte-ignore a11y_click_events_have_key_events -->
 					<div
@@ -481,7 +485,12 @@
 							<img src={user.userProfile.profilePicture} alt="" class="chatroom-modal-user-picture" />
 						</div>
 						<div class="chatroom-modal-user-info">
-							<div class="chatroom-modal-user-name">{user.userProfile.name}</div>
+							<div class="chatroom-modal-user-name">
+								{user.userProfile.name}
+								{#if user.userProfile.isVerified}
+									<Verified fill="#1d9bf0" />
+								{/if}
+							</div>
 							<div class="chatroom-modal-user-username">@{user.userProfile.username}</div>
 						</div>
 					</div>
@@ -506,8 +515,7 @@
 				<option value={30}>30</option>
 				<option value={35}>35</option>
 			</select>
-			<div class="chatroom-modal-users-list">
-				{#each pending as user (user)}
+			<div class="chatroom-modal-users-list">				{#each pending as user (user)}
 					<!-- svelte-ignore a11y_no_static_element_interactions -->
 					<!-- svelte-ignore a11y_click_events_have_key_events -->
 					<div
@@ -518,7 +526,12 @@
 							<img src={user.userProfile.profilePicture} alt="" class="chatroom-modal-user-picture" />
 						</div>
 						<div class="chatroom-modal-user-info">
-							<div class="chatroom-modal-user-name">{user.userProfile.name}</div>
+							<div class="chatroom-modal-user-name">
+								{user.userProfile.name}
+								{#if user.userProfile.isVerified}
+									<Verified fill="#1d9bf0" />
+								{/if}
+							</div>
 							<div class="chatroom-modal-user-username">@{user.userProfile.username}</div>
 						</div>
 						<button type="button" onclick={async (e: MouseEvent) => {
@@ -588,8 +601,7 @@
 					<option value={30}>30</option>
 					<option value={35}>35</option>
 				</select>
-				<div class="chatroom-modal-users-list">
-					{#each members as user (user)}
+				<div class="chatroom-modal-users-list">					{#each members as user (user)}
 						<div
 							class="chatroom-modal-user-item"
 							onclick={() => redirectToProfile(user.userProfile.username as string)}
@@ -598,7 +610,12 @@
 								<img src={user.userProfile.profilePicture} alt="" class="chatroom-modal-user-picture" />
 							</div>
 							<div class="chatroom-modal-user-info">
-								<div class="chatroom-modal-user-name">{user.userProfile.name}</div>
+								<div class="chatroom-modal-user-name">
+									{user.userProfile.name}
+									{#if user.userProfile.isVerified}
+										<Verified fill="#1d9bf0" />
+									{/if}
+								</div>
 								<div class="chatroom-modal-user-username">@{user.userProfile.username}</div>
 							</div>
 						</div>

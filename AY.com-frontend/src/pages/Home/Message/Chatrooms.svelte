@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Check, Image, Mail, X } from "@lucide/svelte";
+    import { Check, Image, Mail, Verified, X } from "@lucide/svelte";
     import { Search } from "lucide-svelte";
     import type { Chatroom, UserProfile } from "../../../lib/interface";
     import { formatTime } from "../../../lib/action";
@@ -253,7 +253,12 @@
                                     <img src={user.profilePicture} alt="" class="chatroom-modal-user-picture" />
                                 </div>
                                 <div class="chatroom-modal-user-info">
-                                    <div class="chatroom-modal-user-name">{user.name}</div>
+                                    <div class="chatroom-modal-user-name">
+                                        {user.name}
+                                        {#if user.isVerified}
+                                            <Verified fill="#1d9bf0" />
+                                        {/if}
+                                    </div>
                                     <div class="chatroom-modal-user-username">@{user.username}</div>
                                 </div>
                                 {#if selectedUsers.includes(user)}
@@ -313,11 +318,15 @@
                                     <div class="group-member-item">
                                         <div class="chatroom-modal-user-picture-container">
                                             <img src={user.profilePicture} alt="" class="chatroom-modal-user-picture" />
-                                        </div>
-                                        <div class="chatroom-modal-user-info">
-                                            <div class="chatroom-modal-user-name">{user.name}</div>
-                                            <div class="chatroom-modal-user-username">@{user.username}</div>
-                                        </div>
+                                        </div>                        <div class="chatroom-modal-user-info">
+                            <div class="chatroom-modal-user-name">
+                                {user.name}
+                                {#if user.isVerified}
+                                    <Verified fill="#1d9bf0" />
+                                {/if}
+                            </div>
+                            <div class="chatroom-modal-user-username">@{user.username}</div>
+                        </div>
                                     </div>
                                 {/each}
                             </div>

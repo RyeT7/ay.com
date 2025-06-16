@@ -418,3 +418,16 @@ func (r *UserRepository) GetUserPremiumStatus(userId uuid.UUID) (bool, bool, err
 
 	return isPremium, hasPendingRequest, nil
 }
+
+func (r *UserRepository) IsUserVerified(userId uuid.UUID) (bool, error) {
+	var verifiedUser entities.VerifiedUser
+	result := r.Database.Where("user_id = ?", userId).First(&verifiedUser)
+
+	if result.Error == nil {
+		return true, nil
+	} else if result.Error == gorm.ErrRecordNotFound {
+		return false, nil
+	}
+
+	return false, result.Error
+}

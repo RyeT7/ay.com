@@ -69,6 +69,13 @@ func (c *UserGRPCHandler) GetUser(ctx context.Context, req *user.GetUserRequest)
 		}, nil
 	}
 
+	// Check if user is verified
+	isVerified, err := c.userRepository.IsUserVerified(u.UserID)
+	if err != nil {
+		log.Printf("Error checking verification status for user %s: %v", u.UserID, err)
+		isVerified = false
+	}
+
 	return &user.GetUserResponse{
 		Status: true,
 		User: &user.User{
@@ -82,6 +89,7 @@ func (c *UserGRPCHandler) GetUser(ctx context.Context, req *user.GetUserRequest)
 			Banner:         u.Banner,
 			Dob:            timestamppb.New(u.Dob),
 			Role:           u.Role,
+			IsVerified:     isVerified,
 		},
 	}, nil
 }
@@ -91,6 +99,13 @@ func (c *UserGRPCHandler) GetUserProfile(ctx context.Context, req *user.GetUserP
 
 	if err != nil {
 		return nil, err
+	}
+
+	// Check if user is verified
+	isVerified, err := c.userRepository.IsUserVerified(u.UserID)
+	if err != nil {
+		log.Printf("Error checking verification status for user %s: %v", u.UserID, err)
+		isVerified = false
 	}
 
 	return &user.GetUserProfileResponse{
@@ -105,7 +120,7 @@ func (c *UserGRPCHandler) GetUserProfile(ctx context.Context, req *user.GetUserP
 		Bio:            u.Bio,
 		IsFollowing:    false,
 		IsFollower:     false,
-		IsVerified:     false,
+		IsVerified:     isVerified,
 		IsBlocked:      false,
 		IsPrivate:      false,
 		IsCurrentUser:  u.UserID.String() == req.CurrUserId,
@@ -132,15 +147,20 @@ func (c *UserGRPCHandler) GetAllUserProfiles(ctx context.Context, req *user.GetA
 	if err != nil {
 		return &user.GetAllUserProfilesResponse{}, err
 	}
-
 	profiles := make([]*user.UserProfile, 0)
 
 	for _, u := range users {
+		isVerified, err := c.userRepository.IsUserVerified(u.UserID)
+		if err != nil {
+			log.Printf("Error checking verification status for user %s: %v", u.UserID, err)
+			isVerified = false
+		}
+
 		profiles = append(profiles, &user.UserProfile{
 			Name:           u.Name,
 			Username:       u.Username,
 			ProfilePicture: u.ProfilePicture,
-			IsVerified:     false,
+			IsVerified:     isVerified,
 			IsBlocked:      false,
 			IsPrivate:      false,
 		})
@@ -394,6 +414,13 @@ func (c *UserGRPCHandler) GetUserByUsername(ctx context.Context, req *user.GetUs
 		}, err
 	}
 
+	// Check if user is verified
+	isVerified, err := c.userRepository.IsUserVerified(u.UserID)
+	if err != nil {
+		log.Printf("Error checking verification status for user %s: %v", u.UserID, err)
+		isVerified = false
+	}
+
 	return &user.GetUserByUsernameResponse{
 		Status: true,
 		User: &user.User{
@@ -406,7 +433,8 @@ func (c *UserGRPCHandler) GetUserByUsername(ctx context.Context, req *user.GetUs
 			ProfilePicture: u.ProfilePicture,
 			Banner:         u.Banner,
 			Dob:            timestamppb.New(u.Dob),
-		},
+			Role:           u.Role,
+			IsVerified:     isVerified},
 	}, nil
 }
 

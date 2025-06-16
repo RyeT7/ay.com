@@ -30,6 +30,9 @@
             tweet?.tweetId || "",
             cursor,
             false,
+            "",
+            "",
+            false,
         );
         if(!data.tweets || data.tweets.length <= 0) {
             hasMoreTweets = false;

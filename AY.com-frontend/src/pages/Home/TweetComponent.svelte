@@ -42,7 +42,7 @@
                 <div class="tweet-header">
                     <!-- svelte-ignore a11y_no_static_element_interactions -->
                     <span class="tweet-author" onclick={(e: MouseEvent) => {e.stopPropagation(); redirectToProfile(tweet.TweetType.Retweet?.repostedTweetUsername as string);}}>{tweet.TweetType.Retweet.repostedTweetUsernickname}</span>
-                        {#if tweet.isVerified}
+                        {#if tweet.TweetType.Retweet.repostedTweetIsVerified}
                             <Verified fill="#1d9bf0" />
                         {/if}
                     <span class="tweet-meta">@{tweet.TweetType.Retweet.repostedTweetUsername} · {formatTime(tweet.TweetType.Retweet.repostedTweetCreatedAt)}</span>

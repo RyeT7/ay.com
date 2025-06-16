@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowLeft } from "lucide-svelte";
+	import { ArrowLeft, Verified } from "lucide-svelte";
 	import TweetComponent from "./TweetComponent.svelte";
 	import { onMount } from "svelte";
 	import { debounce, fetchCommunities, fetchTweetsWithConditions, formatNumber, getHashtag, requestJoin } from "../../lib/action";
@@ -422,8 +422,7 @@
 			<div class="search-dropdown-header">
 				<span>Related Users</span>
 			</div>
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			{#each userSearch as user (user)}
+			<!-- svelte-ignore a11y_no_static_element_interactions -->			{#each userSearch as user (user)}
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<div
 					class="chatroom-modal-user-item"
@@ -435,7 +434,12 @@
 						<img src={user.profilePicture} alt="" class="chatroom-modal-user-picture" />
 					</div>
 					<div class="chatroom-modal-user-info">
-						<div class="chatroom-modal-user-name">{user.name}</div>
+						<div class="chatroom-modal-user-name">
+							{user.name}
+							{#if user.isVerified}
+								<Verified fill="#1d9bf0" />
+							{/if}
+						</div>
 						<div class="chatroom-modal-user-username">@{user.username}</div>
 					</div>
 				</div>
@@ -520,7 +524,12 @@
 								<img src={user.profilePicture} alt="" class="chatroom-modal-user-picture" />
 							</div>
 							<div class="chatroom-modal-user-info">
-								<div class="chatroom-modal-user-name">{user.name}</div>
+								<div class="chatroom-modal-user-name">
+									{user.name}
+									{#if user.isVerified}
+										<Verified fill="#1d9bf0" />
+									{/if}
+								</div>
 								<div class="chatroom-modal-user-username">@{user.username}</div>
 							</div>
 						</div>
@@ -638,8 +647,7 @@
 				</div>
 				<div class="communities">
 					<!-- svelte-ignore a11y_no_static_element_interactions -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					{#each users as user (user)}
+					<!-- svelte-ignore a11y_click_events_have_key_events -->					{#each users as user (user)}
 						<!-- svelte-ignore a11y_click_events_have_key_events -->
 						<!-- svelte-ignore a11y_no_static_element_interactions -->
 						<div
@@ -652,8 +660,13 @@
 								<img src={user.profilePicture} alt="" class="chatroom-modal-user-picture" />
 							</div>
 							<div class="chatroom-modal-user-info">
-								<div class="chatroom-modal-user-name">{user.name}</div>
-								<div class="chatroom-modal-user-username">@{user.username}</div>
+								<div class="chatroom-modal-user-name">
+									{user.name}
+									{#if user.isVerified}
+										<Verified fill="#1d9bf0" />
+									{/if}
+								</div>
+								<div 	class="chatroom-modal-user-username">@{user.username}</div>
 							</div>
 						</div>
 					{/each}

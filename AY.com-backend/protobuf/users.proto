@@ -36,6 +36,7 @@ message User {
     string banner = 8;
     google.protobuf.Timestamp dob = 9;
     string role = 10;
+    bool isVerified = 11;
 }
 
 message GetUserRequest {

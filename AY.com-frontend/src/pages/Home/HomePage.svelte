@@ -15,14 +15,13 @@
     import CommunityDetail from "./Community/CommunityDetail.svelte";
     import Explore from "./Explore.svelte";
     import RightSideBar from "./RightSideBar.svelte";
-  import Premium from "./Premium.svelte";
-
-    let currentMenu: string = $state("");
+  import Premium from "./Premium.svelte";    let currentMenu: string = $state("");
     let url: string = $state(window.location.pathname || "");
     let createTweet: boolean = $state(false);
     let currUser: User | null = $state(null);
     let currTweet: string | null = $state(null);
     let currChatroom: string | null = $state(null);
+    let isDesktop: boolean = $state(false);
 
     let path = $derived((): string => url.split("/")[1]);
     let page = $derived((): string => {
@@ -86,7 +85,12 @@
       const updateUrl = (): void => {
         url = window.location.pathname;
       };
-      window.addEventListener("popstate", updateUrl);
+      window.addEventListener("popstate", updateUrl);      const updateScreenSize = () => {
+        isDesktop = window.innerWidth > 1024;
+      };
+
+      updateScreenSize();
+      window.addEventListener("resize", updateScreenSize);
 
       currUser = await fetchUser();
 
@@ -154,13 +158,17 @@
         window.location.href = `/tweet/${tweetId}`;
       }} />
     {:else if page() === "Premium"}
-      <Premium back={() => history.back()} />
-    {/if}
-    {#if page() !== "Messages"}
+      <Premium back={() => history.back()} />    {/if}
+    {#if page() !== "Messages" && isDesktop}
       <RightSideBar />
-    {/if}
-    {#if createTweet && currUser}
+    {/if}{#if createTweet && currUser}
       <CreateTweetModal closeModal={() => createTweet = false} user={currUser} repliesTo={currTweet} />
     {/if}
+      <!-- Mobile Floating Action Button for creating tweets -->    <button type="button" class="mobile-fab" onclick={() => createTweet = true} aria-label="Create new tweet">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8.5 12H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M12 8.5V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
   </div>
 {/if}

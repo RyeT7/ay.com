@@ -32,12 +32,13 @@
             history = data.data;
             messages = [...messages, ...data.data.messages.filter((n: Message) => !messages.some((o) => o.messageId === n.messageId))];
         }
-    };
-
-    const sendMessage = async () => {
-        if(!chatroomId || !history) {
+    };    const sendMessage = async () => {
+        if(!chatroomId || !history || !message.trim()) {
             return;
         }
+
+        const messageToSend = message.trim();
+        message = ""; // Clear the input immediately
 
         const token = await getAccessToken();
         const response = await fetch("http://localhost:7900/api/chat/send-message", {
@@ -49,7 +50,7 @@
             credentials: "include",
             body: JSON.stringify({
                 chatroomId: history.chatroomId,
-                message: message,
+                message: messageToSend,
             }),
         });
 
@@ -66,14 +67,25 @@
             await fetchChatroom();
             scrollToBottom();
         });
-    };
-
-    const sendMessageWebsocket = async () => {
+    };    const sendMessageWebsocket = async () => {
         if(!websocket){
             return;
         }
 
         await sendMessage();
+    };    const handleKeydown = (e: KeyboardEvent) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            if (message.trim().length > 0) {
+                sendMessageWebsocket();
+            }
+        }
+    };
+
+    const handleInput = (e: Event) => {
+        const target = e.target as HTMLTextAreaElement;
+        target.style.height = "auto";
+        target.style.height = `${Math.min(target.scrollHeight, 120)}px`;
     };
 
     let endMessage: HTMLElement | null = $state(null);
@@ -114,11 +126,16 @@
                 </div>
             {/each}
             <div bind:this={endMessage} class="messages-end"></div>
-        </div>
-        <div class="message-input-container">
-            <div class="message-input-wrapper">
-                <textarea class="message-text-area" placeholder="Write a message" rows="1" bind:value={message}></textarea>
-                <button type="button" class="message-send-btn" disabled={message.length <= 0} onclick={async (e: MouseEvent) => {
+        </div>        <div class="message-input-container">
+            <div class="message-input-wrapper">                <textarea
+                    class="message-text-area"
+                    placeholder="Write a message"
+                    rows="1"
+                    bind:value={message}
+                    onkeydown={handleKeydown}
+                    oninput={handleInput}
+                ></textarea>
+                <button type="button" class="message-send-btn" disabled={message.trim().length <= 0} onclick={async (e: MouseEvent) => {
                     e.stopPropagation();
                     await sendMessageWebsocket();
                 }}><Send /></button>

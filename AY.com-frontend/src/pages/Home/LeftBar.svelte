@@ -39,43 +39,42 @@
     <div class="left-logo">
       <img src="https://mheomhxohnjvdnehxwat.supabase.co/storage/v1/object/public/aycom/assets/AY-dot-com-dark.jpg" alt="">
     </div>
-
     <nav class="left-nav">
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Home");}} class="left-menu" class:active={activeMenu==="Home"}>
         <Home />
-        Home
+        <span class="menu-text">Home</span>
       </button>
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Explore");}} class="left-menu" class:active={activeMenu==="Explore"}>
         <Search />
-        Explore
+        <span class="menu-text">Explore</span>
       </button>
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Notification");}} class="left-menu" class:active={activeMenu==="Notifications"}>
         <Bell />
-        Notifications
+        <span class="menu-text">Notifications</span>
       </button>
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Messages");}} class="left-menu" class:active={activeMenu==="Messages"}>
         <MessageCircleMore />
-        Messages
+        <span class="menu-text">Messages</span>
       </button>
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Bookmarks");}} class="left-menu" class:active={activeMenu==="Bookmarks"}>
         <Bookmark />
-        Bookmarks
+        <span class="menu-text">Bookmarks</span>
       </button>
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Communities");}} class="left-menu" class:active={activeMenu==="Communities"}>
         <Scroll />
-        Community
+        <span class="menu-text">Community</span>
       </button>
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Profile");}} class="left-menu" class:active={activeMenu==="Profile"}>
         <PersonStanding />
-        Profile
+        <span class="menu-text">Profile</span>
       </button>
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Premium");}} class="left-menu" class:active={activeMenu==="Premium"}>
         <Verified />
-        Premium
+        <span class="menu-text">Premium</span>
       </button>
       <button type="button" onclick={(e: MouseEvent) => {e.preventDefault(); changePage("Settings");}} class="left-menu" class:active={activeMenu==="More"}>
         <Settings />
-        Settings
+        <span class="menu-text">Settings</span>
       </button>
     </nav>
 
