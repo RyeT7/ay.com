@@ -1,8 +1,9 @@
 <script lang="ts">
-    import { Recycle, Verified } from "lucide-svelte";
-    import { bookmark, formatNumber, formatTime, like, retweet } from "../../lib/action";
+    import { Recycle, Verified, Trash2 } from "lucide-svelte";
+    import { bookmark, formatNumber, formatTime, like, retweet, deleteTweet, fetchUser } from "../../lib/action";
     import { Bookmark, Heart, MessageCircle } from "@lucide/svelte";
-  import type { Tweet } from "../../lib/interface";
+  import type { Tweet, UserProfile } from "../../lib/interface";
+    import { onMount } from "svelte";
 
     const {
         tweet,
@@ -12,8 +13,23 @@
         redirectToTweet: CallableFunction,
     } = $props();
 
+    let userProfile: UserProfile | null = $state(null);
+
+    onMount(async () => {
+        userProfile = await fetchUser();
+    });
+
     const redirectToProfile = (username: string) => {
         window.location.href = `/profile/${username}`;
+    };
+
+    const handleDeleteTweet = async (e: MouseEvent, tweetId: string) => {
+        e.stopPropagation();
+        await deleteTweet(tweetId);
+    };
+
+    const isCurrentUsersTweet = (username: string) => {
+        return userProfile?.username === username;
     };
 </script>
 
@@ -115,6 +131,13 @@
                             <Bookmark />
                         </div>
                     </button>
+                    {#if isCurrentUsersTweet(tweet.TweetType.Retweet?.repostedTweetUsername || "")}
+                        <button type="button" class="tweet-action delete" onclick={(e: MouseEvent) => handleDeleteTweet(e, tweet.TweetType.Retweet?.repostedTweetId as string)}>
+                            <div class="action-icon">
+                                <Trash2 />
+                            </div>
+                        </button>
+                    {/if}
                 </div>
             </div>
         </div>
@@ -201,6 +224,13 @@
                             <Bookmark />
                         </div>
                     </button>
+                    {#if isCurrentUsersTweet(tweet.username || "")}
+                        <button type="button" class="tweet-action delete" onclick={(e: MouseEvent) => handleDeleteTweet(e, tweet.tweetId)}>
+                            <div class="action-icon">
+                                <Trash2 />
+                            </div>
+                        </button>
+                    {/if}
                 </div>
             </div>
         </div>

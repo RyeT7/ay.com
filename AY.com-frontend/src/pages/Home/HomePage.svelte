@@ -85,7 +85,8 @@
       const updateUrl = (): void => {
         url = window.location.pathname;
       };
-      window.addEventListener("popstate", updateUrl);      const updateScreenSize = () => {
+      window.addEventListener("popstate", updateUrl);
+      const updateScreenSize = () => {
         isDesktop = window.innerWidth > 1024;
       };
 
@@ -164,7 +165,7 @@
     {/if}{#if createTweet && currUser}
       <CreateTweetModal closeModal={() => createTweet = false} user={currUser} repliesTo={currTweet} />
     {/if}
-      <!-- Mobile Floating Action Button for creating tweets -->    <button type="button" class="mobile-fab" onclick={() => createTweet = true} aria-label="Create new tweet">
+    <button type="button" class="mobile-fab" onclick={() => createTweet = true} aria-label="Create new tweet">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M8.5 12H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M12 8.5V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />

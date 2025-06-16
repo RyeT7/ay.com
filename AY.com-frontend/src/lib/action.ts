@@ -102,6 +102,40 @@ export const retweet = async (tweetId: string, tweet: Tweet) => {
     }
 };
 
+export const deleteTweet = async (tweetId: string) => {
+    const token = await getAccessToken();
+
+    const response = await fetch("http://localhost:7900/api/tweet/delete-tweet", {
+        method: "DELETE",
+        headers: {
+            "Content-type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+            "tweet_id": tweetId,
+        }),
+    });
+
+    if(response.ok) {
+        window.location.reload();
+    }
+};
+
+export const fetchUser = async () => {
+    const token = await getAccessToken();
+    const res = await fetch("http://localhost:7900/api/user/get-user", {
+        method: "POST",
+        headers: {
+            "Content-type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+    });
+
+    if(res.ok) {
+        return await res.json();
+    }
+};
+
 export const redirectToTweet = (getTweetById: CallableFunction, tweetId: string) => {
     getTweetById(tweetId);
     return;

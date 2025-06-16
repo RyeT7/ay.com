@@ -1,5 +1,12 @@
 basePath: /
 definitions:
+  entities.DeleteTweetRequest:
+    properties:
+      tweet_id:
+        type: string
+    required:
+    - tweet_id
+    type: object
   entities.GetHashtags:
     properties:
       limit:
@@ -130,6 +137,52 @@ paths:
       summary: Update a join request status
       tags:
       - community
+  /api/tweet/delete-tweet:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a tweet if the user owns it or if it's a reply to their
+        tweet
+      parameters:
+      - description: Delete tweet request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/entities.DeleteTweetRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success response
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad request - data incomplete
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized - user not found
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden - permission denied
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error - tweet service failure
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Delete a tweet
+      tags:
+      - tweet
   /api/tweet/get-hashtags:
     post:
       consumes:

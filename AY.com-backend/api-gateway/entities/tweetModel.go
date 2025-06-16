@@ -54,6 +54,10 @@ type GetTweetByIDRequest struct {
 	TweetId string `json:"tweet_id" binding:"required"`
 }
 
+type DeleteTweetRequest struct {
+	TweetID string `json:"tweet_id" binding:"required"`
+}
+
 type GetHashtags struct {
 	Limit       int    `json:"limit"`
 	OrderDescBy string `json:"orderDescBy"`

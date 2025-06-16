@@ -2122,6 +2122,102 @@ func (x *DeleteTweetCategoryResponse) GetStatus() bool {
 	return false
 }
 
+type DeleteTweetRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TweetId       string                 `protobuf:"bytes,1,opt,name=tweetId,proto3" json:"tweetId,omitempty"`
+	UserId        string                 `protobuf:"bytes,2,opt,name=userId,proto3" json:"userId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteTweetRequest) Reset() {
+	*x = DeleteTweetRequest{}
+	mi := &file_tweet_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteTweetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteTweetRequest) ProtoMessage() {}
+
+func (x *DeleteTweetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tweet_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteTweetRequest.ProtoReflect.Descriptor instead.
+func (*DeleteTweetRequest) Descriptor() ([]byte, []int) {
+	return file_tweet_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *DeleteTweetRequest) GetTweetId() string {
+	if x != nil {
+		return x.TweetId
+	}
+	return ""
+}
+
+func (x *DeleteTweetRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type DeleteTweetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteTweetResponse) Reset() {
+	*x = DeleteTweetResponse{}
+	mi := &file_tweet_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteTweetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteTweetResponse) ProtoMessage() {}
+
+func (x *DeleteTweetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tweet_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteTweetResponse.ProtoReflect.Descriptor instead.
+func (*DeleteTweetResponse) Descriptor() ([]byte, []int) {
+	return file_tweet_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *DeleteTweetResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
 type GetTweetCategoryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -2130,7 +2226,7 @@ type GetTweetCategoryRequest struct {
 
 func (x *GetTweetCategoryRequest) Reset() {
 	*x = GetTweetCategoryRequest{}
-	mi := &file_tweet_proto_msgTypes[30]
+	mi := &file_tweet_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2142,7 +2238,7 @@ func (x *GetTweetCategoryRequest) String() string {
 func (*GetTweetCategoryRequest) ProtoMessage() {}
 
 func (x *GetTweetCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tweet_proto_msgTypes[30]
+	mi := &file_tweet_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2155,7 +2251,7 @@ func (x *GetTweetCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTweetCategoryRequest.ProtoReflect.Descriptor instead.
 func (*GetTweetCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_tweet_proto_rawDescGZIP(), []int{30}
+	return file_tweet_proto_rawDescGZIP(), []int{32}
 }
 
 type TweetCategory struct {
@@ -2168,7 +2264,7 @@ type TweetCategory struct {
 
 func (x *TweetCategory) Reset() {
 	*x = TweetCategory{}
-	mi := &file_tweet_proto_msgTypes[31]
+	mi := &file_tweet_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2180,7 +2276,7 @@ func (x *TweetCategory) String() string {
 func (*TweetCategory) ProtoMessage() {}
 
 func (x *TweetCategory) ProtoReflect() protoreflect.Message {
-	mi := &file_tweet_proto_msgTypes[31]
+	mi := &file_tweet_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2193,7 +2289,7 @@ func (x *TweetCategory) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TweetCategory.ProtoReflect.Descriptor instead.
 func (*TweetCategory) Descriptor() ([]byte, []int) {
-	return file_tweet_proto_rawDescGZIP(), []int{31}
+	return file_tweet_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *TweetCategory) GetCategoryId() int64 {
@@ -2220,7 +2316,7 @@ type GetTweetCategoryResponse struct {
 
 func (x *GetTweetCategoryResponse) Reset() {
 	*x = GetTweetCategoryResponse{}
-	mi := &file_tweet_proto_msgTypes[32]
+	mi := &file_tweet_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2232,7 +2328,7 @@ func (x *GetTweetCategoryResponse) String() string {
 func (*GetTweetCategoryResponse) ProtoMessage() {}
 
 func (x *GetTweetCategoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tweet_proto_msgTypes[32]
+	mi := &file_tweet_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2245,7 +2341,7 @@ func (x *GetTweetCategoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTweetCategoryResponse.ProtoReflect.Descriptor instead.
 func (*GetTweetCategoryResponse) Descriptor() ([]byte, []int) {
-	return file_tweet_proto_rawDescGZIP(), []int{32}
+	return file_tweet_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GetTweetCategoryResponse) GetStatus() bool {
@@ -2464,6 +2560,11 @@ const file_tweet_proto_rawDesc = "" +
 	"categoryId\x18\x01 \x01(\x03R\n" +
 	"categoryId\"5\n" +
 	"\x1bDeleteTweetCategoryResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"F\n" +
+	"\x12DeleteTweetRequest\x12\x18\n" +
+	"\atweetId\x18\x01 \x01(\tR\atweetId\x12\x16\n" +
+	"\x06userId\x18\x02 \x01(\tR\x06userId\"-\n" +
+	"\x13DeleteTweetResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\"\x19\n" +
 	"\x17GetTweetCategoryRequest\"S\n" +
 	"\rTweetCategory\x12\x1e\n" +
@@ -2475,7 +2576,7 @@ const file_tweet_proto_rawDesc = "" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12.\n" +
 	"\n" +
 	"categories\x18\x02 \x03(\v2\x0e.TweetCategoryR\n" +
-	"categories2\xcc\x06\n" +
+	"categories2\x88\a\n" +
 	"\fTweetService\x124\n" +
 	"\tGetTweets\x12\x11.GetTweetsRequest\x1a\x12.GetTweetsResponse\"\x00\x12:\n" +
 	"\vCreateTweet\x12\x13.CreateTweetRequest\x1a\x14.CreateTweetResponse\"\x00\x12.\n" +
@@ -2485,7 +2586,8 @@ const file_tweet_proto_rawDesc = "" +
 	"\rBookmarkTweet\x12\x1a.TweetBookmarkTweetRequest\x1a\x1b.TweetBookmarkTweetResponse\"\x00\x12R\n" +
 	"\x13CreateTweetCategory\x12\x1b.CreateTweetCategoryRequest\x1a\x1c.CreateTweetCategoryResponse\"\x00\x12R\n" +
 	"\x13UpdateTweetCategory\x12\x1b.UpdateTweetCategoryRequest\x1a\x1c.UpdateTweetCategoryResponse\"\x00\x12R\n" +
-	"\x13DeleteTweetCategory\x12\x1b.DeleteTweetCategoryRequest\x1a\x1c.DeleteTweetCategoryResponse\"\x00\x12I\n" +
+	"\x13DeleteTweetCategory\x12\x1b.DeleteTweetCategoryRequest\x1a\x1c.DeleteTweetCategoryResponse\"\x00\x12:\n" +
+	"\vDeleteTweet\x12\x13.DeleteTweetRequest\x1a\x14.DeleteTweetResponse\"\x00\x12I\n" +
 	"\x10GetTweetCategory\x12\x18.GetTweetCategoryRequest\x1a\x19.GetTweetCategoryResponse\"\x00\x12L\n" +
 	"\x11GetTweetByHashtag\x12\x19.GetTweetByHashtagRequest\x1a\x1a.GetTweetByHashtagResponse\"\x00\x12:\n" +
 	"\vGetHashtags\x12\x13.GetHashtagsRequest\x1a\x14.GetHashtagsResponse\"\x00B\bZ\x06/tweetb\x06proto3"
@@ -2502,7 +2604,7 @@ func file_tweet_proto_rawDescGZIP() []byte {
 	return file_tweet_proto_rawDescData
 }
 
-var file_tweet_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
+var file_tweet_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_tweet_proto_goTypes = []any{
 	(*GetTweetByHashtagRequest)(nil),    // 0: GetTweetByHashtagRequest
 	(*GetTweetByHashtagResponse)(nil),   // 1: GetTweetByHashtagResponse
@@ -2534,17 +2636,19 @@ var file_tweet_proto_goTypes = []any{
 	(*UpdateTweetCategoryResponse)(nil), // 27: UpdateTweetCategoryResponse
 	(*DeleteTweetCategoryRequest)(nil),  // 28: DeleteTweetCategoryRequest
 	(*DeleteTweetCategoryResponse)(nil), // 29: DeleteTweetCategoryResponse
-	(*GetTweetCategoryRequest)(nil),     // 30: GetTweetCategoryRequest
-	(*TweetCategory)(nil),               // 31: TweetCategory
-	(*GetTweetCategoryResponse)(nil),    // 32: GetTweetCategoryResponse
-	(*timestamppb.Timestamp)(nil),       // 33: google.protobuf.Timestamp
+	(*DeleteTweetRequest)(nil),          // 30: DeleteTweetRequest
+	(*DeleteTweetResponse)(nil),         // 31: DeleteTweetResponse
+	(*GetTweetCategoryRequest)(nil),     // 32: GetTweetCategoryRequest
+	(*TweetCategory)(nil),               // 33: TweetCategory
+	(*GetTweetCategoryResponse)(nil),    // 34: GetTweetCategoryResponse
+	(*timestamppb.Timestamp)(nil),       // 35: google.protobuf.Timestamp
 }
 var file_tweet_proto_depIdxs = []int32{
 	3,  // 0: GetHashtagsResponse.hashtags:type_name -> Hashtag
 	11, // 1: RetweetResponse.ogtweet:type_name -> Tweet
-	33, // 2: GetTweetsRequest.cursor:type_name -> google.protobuf.Timestamp
+	35, // 2: GetTweetsRequest.cursor:type_name -> google.protobuf.Timestamp
 	11, // 3: GetTweetsResponse.tweets:type_name -> Tweet
-	33, // 4: GetTweetsResponse.nextCursor:type_name -> google.protobuf.Timestamp
+	35, // 4: GetTweetsResponse.nextCursor:type_name -> google.protobuf.Timestamp
 	13, // 5: CreateTweetRequest.tweetMessageRequest:type_name -> TweetMessageRequest
 	16, // 6: CreateTweetRequest.tweetPollRequest:type_name -> TweetPollRequest
 	5,  // 7: CreateTweetRequest.retweetRequest:type_name -> RetweetRequest
@@ -2553,12 +2657,12 @@ var file_tweet_proto_depIdxs = []int32{
 	15, // 10: Tweet.tweetPoll:type_name -> TweetPoll
 	17, // 11: Tweet.retweet:type_name -> Retweet
 	11, // 12: Tweet.replies:type_name -> Tweet
-	33, // 13: Tweet.createdAt:type_name -> google.protobuf.Timestamp
+	35, // 13: Tweet.createdAt:type_name -> google.protobuf.Timestamp
 	14, // 14: TweetMessageRequest.medias:type_name -> TweetMedia
 	11, // 15: Retweet.repliedTo:type_name -> Tweet
-	33, // 16: Retweet.repostedTweetCreatedAt:type_name -> google.protobuf.Timestamp
+	35, // 16: Retweet.repostedTweetCreatedAt:type_name -> google.protobuf.Timestamp
 	11, // 17: GetTweetByIDResponse.tweet:type_name -> Tweet
-	31, // 18: GetTweetCategoryResponse.categories:type_name -> TweetCategory
+	33, // 18: GetTweetCategoryResponse.categories:type_name -> TweetCategory
 	7,  // 19: TweetService.GetTweets:input_type -> GetTweetsRequest
 	9,  // 20: TweetService.CreateTweet:input_type -> CreateTweetRequest
 	5,  // 21: TweetService.Retweet:input_type -> RetweetRequest
@@ -2568,23 +2672,25 @@ var file_tweet_proto_depIdxs = []int32{
 	24, // 25: TweetService.CreateTweetCategory:input_type -> CreateTweetCategoryRequest
 	26, // 26: TweetService.UpdateTweetCategory:input_type -> UpdateTweetCategoryRequest
 	28, // 27: TweetService.DeleteTweetCategory:input_type -> DeleteTweetCategoryRequest
-	30, // 28: TweetService.GetTweetCategory:input_type -> GetTweetCategoryRequest
-	0,  // 29: TweetService.GetTweetByHashtag:input_type -> GetTweetByHashtagRequest
-	2,  // 30: TweetService.GetHashtags:input_type -> GetHashtagsRequest
-	8,  // 31: TweetService.GetTweets:output_type -> GetTweetsResponse
-	10, // 32: TweetService.CreateTweet:output_type -> CreateTweetResponse
-	6,  // 33: TweetService.Retweet:output_type -> RetweetResponse
-	19, // 34: TweetService.GetTweetByID:output_type -> GetTweetByIDResponse
-	21, // 35: TweetService.LikeTweet:output_type -> TweetLikeTweetResponse
-	23, // 36: TweetService.BookmarkTweet:output_type -> TweetBookmarkTweetResponse
-	25, // 37: TweetService.CreateTweetCategory:output_type -> CreateTweetCategoryResponse
-	27, // 38: TweetService.UpdateTweetCategory:output_type -> UpdateTweetCategoryResponse
-	29, // 39: TweetService.DeleteTweetCategory:output_type -> DeleteTweetCategoryResponse
-	32, // 40: TweetService.GetTweetCategory:output_type -> GetTweetCategoryResponse
-	1,  // 41: TweetService.GetTweetByHashtag:output_type -> GetTweetByHashtagResponse
-	4,  // 42: TweetService.GetHashtags:output_type -> GetHashtagsResponse
-	31, // [31:43] is the sub-list for method output_type
-	19, // [19:31] is the sub-list for method input_type
+	30, // 28: TweetService.DeleteTweet:input_type -> DeleteTweetRequest
+	32, // 29: TweetService.GetTweetCategory:input_type -> GetTweetCategoryRequest
+	0,  // 30: TweetService.GetTweetByHashtag:input_type -> GetTweetByHashtagRequest
+	2,  // 31: TweetService.GetHashtags:input_type -> GetHashtagsRequest
+	8,  // 32: TweetService.GetTweets:output_type -> GetTweetsResponse
+	10, // 33: TweetService.CreateTweet:output_type -> CreateTweetResponse
+	6,  // 34: TweetService.Retweet:output_type -> RetweetResponse
+	19, // 35: TweetService.GetTweetByID:output_type -> GetTweetByIDResponse
+	21, // 36: TweetService.LikeTweet:output_type -> TweetLikeTweetResponse
+	23, // 37: TweetService.BookmarkTweet:output_type -> TweetBookmarkTweetResponse
+	25, // 38: TweetService.CreateTweetCategory:output_type -> CreateTweetCategoryResponse
+	27, // 39: TweetService.UpdateTweetCategory:output_type -> UpdateTweetCategoryResponse
+	29, // 40: TweetService.DeleteTweetCategory:output_type -> DeleteTweetCategoryResponse
+	31, // 41: TweetService.DeleteTweet:output_type -> DeleteTweetResponse
+	34, // 42: TweetService.GetTweetCategory:output_type -> GetTweetCategoryResponse
+	1,  // 43: TweetService.GetTweetByHashtag:output_type -> GetTweetByHashtagResponse
+	4,  // 44: TweetService.GetHashtags:output_type -> GetHashtagsResponse
+	32, // [32:45] is the sub-list for method output_type
+	19, // [19:32] is the sub-list for method input_type
 	19, // [19:19] is the sub-list for extension type_name
 	19, // [19:19] is the sub-list for extension extendee
 	0,  // [0:19] is the sub-list for field type_name
@@ -2616,7 +2722,7 @@ func file_tweet_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tweet_proto_rawDesc), len(file_tweet_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   33,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

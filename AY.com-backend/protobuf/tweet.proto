@@ -14,6 +14,7 @@ service TweetService {
     rpc CreateTweetCategory(CreateTweetCategoryRequest) returns (CreateTweetCategoryResponse) {};
     rpc UpdateTweetCategory(UpdateTweetCategoryRequest) returns (UpdateTweetCategoryResponse) {};
     rpc DeleteTweetCategory(DeleteTweetCategoryRequest) returns (DeleteTweetCategoryResponse) {};
+    rpc DeleteTweet(DeleteTweetRequest) returns (DeleteTweetResponse) {};
     rpc GetTweetCategory(GetTweetCategoryRequest) returns (GetTweetCategoryResponse) {};
     rpc GetTweetByHashtag(GetTweetByHashtagRequest) returns (GetTweetByHashtagResponse) {};
     rpc GetHashtags(GetHashtagsRequest) returns (GetHashtagsResponse) {};
@@ -228,6 +229,15 @@ message DeleteTweetCategoryRequest {
 }
 
 message DeleteTweetCategoryResponse {
+    bool status = 1;
+}
+
+message DeleteTweetRequest {
+    string tweetId = 1;
+    string userId = 2;
+}
+
+message DeleteTweetResponse {
     bool status = 1;
 }
 

@@ -73,6 +73,7 @@ func (r *Router) InitRouter() {
 			tweet.POST("/view-tweet", r.tweetHandler.GetTweetByID)
 			tweet.POST("/like-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.LikeTweet)
 			tweet.POST("/bookmark-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.BookmarkTweet)
+			tweet.DELETE("/delete-tweet", r.UserAuthorized(context.Background()), r.tweetHandler.DeleteTweet)
 			tweet.POST("/get-hashtags", r.UserAuthorized(context.Background()), r.tweetHandler.GetHashtags)
 		}
 		chat := api.Group("/chat")

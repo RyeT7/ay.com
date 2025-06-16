@@ -299,10 +299,56 @@ func (h *TweetHandler) BookmarkTweet(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "tweet service failure"})
 		return
 	}
-
 	c.JSON(http.StatusOK, gin.H{
 		"status": resp.Status,
 		"data":   resp,
+	})
+}
+
+// DeleteTweet godoc
+// @Summary Delete a tweet
+// @Description Delete a tweet if the user owns it or if it's a reply to their tweet
+// @Tags tweet
+// @Accept json
+// @Produce json
+// @Param request body entities.DeleteTweetRequest true "Delete tweet request"
+// @Success 200 {object} map[string]interface{} "Success response"
+// @Failure 400 {object} map[string]interface{} "Bad request - data incomplete"
+// @Failure 401 {object} map[string]interface{} "Unauthorized - user not found"
+// @Failure 403 {object} map[string]interface{} "Forbidden - permission denied"
+// @Failure 500 {object} map[string]interface{} "Internal server error - tweet service failure"
+// @Security BearerAuth
+// @Router /api/tweet/delete-tweet [delete]
+func (h *TweetHandler) DeleteTweet(c *gin.Context) {
+	var tweetReq entities.DeleteTweetRequest
+
+	err := c.ShouldBindJSON(&tweetReq)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "data incomplete"})
+		return
+	}
+
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	reqP := &tweet.DeleteTweetRequest{
+		TweetId: tweetReq.TweetID,
+		UserId:  userId.(string),
+	}
+
+	resp, err := h.client.DeleteTweet(context.Background(), reqP)
+	if err != nil {
+		log.Panic(err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "tweet service failure"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"status": resp.Status,
 	})
 }
 

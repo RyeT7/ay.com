@@ -61,6 +61,10 @@ func (c *TweetServiceClient) BookmarkTweet(ctx context.Context, req *tweet.Tweet
 	return c.client.BookmarkTweet(ctx, req)
 }
 
+func (c *TweetServiceClient) DeleteTweet(ctx context.Context, req *tweet.DeleteTweetRequest) (*tweet.DeleteTweetResponse, error) {
+	return c.client.DeleteTweet(ctx, req)
+}
+
 func (c *TweetServiceClient) GetHashtags(ctx context.Context, req *tweet.GetHashtagsRequest) (*tweet.GetHashtagsResponse, error) {
 	return c.client.GetHashtags(ctx, req)
 }

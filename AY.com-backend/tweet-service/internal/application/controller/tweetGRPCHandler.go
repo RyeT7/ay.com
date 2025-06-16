@@ -1048,6 +1048,27 @@ func (h *TweetGRPCHandler) DeleteTweetCategory(ctx context.Context, req *tweet.D
 	}, nil
 }
 
+func (h *TweetGRPCHandler) DeleteTweet(ctx context.Context, req *tweet.DeleteTweetRequest) (*tweet.DeleteTweetResponse, error) {
+	tweetId, err := uuid.Parse(req.TweetId)
+	if err != nil {
+		return &tweet.DeleteTweetResponse{Status: false}, status.Error(codes.InvalidArgument, "invalid tweet ID")
+	}
+
+	userId, err := uuid.Parse(req.UserId)
+	if err != nil {
+		return &tweet.DeleteTweetResponse{Status: false}, status.Error(codes.InvalidArgument, "invalid user ID")
+	}
+
+	err = h.tweetRepository.DeleteTweet(ctx, tweetId, userId)
+	if err != nil {
+		return &tweet.DeleteTweetResponse{Status: false}, err
+	}
+
+	return &tweet.DeleteTweetResponse{
+		Status: true,
+	}, nil
+}
+
 func (h *TweetGRPCHandler) GetTweetCategory(ctx context.Context, req *tweet.GetTweetCategoryRequest) (*tweet.GetTweetCategoryResponse, error) {
 	cc, err := h.tweetRepository.GetAllTweetCategory(ctx)
 	if err != nil {

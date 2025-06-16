@@ -476,3 +476,92 @@ func (r *TweetRepository) GetTweetsByHashtag(ctx context.Context, hashtag string
 
 	return th, nil
 }
+
+func (r *TweetRepository) DeleteTweet(ctx context.Context, tweetId uuid.UUID, userId uuid.UUID) error {
+	tweet, err := r.GetTweetById(ctx, tweetId)
+	if err != nil {
+		return err
+	}
+
+	canDelete := false
+
+	if tweet.Tweet.UserID == userId {
+		canDelete = true
+	} else if tweet.Tweet.RepliedTo != nil {
+		originalTweet, err := r.GetTweetById(ctx, *tweet.Tweet.RepliedTo)
+		if err == nil && originalTweet.Tweet.UserID == userId {
+			canDelete = true
+		}
+	}
+
+	if !canDelete {
+		return status.Error(codes.PermissionDenied, "user can only delete their own tweets or replies to their tweets")
+	}
+
+	tx := r.Database.WithContext(ctx).Begin()
+
+	var hashtags []entities.TweetHashtags
+	err = tx.Where("tweet_id = ?", tweetId).Find(&hashtags).Error
+	if err == nil {
+		for _, hashtag := range hashtags {
+			err = tx.Model(&entities.RichText{}).Where("hashtag_id = ?", hashtag.HashtagId).Update("tweet_count", gorm.Expr("tweet_count - 1")).Error
+			if err != nil {
+				tx.Rollback()
+				return status.Error(codes.Internal, fmt.Sprintf("failed to update hashtag count: %v", err))
+			}
+		}
+
+		err = tx.Delete(&entities.TweetHashtags{}, "tweet_id = ?", tweetId).Error
+		if err != nil {
+			tx.Rollback()
+			return status.Error(codes.Internal, fmt.Sprintf("failed to delete hashtag associations: %v", err))
+		}
+	}
+
+	if tweet.TweetMessage != nil {
+		err = tx.Delete(&entities.TweetMessage{}, "tweet_id = ?", tweetId).Error
+		if err != nil {
+			tx.Rollback()
+			return status.Error(codes.Internal, fmt.Sprintf("failed to delete tweet message: %v", err))
+		}
+	} else if tweet.TweetPoll != nil {
+		err = tx.Delete(&entities.TweetPoll{}, "tweet_id = ?", tweetId).Error
+		if err != nil {
+			tx.Rollback()
+			return status.Error(codes.Internal, fmt.Sprintf("failed to delete tweet poll: %v", err))
+		}
+	} else if tweet.Retweet != nil {
+		err = tx.Delete(&entities.Retweet{}, "tweet_id = ?", tweetId).Error
+		if err != nil {
+			tx.Rollback()
+			return status.Error(codes.Internal, fmt.Sprintf("failed to delete retweet: %v", err))
+		}
+
+		err = tx.Model(&entities.Tweet{}).Where("tweet_id = ?", tweet.Retweet.RepostedTweet).Update("retweet_count", gorm.Expr("retweet_count - 1")).Error
+		if err != nil {
+			tx.Rollback()
+			return status.Error(codes.Internal, fmt.Sprintf("failed to update retweet count: %v", err))
+		}
+	}
+
+	if tweet.Tweet.RepliedTo != nil {
+		err = tx.Model(&entities.Tweet{}).Where("tweet_id = ?", tweet.Tweet.RepliedTo).Update("replies_count", gorm.Expr("replies_count - 1")).Error
+		if err != nil {
+			tx.Rollback()
+			return status.Error(codes.Internal, fmt.Sprintf("failed to update replies count: %v", err))
+		}
+	}
+
+	err = tx.Delete(&tweet.Tweet).Error
+	if err != nil {
+		tx.Rollback()
+		return status.Error(codes.Internal, fmt.Sprintf("failed to delete tweet: %v", err))
+	}
+
+	err = tx.Commit().Error
+	if err != nil {
+		return status.Error(codes.Aborted, fmt.Sprintf("tweet deletion failed: %v", err))
+	}
+
+	return nil
+}
