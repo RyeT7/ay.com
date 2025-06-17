@@ -469,3 +469,18 @@ func (h *ChatGRPCHandler) GetChatroomMembers(ctx context.Context, req *chat.GetC
 		UserIds: userIds,
 	}, nil
 }
+
+func (h *ChatGRPCHandler) DeleteChatHistory(ctx context.Context, req *chat.DeleteChatHistoryRequest) (*chat.DeleteChatHistoryResponse, error) {
+	err := h.chatRepository.DeleteChatHistoryForUser(ctx, req.ChatroomId, req.UserId)
+	if err != nil {
+		return &chat.DeleteChatHistoryResponse{
+			Status:  false,
+			Message: "Failed to delete chat history",
+		}, status.Error(codes.Internal, "Failed to delete chat history")
+	}
+
+	return &chat.DeleteChatHistoryResponse{
+		Status:  true,
+		Message: "Chat history deleted successfully",
+	}, nil
+}

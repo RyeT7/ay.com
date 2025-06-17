@@ -562,3 +562,47 @@ func (h *ChatHandler) GetAvailableUsers(c *gin.Context) {
 		},
 	})
 }
+
+// DeleteChatHistory godoc
+// @Summary Delete chat history for user
+// @Description Delete chat history for the authenticated user in a specific chatroom
+// @Tags chat
+// @Accept json
+// @Produce json
+// @Param request body entities.DeleteChatHistoryRequest true "Delete chat history request"
+// @Success 200 {object} map[string]interface{} "Success response"
+// @Failure 400 {object} map[string]interface{} "Bad request - invalid input"
+// @Failure 401 {object} map[string]interface{} "Unauthorized - user id not found"
+// @Failure 500 {object} map[string]interface{} "Internal server error - chat service failure"
+// @Security BearerAuth
+// @Router /api/chat/delete-history [delete]
+func (h *ChatHandler) DeleteChatHistory(c *gin.Context) {
+	userId, exists := c.Get(entities.CTX_USER_KEY)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "user id was not found"})
+		return
+	}
+
+	var req entities.DeleteChatHistoryRequest
+	err := c.ShouldBindJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "request invalid"})
+		return
+	}
+
+	reqP := &chat.DeleteChatHistoryRequest{
+		ChatroomId: req.ChatroomId,
+		UserId:     userId.(string),
+	}
+
+	resp, err := h.client.DeleteChatHistory(context.Background(), reqP)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": fmt.Sprintf("chat service failure: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": resp.Message,
+		"status":  resp.Status,
+	})
+}

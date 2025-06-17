@@ -14,6 +14,7 @@ service ChatService {
     rpc RemoveMemberFromGroup(RemoveMemberFromGroupRequest) returns (RemoveMemberFromGroupResponse) {}
     rpc UnsendMessage(UnsendMessageRequest) returns (UnsendMessageResponse) {}
     rpc GetChatroomMembers(GetChatroomMembersRequest) returns (GetChatroomMembersResponse) {}
+    rpc DeleteChatHistory(DeleteChatHistoryRequest) returns (DeleteChatHistoryResponse) {}
 }
 
 message Message {
@@ -132,4 +133,14 @@ message GetChatroomMembersRequest {
 message GetChatroomMembersResponse {
     bool status = 1;
     repeated string userIds = 2;
+}
+
+message DeleteChatHistoryRequest {
+    string chatroomId = 1;
+    string userId = 2;
+}
+
+message DeleteChatHistoryResponse {
+    bool status = 1;
+    string message = 2;
 }

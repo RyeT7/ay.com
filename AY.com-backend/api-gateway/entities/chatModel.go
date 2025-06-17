@@ -82,3 +82,7 @@ type RemoveMemberFromGroupRequest struct {
 type UnsendMessageRequest struct {
 	MessageId string `json:"messageId" binding:"required"`
 }
+
+type DeleteChatHistoryRequest struct {
+	ChatroomId string `json:"chatroomId" binding:"required"`
+}

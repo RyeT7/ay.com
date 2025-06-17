@@ -246,3 +246,15 @@ func (r *ChatRepository) GetChatroomMembers(ctx context.Context, chatroomId stri
 
 	return userIds, nil
 }
+
+func (r *ChatRepository) DeleteChatHistoryForUser(ctx context.Context, chatroomId string, userId string) error {
+	err := r.Database.WithContext(ctx).Model(&entities.ChatroomDetail{}).
+		Where("chatroom_id = ? AND user_id = ?", chatroomId, userId).
+		Update("deleted_for_me", true).Error
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}

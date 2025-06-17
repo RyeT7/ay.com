@@ -28,6 +28,7 @@ const (
 	ChatService_RemoveMemberFromGroup_FullMethodName = "/ChatService/RemoveMemberFromGroup"
 	ChatService_UnsendMessage_FullMethodName         = "/ChatService/UnsendMessage"
 	ChatService_GetChatroomMembers_FullMethodName    = "/ChatService/GetChatroomMembers"
+	ChatService_DeleteChatHistory_FullMethodName     = "/ChatService/DeleteChatHistory"
 )
 
 // ChatServiceClient is the client API for ChatService service.
@@ -43,6 +44,7 @@ type ChatServiceClient interface {
 	RemoveMemberFromGroup(ctx context.Context, in *RemoveMemberFromGroupRequest, opts ...grpc.CallOption) (*RemoveMemberFromGroupResponse, error)
 	UnsendMessage(ctx context.Context, in *UnsendMessageRequest, opts ...grpc.CallOption) (*UnsendMessageResponse, error)
 	GetChatroomMembers(ctx context.Context, in *GetChatroomMembersRequest, opts ...grpc.CallOption) (*GetChatroomMembersResponse, error)
+	DeleteChatHistory(ctx context.Context, in *DeleteChatHistoryRequest, opts ...grpc.CallOption) (*DeleteChatHistoryResponse, error)
 }
 
 type chatServiceClient struct {
@@ -143,6 +145,16 @@ func (c *chatServiceClient) GetChatroomMembers(ctx context.Context, in *GetChatr
 	return out, nil
 }
 
+func (c *chatServiceClient) DeleteChatHistory(ctx context.Context, in *DeleteChatHistoryRequest, opts ...grpc.CallOption) (*DeleteChatHistoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteChatHistoryResponse)
+	err := c.cc.Invoke(ctx, ChatService_DeleteChatHistory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ChatServiceServer is the server API for ChatService service.
 // All implementations must embed UnimplementedChatServiceServer
 // for forward compatibility.
@@ -156,6 +168,7 @@ type ChatServiceServer interface {
 	RemoveMemberFromGroup(context.Context, *RemoveMemberFromGroupRequest) (*RemoveMemberFromGroupResponse, error)
 	UnsendMessage(context.Context, *UnsendMessageRequest) (*UnsendMessageResponse, error)
 	GetChatroomMembers(context.Context, *GetChatroomMembersRequest) (*GetChatroomMembersResponse, error)
+	DeleteChatHistory(context.Context, *DeleteChatHistoryRequest) (*DeleteChatHistoryResponse, error)
 	mustEmbedUnimplementedChatServiceServer()
 }
 
@@ -192,6 +205,9 @@ func (UnimplementedChatServiceServer) UnsendMessage(context.Context, *UnsendMess
 }
 func (UnimplementedChatServiceServer) GetChatroomMembers(context.Context, *GetChatroomMembersRequest) (*GetChatroomMembersResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetChatroomMembers not implemented")
+}
+func (UnimplementedChatServiceServer) DeleteChatHistory(context.Context, *DeleteChatHistoryRequest) (*DeleteChatHistoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteChatHistory not implemented")
 }
 func (UnimplementedChatServiceServer) mustEmbedUnimplementedChatServiceServer() {}
 func (UnimplementedChatServiceServer) testEmbeddedByValue()                     {}
@@ -376,6 +392,24 @@ func _ChatService_GetChatroomMembers_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ChatService_DeleteChatHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteChatHistoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ChatServiceServer).DeleteChatHistory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ChatService_DeleteChatHistory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ChatServiceServer).DeleteChatHistory(ctx, req.(*DeleteChatHistoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ChatService_ServiceDesc is the grpc.ServiceDesc for ChatService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -418,6 +452,10 @@ var ChatService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetChatroomMembers",
 			Handler:    _ChatService_GetChatroomMembers_Handler,
+		},
+		{
+			MethodName: "DeleteChatHistory",
+			Handler:    _ChatService_DeleteChatHistory_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

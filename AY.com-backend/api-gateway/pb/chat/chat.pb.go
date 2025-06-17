@@ -1218,6 +1218,110 @@ func (x *GetChatroomMembersResponse) GetUserIds() []string {
 	return nil
 }
 
+type DeleteChatHistoryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ChatroomId    string                 `protobuf:"bytes,1,opt,name=chatroomId,proto3" json:"chatroomId,omitempty"`
+	UserId        string                 `protobuf:"bytes,2,opt,name=userId,proto3" json:"userId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteChatHistoryRequest) Reset() {
+	*x = DeleteChatHistoryRequest{}
+	mi := &file_chat_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteChatHistoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteChatHistoryRequest) ProtoMessage() {}
+
+func (x *DeleteChatHistoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteChatHistoryRequest.ProtoReflect.Descriptor instead.
+func (*DeleteChatHistoryRequest) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *DeleteChatHistoryRequest) GetChatroomId() string {
+	if x != nil {
+		return x.ChatroomId
+	}
+	return ""
+}
+
+func (x *DeleteChatHistoryRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type DeleteChatHistoryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteChatHistoryResponse) Reset() {
+	*x = DeleteChatHistoryResponse{}
+	mi := &file_chat_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteChatHistoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteChatHistoryResponse) ProtoMessage() {}
+
+func (x *DeleteChatHistoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteChatHistoryResponse.ProtoReflect.Descriptor instead.
+func (*DeleteChatHistoryResponse) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *DeleteChatHistoryResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+func (x *DeleteChatHistoryResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
 var File_chat_proto protoreflect.FileDescriptor
 
 const file_chat_proto_rawDesc = "" +
@@ -1317,7 +1421,15 @@ const file_chat_proto_rawDesc = "" +
 	"chatroomId\"N\n" +
 	"\x1aGetChatroomMembersResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\x12\x18\n" +
-	"\auserIds\x18\x02 \x03(\tR\auserIds2\xd1\x05\n" +
+	"\auserIds\x18\x02 \x03(\tR\auserIds\"R\n" +
+	"\x18DeleteChatHistoryRequest\x12\x1e\n" +
+	"\n" +
+	"chatroomId\x18\x01 \x01(\tR\n" +
+	"chatroomId\x12\x16\n" +
+	"\x06userId\x18\x02 \x01(\tR\x06userId\"M\n" +
+	"\x19DeleteChatHistoryResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage2\x9f\x06\n" +
 	"\vChatService\x12O\n" +
 	"\x12GetChatroomsByUser\x12\x1a.GetChatroomsByUserRequest\x1a\x1b.GetChatroomsByUserResponse\"\x00\x12O\n" +
 	"\x12GetChatroomHistory\x12\x1a.GetChatroomHistoryRequest\x1a\x1b.GetChatroomHistoryResponse\"\x00\x12:\n" +
@@ -1327,7 +1439,8 @@ const file_chat_proto_rawDesc = "" +
 	"\x10AddMemberToGroup\x12\x18.AddMemberToGroupRequest\x1a\x19.AddMemberToGroupResponse\"\x00\x12X\n" +
 	"\x15RemoveMemberFromGroup\x12\x1d.RemoveMemberFromGroupRequest\x1a\x1e.RemoveMemberFromGroupResponse\"\x00\x12@\n" +
 	"\rUnsendMessage\x12\x15.UnsendMessageRequest\x1a\x16.UnsendMessageResponse\"\x00\x12O\n" +
-	"\x12GetChatroomMembers\x12\x1a.GetChatroomMembersRequest\x1a\x1b.GetChatroomMembersResponse\"\x00B\aZ\x05/chatb\x06proto3"
+	"\x12GetChatroomMembers\x12\x1a.GetChatroomMembersRequest\x1a\x1b.GetChatroomMembersResponse\"\x00\x12L\n" +
+	"\x11DeleteChatHistory\x12\x19.DeleteChatHistoryRequest\x1a\x1a.DeleteChatHistoryResponse\"\x00B\aZ\x05/chatb\x06proto3"
 
 var (
 	file_chat_proto_rawDescOnce sync.Once
@@ -1341,7 +1454,7 @@ func file_chat_proto_rawDescGZIP() []byte {
 	return file_chat_proto_rawDescData
 }
 
-var file_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_chat_proto_goTypes = []any{
 	(*Message)(nil),                       // 0: Message
 	(*Chatroom)(nil),                      // 1: Chatroom
@@ -1364,11 +1477,13 @@ var file_chat_proto_goTypes = []any{
 	(*UnsendMessageResponse)(nil),         // 18: UnsendMessageResponse
 	(*GetChatroomMembersRequest)(nil),     // 19: GetChatroomMembersRequest
 	(*GetChatroomMembersResponse)(nil),    // 20: GetChatroomMembersResponse
-	(*timestamppb.Timestamp)(nil),         // 21: google.protobuf.Timestamp
+	(*DeleteChatHistoryRequest)(nil),      // 21: DeleteChatHistoryRequest
+	(*DeleteChatHistoryResponse)(nil),     // 22: DeleteChatHistoryResponse
+	(*timestamppb.Timestamp)(nil),         // 23: google.protobuf.Timestamp
 }
 var file_chat_proto_depIdxs = []int32{
-	21, // 0: Message.createdAt:type_name -> google.protobuf.Timestamp
-	21, // 1: Chatroom.lastMessageTime:type_name -> google.protobuf.Timestamp
+	23, // 0: Message.createdAt:type_name -> google.protobuf.Timestamp
+	23, // 1: Chatroom.lastMessageTime:type_name -> google.protobuf.Timestamp
 	1,  // 2: GetChatroomsByUserResponse.chatrooms:type_name -> Chatroom
 	0,  // 3: GetChatroomHistoryResponse.messages:type_name -> Message
 	6,  // 4: SendMessageRequest.media:type_name -> ChatMedia
@@ -1381,17 +1496,19 @@ var file_chat_proto_depIdxs = []int32{
 	15, // 11: ChatService.RemoveMemberFromGroup:input_type -> RemoveMemberFromGroupRequest
 	17, // 12: ChatService.UnsendMessage:input_type -> UnsendMessageRequest
 	19, // 13: ChatService.GetChatroomMembers:input_type -> GetChatroomMembersRequest
-	3,  // 14: ChatService.GetChatroomsByUser:output_type -> GetChatroomsByUserResponse
-	5,  // 15: ChatService.GetChatroomHistory:output_type -> GetChatroomHistoryResponse
-	8,  // 16: ChatService.SendMessage:output_type -> SendMessageResponse
-	10, // 17: ChatService.CreateChatroomPrivate:output_type -> CreateChatroomPrivateResponse
-	12, // 18: ChatService.CreateChatroomGroup:output_type -> CreateChatroomGroupResponse
-	14, // 19: ChatService.AddMemberToGroup:output_type -> AddMemberToGroupResponse
-	16, // 20: ChatService.RemoveMemberFromGroup:output_type -> RemoveMemberFromGroupResponse
-	18, // 21: ChatService.UnsendMessage:output_type -> UnsendMessageResponse
-	20, // 22: ChatService.GetChatroomMembers:output_type -> GetChatroomMembersResponse
-	14, // [14:23] is the sub-list for method output_type
-	5,  // [5:14] is the sub-list for method input_type
+	21, // 14: ChatService.DeleteChatHistory:input_type -> DeleteChatHistoryRequest
+	3,  // 15: ChatService.GetChatroomsByUser:output_type -> GetChatroomsByUserResponse
+	5,  // 16: ChatService.GetChatroomHistory:output_type -> GetChatroomHistoryResponse
+	8,  // 17: ChatService.SendMessage:output_type -> SendMessageResponse
+	10, // 18: ChatService.CreateChatroomPrivate:output_type -> CreateChatroomPrivateResponse
+	12, // 19: ChatService.CreateChatroomGroup:output_type -> CreateChatroomGroupResponse
+	14, // 20: ChatService.AddMemberToGroup:output_type -> AddMemberToGroupResponse
+	16, // 21: ChatService.RemoveMemberFromGroup:output_type -> RemoveMemberFromGroupResponse
+	18, // 22: ChatService.UnsendMessage:output_type -> UnsendMessageResponse
+	20, // 23: ChatService.GetChatroomMembers:output_type -> GetChatroomMembersResponse
+	22, // 24: ChatService.DeleteChatHistory:output_type -> DeleteChatHistoryResponse
+	15, // [15:25] is the sub-list for method output_type
+	5,  // [5:15] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -1409,7 +1526,7 @@ func file_chat_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_chat_proto_rawDesc), len(file_chat_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   21,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

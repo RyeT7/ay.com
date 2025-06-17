@@ -72,3 +72,7 @@ func (c *ChatServiceClient) UnsendMessage(ctx context.Context, req *chat.UnsendM
 func (c *ChatServiceClient) GetChatroomMembers(ctx context.Context, req *chat.GetChatroomMembersRequest) (*chat.GetChatroomMembersResponse, error) {
 	return c.client.GetChatroomMembers(ctx, req)
 }
+
+func (c *ChatServiceClient) DeleteChatHistory(ctx context.Context, req *chat.DeleteChatHistoryRequest) (*chat.DeleteChatHistoryResponse, error) {
+	return c.client.DeleteChatHistory(ctx, req)
+}

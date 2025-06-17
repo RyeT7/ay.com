@@ -88,6 +88,7 @@ func (r *Router) InitRouter() {
 			chat.POST("/add-member", r.UserAuthorized(context.Background()), r.chatHandler.AddMemberToGroup)
 			chat.POST("/remove-member", r.UserAuthorized(context.Background()), r.chatHandler.RemoveMemberFromGroup)
 			chat.POST("/unsend-message", r.UserAuthorized(context.Background()), r.chatHandler.UnsendMessage)
+			chat.DELETE("/delete-history", r.UserAuthorized(context.Background()), r.chatHandler.DeleteChatHistory)
 			chat.GET("/get-chatroom-members/:chatroomId", r.UserAuthorized(context.Background()), r.chatHandler.GetChatroomMembers)
 			chat.GET("/get-available-users/:chatroomId", r.UserAuthorized(context.Background()), r.chatHandler.GetAvailableUsers)
 		}

@@ -4,12 +4,20 @@
     import type { Chatroom, UserProfile } from "../../../lib/interface";
     import { formatTime } from "../../../lib/action";
     import { onMount } from "svelte";
-    import { getAccessToken } from "../../../lib/Middleware";
-
-    let chatrooms: Chatroom[] = $state([]);
+    import { getAccessToken } from "../../../lib/Middleware";    let chatrooms: Chatroom[] = $state([]);
     let users: UserProfile[] = $state([]);
     let selectedUsers: UserProfile[] = $state([]);
-    let showNewChatroomModal: boolean = $state(false);
+    let showNewChatroomModal: boolean = $state(false);    let showContextMenu: boolean = $state(false);
+    let contextMenuChatroom: Chatroom | null = $state(null);    let contextMenuX: number = $state(0);
+    let contextMenuY: number = $state(0);
+    let contextMenuElement: HTMLDivElement | undefined = $state();
+
+    $effect(() => {
+        if (contextMenuElement && showContextMenu) {
+            contextMenuElement.style.left = contextMenuX + "px";
+            contextMenuElement.style.top = contextMenuY + "px";
+        }
+    });
 
     let groupName: string = $state("");
     let groupPictureURL: string | null = $state(null);
@@ -145,9 +153,42 @@
             });
         }
     };
-
     const openChatroom = async (chatroom: Chatroom) => {
         window.location.href = `/messages/${chatroom.chatroomId}`;
+    };
+
+    const deleteChatHistory = async (chatroom: Chatroom) => {
+        const token = await getAccessToken();
+        const res = await fetch("http://localhost:7900/api/chat/delete-history", {
+            method: "DELETE",
+            headers: {
+                "Content-type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                chatroomId: chatroom.chatroomId,
+            }),
+        });
+
+        if (res.ok) {
+            chatrooms = chatrooms.filter(c => c.chatroomId !== chatroom.chatroomId);
+            showContextMenu = false;
+            contextMenuChatroom = null;
+        }
+    };
+    const showChatroomContextMenu = (e: MouseEvent, chatroom: Chatroom) => {
+        e.preventDefault();
+        e.stopPropagation();
+        contextMenuX = e.clientX;
+        contextMenuY = e.clientY;
+        contextMenuChatroom = chatroom;
+        showContextMenu = true;
+    };
+
+    const closeContextMenu = () => {
+        showContextMenu = false;
+        contextMenuChatroom = null;
     };
 
     onMount(async() => {
@@ -168,7 +209,7 @@
         </div>
     </div>
     {#each chatrooms as chatroom (chatroom)}
-        <!-- svelte-ignore a11y_click_events_have_key_events -->
+    <!-- svelte-ignore a11y_click_events_have_key_events -->
         <div
             class="chatroom"
             role="button"
@@ -177,6 +218,9 @@
             onclick={(e: MouseEvent) => {
                 e.stopPropagation();
                 openChatroom(chatroom);
+            }}
+            oncontextmenu={(e: MouseEvent) => {
+                showChatroomContextMenu(e, chatroom);
             }}
         >
             <img src={chatroom.chatroomPicture} alt="" class="chatroom-info-picture" />
@@ -336,4 +380,69 @@
             </div>
         </div>
     {/if}
+    {#if showContextMenu && contextMenuChatroom}
+        <!-- svelte-ignore a11y_click_events_have_key_events -->
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div class="context-menu-overlay" onclick={closeContextMenu}>            <div
+                class="context-menu"
+                onclick={(e: MouseEvent) => e.stopPropagation()}
+                bind:this={contextMenuElement}
+            >
+                <button
+                    type="button"
+                    class="context-menu-item delete"
+                    onclick={() => deleteChatHistory(contextMenuChatroom!)}
+                >
+                    Delete chat history
+                </button>
+            </div>
+        </div>
+    {/if}
 </aside>
+
+<style>
+    .context-menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        background: transparent;
+    }
+
+    .context-menu {
+        position: fixed;
+        background: var(--primary-color);
+        border: 1px solid var(--tertiary-color);
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 10000;
+        min-width: 160px;
+    }
+
+    .context-menu-item {
+        display: block;
+        width: 100%;
+        padding: 12px 16px;
+        border: none;
+        background: transparent;
+        color: var(--contrast-color);
+        text-align: left;
+        cursor: pointer;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    .context-menu-item:hover {
+        background: var(--secondary-color);
+    }
+
+    .context-menu-item.delete {
+        color: #f91880;
+    }
+
+    .context-menu-item.delete:hover {
+        background: rgba(249, 24, 128, 0.1);
+    }
+</style>
