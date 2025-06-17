@@ -5,9 +5,8 @@
   import { theme } from "./lib/themeStore";
   import { onMount } from "svelte";
   import AdminAuth from "./pages/Auth/AdminAuth.svelte";
-  // Initialize theme on app load
+  import GuestAuth from "./pages/Auth/GuestAuth.svelte";
   onMount(() => {
-    // Subscribe to theme to ensure it's applied on mount
     const unsubscribe = theme.subscribe(() => {});
     return unsubscribe;
   });
@@ -21,7 +20,7 @@
       {:else if route.adminOnly}
         <AdminAuth RouteComponent={route.component} />
       {:else}
-          <route.component />
+        <GuestAuth RouteComponent={route.component} />
       {/if}
     </Route>
   {/each}
