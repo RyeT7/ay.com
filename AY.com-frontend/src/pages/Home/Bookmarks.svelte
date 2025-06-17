@@ -5,6 +5,7 @@
     import TweetSkeleton from "./TweetSkeleton.svelte";
     import { fetchTweetsWithConditions } from "../../lib/action";
     import TweetComponent from "./TweetComponent.svelte";
+  import { Search } from "lucide-svelte";
 
     const {back, getTweetById} = $props();
 
@@ -19,6 +20,8 @@
     let hasMoreTweets: boolean = $state(true);
     let isFetching: boolean = $state(false);
 
+    let searchQuery: string = $state("");
+
     const fetchTweets = async () => {
         const data = await fetchTweetsWithConditions(
             true,
@@ -32,6 +35,8 @@
             "",
             "",
             false,
+            searchQuery.trim() !== "",
+            searchQuery,
         );
         if(!data.tweets || data.tweets.length <= 0) {
             hasMoreTweets = false;
@@ -74,6 +79,19 @@
             </button>
         </div>
     </header>
+    <div class="explore-search">
+        <Search />
+        <input type="text" placeholder="Search Tweet" class="chatroom-search-bar" bind:value={searchQuery} />
+        <button type="button" class="dropdown-btn" onclick={async () => {
+			tweets = [];
+            isFetching = false;
+            hasMoreTweets = true;
+            cursor = {seconds: 0, nanos: 0};
+            await fetchTweets();
+		}}>
+			<Search />
+		</button>
+    </div>
     <div class="tweets-container">
         {#each tweets as tweet (tweet)}
             <TweetComponent {redirectToTweet} {tweet} />

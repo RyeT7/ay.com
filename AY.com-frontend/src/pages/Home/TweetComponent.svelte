@@ -126,7 +126,7 @@
                         </div>
                         <span>{formatNumber(tweet.TweetType.Retweet.repostedTweetLikes || 0)}</span>
                     </button>
-                    <button type="button" class="tweet-action bookmark" onclick={async(e: MouseEvent) => {e.stopPropagation(); await bookmark(tweet.tweetId);}}>
+                    <button type="button" class="tweet-action bookmark" onclick={async(e: MouseEvent) => {e.stopPropagation(); await bookmark(tweet.TweetType.Retweet?.repostedTweetId as string);}}>
                         <div class="action-icon">
                             <Bookmark />
                         </div>

@@ -203,7 +203,7 @@
             <h1>Messages</h1>
             <Mail onclick={() => {showNewChatroomModal = true; modalStep = 1;}} />
         </div>
-        <div class="chatroom-search">
+        <div class="explore-search">
             <Search />
             <input type="text" placeholder="Search for Direct Messages" class="chatroom-search-bar">
         </div>
@@ -261,7 +261,7 @@
                             Next
                         </button>
                     </div>
-                    <div class="chatroom-search">
+                    <div class="explore-search">
                         <Search />
                         <input type="text" placeholder="Search People" class="chatroom-search-bar">
                     </div>

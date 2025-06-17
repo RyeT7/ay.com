@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Crown, Users, BarChart3, Settings, LogOut } from "lucide-svelte";
+	import { Crown, Users, Settings, LogOut } from "lucide-svelte";
 	import type { Snippet } from "svelte";
 
 	const { children, currentPage = "premium" } = $props<{
@@ -30,12 +30,6 @@
 			label: "User Management",
 			icon: Users,
 			href: "/admin/users"
-		},
-		{
-			id: "analytics",
-			label: "Analytics",
-			icon: BarChart3,
-			href: "/admin/analytics"
 		},
 		{
 			id: "settings",

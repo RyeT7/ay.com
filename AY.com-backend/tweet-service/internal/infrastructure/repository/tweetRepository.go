@@ -29,44 +29,44 @@ func NewTweetRepository(db *gorm.DB) *TweetRepository {
 func (r *TweetRepository) GetTweets(ctx context.Context, category []string, communityId string, repliedTo *string, cursor *time.Time, limit int, userId *string, tweetIds []string, mediaOnly bool, orderDescBy string, orderAscBy string, userIds []string, bySearch bool, query string) ([]entities.FullTweet, error) {
 	var tweets []entities.Tweet
 
-	tx := r.Database
+	tx := r.Database.Table("tweets")
 
 	if len(category) > 0 {
-		tx = tx.Where("category @> ?", pq.Array(category))
+		tx = tx.Where("tweets.category @> ?", pq.Array(category))
 	} else {
-		tx = tx.Where("category = '{}' OR category IS NULL")
+		tx = tx.Where("tweets.category = '{}' OR tweets.category IS NULL")
 	}
 
 	if len(communityId) > 0 {
-		tx = tx.Where("community = ?", communityId)
+		tx = tx.Where("tweets.community = ?", communityId)
 	} else {
-		tx = tx.Where("community = '' OR community IS NULL")
+		tx = tx.Where("tweets.community = '' OR tweets.community IS NULL")
 	}
 
 	if repliedTo != nil && *repliedTo != "" && *repliedTo != "any" {
-		tx = tx.Where("replied_to = ?", repliedTo)
+		tx = tx.Where("tweets.replied_to = ?", repliedTo)
 	} else if repliedTo == nil || *repliedTo == "" {
-		tx = tx.Where("replied_to = '' OR replied_to IS NULL")
+		tx = tx.Where("tweets.replied_to = '' OR tweets.replied_to IS NULL")
 	}
 
 	if cursor != nil {
-		tx = tx.Where("created_at < ?", cursor)
+		tx = tx.Where("tweets.created_at < ?", cursor)
 	}
 
 	if len(tweetIds) > 0 {
-		tx = tx.Where("tweet_id IN ?", tweetIds)
+		tx = tx.Where("tweets.tweet_id IN ?", tweetIds)
 	}
 
 	if len(userIds) > 0 {
-		tx = tx.Where("user_id IN ?", userIds)
+		tx = tx.Where("tweets.user_id IN ?", userIds)
 	}
 
 	if userId != nil {
-		tx = tx.Where("user_id = ?", userId)
+		tx = tx.Where("tweets.user_id = ?", userId)
 	}
 
 	if mediaOnly {
-		tx = tx.Joins("JOIN tweet_messages ON tweets.tweet_id = tweet_messages.tweet_id").Where("tweet_type = 'message'").Where("tweet_messages.media IS NOT NULL").Where("array_length(tweet_messages.media, 1) > 0")
+		tx = tx.Joins("JOIN tweets.tweet_messages ON tweets.tweet_id = tweet_messages.tweet_id").Where("tweet_type = 'message'").Where("tweet_messages.media IS NOT NULL").Where("array_length(tweet_messages.media, 1) > 0")
 	}
 
 	if bySearch {
