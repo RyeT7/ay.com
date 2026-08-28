@@ -3,9 +3,9 @@
 
     const googleLogin = (e: MouseEvent) => {
         e.preventDefault();
-        const GOOGLE_CLIENT_ID="GOOGLE_CLIENT_ID_REMOVED";
+        const GOOGLE_CLIENT_ID=import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
-        const REDIRECT_URI="http://localhost:5173/auth/callback";
+        const REDIRECT_URI=import.meta.env.VITE_GOOGLE_REDIRECT_URI;
         const SCOPE="openid https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile";
         const GOOGLEAUTHURI="https://accounts.google.com/o/oauth2/v2/auth?client_id="+encodeURIComponent(GOOGLE_CLIENT_ID)+"&redirect_uri="+encodeURIComponent(REDIRECT_URI)+"&response_type=code&scope="+encodeURIComponent(SCOPE)+"&prompt=consent&access_type=offline&include_granted_scopes=true";
 
