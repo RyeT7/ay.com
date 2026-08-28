@@ -4,20 +4,20 @@ services:
       context: ./AY.com-backend/api-gateway
       dockerfile: ./Dockerfile
     ports:
-      - 7900:7900
+      - ${API_GATEWAY_HTTP_PORT}:${API_GATEWAY_HTTP_PORT}
     depends_on:
       - auth-service
       - user-service
       - tweet-service
     environment:
-      - HTTP_PORT=7900
-      - USER_SERVICE_ADDR=user-service:50051
-      - AUTH_SERVICE_ADDR=auth-service:50050
-      - TWEET_SERVICE_ADDR=tweet-service:50054
-      - CHAT_SERVICE_ADDR=chat-service:50056
-      - COMMUNITY_SERVICE_ADDR=community-service:50057
-      - CTX_USER_KEY=user
-      - CTX_ROLE_KEY=role
+      - HTTP_PORT=${API_GATEWAY_HTTP_PORT}
+      - USER_SERVICE_ADDR=${USER_SERVICE_ADDR}
+      - AUTH_SERVICE_ADDR=${AUTH_SERVICE_ADDR}
+      - TWEET_SERVICE_ADDR=${TWEET_SERVICE_ADDR}
+      - CHAT_SERVICE_ADDR=${CHAT_SERVICE_ADDR}
+      - COMMUNITY_SERVICE_ADDR=${COMMUNITY_SERVICE_ADDR}
+      - CTX_USER_KEY=${CTX_USER_KEY}
+      - CTX_ROLE_KEY=${CTX_ROLE_KEY}
     restart: unless-stopped
     networks:
       - aycom
@@ -27,16 +27,16 @@ services:
       context: ./AY.com-backend/email-service
       dockerfile: ./Dockerfile
     ports:
-      - 587:587
-      - 7989:7989
-      - 50052:50052
+      - ${SMTP_PORT}:${SMTP_PORT}
+      - ${EMAIL_HTTP_PORT}:${EMAIL_HTTP_PORT}
+      - ${EMAIL_GRPC_PORT}:${EMAIL_GRPC_PORT}
     environment:
-      - SMTP_HOST=smtp.gmail.com
-      - SMTP_PORT=587
-      - SMTP_PASSWORD=SMTP_PASSWORD_REMOVED
-      - SENDER_NAME=aydotcom
-      - SENDER_EMAIL=two24iwas24@gmail.com
-      - GRPC_PORT=50052
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - SENDER_NAME=${SENDER_NAME}
+      - SENDER_EMAIL=${SENDER_EMAIL}
+      - GRPC_PORT=${EMAIL_GRPC_PORT}
     restart: unless-stopped
     networks:
       - aycom
@@ -46,24 +46,24 @@ services:
       context: ./AY.com-backend/auth-service
       dockerfile: ./Dockerfile
     ports:
-      - 7987:7987
-      - 50050:50050
+      - ${AUTH_HTTP_PORT}:${AUTH_HTTP_PORT}
+      - ${AUTH_GRPC_PORT}:${AUTH_GRPC_PORT}
     depends_on:
       - user-service
       - email-service
       - auth-redis
     environment:
-      - GRPC_PORT=50050
-      - USER_SERVICE_ADDR=user-service:50051
-      - EMAIL_SERVICE_ADDR=email-service:50052
-      - HTTP_PORT=7987
-      - REDIS_HOST=auth-redis
-      - REDIS_PORT=6379
-      - GOOGLE_CLIENT_SECRET_ID=GOOGLE_CLIENT_SECRET_REMOVED
-      - GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID_REMOVED
-      - GOOGLE_REDIRECT_URI=http://localhost:5173/auth/callback
-      - JWT_ACCESS_KEY=JWT_ACCESS_KEY_REMOVED
-      - JWT_REFRESH_KEY=JWT_REFRESH_KEY_REMOVED
+      - GRPC_PORT=${AUTH_GRPC_PORT}
+      - USER_SERVICE_ADDR=${USER_SERVICE_ADDR}
+      - EMAIL_SERVICE_ADDR=${EMAIL_SERVICE_ADDR}
+      - HTTP_PORT=${AUTH_HTTP_PORT}
+      - REDIS_HOST=${AUTH_REDIS_HOST}
+      - REDIS_PORT=${AUTH_REDIS_PORT}
+      - GOOGLE_CLIENT_SECRET_ID=${GOOGLE_CLIENT_SECRET_ID}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI}
+      - JWT_ACCESS_KEY=${JWT_ACCESS_KEY}
+      - JWT_REFRESH_KEY=${JWT_REFRESH_KEY}
     restart: unless-stopped
     networks:
       - aycom
@@ -73,41 +73,41 @@ services:
       context: ./AY.com-backend/user-service
       dockerfile: ./Dockerfile
     ports:
-      - 7988:7988
-      - 50051:50051
+      - ${USER_HTTP_PORT}:${USER_HTTP_PORT}
+      - ${USER_GRPC_PORT}:${USER_GRPC_PORT}
     depends_on:
       - user-db
       - user-redis
       - media-service
       - interaction-service
     environment:
-      - DB_HOST=user-db
-      - DB_PORT=5432
-      - DB_USER=postgres
-      - DB_PASSWORD=userdb
-      - DB_NAME=userdb
-      - GRPC_PORT=50051
-      - HTTP_PORT=7988
-      - REDIS_HOST=user-redis
-      - REDIS_PORT=6379
-      - MEDIA_SERVICE_ADDR=media-service:50053
-      - INTERACTION_SERVICE_ADDR=interaction-service:50055
-      - ENCRYPTION_KEY=ENCRYPTION_KEY_REMOVED
+      - DB_HOST=${USER_DB_HOST}
+      - DB_PORT=${USER_DB_PORT}
+      - DB_USER=${USER_DB_USER}
+      - DB_PASSWORD=${USER_DB_PASSWORD}
+      - DB_NAME=${USER_DB_NAME}
+      - GRPC_PORT=${USER_GRPC_PORT}
+      - HTTP_PORT=${USER_HTTP_PORT}
+      - REDIS_HOST=${USER_REDIS_HOST}
+      - REDIS_PORT=${USER_REDIS_PORT}
+      - MEDIA_SERVICE_ADDR=${MEDIA_SERVICE_ADDR}
+      - INTERACTION_SERVICE_ADDR=${INTERACTION_SERVICE_ADDR}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY}
     restart: unless-stopped
     networks:
       - aycom
   media-service:
     build: ./AY.com-backend/media-service
     ports:
-      - 7986:7986
-      - 50053:50053
+      - ${MEDIA_HTTP_PORT}:${MEDIA_HTTP_PORT}
+      - ${MEDIA_GRPC_PORT}:${MEDIA_GRPC_PORT}
     environment:
-      - SUPABASE_KEY=SUPABASE_SERVICE_ROLE_KEY_REMOVED
-      - SUPABASE_URL=https://mheomhxohnjvdnehxwat.supabase.co/storage/v1
-      - BUCKET=aycom
-      - GRPC_PORT=50053
-      - ENVIRONMENT=production
-      - LOG_LEVEL=info
+      - SUPABASE_KEY=${SUPABASE_KEY}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - BUCKET=${SUPABASE_BUCKET}
+      - GRPC_PORT=${MEDIA_GRPC_PORT}
+      - ENVIRONMENT=${MEDIA_ENVIRONMENT}
+      - LOG_LEVEL=${MEDIA_LOG_LEVEL}
     networks:
       - aycom
 
@@ -116,8 +116,8 @@ services:
       context: ./AY.com-backend/tweet-service
       dockerfile: ./Dockerfile
     ports:
-      - 7990:7990
-      - 50054:50054
+      - ${TWEET_HTTP_PORT}:${TWEET_HTTP_PORT}
+      - ${TWEET_GRPC_PORT}:${TWEET_GRPC_PORT}
     depends_on:
       - interaction-service
       - user-service
@@ -125,18 +125,18 @@ services:
       - tweet-db
       - tweet-redis
     environment:
-      - DB_HOST=tweet-db
-      - DB_PORT=5432
-      - DB_USER=postgres
-      - DB_PASSWORD=tweetdb
-      - DB_NAME=tweetdb
-      - GRPC_PORT=50054
-      - HTTP_PORT=7990
-      - REDIS_HOST=tweet-redis
-      - REDIS_PORT=6379
-      - MEDIA_SERVICE_ADDR=media-service:50053
-      - USER_SERVICE_ADDR=user-service:50051
-      - INTERACTION_SERVICE_ADDR=interaction-service:50055
+      - DB_HOST=${TWEET_DB_HOST}
+      - DB_PORT=${TWEET_DB_PORT}
+      - DB_USER=${TWEET_DB_USER}
+      - DB_PASSWORD=${TWEET_DB_PASSWORD}
+      - DB_NAME=${TWEET_DB_NAME}
+      - GRPC_PORT=${TWEET_GRPC_PORT}
+      - HTTP_PORT=${TWEET_HTTP_PORT}
+      - REDIS_HOST=${TWEET_REDIS_HOST}
+      - REDIS_PORT=${TWEET_REDIS_PORT}
+      - MEDIA_SERVICE_ADDR=${MEDIA_SERVICE_ADDR}
+      - USER_SERVICE_ADDR=${USER_SERVICE_ADDR}
+      - INTERACTION_SERVICE_ADDR=${INTERACTION_SERVICE_ADDR}
     restart: unless-stopped
     networks:
       - aycom
@@ -148,16 +148,16 @@ services:
     depends_on:
       - interaction-db
     ports:
-      - 7991:7991
-      - 50055:50055
+      - ${INTERACTION_HTTP_PORT}:${INTERACTION_HTTP_PORT}
+      - ${INTERACTION_GRPC_PORT}:${INTERACTION_GRPC_PORT}
     environment:
-      - DB_HOST=interaction-db
-      - DB_PORT=5432
-      - DB_USER=postgres
-      - DB_PASSWORD=interactiondb
-      - DB_NAME=interactiondb
-      - HTTP_PORT=7991
-      - GRPC_PORT=50055
+      - DB_HOST=${INTERACTION_DB_HOST}
+      - DB_PORT=${INTERACTION_DB_PORT}
+      - DB_USER=${INTERACTION_DB_USER}
+      - DB_PASSWORD=${INTERACTION_DB_PASSWORD}
+      - DB_NAME=${INTERACTION_DB_NAME}
+      - HTTP_PORT=${INTERACTION_HTTP_PORT}
+      - GRPC_PORT=${INTERACTION_GRPC_PORT}
     restart: unless-stopped
     networks:
       - aycom
@@ -167,22 +167,22 @@ services:
       context: ./AY.com-backend/chat-service
       dockerfile: ./Dockerfile
     ports:
-      - 7992:7992
-      - 50056:50056
+      - ${CHAT_HTTP_PORT}:${CHAT_HTTP_PORT}
+      - ${CHAT_GRPC_PORT}:${CHAT_GRPC_PORT}
     depends_on:
       - chat-db
       - media-service
       - user-service
     environment:
-      - DB_HOST=chat-db
-      - DB_PORT=5432
-      - DB_USER=postgres
-      - DB_PASSWORD=chatdb
-      - DB_NAME=chatdb
-      - GRPC_PORT=50056
-      - HTTP_PORT=7992
-      - USER_SERVICE_ADDR=user-service:50051
-      - MEDIA_SERVICE_ADDR=media-service:50053
+      - DB_HOST=${CHAT_DB_HOST}
+      - DB_PORT=${CHAT_DB_PORT}
+      - DB_USER=${CHAT_DB_USER}
+      - DB_PASSWORD=${CHAT_DB_PASSWORD}
+      - DB_NAME=${CHAT_DB_NAME}
+      - GRPC_PORT=${CHAT_GRPC_PORT}
+      - HTTP_PORT=${CHAT_HTTP_PORT}
+      - USER_SERVICE_ADDR=${USER_SERVICE_ADDR}
+      - MEDIA_SERVICE_ADDR=${MEDIA_SERVICE_ADDR}
     restart: unless-stopped
     networks:
       - aycom
@@ -192,9 +192,9 @@ services:
       context: ./AY.com-backend/socket-service
       dockerfile: ./Dockerfile
     ports:
-      - 7993:7993
+      - ${SOCKET_HTTP_PORT}:${SOCKET_HTTP_PORT}
     environment:
-      - HTTP_PORT=7993
+      - HTTP_PORT=${SOCKET_HTTP_PORT}
     restart: unless-stopped
     networks:
       - aycom
@@ -204,20 +204,20 @@ services:
       context: ./AY.com-backend/community-service
       dockerfile: ./Dockerfile
     ports:
-      - 7994:7994
-      - 50057:50057
+      - ${COMMUNITY_HTTP_PORT}:${COMMUNITY_HTTP_PORT}
+      - ${COMMUNITY_GRPC_PORT}:${COMMUNITY_GRPC_PORT}
     depends_on:
       - community-db
       - media-service
     environment:
-      - DB_HOST=community-db
-      - DB_PORT=5432
-      - DB_USER=postgres
-      - DB_PASSWORD=communitydb
-      - DB_NAME=communitydb
-      - GRPC_PORT=50057
-      - HTTP_PORT=7994
-      - MEDIA_SERVICE_ADDR=media-service:50053
+      - DB_HOST=${COMMUNITY_DB_HOST}
+      - DB_PORT=${COMMUNITY_DB_PORT}
+      - DB_USER=${COMMUNITY_DB_USER}
+      - DB_PASSWORD=${COMMUNITY_DB_PASSWORD}
+      - DB_NAME=${COMMUNITY_DB_NAME}
+      - GRPC_PORT=${COMMUNITY_GRPC_PORT}
+      - HTTP_PORT=${COMMUNITY_HTTP_PORT}
+      - MEDIA_SERVICE_ADDR=${MEDIA_SERVICE_ADDR}
     restart: unless-stopped
     networks:
       - aycom
@@ -227,113 +227,113 @@ services:
   #     context: ./AY.com-backend/ai-service
   #     dockerfile: ./Dockerfile
   #   ports:
-  #     - 7800:7800
+  #     - ${AI_HTTP_PORT}:${AI_HTTP_PORT}
   #   environment:
-  #     - PORT=7800
+  #     - PORT=${AI_HTTP_PORT}
   #   restart: unless-stopped
   #   networks:
   #     - aycom
 
   user-db:
-    image: postgres
+    image: ${POSTGRES_IMAGE}
     container_name: user-db
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=userdb
-      - POSTGRES_DB=userdb
+      - POSTGRES_USER=${USER_DB_USER}
+      - POSTGRES_PASSWORD=${USER_DB_PASSWORD}
+      - POSTGRES_DB=${USER_DB_NAME}
     ports:
-      - 5432:5432
+      - ${USER_DB_HOST_PORT}:${USER_DB_PORT}
     volumes:
       - user-data:/var/lib/postgresql/data
     networks:
       - aycom
 
   tweet-db:
-    image: postgres
+    image: ${POSTGRES_IMAGE}
     container_name: tweet-db
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=tweetdb
-      - POSTGRES_DB=tweetdb
+      - POSTGRES_USER=${TWEET_DB_USER}
+      - POSTGRES_PASSWORD=${TWEET_DB_PASSWORD}
+      - POSTGRES_DB=${TWEET_DB_NAME}
     ports:
-      - 5433:5432
+      - ${TWEET_DB_HOST_PORT}:${TWEET_DB_PORT}
     volumes:
       - tweet-data:/var/lib/postgresql/data
     networks:
       - aycom
 
   interaction-db:
-    image: postgres
+    image: ${POSTGRES_IMAGE}
     container_name: interaction-db
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=interactiondb
-      - POSTGRES_DB=interactiondb
+      - POSTGRES_USER=${INTERACTION_DB_USER}
+      - POSTGRES_PASSWORD=${INTERACTION_DB_PASSWORD}
+      - POSTGRES_DB=${INTERACTION_DB_NAME}
     ports:
-      - 5434:5432
+      - ${INTERACTION_DB_HOST_PORT}:${INTERACTION_DB_PORT}
     volumes:
       - interaction-data:/var/lib/postgresql/data
     networks:
       - aycom
-  
+
   chat-db:
-    image: postgres
+    image: ${POSTGRES_IMAGE}
     container_name: chat-db
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=chatdb
-      - POSTGRES_DB=chatdb
+      - POSTGRES_USER=${CHAT_DB_USER}
+      - POSTGRES_PASSWORD=${CHAT_DB_PASSWORD}
+      - POSTGRES_DB=${CHAT_DB_NAME}
     ports:
-      - 5435:5432
+      - ${CHAT_DB_HOST_PORT}:${CHAT_DB_PORT}
     volumes:
       - chat-data:/var/lib/postgresql/data
     networks:
       - aycom
 
   community-db:
-    image: postgres
+    image: ${POSTGRES_IMAGE}
     container_name: community-db
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=communitydb
-      - POSTGRES_DB=communitydb
+      - POSTGRES_USER=${COMMUNITY_DB_USER}
+      - POSTGRES_PASSWORD=${COMMUNITY_DB_PASSWORD}
+      - POSTGRES_DB=${COMMUNITY_DB_NAME}
     ports:
-      - 5436:5432
+      - ${COMMUNITY_DB_HOST_PORT}:${COMMUNITY_DB_PORT}
     volumes:
       - community-data:/var/lib/postgresql/data
     networks:
       - aycom
 
   user-redis:
-    image: redis
+    image: ${REDIS_IMAGE}
     container_name: user-redis
     ports:
-      - 6379:6379
+      - ${USER_REDIS_HOST_PORT}:${USER_REDIS_PORT}
     volumes:
       - user-redis-data:/data
     networks:
       - aycom
 
   auth-redis:
-    image: redis
+    image: ${REDIS_IMAGE}
     container_name: auth-redis
     ports:
-      - 6378:6379
+      - ${AUTH_REDIS_HOST_PORT}:${AUTH_REDIS_PORT}
     volumes:
       - auth-redis-data:/data
     networks:
       - aycom
 
   tweet-redis:
-    image: redis
+    image: ${REDIS_IMAGE}
     container_name: tweet-redis
     ports:
-      - 6377:6379
+      - ${TWEET_REDIS_HOST_PORT}:${TWEET_REDIS_PORT}
     volumes:
       - tweet-redis-data:/data
     networks:
@@ -341,12 +341,12 @@ services:
 
   # rabbitmq:
   #   image: rabbitmq:3-management
-  
+
   # front-end:
   #   environment:
-  #     - GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID_REMOVED
-  #     - GOOGLE_CLIENT_SECRET_ID=GOOGLE_CLIENT_SECRET_REMOVED
-  #     - RECAPTCHA_ID=RECAPTCHA_ID_REMOVED
+  #     - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+  #     - GOOGLE_CLIENT_SECRET_ID=${GOOGLE_CLIENT_SECRET_ID}
+  #     - RECAPTCHA_ID=${RECAPTCHA_ID}
 
 volumes:
   user-data:

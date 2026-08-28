@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log"
+	"os"
 
 	"github.com/RyeT7/WEB-RU-242/internal/domain/entities"
 	"github.com/RyeT7/WEB-RU-242/internal/domain/services"
@@ -492,7 +493,7 @@ func (c *UserGRPCHandler) CreatePremiumRequest(ctx context.Context, req *user.Cr
 		}, err
 	}
 
-	encryptionKey := "ENCRYPTION_KEY_REMOVED"
+	encryptionKey := os.Getenv("ENCRYPTION_KEY")
 
 	encryptedNICN, err := util.EncryptData(req.IdentityCardNumber, encryptionKey)
 	if err != nil {
@@ -544,7 +545,7 @@ func (c *UserGRPCHandler) GetAllPendingPremiumRequests(ctx context.Context, req 
 		}, err
 	}
 
-	encryptionKey := "ENCRYPTION_KEY_REMOVED"
+	encryptionKey := os.Getenv("ENCRYPTION_KEY")
 
 	var premiumRequests []*user.PremiumRequest
 	for _, req := range *requests {
